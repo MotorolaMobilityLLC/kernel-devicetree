@@ -24,6 +24,7 @@ properties:
       - qcom,pineapple-tcsrcc
       - qcom,sun-tcsrcc
       - qcom,canoe-tcsrcc
+      - qcom,tuna-tcsrcc
 
 required:
   - compatible
