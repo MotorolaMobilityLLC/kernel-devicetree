@@ -23,6 +23,7 @@ description: |
     dt-bindings/clock/qcom,videocc-sun.h
     dt-bindings/clock/qcom,videocc-parrot.h
     dt-bindings/clock/qcom,videocc-canoe.h
+    dt-bindings/clock/qcom,videocc-tuna.h
 
 properties:
   compatible:
@@ -40,6 +41,7 @@ properties:
       - qcom,parrot-videocc
       - qcom,canoe-videocc
       - qcom,alor-videocc
+      - qcom,tuna-videocc
 
   clocks:
     items:

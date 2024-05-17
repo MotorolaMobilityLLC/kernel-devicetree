@@ -14,12 +14,14 @@ description: |
 
   See also:
   - dt-bindings/clock/qcom,evacc-sun.h
+  - dt-bindings/clock/qcom,evacc-tuna.h
 
 properties:
   compatible:
     enum:
       - qcom,sun-evacc
       - qcom,sun-evacc-v2
+      - qcom,tuna-evacc
 
   clocks:
     items:
