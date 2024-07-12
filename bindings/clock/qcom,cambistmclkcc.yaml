@@ -25,6 +25,8 @@ properties:
       - qcom,canoe-cambistmclkcc
       - qcom,sun-cambistmclkcc-v2
       - qcom,alor-cambistmclkcc
+      - qcom,sun-cambistmclkcc
+      - qcom,tuna-cambistmclkcc
 
   clocks:
     items:
