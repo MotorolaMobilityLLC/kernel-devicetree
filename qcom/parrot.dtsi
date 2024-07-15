@@ -1450,7 +1450,10 @@
 		nvmem-cells = <&boot_config>;
 		nvmem-cell-names = "boot_conf";
 
+<<<<<<< HEAD
 		qcom,ice-use-hwkm;
+=======
+>>>>>>> ARM: dts: msm: Add boot_config support for Parrot
 		bus-width = <8>;
 		non-removable;
 		supports-cqe;
