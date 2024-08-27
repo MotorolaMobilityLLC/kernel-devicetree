@@ -21,6 +21,7 @@ description: |
     dt-bindings/clock/qcom,dispcc-sun.h
     dt-bindings/clock/qcom,dispcc-canoe.h
     dt-bindings/clock/qcom,alor-dispcc.h
+    dt-bindings/clock/qcom,dispcc-tuna.h
 
 properties:
   compatible:
@@ -33,6 +34,7 @@ properties:
       - qcom,sun-dispcc
       - qcom,canoe-dispcc
       - qcom,alor-dispcc
+      - qcom,tuna-dispcc
 
   clocks:
     items:
