@@ -276,6 +276,13 @@ dtb-y += $(sun_tuivm-dtb-y)
 endif
 endif
 
+ifeq ($(CONFIG_ARCH_TUNA), y)
+ifeq ($(CONFIG_ARCH_QTI_VM), y)
+tuna_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += tuna-vm-rumi.dtb
+dtb-y += $(tuna_tuivm-dtb-y)
+endif
+endif
+
 ifeq ($(CONFIG_ARCH_CANOE), y)
 ifeq ($(CONFIG_ARCH_QTI_VM), y)
 canoe_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += canoe-vm-rumi.dtb \
