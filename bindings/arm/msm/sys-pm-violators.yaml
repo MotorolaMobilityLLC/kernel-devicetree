@@ -29,6 +29,7 @@ properties:
       - qcom,sys-pm-canoe
       - qcom,sys-pm-vienna
       - qcom,sys-pm-alor
+      - qcom,sys-pm-tuna
 
   reg:
     maxItems: 1
@@ -53,6 +54,7 @@ allOf:
               - qcom,sys-pm-canoe
               - qcom,sys-pm-vienna
               - qcom,sys-pm-sun
+              - qcom,sys-pm-tuna
               - qcom,sys-pm-pineapple
               - qcom,sys-pm-parrot
               - qcom,sys-pm-ravelin
