@@ -278,7 +278,8 @@ endif
 
 ifeq ($(CONFIG_ARCH_TUNA), y)
 ifeq ($(CONFIG_ARCH_QTI_VM), y)
-tuna_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += tuna-vm-rumi.dtb
+tuna_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += tuna-vm-rumi.dtb \
+				tuna-oemvm-rumi.dtb
 dtb-y += $(tuna_tuivm-dtb-y)
 endif
 endif
