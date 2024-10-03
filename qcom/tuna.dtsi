@@ -1410,6 +1410,15 @@
 
 	};
 
+	qfprom: qfprom@221c8000 {
+		compatible = "qcom,tuna-qfprom", "qcom,qfprom";
+		reg = <0x221c8000 0x1000>;
+		#address-cells = <1>;
+		#size-cells = <1>;
+		read-only;
+		ranges;
+	};
+
 	clocks {
 		xo_board: xo_board {
 			compatible = "fixed-clock";
