@@ -33,6 +33,7 @@ properties:
           - qcom,sm6115-qfprom
           - qcom,sun-qfprom
           - qcom,vienna-qfprom
+          - qcom,tuna-qfprom
       - const: qcom,qfprom
 
   reg:
