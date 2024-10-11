@@ -27,6 +27,11 @@ qcom,pmk8550@0 {
 		ocp_log: ocp-log@76 {
 			reg = <0x76 0x6>;
 		};
+
+		sm1510_present: sm1510_present@5d {
+			reg = <0x5d 0x1>;
+			bits = <5 5>;
+		};
 	};
 
 	pmk8550_sdam_2: sdam@7100 {
