@@ -22,6 +22,7 @@ properties:
     enum:
       - qcom,gcc-sun
       - qcom,tuna-gcc
+      - qcom,tuna-gcc-v1
 
   clocks:
     items:

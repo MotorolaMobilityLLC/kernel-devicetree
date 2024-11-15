@@ -35,6 +35,7 @@ properties:
       - qcom,canoe-dispcc
       - qcom,alor-dispcc
       - qcom,tuna-dispcc
+      - qcom,tuna-dispcc-v1
 
   clocks:
     items:
