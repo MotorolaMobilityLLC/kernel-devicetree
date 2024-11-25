@@ -35,6 +35,7 @@ properties:
       - qcom,pineapple-llcc
       - qcom,sun-llcc
       - qcom,tuna-llcc
+      - qcom,tuna7-llcc
       - qcom,x1e80100-llcc
       - qcom,canoe-llcc
       - qcom,vienna-llcc
