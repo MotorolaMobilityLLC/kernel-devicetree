@@ -2848,6 +2848,12 @@
 		peer-name = <4>;
 	};
 
+	gh-rm-booster {
+		compatible = "qcom,gh-rm-booster";
+		qcom,rm-vmid = <255>;
+		qcom,rm-affinity-default = <0>;
+	};
+
 	trust_ui_vm_vblk0_ring: trust_ui_vm_vblk0_ring {
 		size = <0x4000>;
 		gunyah-label = <0x11>;
