@@ -2466,12 +2466,12 @@
 		reset-names = "core_reset";
 
 		qos0 {
-			mask = <0xc0>;
+			mask = <0xf0>;
 			vote = <44>;
 		};
 
 		qos1 {
-			mask = <0x3f>;
+			mask = <0x0f>;
 			vote = <44>;
 		};
 	};
