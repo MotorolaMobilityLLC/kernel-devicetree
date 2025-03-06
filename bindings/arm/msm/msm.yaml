@@ -229,4 +229,9 @@ properties:
         items:
           - const: qcom,lemans
 
+      - description: Qualcomm Technologies, Inc. ART RUMI
+        items:
+          - enum:
+              - qcom,art
+
 additionalProperties: true
