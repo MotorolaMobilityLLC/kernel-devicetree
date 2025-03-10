@@ -15,6 +15,22 @@ add-overlays = $(foreach o,$1,$(foreach b,$2,$(eval $(basename $b)-$(basename $o
 
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
 
+ART_BASE_DTB += art.dtb art-v2.dtb
+ART_APQ_BASE_DTB += artp.dtb artp-v2.dtb
+
+ART_BOARDS += \
+		art-mtp-overlay.dtbo \
+		art-cdp-overlay.dtbo \
+		art-qrd-overlay.dtbo \
+		art-rcm-overlay.dtbo \
+		art-atp-overlay.dtbo
+NOAPQ_ART_BOARDS += \
+               art-rumi-overlay.dtbo
+art-dtb-$(CONFIG_ARCH_ART) += \
+       $(call add-overlays, $(ART_BOARDS) $(NOAPQ_ART_BOARDS),$(ART_BASE_DTB))\
+       $(call add-overlays, $(ART_BOARDS) $(APQ_ART_BOARDS),$(ART_APQ_BASE_DTB))
+dtb-y += $(art-dtb-y) $(art-overlays-dtb-y)
+
 CANOE_BASE_DTB += canoe.dtb canoe-v2.dtb canoe-tp.dtb canoe-tp-v2.dtb
 CANOE_APQ_BASE_DTB += canoep.dtb canoep-v2.dtb canoep-tp.dtb canoep-tp-v2.dtb
 

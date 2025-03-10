@@ -1,4 +1,28 @@
 _platform_map = {
+    "art": {
+        "dtb_list": [
+            # keep sorted
+            {"name": "art.dtb"},
+            {
+                "name": "artp.dtb",
+                "apq": True,
+            },
+            {
+                "name": "artp-v2.dtb",
+                "apq": True,
+            },
+            {"name": "art-v2.dtb"},
+        ],
+        "dtbo_list": [
+            # keep sorted
+            {"name": "art-atp-overlay.dtbo"},
+            {"name": "art-cdp-overlay.dtbo"},
+            {"name": "art-mtp-overlay.dtbo"},
+            {"name": "art-qrd-overlay.dtbo"},
+            {"name": "art-rcm-overlay.dtbo"},
+            {"name": "art-rumi-overlay.dtbo"},
+        ],
+    },
     "canoe": {
         "dtb_list": [
             # keep sorted

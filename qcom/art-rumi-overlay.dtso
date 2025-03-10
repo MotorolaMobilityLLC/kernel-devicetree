@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2025 Qualcomm Innovation Center, Inc. All rights reserved.
+ */
+
+/dts-v1/;
+/memreserve/ 0x90000000 0x100;
+
+#include "art.dtsi"
+#include "art-rumi.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Art RUMI";
+	compatible = "qcom,art-rumi", "qcom,art", "qcom,rumi";
+	qcom,msm-id = <707 0x10000>, <707 0x20000>, <708 0x10000>, <708 0x20000>;
+	qcom,board-id = <15 0>;
+};
