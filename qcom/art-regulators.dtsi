@@ -1,0 +1,639 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2025 Qualcomm Innovation Center, Inc. All rights reserved.
+ */
+
+#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
+
+&soc {
+	VDD_MODEM_LEVEL: S2C_LEVEL: S2C_E0_LEVEL:
+	pmh0104_c_s2_level: regulator-pmh0104-c-s2-level {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0104_c_s2_level";
+		regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+		regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+	};
+
+	/* VDD_NSP1: PMH0110_D S1-S3 */
+	VDD_NSP1_LEVEL: S1D_LEVEL: S1D_E0_LEVEL:
+	pmh0110_d_s1_level: regulator-pmh0110-d-s1-level {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_d_s1_level";
+		regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+		regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+	};
+
+	/* VDD_NSP2: PMH0110_D S4-S6 */
+	VDD_NSP2_LEVEL: S4D_LEVEL: S4D_E0_LEVEL:
+	pmh0110_d_s4_level: regulator-pmh0110-d-s4-level {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_d_s4_level";
+		regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+		regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+	};
+
+	VDD_DISP_LEVEL: S7D_LEVEL: S7D_E0_LEVEL:
+	pmh0110_d_s7_level: regulator-pmh0110-d-s7-level {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_d_s7_level";
+		regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+		regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+	};
+
+	VDD_MMCX_LEVEL: VDD_MM_LEVEL: S8D_LEVEL: S8D_E0_LEVEL:
+	pmh0110_d_s8_level: regulator-pmh0110-d-s8-level {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_d_s8_level";
+		regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+		regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+	};
+
+	VDD_MXC_MMCX_VOTER_LEVEL: VDD_MXC_MM_VOTER_LEVEL: VDD_MM_MXC_VOTER_LEVEL:
+	VDD_MXC_LEVEL: S10D_LEVEL: S10D_E0_LEVEL:
+	pmh0110_d_s10_level: regulator-pmh0110-d-s10-level {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_d_s10_level";
+		regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+		regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+	};
+
+	/* VDD_GFX: PMH0110_F S1-S6 */
+	VDD_GFX_LEVEL: S1F_LEVEL: S1F_E0_LEVEL:
+	pmh0110_f_s1_level: regulator-pmh0110-f-s1-level {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_f_s1_level";
+		regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+		regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+	};
+
+	VDD_GFX_BX_LEVEL: S9F_LEVEL: S9F_E0_LEVEL:
+	pmh0110_f_s9_level: regulator-pmh0110-f-s9-level {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_f_s9_level";
+		regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+		regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+	};
+
+	VDD_GFX_MXC_GFX_VOTER_LEVEL: VDD_GFX_GFX_MXC_VOTER_LEVEL:
+	VDD_GFX_MXC_LEVEL: S10F_LEVEL: S10F_E0_LEVEL:
+	pmh0110_f_s10_level: regulator-pmh0110-f-s10-level {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_f_s10_level";
+		regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+		regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+	};
+
+	VDD_LPI_CX_LEVEL: S8G_LEVEL: S8G_E0_LEVEL:
+	pmh0110_g_s8_level: regulator-pmh0110-g-s8-level {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_g_s8_level";
+		regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+		regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+	};
+
+	/* VDD_CX PMH0110_G S5-S6 */
+	VDD_CX_LEVEL: S5G_LEVEL: S5G_E0_LEVEL:
+	pmh0110_g_s5_level: regulator-pmh0110-g-s5-level {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_g_s5_level";
+		regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+		regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+	};
+
+	VDD_MXA_LEVEL: VDD_MX_LEVEL: S9I_LEVEL: S9I_E0_LEVEL:
+	pmh0110_i_s9_level: regulator-pmh0110-i-s9-level {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_i_s9_level";
+		regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+		regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+	};
+
+	VDD_EBI_LEVEL: S10I_LEVEL: S10I_E0_LEVEL:
+	pmh0110_i_s10_level: regulator-pmh0110-i-s10-level {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_i_s10_level";
+		regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+		regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+	};
+
+	VDD_LPI_MX_LEVEL: L4I_LEVEL: L4I_E0_LEVEL:
+	pmh0110_i_l4_level: regulator-pmh0110-i-l4-level {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_i_l4_level";
+		regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+		regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+	};
+
+	BOB1: BOB1_E0: pmh0101_bob1: regulator-pmh0101-bob1 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0101_bob1";
+		regulator-min-microvolt = <3008000>;
+		regulator-max-microvolt = <4000000>;
+	};
+
+	BOB2: BOB2_E0: pmh0101_bob2: regulator-pmh0101-bob2 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0101_bob2";
+		regulator-min-microvolt = <2704000>;
+		regulator-max-microvolt = <3552000>;
+	};
+
+	L1B: L1B_E0: pmh0101_l1: regulator-pmh0101-l1 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0101_l1";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L2B: L2B_E0: pmh0101_l2: regulator-pmh0101-l2 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0101_l2";
+		regulator-min-microvolt = <3008000>;
+		regulator-max-microvolt = <3048000>;
+		qcom,hpm-min-load = <20000>;
+	};
+
+	L3B: L3B_E0: pmh0101_l3: regulator-pmh0101-l3 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0101_l3";
+		regulator-min-microvolt = <1200000>;
+		regulator-max-microvolt = <1200000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L4B: L4B_E0: pmh0101_l4: regulator-pmh0101-l4 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0101_l4";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L5B: L5B_E0: pmh0101_l5: regulator-pmh0101-l5 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0101_l5";
+		regulator-min-microvolt = <3100000>;
+		regulator-max-microvolt = <3148000>;
+		qcom,hpm-min-load = <10000>;
+	};
+
+	L6B: L6B_E0: pmh0101_l6: regulator-pmh0101-l6 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0101_l6";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <3008000>;
+		qcom,hpm-min-load = <20000>;
+	};
+
+	L7B: L7B_E0: pmh0101_l7: regulator-pmh0101-l7 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0101_l7";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <3008000>;
+		qcom,hpm-min-load = <20000>;
+	};
+
+	L8B: L8B_E0: pmh0101_l8: regulator-pmh0101-l8 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0101_l8";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		qcom,hpm-min-load = <10000>;
+	};
+
+	L9B: L9B_E0: pmh0101_l9: regulator-pmh0101-l9 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0101_l9";
+		regulator-min-microvolt = <2504000>;
+		regulator-max-microvolt = <2504000>;
+		qcom,hpm-min-load = <80000>;
+	};
+
+	L10B: L10B_E0: pmh0101_l10: regulator-pmh0101-l10 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0101_l10";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L11B: L11B_E0: pmh0101_l11: regulator-pmh0101-l11 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0101_l11";
+		regulator-min-microvolt = <1000000>;
+		regulator-max-microvolt = <1292000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L12B: L12B_E0: pmh0101_l12: regulator-pmh0101-l12 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0101_l12";
+		regulator-min-microvolt = <1200000>;
+		regulator-max-microvolt = <1800000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L13B: L13B_E0: pmh0101_l13: regulator-pmh0101-l13 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0101_l13";
+		regulator-min-microvolt = <3000000>;
+		regulator-max-microvolt = <3000000>;
+		qcom,hpm-min-load = <10000>;
+	};
+
+	L14B: L14B_E0: pmh0101_l14: regulator-pmh0101-l14 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0101_l14";
+		regulator-min-microvolt = <3200000>;
+		regulator-max-microvolt = <3200000>;
+		qcom,hpm-min-load = <10000>;
+	};
+
+	L15B: L15B_E0: pmh0101_l15: regulator-pmh0101-l15 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0101_l15";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L16B: L16B_E0: pmh0101_l16: regulator-pmh0101-l16 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0101_l16";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <3008000>;
+		qcom,hpm-min-load = <10000>;
+	};
+
+	L17B: L17B_E0: pmh0101_l17: regulator-pmh0101-l17 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0101_l17";
+		regulator-min-microvolt = <2504000>;
+		regulator-max-microvolt = <2504000>;
+		qcom,hpm-min-load = <80000>;
+	};
+
+	L18B: L18B_E0: pmh0101_l18: regulator-pmh0101-l18 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0101_l18";
+		regulator-min-microvolt = <1080000>;
+		regulator-max-microvolt = <2000000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	S1C: S1C_E0: pmh0104_c_s1: regulator-pmh0104-c-s1 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0104_c_s1";
+		regulator-min-microvolt = <300000>;
+		regulator-max-microvolt = <570000>;
+	};
+
+	S3C: S3C_E0: pmh0104_c_s3: regulator-pmh0104-c-s3 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0104_c_s3";
+		regulator-min-microvolt = <1224000>;
+		regulator-max-microvolt = <1400000>;
+	};
+
+	S4C: S4C_E0: pmh0104_c_s4: regulator-pmh0104-c-s4 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0104_c_s4";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <2000000>;
+	};
+
+	S9D: S9D_E0: pmh0110_d_s9: regulator-pmh0110-d-s9 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_d_s9";
+		regulator-min-microvolt = <1000000>;
+		regulator-max-microvolt = <1100000>;
+	};
+
+	L1D: L1D_E0: pmh0110_d_l1: regulator-pmh0110-d-l1 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_d_l1";
+		regulator-min-microvolt = <824000>;
+		regulator-max-microvolt = <952000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L2D: L2D_E0: pmh0110_d_l2: regulator-pmh0110-d-l2 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_d_l2";
+		regulator-min-microvolt = <880000>;
+		regulator-max-microvolt = <920000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L3D: L3D_E0: pmh0110_d_l3: regulator-pmh0110-d-l3 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_d_l3";
+		regulator-min-microvolt = <1200000>;
+		regulator-max-microvolt = <1256000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L4D: L4D_E0: pmh0110_d_l4: regulator-pmh0110-d-l4 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_d_l4";
+		regulator-min-microvolt = <880000>;
+		regulator-max-microvolt = <880000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	S7F: S7F_E0: pmh0110_f_s7: regulator-pmh0110-f-s7 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_f_s7";
+		regulator-min-microvolt = <900000>;
+		regulator-max-microvolt = <972000>;
+	};
+
+	S8F: S8F_E0: pmh0110_f_s8: regulator-pmh0110-f-s8 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_f_s8";
+		regulator-min-microvolt = <880000>;
+		regulator-max-microvolt = <1100000>;
+	};
+
+	L1F: L1F_E0: pmh0110_f_l1: regulator-pmh0110-f-l1 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_f_l1";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L2F: L2F_E0: pmh0110_f_l2: regulator-pmh0110-f-l2 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_f_l2";
+		regulator-min-microvolt = <1200000>;
+		regulator-max-microvolt = <1200000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L3F: L3F_E0: pmh0110_f_l3: regulator-pmh0110-f-l3 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_f_l3";
+		regulator-min-microvolt = <880000>;
+		regulator-max-microvolt = <920000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L4F: L4F_E0: pmh0110_f_l4: regulator-pmh0110-f-l4 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_f_l4";
+		regulator-min-microvolt = <880000>;
+		regulator-max-microvolt = <912000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	S7G: S7G_E0: pmh0110_g_s7: regulator-pmh0110-g-s7 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_g_s7";
+		regulator-min-microvolt = <1000000>;
+		regulator-max-microvolt = <1100000>;
+	};
+
+	L1G: L1G_E0: pmh0110_g_l1: regulator-pmh0110-g-l1 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_g_l1";
+		regulator-min-microvolt = <1200000>;
+		regulator-max-microvolt = <1200000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L2G: L2G_E0: pmh0110_g_l2: regulator-pmh0110-g-l2 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_g_l2";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L3G: L3G_E0: pmh0110_g_l3: regulator-pmh0110-g-l3 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_g_l3";
+		regulator-min-microvolt = <1200000>;
+		regulator-max-microvolt = <1200000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L4G: L4G_E0: pmh0110_g_l4: regulator-pmh0110-g-l4 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_g_l4";
+		regulator-min-microvolt = <1200000>;
+		regulator-max-microvolt = <1200000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L1I: L1I_E0: pmh0110_i_l1: regulator-pmh0110-i-l1 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_i_l1";
+		regulator-min-microvolt = <880000>;
+		regulator-max-microvolt = <920000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L2I: L2I_E0: pmh0110_i_l2: regulator-pmh0110-i-l2 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_i_l2";
+		regulator-min-microvolt = <880000>;
+		regulator-max-microvolt = <880000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L3I: L3I_E0: pmh0110_i_l3: regulator-pmh0110-i-l3 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0110_i_l3";
+		regulator-min-microvolt = <1200000>;
+		regulator-max-microvolt = <1200000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	S1J: S1J_E1: pmh0104_j_s1: regulator-pmh0104-j-s1 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0104_j_s1";
+		regulator-min-microvolt = <400000>;
+		regulator-max-microvolt = <1000000>;
+	};
+
+	S2J: S2J_E1: pmh0104_j_s2: regulator-pmh0104-j-s2 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0104_j_s2";
+		regulator-min-microvolt = <500000>;
+		regulator-max-microvolt = <1100000>;
+	};
+
+	S3J: S3J_E1: pmh0104_j_s3: regulator-pmh0104-j-s3 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0104_j_s3";
+		regulator-min-microvolt = <1200000>;
+		regulator-max-microvolt = <1300000>;
+	};
+
+	S4J: S4J_E1: pmh0104_j_s4: regulator-pmh0104-j-s4 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmh0104_j_s4";
+		regulator-min-microvolt = <300000>;
+		regulator-max-microvolt = <1000000>;
+	};
+
+	L1K: L1K_E1: pmr735d_l1: regulator-pmr735d-l1 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmr735d_l1";
+		regulator-min-microvolt = <712000>;
+		regulator-max-microvolt = <768000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L2K: L2K_E1: pmr735d_l2: regulator-pmr735d-l2 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmr735d_l2";
+		regulator-min-microvolt = <824000>;
+		regulator-max-microvolt = <896000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L3K: L3K_E1: pmr735d_l3: regulator-pmr735d-l3 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmr735d_l3";
+		regulator-min-microvolt = <1048000>;
+		regulator-max-microvolt = <2000000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L4K: L4K_E1: pmr735d_l4: regulator-pmr735d-l4 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmr735d_l4";
+		regulator-min-microvolt = <1200000>;
+		regulator-max-microvolt = <1256000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L5K: L5K_E1: pmr735d_l5: regulator-pmr735d-l5 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmr735d_l5";
+		regulator-min-microvolt = <912000>;
+		regulator-max-microvolt = <976000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L6K: L6K_E1: pmr735d_l6: regulator-pmr735d-l6 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmr735d_l6";
+		regulator-min-microvolt = <1048000>;
+		regulator-max-microvolt = <2000000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L7K: L7K_E1: pmr735d_l7: regulator-pmr735d-l7 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pmr735d_l7";
+		regulator-min-microvolt = <712000>;
+		regulator-max-microvolt = <824000>;
+		qcom,hpm-min-load = <30000>;
+	};
+
+	L1M: L1M_E1: pm8010_m_l1: regulator-pm8010-m-l1 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pm8010_m_l1";
+		regulator-min-microvolt = <1000000>;
+		regulator-max-microvolt = <1100000>;
+		qcom,hpm-min-load = <100000>;
+	};
+
+	L2M: L2M_E1: pm8010_m_l2: regulator-pm8010-m-l2 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pm8010_m_l2";
+		regulator-min-microvolt = <1100000>;
+		regulator-max-microvolt = <1100000>;
+		qcom,hpm-min-load = <100000>;
+	};
+
+	L3M: L3M_E1: pm8010_m_l3: regulator-pm8010-m-l3 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pm8010_m_l3";
+		regulator-min-microvolt = <2800000>;
+		regulator-max-microvolt = <2900000>;
+	};
+
+	L4M: L4M_E1: pm8010_m_l4: regulator-pm8010-m-l4 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pm8010_m_l4";
+		regulator-min-microvolt = <2200000>;
+		regulator-max-microvolt = <2200000>;
+	};
+
+	L5M: L5M_E1: pm8010_m_l5: regulator-pm8010-m-l5 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pm8010_m_l5";
+		regulator-min-microvolt = <3200000>;
+		regulator-max-microvolt = <3544000>;
+	};
+
+	L6M: L6M_E1: pm8010_m_l6: regulator-pm8010-m-l6 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pm8010_m_l6";
+		regulator-min-microvolt = <2704000>;
+		regulator-max-microvolt = <2900000>;
+	};
+
+	L7M: L7M_E1: pm8010_m_l7: regulator-pm8010-m-l7 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pm8010_m_l7";
+		regulator-min-microvolt = <2800000>;
+		regulator-max-microvolt = <2800000>;
+	};
+
+	L1N: L1N_E1: pm8010_n_l1: regulator-pm8010-n-l1 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pm8010_n_l1";
+		regulator-min-microvolt = <720000>;
+		regulator-max-microvolt = <904000>;
+		qcom,hpm-min-load = <100000>;
+	};
+
+	L2N: L2N_E1: pm8010_n_l2: regulator-pm8010-n-l2 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pm8010_n_l2";
+		regulator-min-microvolt = <1200000>;
+		regulator-max-microvolt = <1200000>;
+		qcom,hpm-min-load = <100000>;
+	};
+
+	L3N: L3N_E1: pm8010_n_l3: regulator-pm8010-n-l3 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pm8010_n_l3";
+		regulator-min-microvolt = <1792000>;
+		regulator-max-microvolt = <1920000>;
+	};
+
+	L4N: L4N_E1: pm8010_n_l4: regulator-pm8010-n-l4 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pm8010_n_l4";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+	};
+
+	L5N: L5N_E1: pm8010_n_l5: regulator-pm8010-n-l5 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pm8010_n_l5";
+		regulator-min-microvolt = <1504000>;
+		regulator-max-microvolt = <3544000>;
+	};
+
+	L6N: L6N_E1: pm8010_n_l6: regulator-pm8010-n-l6 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pm8010_n_l6";
+		regulator-min-microvolt = <2800000>;
+		regulator-max-microvolt = <2800000>;
+	};
+
+	L7N: L7N_E1: pm8010_n_l7: regulator-pm8010-n-l7 {
+		compatible = "qcom,stub-regulator";
+		regulator-name = "pm8010_n_l7";
+		regulator-min-microvolt = <3304000>;
+		regulator-max-microvolt = <3304000>;
+	};
+};

@@ -4,6 +4,7 @@
  */
 
 #include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
 
 / {
 	model = "Qualcomm Technologies, Inc. Art";
@@ -233,3 +234,5 @@
 		clock-frequency = <19200000>;
 	};
 };
+
+#include "art-regulators.dtsi"
