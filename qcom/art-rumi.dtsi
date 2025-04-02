@@ -45,3 +45,27 @@
 		maximum-speed = "high-speed";
 	};
 };
+
+/ {
+	aliases {
+		serial0 = &uart7;
+	};
+};
+
+&qupv3_id_1 {
+	status = "okay";
+};
+
+&uart7 {
+	status = "okay";
+};
+
+&qup_uart7_tx {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart7_rx {
+	drive-strength = <2>;
+	bias-disable;
+};

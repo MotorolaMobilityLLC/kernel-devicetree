@@ -2,3 +2,29 @@
 /*
  * Copyright (c) 2025 Qualcomm Innovation Center, Inc. All rights reserved.
  */
+
+#include "art.dtsi"
+
+/ {
+	aliases {
+		serial0 = &uart7;
+	};
+};
+
+&qupv3_id_1 {
+	status = "okay";
+};
+
+&uart7 {
+	status = "okay";
+};
+
+&qup_uart7_tx {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart7_rx {
+	drive-strength = <2>;
+	bias-disable;
+};
