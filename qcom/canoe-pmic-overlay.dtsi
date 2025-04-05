@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
- * Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) 2024-2025 Qualcomm Innovation Center, Inc. All rights reserved.
  */
 
 #include <dt-bindings/gpio/gpio.h>
@@ -32,6 +32,18 @@
 };
 
 &pmh0101_gpios {
+	qtm_therm_default: qtm-therm-default-state {
+		pins = "gpio2";
+		function = "normal";
+		bias-high-impedance;
+	};
+
+	pa_therm2_default: pa-therm2-default-state {
+		pins = "gpio3";
+		function = "normal";
+		bias-high-impedance;
+	};
+
 	cam_sensor_1p8_rst0_active: cam-sensor-1p8-rst0-active-state {
 		pins = "gpio4";
 		function = "normal";
@@ -148,7 +160,7 @@
 		compatible = "qcom,pmic-pon-log";
 		nvmem = <&pmk8850_sdam_5>, <&pmk8850_sdam_6>;
 		nvmem-names = "pon_log0", "pon_log1";
-		depends-on-supply = <&gh_watchdog>;
+		depends-on-supply = <&wdog>;
 	};
 
 	regulator_ocp_notifier: regulator-ocp-notifer {
@@ -180,6 +192,12 @@
 		output-enable;
 		power-source = <0>; /* 1.8 V */
 	};
+
+	xoagg_therm_default: xoagg-therm-default-state {
+		pins = "gpio7";
+		function = "normal";
+		bias-high-impedance;
+	};
 };
 
 &pmk8850_vadc {
@@ -207,12 +225,13 @@
 		qcom,adc-tm-type = <1>;
 	};
 
-	pmk8850_xoagg_therm {
+	xoagg_therm: pmk8850_xoagg_therm {
 		reg = <PMK8850_ADC5_GEN4_AMUX2_GPIO7_100K_PU(0, PMK8850_SID)>;
 		label = "pmk8850_xoagg_therm";
 		qcom,ratiometric;
 		qcom,hw-settle-time = <200>;
 		qcom,adc-tm-type = <1>;
+		status = "disabled";
 	};
 
 	/* PMH0101 ADC Channels */
@@ -268,12 +287,13 @@
 		qcom,adc-tm-type = <1>;
 	};
 
-	pmh0101_qtm_therm {
+	qtm_therm: pmh0101_qtm_therm {
 		reg = <PMH0101_ADC5_GEN4_AMUX2_GPIO2_100K_PU(0, PMH0101_SID)>;
 		label = "pmh0101_qtm_therm";
 		qcom,ratiometric;
 		qcom,hw-settle-time = <200>;
 		qcom,adc-tm-type = <1>;
+		status = "disabled";
 	};
 
 	pmh0101_pa_therm2 {
@@ -412,4 +432,11 @@
 &pmih010x_eusb2_repeater {
 	vdd18-supply = <&pmh0101_l15>;
 	vdd3-supply = <&pmh0101_l5>;
+};
+
+&pmd802x_amoled_ecm {
+	interrupt-parent = <&spmi0_bus>;
+	interrupts = <0x0 0xaa 0x1 IRQ_TYPE_EDGE_RISING>,
+		     <0x0 0xab 0x1 IRQ_TYPE_EDGE_RISING>,
+		     <0x0 0xac 0x1 IRQ_TYPE_EDGE_RISING>;
 };

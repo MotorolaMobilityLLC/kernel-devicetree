@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
- * Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) 2024-2025 Qualcomm Innovation Center, Inc. All rights reserved.
  */
 
 &soc {
@@ -9,10 +9,9 @@
 		arm,primecell-periphid = <0x000bb999>;
 		reg = <0x0 0x11301000 0x0 0x1000>;
 		reg-names = "tgu-base";
-		tgu-steps = <4>;
+		tgu-steps = <3>;
 		tgu-conditions = <4>;
-		tgu-regs = <16>;
-		tgu-timer-counters = <8>;
+		tgu-regs = <17>;
 
 		device-name = "tgu_rpmh";
 
@@ -25,10 +24,9 @@
 		arm,primecell-periphid = <0x000bb999>;
 		reg = <0x0 0x1130e000 0x0 0x1000>;
 		reg-names = "tgu-base";
-		tgu-steps = <3>;
+		tgu-steps = <2>;
 		tgu-conditions = <4>;
 		tgu-regs = <4>;
-		tgu-timer-counters = <8>;
 
 		device-name = "tgu_ipcb";
 
@@ -45,8 +43,7 @@
 
 		tgu-steps = <3>;
 		tgu-conditions = <4>;
-		tgu-regs = <9>;
-		tgu-timer-counters = <8>;
+		tgu-regs = <8>;
 
 		device-name = "tgu_spmi0";
 
@@ -61,10 +58,9 @@
 		reg = <0x0 0x11310000 0x0 0x1000>;
 		reg-names = "tgu-base";
 
-		tgu-steps = <3>;
+		tgu-steps = <2>;
 		tgu-conditions = <4>;
-		tgu-regs = <9>;
-		tgu-timer-counters = <8>;
+		tgu-regs = <8>;
 
 		device-name = "tgu_spmi1";
 
@@ -156,7 +152,8 @@
 	};
 
 	tpdm_tmess0: tpdm@114c0000 {
-		compatible = "qcom,coresight-tpdm", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000f0e00>;
 		reg = <0x0 0x114c0000 0x0 0x1000>;
 		reg-names = "tpdm-base";
 		qcom,cmb-element-bits = <32>;
@@ -180,7 +177,8 @@
 	};
 
 	tpdm_tmess1: tpdm@114c1000 {
-		compatible = "qcom,coresight-tpdm", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000f0e00>;
 		reg = <0x0 0x114c1000 0x0 0x1000>;
 		reg-names = "tpdm-base";
 		qcom,cmb-element-bits = <32>;
@@ -204,7 +202,8 @@
 	};
 
 	tpdm_tmess2: tpdm@114c2000 {
-		compatible = "qcom,coresight-tpdm", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000f0e00>;
 		reg = <0x0 0x114c2000 0x0 0x1000>;
 		reg-names = "tpdm-base";
 		qcom,cmb-element-bits = <32>;
@@ -228,7 +227,8 @@
 	};
 
 	tpdm_tmess3: tpdm@114c3000 {
-		compatible = "qcom,coresight-tpdm", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000f0e00>;
 		reg = <0x0 0x114c3000 0x0 0x1000>;
 		reg-names = "tpdm-base";
 		qcom,dsb-element-bits = <32>;
@@ -386,15 +386,9 @@
 	};
 
 	tpdm_modem2: tpdm@11002000 {
-		compatible = "qcom,coresight-tpdm", "arm,primecell";
-		reg = <0x0 0x11002000 0x0 0x1000>;
-		reg-names = "tpdm-base";
-		qcom,cmb-element-bits = <32>;
-
+		compatible = "qcom,coresight-static-tpdm";
 		device-name = "tpdm_modem_2";
-
-		clocks = <&aoss_qmp>;
-		clock-names = "apb_pclk";
+		qcom,cmb-element-bits = <64>;
 
 		out-ports {
 			port {
@@ -1058,7 +1052,6 @@
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
-		status = "disabled";
 
 		out-ports {
 			port {
@@ -1134,7 +1127,8 @@
 	};
 
 	tpdm_llm_lmh0: tpdm@12180000 {
-		compatible = "qcom,coresight-tpdm", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000f0e00>;
 		reg = <0x0 0x12180000 0x0 0x1000>;
 		reg-names = "tpdm-base";
 		qcom,cmb-element-bits = <32>;
@@ -1158,7 +1152,8 @@
 	};
 
 	tpdm_llm_lmh1: tpdm@12181000 {
-		compatible = "qcom,coresight-tpdm", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000f0e00>;
 		reg = <0x0 0x12181000 0x0 0x1000>;
 		reg-names = "tpdm-base";
 		qcom,cmb-element-bits = <32>;
@@ -1182,7 +1177,8 @@
 	};
 
 	tpdm_ext_cmb0: tpdm@12183000 {
-		compatible = "qcom,coresight-tpdm", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000f0e00>;
 		reg = <0x0 0x12183000 0x0 0x1000>;
 		reg-names = "tpdm-base";
 		qcom,cmb-element-bits = <64>;
@@ -1206,7 +1202,8 @@
 	};
 
 	tpdm_ext_dsb0: tpdm@12185000 {
-		compatible = "qcom,coresight-tpdm", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000f0e00>;
 		reg = <0x0 0x12185000 0x0 0x1000>;
 		reg-names = "tpdm-base";
 		qcom,dsb-element-bits = <32>;
@@ -1230,7 +1227,8 @@
 	};
 
 	tpda_apss: tpda@1218b000 {
-		compatible = "qcom,coresight-tpda", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000f0f00>;
 		reg = <0x0 0x1218b000 0x0 0x1000>;
 		reg-names = "tpda-base";
 
@@ -1323,14 +1321,19 @@
 	};
 
 	funnel_ncc0_uetm: funnel@1d02b000 {
-		compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb908>;
 		reg = <0x0 0x1d02b000 0x0 0x1000>;
 		reg-names = "funnel-base";
 
 		device-name = "funnel_ncc0_uetm";
 
-		clocks = <&aoss_qmp>;
-		clock-names = "apb_pclk";
+		clocks = <&aoss_qmp>,
+			<&cpucp_scmi_clk 0>;
+		clock-names = "apb_pclk",
+				"atclk";
+		qcom,atclk-dependence;
+		power-domains = <&CLUSTER_PD0>;
 
 		in-ports {
 			#address-cells = <1>;
@@ -1367,9 +1370,10 @@
 		};
 	};
 
-	uc0_etf: tmc@1d031000 {
-		compatible = "arm,coresight-tmc", "arm,primecell";
-		reg = <0x0 0x1d031000 0x0 0x1000>;
+	uc0_etf: tmc@1d028000 {
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb961>;
+		reg = <0x0 0x1d028000 0x0 0x1000>;
 		reg-names = "tmc-base";
 
 		device-name = "tmc_etf_uc0";
@@ -1379,6 +1383,7 @@
 		clock-names = "apb_pclk",
 				"atclk";
 		qcom,atclk-dependence;
+		power-domains = <&CLUSTER_PD0>;
 
 		in-ports {
 			port {
@@ -1400,7 +1405,8 @@
 	};
 
 	replicator_uc0: replicator@1d02a000 {
-		compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb909>;
 		reg = <0x0 0x1d02a000 0x0 0x1000>;
 		reg-names = "replicator-base";
 
@@ -1413,6 +1419,7 @@
 		clock-names = "apb_pclk",
 				"atclk";
 		qcom,atclk-dependence;
+		power-domains = <&CLUSTER_PD0>;
 
 		in-ports {
 			port {
@@ -1507,7 +1514,8 @@
 	};
 
 	replicator_ncc0_0: replicator@1d090000 {
-		compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb909>;
 		reg = <0x0 0x1d090000 0x0 0x1000>;
 		reg-names = "replicator-base";
 
@@ -1520,6 +1528,7 @@
 		clock-names = "apb_pclk",
 				"atclk";
 		qcom,atclk-dependence;
+		power-domains = <&CLUSTER_PD0>;
 
 		in-ports {
 			port {
@@ -1614,7 +1623,8 @@
 	};
 
 	replicator_ncc0_1: replicator@1d0a0000 {
-		compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb909>;
 		reg = <0x0 0x1d0a0000 0x0 0x1000>;
 		reg-names = "replicator-base";
 
@@ -1627,6 +1637,7 @@
 		clock-names = "apb_pclk",
 				"atclk";
 		qcom,atclk-dependence;
+		power-domains = <&CLUSTER_PD0>;
 
 		in-ports {
 			port {
@@ -1721,7 +1732,8 @@
 	};
 
 	replicator_ncc0_2: replicator@1d0b0000 {
-		compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb909>;
 		reg = <0x0 0x1d0b0000 0x0 0x1000>;
 		reg-names = "replicator-base";
 
@@ -1734,6 +1746,7 @@
 		clock-names = "apb_pclk",
 				"atclk";
 		qcom,atclk-dependence;
+		power-domains = <&CLUSTER_PD0>;
 
 		in-ports {
 			port {
@@ -1828,7 +1841,8 @@
 	};
 
 	replicator_ncc0_3: replicator@1d0c0000 {
-		compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb909>;
 		reg = <0x0 0x1d0c0000 0x0 0x1000>;
 		reg-names = "replicator-base";
 
@@ -1841,6 +1855,7 @@
 		clock-names = "apb_pclk",
 				"atclk";
 		qcom,atclk-dependence;
+		power-domains = <&CLUSTER_PD0>;
 
 		in-ports {
 			port {
@@ -1935,7 +1950,8 @@
 	};
 
 	replicator_ncc0_4: replicator@1d0d0000 {
-		compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb909>;
 		reg = <0x0 0x1d0d0000 0x0 0x1000>;
 		reg-names = "replicator-base";
 
@@ -1948,6 +1964,7 @@
 		clock-names = "apb_pclk",
 				"atclk";
 		qcom,atclk-dependence;
+		power-domains = <&CLUSTER_PD0>;
 
 		in-ports {
 			port {
@@ -2042,7 +2059,8 @@
 	};
 
 	replicator_ncc0_5: replicator@1d0e0000 {
-		compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb909>;
 		reg = <0x0 0x1d0e0000 0x0 0x1000>;
 		reg-names = "replicator-base";
 
@@ -2055,6 +2073,7 @@
 		clock-names = "apb_pclk",
 				"atclk";
 		qcom,atclk-dependence;
+		power-domains = <&CLUSTER_PD0>;
 
 		in-ports {
 			port {
@@ -2080,7 +2099,8 @@
 	};
 
 	funnel_ncc0_lv1: funnel@1d081000  {
-		compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb908>;
 		reg = <0x0 0x1d081000 0x0 0x1000>;
 		reg-names = "funnel-base";
 
@@ -2091,6 +2111,7 @@
 		clock-names = "apb_pclk",
 				"atclk";
 		qcom,atclk-dependence;
+		power-domains = <&CLUSTER_PD0>;
 
 		in-ports {
 			#address-cells = <1>;
@@ -2156,7 +2177,8 @@
 	};
 
 	funnel_ncc0_lv2: funnel@1d021000 {
-		compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb908>;
 		reg = <0x0 0x1d021000 0x0 0x1000>;
 		reg-names = "funnel-base";
 
@@ -2167,6 +2189,7 @@
 		clock-names = "apb_pclk",
 				"atclk";
 		qcom,atclk-dependence;
+		power-domains = <&CLUSTER_PD0>;
 
 		in-ports {
 			#address-cells = <1>;
@@ -2200,7 +2223,8 @@
 	};
 
 	ncc_etf: tmc@1d029000 {
-		compatible = "arm,coresight-tmc", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb961>;
 		reg = <0x0 0x1d029000 0x0 0x1000>;
 		reg-names = "tmc-base";
 
@@ -2211,6 +2235,7 @@
 		clock-names = "apb_pclk",
 				"atclk";
 		qcom,atclk-dependence;
+		power-domains = <&CLUSTER_PD0>;
 
 		in-ports {
 			port {
@@ -2266,14 +2291,19 @@
 	};
 
 	funnel_ncc1_uetm: funnel@1d12b000 {
-		compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb908>;
 		reg = <0x0 0x1d12b000 0x0 0x1000>;
 		reg-names = "funnel-base";
 
 		device-name = "funnel_ncc1_uetm";
 
-		clocks = <&aoss_qmp>;
-		clock-names = "apb_pclk";
+		clocks = <&aoss_qmp>,
+			<&cpucp_scmi_clk 0>;
+		clock-names = "apb_pclk",
+				"atclk";
+		qcom,atclk-dependence;
+		power-domains = <&CLUSTER_PD1>;
 
 		in-ports {
 			#address-cells = <1>;
@@ -2310,9 +2340,10 @@
 		};
 	};
 
-	uc1_etf: tmc@1d131000 {
-		compatible = "arm,coresight-tmc", "arm,primecell";
-		reg = <0x0 0x1d131000 0x0 0x1000>;
+	uc1_etf: tmc@1d128000 {
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb961>;
+		reg = <0x0 0x1d128000 0x0 0x1000>;
 		reg-names = "tmc-base";
 
 		device-name = "tmc_etf_uc1";
@@ -2322,6 +2353,7 @@
 		clock-names = "apb_pclk",
 				"atclk";
 		qcom,atclk-dependence;
+		power-domains = <&CLUSTER_PD1>;
 
 		in-ports {
 			port {
@@ -2343,7 +2375,8 @@
 	};
 
 	replicator_uc1: replicator@1d12a000 {
-		compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb909>;
 		reg = <0x0 0x1d12a000 0x0 0x1000>;
 		reg-names = "replicator-base";
 
@@ -2356,6 +2389,7 @@
 		clock-names = "apb_pclk",
 				"atclk";
 		qcom,atclk-dependence;
+		power-domains = <&CLUSTER_PD1>;
 
 		in-ports {
 			port {
@@ -2450,7 +2484,8 @@
 	};
 
 	replicator_ncc1_0: replicator@1d190000 {
-		compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb909>;
 		reg = <0x0 0x1d190000 0x0 0x1000>;
 		reg-names = "replicator-base";
 
@@ -2463,6 +2498,7 @@
 		clock-names = "apb_pclk",
 				"atclk";
 		qcom,atclk-dependence;
+		power-domains = <&CLUSTER_PD1>;
 
 		in-ports {
 			port {
@@ -2557,7 +2593,8 @@
 	};
 
 	replicator_ncc1_1: replicator@1d1a0000 {
-		compatible = "arm,coresight-dynamic-replicator", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb909>;
 		reg = <0x0 0x1d1a0000 0x0 0x1000>;
 		reg-names = "replicator-base";
 
@@ -2569,6 +2606,7 @@
 		clock-names = "apb_pclk",
 				"atclk";
 		qcom,atclk-dependence;
+		power-domains = <&CLUSTER_PD1>;
 
 		in-ports {
 			port {
@@ -2594,7 +2632,8 @@
 	};
 
 	funnel_ncc1_lv1: funnel@1d181000 {
-		compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb908>;
 		reg = <0x0 0x1d181000 0x0 0x1000>;
 		reg-names = "funnel-base";
 
@@ -2605,6 +2644,7 @@
 		clock-names = "apb_pclk",
 				"atclk";
 		qcom,atclk-dependence;
+		power-domains = <&CLUSTER_PD1>;
 
 		in-ports {
 			#address-cells = <1>;
@@ -2638,7 +2678,8 @@
 	};
 
 	funnel_ncc1_lv2: funnel@1d121000 {
-		compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb908>;
 		reg = <0x0 0x1d121000 0x0 0x1000>;
 		reg-names = "funnel-base";
 
@@ -2649,6 +2690,7 @@
 		clock-names = "apb_pclk",
 				"atclk";
 		qcom,atclk-dependence;
+		power-domains = <&CLUSTER_PD1>;
 
 		in-ports {
 			#address-cells = <1>;
@@ -2682,7 +2724,8 @@
 	};
 
 	tmc@1d129000 {
-		compatible = "arm,coresight-tmc", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb961>;
 		reg = <0x0 0x1d129000 0x0 0x1000>;
 		reg-names = "tmc-base";
 
@@ -2693,6 +2736,7 @@
 		clock-names = "apb_pclk",
 				"atclk";
 		qcom,atclk-dependence;
+		power-domains = <&CLUSTER_PD1>;
 
 		in-ports {
 			port {
@@ -2714,7 +2758,8 @@
 	};
 
 	funnel_apss: funnel@12080000 {
-		compatible = "arm,coresight-dynamic-funnel", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb908>;
 		reg = <0x0 0x12080000 0x0 0x1000>;
 		reg-names = "funnel-base";
 
@@ -3752,6 +3797,7 @@
 		reg-names = "tpdm-base";
 
 		device-name = "tpdm_crm";
+		status = "disabled";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3773,6 +3819,7 @@
 		qcom,cmb-msrs-num = <12>;
 
 		device-name = "tpdm_lmh";
+		status = "disabled";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4142,7 +4189,8 @@
 	};
 
 	tpdm_dcc: tpdm@10003000 {
-		compatible = "qcom,coresight-tpdm", "arm,primecell";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000f0e00>;
 		reg = <0x0 0x10003000 0x0 0x1000>;
 		reg-names = "tpdm-base";
 		qcom,cmb-element-bits = <32>;
@@ -4557,7 +4605,7 @@
 		compatible = "arm,coresight-dummy-source";
 		device-name = "tpdm_lpass_rscc";
 
-		trace-name = "tpda-lpass-rscc";
+		trace-name = "tpda-lpass-lpi";
 
 		out-ports {
 			port@0 {
@@ -5199,9 +5247,9 @@
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 
-		qcom,cti-gpio-trigout = <16>;
+		qcom,cti-gpio-trigout = <20>;
 		pinctrl-names = "cti-trigout-pctrl";
-//		pinctrl-0 = <&trigout_a>;
+		pinctrl-0 = <&trigout_a>;
 	};
 
 	cti@11003000 {

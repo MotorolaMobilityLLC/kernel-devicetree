@@ -106,6 +106,10 @@ properties:
       - description: Qualcomm Technologies, Inc. ALOR
         items:
           - enum:
+              - qcom,alor-mtp
+              - qcom,mtp
+              - qcom,alor-rcm
+              - qcom,rcm
               - qcom,alor-rumi
               - qcom,rumi
           - const: qcom,alor
@@ -190,9 +194,34 @@ properties:
       - description: Qualcomm Technologies, Inc. VIENNA
         items:
           - enum:
+              - qcom,vienna-atp
+              - qcom,atp
+              - qcom,vienna-idp
+              - qcom,idp
+              - qcom,vienna-rcm
+              - qcom,rcm
+              - qcom,vienna-wdp
+              - qcom,wdp
+              - qcom,vienna-wrd
+              - qcom,wrd
               - qcom,vienna-rumi
               - qcom,rumi
           - const: qcom,vienna
+
+      - description: Qualcomm Technologies, Inc. VIENNAP
+        items:
+          - enum:
+              - qcom,viennap-atp
+              - qcom,atp
+              - qcom,viennap-idp
+              - qcom,idp
+              - qcom,viennap-rcm
+              - qcom,rcm
+              - qcom,viennap-wdp
+              - qcom,wdp
+              - qcom,viennap-wrd
+              - qcom,wrd
+          - const: qcom,viennap
 
       - description: Qualcomm Technologies, Inc. sa8155
         items:
@@ -233,5 +262,31 @@ properties:
         items:
           - enum:
               - qcom,art
+
+      - description: Qualcomm Technologies, Inc. YUPIK
+        items:
+          - const: qcom,yupik
+
+      - description: Qualcomm Technologies, Inc. YUPIKP
+        items:
+          - const: qcom,yupikp
+
+      - description: Qualcomm Technologies, Inc. YUPIK-IOT
+        items:
+          - enum:
+              - qcom,yupik-iot-idp
+              - qcom,idp
+              - qcom,yupik-iot-qrd
+              - qcom,qrd
+          - const: qcom,yupik-iot
+
+      - description: Qualcomm Technologies, Inc. YUPIKP-IOT
+        items:
+          - enum:
+              - qcom,yupikp-iot-idp
+              - qcom,idp
+              - qcom,yupikp-iot-qrd
+              - qcom,qrd
+          - const: qcom,yupikp-iot
 
 additionalProperties: true

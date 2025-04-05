@@ -9,6 +9,7 @@
 #include <dt-bindings/clock/qcom,gcc-canoe.h>
 
 #include "canoe-pmic-overlay.dtsi"
+#include "canoe-qpt-overlay.dtsi"
 #include "canoe-thermal-overlay.dtsi"
 
 &soc {
@@ -40,6 +41,7 @@
 	qcom,thermal-mitigation-step = <500000>;
 	#cooling-cells = <2>;
 	qcom,ship-mode-immediate;
+	qcom,wireless-fw-name = "cps4061.bin";
 };
 
 &wcd_usbss {
@@ -79,9 +81,6 @@
 	vdda-pll-supply = <&L1D>;
 	vdda-pll-max-microamp = <20840>;
 
-	/* Phy GDSC for VDD_MX, always on */
-	vdd-phy-gdsc-supply = <&gcc_ufs_mem_phy_gdsc>;
-
 	/* Qref power supply, Refer Qref diagram */
 	vdda-qref-supply = <&L3D>;
 	vdda-qref-max-microamp = <659720>;
@@ -97,8 +96,6 @@
 };
 
 &ufshc_mem {
-	vdd-hba-supply = <&gcc_ufs_phy_gdsc>;
-
 	vcc-supply = <&L17B>;
 	vcc-max-microamp = <1200000>;
 
@@ -369,4 +366,74 @@
 	periph-d44-supply = <&L5N>;
 	periph-d45-supply = <&L6N>;
 	periph-d46-supply = <&L7N>;
+};
+
+&qtm_therm {
+	status = "ok";
+};
+
+&pmk8850_vadc {
+	pinctrl-0 = <&pa_therm2_default>, <&qtm_therm_default>;
+	pinctrl-names = "default";
+};
+
+&pmic_glink_debug {
+	i2c@104 {
+		reg = <0x104>; /* I2C instance 4 in ADSP for SE3 */
+		#address-cells = <1>;
+		#size-cells = <0>;
+		qcom,bus-type = "i2c";
+
+		smb1501@68 {
+			compatible = "qcom,i2c-pmic";
+			reg = <0x68>;
+			qcom,can-sleep;
+		};
+
+		smb1501@69 {
+			compatible = "qcom,i2c-pmic";
+			reg = <0x69>;
+			qcom,can-sleep;
+		};
+
+		cps4061@30 {
+			compatible = "qcom,i2c-pmic";
+			reg = <0x30>;
+			qcom,can-sleep;
+		};
+	};
+};
+
+&pmic_glink_adc {
+	status = "ok";
+
+	smb1501_1_iin {
+		reg = <0x1046801>;
+		label = "smb1501_1_iin";
+	};
+
+	smb1501_1_ichg {
+		reg = <0x1046802>;
+		label = "smb1501_1_ichg";
+	};
+
+	smb1501_1_die_temp {
+		reg = <0x1046803>;
+		label = "smb1501_1_die_temp";
+	};
+
+	smb1501_2_iin {
+		reg = <0x1046901>;
+		label = "smb1501_2_iin";
+	};
+
+	smb1501_2_ichg {
+		reg = <0x1046902>;
+		label = "smb1501_2_ichg";
+	};
+
+	smb1501_2_die_temp {
+		reg = <0x1046903>;
+		label = "smb1501_2_die_temp";
+	};
 };

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
- * Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) 2024-2025 Qualcomm Innovation Center, Inc. All rights reserved.
  */
 
 #include <dt-bindings/gpio/gpio.h>
@@ -9,6 +9,7 @@
 #include <dt-bindings/clock/qcom,gcc-canoe.h>
 
 #include "canoe-pmic-overlay.dtsi"
+#include "canoe-qpt-overlay.dtsi"
 #include "canoe-thermal-overlay.dtsi"
 
 &soc {
@@ -57,9 +58,6 @@
 	vdda-pll-supply = <&L1D>;
 	vdda-pll-max-microamp = <20840>;
 
-	/* Phy GDSC for VDD_MX, always on */
-	vdd-phy-gdsc-supply = <&gcc_ufs_mem_phy_gdsc>;
-
 	/* Qref power supply, Refer Qref diagram */
 	vdda-qref-supply = <&L3D>;
 	vdda-qref-max-microamp = <659720>;
@@ -75,8 +73,6 @@
 };
 
 &ufshc_mem {
-	vdd-hba-supply = <&gcc_ufs_phy_gdsc>;
-
 	vcc-supply = <&L17B>;
 	vcc-max-microamp = <1200000>;
 
@@ -374,4 +370,13 @@
 	periph-d44-supply = <&L5N>;
 	periph-d45-supply = <&L6N>;
 	periph-d46-supply = <&L7N>;
+};
+
+&qtm_therm {
+	status = "ok";
+};
+
+&pmk8850_vadc {
+	pinctrl-0 = <&pa_therm2_default>, <&qtm_therm_default>;
+	pinctrl-names = "default";
 };

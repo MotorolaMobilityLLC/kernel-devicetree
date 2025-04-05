@@ -31,7 +31,7 @@ art-dtb-$(CONFIG_ARCH_ART) += \
        $(call add-overlays, $(ART_BOARDS) $(APQ_ART_BOARDS),$(ART_APQ_BASE_DTB))
 dtb-y += $(art-dtb-y) $(art-overlays-dtb-y)
 
-CANOE_BASE_DTB += canoe.dtb canoe-v2.dtb canoe-tp.dtb canoe-tp-v2.dtb
+CANOE_BASE_DTB += canoe.dtb canoe-v2.dtb canoe-tp.dtb canoe-tp-v2.dtb alor-interposer.dtb
 CANOE_APQ_BASE_DTB += canoep.dtb canoep-v2.dtb canoep-tp.dtb canoep-tp-v2.dtb
 
 CANOE_BOARDS += \
@@ -39,6 +39,7 @@ CANOE_BOARDS += \
 		canoe-mtp-kiwi-overlay.dtbo \
 		canoe-mtp-mango-overlay.dtbo \
 		canoe-mtp-overlay.dtbo \
+		canoe-mtp-pdm-mic-overlay.dtbo \
 		canoe-mtp-pictor-overlay.dtbo \
 		canoe-mtp-qmp1000-overlay.dtbo \
 		canoe-mtp-st54l-pandeiro-overlay.dtbo \
@@ -50,7 +51,9 @@ CANOE_BOARDS += \
 		canoe-rcm-kiwi-overlay.dtbo \
 		canoe-rcm-overlay.dtbo \
 		canoe-rcm-st54l-pandeiro-overlay.dtbo \
-		canoe-atp-overlay.dtbo
+		canoe-atp-overlay.dtbo \
+		alor-interposer-mtp-overlay.dtbo \
+		alor-interposer-rcm-overlay.dtbo
 
 NOAPQ_CANOE_BOARDS += \
 		canoe-rumi-overlay.dtbo
@@ -70,6 +73,48 @@ canoe-dtb-$(CONFIG_ARCH_ALOR) += \
 canoe-overlays-dtb-$(CONFIG_ARCH_ALOR) += $(NOAPQ_ALOR_BOARDS) $(ALOR_BASE_DTB)
 
 dtb-y += $(canoe-dtb-y) $(canoe-overlays-dtb-y)
+
+YUPIK_BASE_DTB += yupik-iot.dtb katmai.dtb katmai-fp2.dtb katmai-fp2p5.dtb katmai-fp3.dtb
+YUPIK_APQ_BASE_DTB += yupikp-iot.dtb katmaip.dtb katmaip-fp2.dtb katmaip-fp2p5.dtb katmaip-fp3.dtb
+
+YUPIK_BOARDS += \
+		yupikp-iot-idp-overlay.dtbo \
+		yupikp-iot-idp-pm7250b-overlay.dtbo \
+		yupikp-iot-qrd-overlay.dtbo \
+		yupikp-iot-hsp-overlay.dtbo \
+		yupikp-iot-hsp-pm7250b-overlay.dtbo \
+		yupikp-iot-idps-amoled-overlay.dtbo \
+		katmaip-hsp-overlay.dtbo \
+		katmaip-hsp-pm7250b-overlay.dtbo \
+		katmaip-fp2-hsp-overlay.dtbo \
+		katmaip-fp2-hsp-pm7250b-overlay.dtbo \
+		katmaip-fp2p5-hsp-overlay.dtbo \
+		katmaip-fp2p5-hsp-pm7250b-overlay.dtbo \
+		katmaip-fp3-hsp-overlay.dtbo \
+		katmaip-fp3-hsp-pm7250b-overlay.dtbo
+
+NOAPQ_YUPIK_BOARDS += \
+		yupik-iot-idp-overlay.dtbo \
+		yupik-iot-idp-pm7250b-overlay.dtbo \
+		yupik-iot-qrd-overlay.dtbo \
+		yupik-iot-hsp-overlay.dtbo \
+		yupik-iot-hsp-pm7250b-overlay.dtbo \
+		yupik-iot-idps-amoled-overlay.dtbo \
+		katmai-hsp-overlay.dtbo \
+		katmai-hsp-pm7250b-overlay.dtbo \
+		katmai-fp2-hsp-overlay.dtbo \
+		katmai-fp2-hsp-pm7250b-overlay.dtbo \
+		katmai-fp2p5-hsp-overlay.dtbo \
+		katmai-fp2p5-hsp-pm7250b-overlay.dtbo \
+		katmai-fp3-hsp-overlay.dtbo \
+		katmai-fp3-hsp-pm7250b-overlay.dtbo
+
+lahaina-dtb-$(CONFIG_ARCH_YUPIK) += \
+	$(call add-overlays, $(NOAPQ_YUPIK_BOARDS),$(YUPIK_BASE_DTB)) \
+	$(call add-overlays, $(YUPIK_BOARDS),$(YUPIK_APQ_BASE_DTB))
+lahaina-overlays-dtb-$(CONFIG_ARCH_YUPIK) += $(NOAPQ_YUPIK_BOARDS) $(YUPIK_BASE_DTB) $(YUPIK_APQ_BASE_DTB) $(YUPIK_BOARDS)
+
+dtb-y += $(lahaina-dtb-y) $(lahaina-overlays-dtb-y)
 
 SA8155_BASE_DTB += sa8155.dtb sa8155-v2.dtb
 SA8155P_BASE_DTB += sa8155p.dtb sa8155p-v2.dtb
@@ -152,8 +197,19 @@ pineapple-overlays-dtb-$(CONFIG_ARCH_PINEAPPLE) += $(PINEAPPLE_BOARDS) $(NOAPQ_P
 dtb-y += $(pineapple-dtb-y)
 
 VIENNA_BASE_DTB += vienna.dtb
+VIENNA_APQ_BASE_DTB += viennap.dtb
 
-#VIENNA_BOARDS +=
+VIENNA_BOARDS += \
+		 vienna-atp-overlay.dtbo \
+		 vienna-atp-no-cam-overlay.dtbo \
+		 vienna-idp-overlay.dtbo \
+		 vienna-idp-no-cam-overlay.dtbo \
+		 vienna-rcm-overlay.dtbo \
+		 vienna-rcm-no-cam-overlay.dtbo \
+		 vienna-wdp-overlay.dtbo \
+		 vienna-wdp-no-cam-overlay.dtbo \
+		 vienna-wrd-overlay.dtbo \
+		 vienna-wrd-no-cam-overlay.dtbo
 
 NOAPQ_VIENNA_BOARDS += \
 		 vienna-rumi-overlay.dtbo
@@ -215,8 +271,64 @@ canoe_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += canoe-vm-rumi.dtb \
 				canoe-oemvm-mtp.dtb \
 				canoe-oemvm-cdp.dtb \
 				canoe-oemvm-qrd.dtb \
-				canoe-oemvm-rcm.dtb
+				canoe-oemvm-rcm.dtb \
+				alor-interposer-vm-mtp.dtb \
+				alor-interposer-vm-rcm.dtb \
+				alor-interposer-oemvm-mtp.dtb \
+				alor-interposer-oemvm-rcm.dtb
 dtb-y += $(canoe_tuivm-dtb-y)
+
+endif
+endif
+
+ifeq ($(CONFIG_ARCH_LEMANS), y)
+ifeq ($(CONFIG_ARCH_QTI_VM), y)
+LEMANS_LA_GVM_BASE_DTB += lemans-vm-la.dtb
+
+LEMANS_LA_GVM_BOARDS += \
+		lemans-vm-la-overlay.dtbo
+
+autogvm-dtb-$(CONFIG_ARCH_QTI_VM) += \
+	$(call add-overlays, $(LEMANS_LA_GVM_BOARDS),$(LEMANS_LA_GVM_BASE_DTB))
+
+autogvm-overlays-dtb-$(CONFIG_ARCH_QTI_VM) += \
+	$(LEMANS_LA_GVM_BOARDS) $(LEMANS_LA_GVM_BASE_DTB)
+
+dtb-y += $(autogvm-dtb-y)
+
+endif
+endif
+
+ifeq ($(CONFIG_ARCH_NORD), y)
+ifeq ($(CONFIG_ARCH_QTI_VM), y)
+SA8797P_GH_LA_GVM_QAM_BASE_DTB += sa8797p-gunyah-vm-qam.dtb
+SA8797P_GH_LA_GVM_QAM_BOARDS += sa8797p-gunyah-vm-qam-overlay.dtbo
+
+autogvm-dtb-$(CONFIG_ARCH_QTI_VM) += \
+	$(call add-overlays, $(SA8797P_GH_LA_GVM_QAM_BOARDS),$(SA8797P_GH_LA_GVM_QAM_BASE_DTB)) \
+
+autogvm-overlays-dtb-$(CONFIG_ARCH_QTI_VM) += \
+	$(SA8797P_GH_LA_GVM_QAM_BOARDS) $(SA8797P_GH_LA_GVM_QAM_BASE_DTB) \
+
+dtb-y += $(autogvm-dtb-y) $(autogvm-overlays-dtb-y)
+
+endif
+endif
+
+ifeq ($(CONFIG_ARCH_MONACO_AUTO), y)
+ifeq ($(CONFIG_ARCH_QTI_VM), y)
+MONACO_LA_GVM_BASE_DTB += monaco-vm-la.dtb
+
+MONACO_LA_GVM_BOARDS += \
+		monaco-vm-la-overlay.dtbo
+
+autogvm-dtb-$(CONFIG_ARCH_QTI_VM) += \
+	$(call add-overlays, $(MONACO_LA_GVM_BOARDS),$(MONACO_LA_GVM_BASE_DTB))
+
+autogvm-overlays-dtb-$(CONFIG_ARCH_QTI_VM) += \
+	$(MONACO_LA_GVM_BOARDS) $(MONACO_LA_GVM_BASE_DTB)
+
+dtb-y += $(autogvm-dtb-y)
 
 endif
 endif

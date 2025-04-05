@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
- * Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) 2024-2025 Qualcomm Innovation Center, Inc. All rights reserved.
  */
 
 #include <dt-bindings/input/input.h>
@@ -12,6 +12,12 @@ pmk8850@0 {
 	reg = <0 SPMI_USID>;
 	#address-cells = <1>;
 	#size-cells = <0>;
+
+	pmic-ecid@100 {
+		compatible = "qcom,pmic-ecid";
+		reg = <0x100>;
+		qcom,pmic-name = "pmk8850";
+};
 
 	pmk8850_sdam_1: sdam@7000 {
 		compatible = "qcom,spmi-sdam";
@@ -70,16 +76,6 @@ pmk8850@0 {
 		reg = <0x7500>;
 	};
 
-	ecm_sdam_0: pmk8850_sdam_13: sdam@7c00 {
-		compatible = "qcom,spmi-sdam";
-		reg = <0x7c00>;
-	};
-
-	ecm_sdam_1: pmk8850_sdam_14: sdam@7d00 {
-		compatible = "qcom,spmi-sdam";
-		reg = <0x7d00>;
-	};
-
 	pmk8850_sdam_21: sdam@8400 {
 		compatible = "qcom,spmi-sdam";
 		reg = <0x8400>;
@@ -88,11 +84,6 @@ pmk8850@0 {
 	pmk8850_sdam_22: sdam@8500 {
 		compatible = "qcom,spmi-sdam";
 		reg = <0x8500>;
-	};
-
-	ecm_sdam_2: pmk8850_sdam_41: sdam@9800 {
-		compatible = "qcom,spmi-sdam";
-		reg = <0x9800>;
 	};
 
 	pmk8850_sdam_43: sdam@9a00 {
@@ -111,6 +102,21 @@ pmk8850@0 {
 		reg = <0x9d00>;
 	};
 
+	ecm_sdam_0: pmk8850_sdam_59: sdam@aa00 {
+		compatible = "qcom,spmi-sdam";
+		reg = <0xaa00>;
+	};
+
+	ecm_sdam_1: pmk8850_sdam_60: sdam@ab00 {
+		compatible = "qcom,spmi-sdam";
+		reg = <0xab00>;
+	};
+
+	ecm_sdam_2: pmk8850_sdam_61: sdam@ac00 {
+		compatible = "qcom,spmi-sdam";
+		reg = <0xac00>;
+	};
+
 	pon_hlos@1300 {
 		compatible = "qcom,pmk8350-pon";
 		reg = <0x1300>, <0x800>;
@@ -127,6 +133,21 @@ pmk8850@0 {
 			interrupts = <0x0 0x13 0x6 IRQ_TYPE_EDGE_BOTH>;
 			linux,code = <KEY_VOLUMEDOWN>;
 		};
+	};
+
+	pmk8850_sdam_49: sdam@a000 {
+		compatible = "qcom,spmi-sdam";
+		reg = <0xa000>;
+	};
+
+	pmk8850_sdam_50: sdam@a100 {
+		compatible = "qcom,spmi-sdam";
+		reg = <0xa100>;
+	};
+
+	pmk8850_sdam_51: sdam@a200 {
+		compatible = "qcom,spmi-sdam";
+		reg = <0xa200>;
 	};
 
 	pmk8850_sdam_71: sdam@b600 {
@@ -171,5 +192,19 @@ pmk8850@0 {
 		#thermal-sensor-cells = <1>;
 		#io-channel-cells = <1>;
 		io-channel-ranges;
+	};
+
+	pmk8850_qpt: qcom,power-telemetry-device {
+		compatible = "qcom,power-telemetry";
+		status = "disabled";
+		interrupts = <0x0 0xa2 0x1 IRQ_TYPE_EDGE_RISING>,
+				<0x0 0xa1 0x1 IRQ_TYPE_EDGE_RISING>;
+		nvmem = <&pmk8850_sdam_49>,
+				<&pmk8850_sdam_50>,
+				<&pmk8850_sdam_51>;
+		nvmem-names = "qpt-config-sdam",
+				"qpt-frac-sdam",
+				"qpt-data-sdam";
+		#powerzone-cells = <1>;
 	};
 };

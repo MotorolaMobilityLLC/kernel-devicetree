@@ -23,6 +23,20 @@ _platform_map = {
             {"name": "art-rumi-overlay.dtbo"},
         ],
     },
+    "autogvm": {
+        "dtb_list": [
+            # keep sorted
+            {"name": "lemans-vm-la.dtb"},
+            {"name": "sa8797p-gunyah-vm-qam.dtb"},
+            {"name": "monaco-vm-la.dtb"},
+        ],
+        "dtbo_list": [
+            # keep sorted
+            {"name": "lemans-vm-la-overlay.dtbo"},
+            {"name": "sa8797p-gunyah-vm-qam-overlay.dtbo"},
+            {"name": "monaco-vm-la-overlay.dtbo"},
+        ],
+    },
     "canoe": {
         "dtb_list": [
             # keep sorted
@@ -57,6 +71,7 @@ _platform_map = {
             {"name": "canoe-mtp-kiwi-overlay.dtbo"},
             {"name": "canoe-mtp-mango-overlay.dtbo"},
             {"name": "canoe-mtp-overlay.dtbo"},
+            {"name": "canoe-mtp-pdm-mic-overlay.dtbo"},
             {"name": "canoe-mtp-pictor-overlay.dtbo"},
             {"name": "canoe-mtp-qmp1000-overlay.dtbo"},
             {"name": "canoe-mtp-st54l-pandeiro-overlay.dtbo"},
@@ -67,7 +82,7 @@ _platform_map = {
             {"name": "canoe-rcm-st54l-pandeiro-overlay.dtbo"},
             {"name": "canoe-rumi-overlay.dtbo"},
         ],
-        "binary_compatible_with": ["alor"],
+        "binary_compatible_with": ["alor", "alor-interposer"],
     },
     "alor": {
         "dtb_list": [
@@ -80,9 +95,84 @@ _platform_map = {
             },
         ],
     },
+    "alor-interposer": {
+        "dtb_list": [
+            # keep sorted
+            {"name": "alor-interposer.dtb"},
+        ],
+        "dtbo_list": [
+            # keep sorted
+            {"name": "alor-interposer-mtp-overlay.dtbo"},
+            {"name": "alor-interposer-rcm-overlay.dtbo"},
+        ],
+    },
+    "lahaina": {
+        "dtb_list": [
+            {"name": "yupik-iot.dtb"},
+            {"name": "katmai.dtb"},
+            {"name": "katmai-fp2.dtb"},
+            {"name": "katmai-fp3.dtb"},
+            {"name": "katmai-fp2p5.dtb"},
+            {
+                "name": "yupikp-iot.dtb",
+                "apq": True,
+            },
+            {
+                "name": "katmaip.dtb",
+                "apq": True,
+            },
+            {
+                "name": "katmaip-fp2.dtb",
+                "apq": True,
+            },
+            {
+                "name": "katmaip-fp3.dtb",
+                "apq": True,
+            },
+            {
+                "name": "katmaip-fp2p5.dtb",
+                "apq": True,
+            },
+        ],
+        "dtbo_list": [
+            # keep sorted
+            {"name": "yupik-iot-idp-overlay.dtbo"},
+            {"name": "yupik-iot-idp-pm7250b-overlay.dtbo"},
+            {"name": "yupik-iot-qrd-overlay.dtbo"},
+            {"name": "yupik-iot-hsp-overlay.dtbo"},
+            {"name": "yupik-iot-hsp-pm7250b-overlay.dtbo"},
+            {"name": "yupik-iot-idps-amoled-overlay.dtbo"},
+            {"name": "katmai-hsp-overlay.dtbo"},
+            {"name": "katmai-hsp-pm7250b-overlay.dtbo"},
+            {"name": "katmai-fp2-hsp-overlay.dtbo"},
+            {"name": "katmai-fp2-hsp-pm7250b-overlay.dtbo"},
+            {"name": "katmai-fp2p5-hsp-overlay.dtbo"},
+            {"name": "katmai-fp2p5-hsp-pm7250b-overlay.dtbo"},
+            {"name": "katmai-fp3-hsp-overlay.dtbo"},
+            {"name": "katmai-fp3-hsp-pm7250b-overlay.dtbo"},
+            {"name": "yupikp-iot-idp-overlay.dtbo"},
+            {"name": "yupikp-iot-idp-pm7250b-overlay.dtbo"},
+            {"name": "yupikp-iot-qrd-overlay.dtbo"},
+            {"name": "yupikp-iot-hsp-overlay.dtbo"},
+            {"name": "yupikp-iot-hsp-pm7250b-overlay.dtbo"},
+            {"name": "yupikp-iot-idps-amoled-overlay.dtbo"},
+            {"name": "katmaip-hsp-overlay.dtbo"},
+            {"name": "katmaip-hsp-pm7250b-overlay.dtbo"},
+            {"name": "katmaip-fp2-hsp-overlay.dtbo"},
+            {"name": "katmaip-fp2-hsp-pm7250b-overlay.dtbo"},
+            {"name": "katmaip-fp2p5-hsp-overlay.dtbo"},
+            {"name": "katmaip-fp2p5-hsp-pm7250b-overlay.dtbo"},
+            {"name": "katmaip-fp3-hsp-overlay.dtbo"},
+            {"name": "katmaip-fp3-hsp-pm7250b-overlay.dtbo"},
+        ],
+    },
     "canoe-tuivm": {
         "dtb_list": [
             # keep sorted
+            {"name": "alor-interposer-oemvm-mtp.dtb"},
+            {"name": "alor-interposer-oemvm-rcm.dtb"},
+            {"name": "alor-interposer-vm-mtp.dtb"},
+            {"name": "alor-interposer-vm-rcm.dtb"},
             {"name": "canoe-oemvm-cdp.dtb"},
             {"name": "canoe-oemvm-mtp.dtb"},
             {"name": "canoe-oemvm-qrd.dtb"},
@@ -98,6 +188,10 @@ _platform_map = {
     "canoe-oemvm": {
         "dtb_list": [
             # keep sorted
+            {"name": "alor-interposer-oemvm-mtp.dtb"},
+            {"name": "alor-interposer-oemvm-rcm.dtb"},
+            {"name": "alor-interposer-vm-mtp.dtb"},
+            {"name": "alor-interposer-vm-rcm.dtb"},
             {"name": "canoe-oemvm-cdp.dtb"},
             {"name": "canoe-oemvm-mtp.dtb"},
             {"name": "canoe-oemvm-qrd.dtb"},
@@ -269,12 +363,26 @@ _platform_map = {
     },
     "vienna": {
         "dtb_list": [
+            # keep sorted
             {"name": "vienna.dtb"},
+            {
+                "name": "viennap.dtb",
+                "apq": True,
+            },
         ],
         "dtbo_list": [
-            {
-                "name": "vienna-rumi-overlay.dtbo",
-            },
+            # keep sorted
+            {"name": "vienna-atp-no-cam-overlay.dtbo"},
+            {"name": "vienna-atp-overlay.dtbo"},
+            {"name": "vienna-idp-no-cam-overlay.dtbo"},
+            {"name": "vienna-idp-overlay.dtbo"},
+            {"name": "vienna-rcm-no-cam-overlay.dtbo"},
+            {"name": "vienna-rcm-overlay.dtbo"},
+            {"name": "vienna-rumi-overlay.dtbo"},
+            {"name": "vienna-wdp-no-cam-overlay.dtbo"},
+            {"name": "vienna-wdp-overlay.dtbo"},
+            {"name": "vienna-wrd-no-cam-overlay.dtbo"},
+            {"name": "vienna-wrd-overlay.dtbo"},
         ],
     },
 }

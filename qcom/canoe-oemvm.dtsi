@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
- * Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) 2024-2025 Qualcomm Innovation Center, Inc. All rights reserved.
  */
 
 #include <dt-bindings/interrupt-controller/arm-gic.h>
@@ -73,13 +73,14 @@
 		vendor = "QTI";
 		image-name = "qcom,oemvm";
 		qcom,pasid = <0x0 0x22>;
-		qcom,qtee-config-info = "p=9,7C,8F,97,159,7F1;";
+		qcom,qtee-config-info = "p=3,9,39,7C,8F,97,159,7F1,CDF;";
 		qcom,secdomain-ids = <49>;
 		qcom,primary-vm-index = <0>;
 		vm-uri = "vmuid/oemvm";
 		vm-guid = "847bfe26-0b12-5728-812a-06103f6bdec0";
 
-		vm-attrs = "crash-fatal", "context-dump";
+		vwdog = &wdog;
+		vm-attrs = "context-dump", "crash-restart";
 
 		memory {
 			#address-cells = <0x2>;
@@ -134,9 +135,24 @@
 				dma-coherent;
 				dma_base = <0x0 0x0>;
 				memory {
-					qcom,label = <0x13>;
+					qcom,label = <0x16>;    //persist.img
 					#address-cells = <0x2>;
-					base = <0x0 0xFFEFC000>;
+					allocate-base;
+				};
+			};
+
+			virtio-mmio@1 {
+				vdevice-type = "virtio-mmio";
+				generate = "/virtio-mmio";
+				peer-default;
+				vqs-num = <0x2>;
+				push-compatible = "virtio,mmio";
+				dma-coherent;
+				dma_base = <0x0 0x4000>;
+				memory {
+					qcom,label = <0x13>;    //system.img
+					#address-cells = <0x2>;
+					allocate-base;
 				};
 			};
 
@@ -186,11 +202,11 @@
 				generate = "/swiotlb";
 				push-compatible = "swiotlb";
 				peer-default;
-				dma_base = <0x0 0x4000>;
+				dma_base = <0x0 0x8000>;
 				memory {
 					qcom,label = <0x14>;
 					#address-cells = <0x2>;
-					base = <0x0 0xFFF00000>;
+					allocate-base;
 				};
 			};
 
@@ -355,6 +371,17 @@
 		compatible = "qcom,logbuf-vendor-hooks";
 	};
 
+	wdog: qcom,wdt@17600000 {
+		compatible = "qcom,msm-watchdog";
+		reg = <0x17600000 0x1000>;
+		reg-names = "wdt-base";
+		interrupts = <GIC_SPI 0 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 1 IRQ_TYPE_LEVEL_HIGH>;
+		qcom,bark-time = <11000>;
+		qcom,pet-time = <9360>;
+		qcom,ipi-ping;
+		qcom,wakeup-enable;
+	};
 
 };
 #include "canoe-vm-dma-heaps.dtsi"

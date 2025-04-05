@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
- * Copyright (c) 2023-2024 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) 2023-2025 Qualcomm Innovation Center, Inc. All rights reserved.
  */
 
 #include <dt-bindings/interrupt-controller/irq.h>
@@ -11,6 +11,12 @@ qcom,pmd802x@4 {
 	reg = <4 SPMI_USID>;
 	#address-cells = <1>;
 	#size-cells = <0>;
+
+	pmic-ecid@100 {
+		compatible = "qcom,pmic-ecid";
+		reg = <0x100>;
+		qcom,pmic-name = "pmd802x";
+	};
 
 	pmd802x_tz: pmd802x-temp-alarm@a00 {
 		compatible = "qcom,spmi-temp-alarm";
@@ -32,9 +38,6 @@ qcom,pmd802x@4 {
 		compatible = "qcom,amoled-ecm";
 		reg = <0xf900>;
 		interrupt-names = "ecm-sdam0", "ecm-sdam1", "ecm-sdam2";
-		interrupts = <0x0 0x7c 0x1 IRQ_TYPE_EDGE_RISING>,
-			     <0x0 0x7d 0x1 IRQ_TYPE_EDGE_RISING>,
-			     <0x0 0x98 0x1 IRQ_TYPE_EDGE_RISING>;
 		nvmem-names = "amoled-ecm-sdam0", "amoled-ecm-sdam1",
 			      "amoled-ecm-sdam2";
 		nvmem = <&ecm_sdam_0>, <&ecm_sdam_1>,
@@ -85,4 +88,3 @@ qcom,pmd802x@4 {
 		};
 	};
 };
-
