@@ -380,6 +380,85 @@
 		#clock-cells = <1>;
 		#reset-cells = <1>;
 	};
+
+	clk_virt: interconnect@0 {
+		compatible = "qcom,canoe-clk_virt";
+		qcom,stub;
+		#interconnect-cells = <1>;
+	};
+
+	mc_virt: interconnect@1 {
+		compatible = "qcom,canoe-mc_virt";
+		qcom,stub;
+		#interconnect-cells = <1>;
+	};
+
+	config_noc: interconnect@1600000 {
+		compatible = "qcom,canoe-cnoc_cfg";
+		qcom,stub;
+		#interconnect-cells = <1>;
+	};
+
+	cnoc_main: interconnect@1500000 {
+		compatible = "qcom,canoe-cnoc_main";
+		qcom,stub;
+		#interconnect-cells = <1>;
+	};
+
+	system_noc: interconnect@1680000 {
+		compatible = "qcom,canoe-system_noc";
+		qcom,stub;
+		#interconnect-cells = <1>;
+	};
+
+	pcie_noc: interconnect@16c0000 {
+		compatible = "qcom,canoe-pcie_anoc";
+		qcom,stub;
+		#interconnect-cells = <1>;
+	};
+
+	aggre2_noc: aggre1_noc:
+	aggre_noc: interconnect@f00000 {
+		compatible = "qcom,canoe-aggre_noc";
+		qcom,stub;
+		#interconnect-cells = <1>;
+	};
+
+	mmss_noc: interconnect@1780000 {
+		compatible = "qcom,canoe-mmss_noc";
+		qcom,stub;
+		#interconnect-cells = <1>;
+	};
+
+	gem_noc: interconnect@31100000 {
+		compatible = "qcom,canoe-gem_noc";
+		qcom,stub;
+		#interconnect-cells = <1>;
+	};
+
+	nsp_noc: interconnect@260c0000 {
+		compatible = "qcom,canoe-nsp_noc";
+		qcom,stub;
+		#interconnect-cells = <1>;
+	};
+
+	lpass_ag_noc: interconnect@8f40000 {
+		compatible = "qcom,canoe-lpass_ag_noc";
+		qcom,stub;
+		#interconnect-cells = <1>;
+	};
+
+	lpass_lpiaon_noc: interconnect@7c00000 {
+		compatible = "qcom,canoe-lpass_lpiaon_noc";
+		qcom,stub;
+		#interconnect-cells = <1>;
+	};
+
+	lpass_lpicx_noc: interconnect@7c20000 {
+		compatible = "qcom,canoe-lpass_lpicx_noc";
+		qcom,stub;
+		#interconnect-cells = <1>;
+	};
 };
 
 #include "art-regulators.dtsi"
