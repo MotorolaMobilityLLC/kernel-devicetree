@@ -160,7 +160,7 @@
 &soc {
 	#address-cells = <2>;
 	#size-cells = <2>;
-	ranges = <0 0 0 0xffffffff 0 0>;
+	ranges = <0 0 0 0 0x10 0>;
 	compatible = "simple-bus";
 
 	intc: interrupt-controller@17000000 {
