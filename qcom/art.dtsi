@@ -383,3 +383,4 @@
 };
 
 #include "art-regulators.dtsi"
+#include "art-usb.dtsi"
