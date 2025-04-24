@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
- * Copyright (c) 2024-2025 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
 #include <dt-bindings/input/input.h>
@@ -43,6 +43,10 @@ pmk8850@0 {
 
 		bob1_off_mode_enable: bob1-off-mode-enable@50 {
 			reg = <0x50 0x1>;
+		};
+
+		xo_calib_data: xo_calib-data@59 {
+			reg = <0x59 0x1>;
 		};
 
 		alarm_log: alarm-log@76 {
