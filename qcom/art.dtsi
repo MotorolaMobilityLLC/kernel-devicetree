@@ -26,6 +26,7 @@
 
 	chosen: chosen {
 		bootargs = "nokaslr kpti=0 log_buf_len=256K swiotlb=0 loop.max_part=7 maxcpus=1 ";
+		stdout-path = "/soc/qcom,qupv3_1_geni_se@ac0000/qcom,qup_uart@a9c000:115200n8";
 	};
 
 	aliases { };
@@ -162,6 +163,16 @@
 	#size-cells = <2>;
 	ranges = <0 0 0 0 0x10 0>;
 	compatible = "simple-bus";
+
+	tlmm: pinctrl@f000000 {
+		compatible = "qcom,art-tlmm";
+		reg = <0x0 0xf000000 0x0 0x202000>;
+		interrupts = <GIC_ESPI 272 IRQ_TYPE_LEVEL_HIGH>;
+		gpio-controller;
+		#gpio-cells = <2>;
+		interrupt-controller;
+		#interrupt-cells = <2>;
+	};
 
 	intc: interrupt-controller@17000000 {
 		compatible = "arm,gic-v3";
@@ -480,5 +491,6 @@
 	};
 };
 
+#include "art-pinctrl.dtsi"
 #include "art-regulators.dtsi"
 #include "art-usb.dtsi"
