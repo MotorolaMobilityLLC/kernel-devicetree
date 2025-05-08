@@ -27,7 +27,7 @@
 		resets = <&gcc GCC_USB30_PRIM_BCR>;
 		reset-names = "core_reset";
 
-		interrupts-extended = <&intc GIC_SPI 130 IRQ_TYPE_LEVEL_HIGH>;
+		interrupts-extended = <&intc GIC_ESPI 194 IRQ_TYPE_LEVEL_HIGH>;
 		interrupt-names = "pwr_event_irq";
 
 		qcom,dis-sending-cm-l1-quirk;
@@ -48,7 +48,7 @@
 			compatible = "snps,dwc3";
 			reg = <0x0 0xa600000 0x0 0xd93c>;
 
-			interrupts = <GIC_SPI 133 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts = <GIC_ESPI 196 IRQ_TYPE_LEVEL_HIGH>;
 			snps,disable-clk-gating;
 			snps,has-lpm-erratum;
 			snps,hird-threshold = /bits/ 8 <0x0>;
