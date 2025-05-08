@@ -491,6 +491,30 @@
 	};
 };
 
+&reserved_memory {
+	#address-cells = <2>;
+	#size-cells = <2>;
+	ranges;
+
+	/*
+	 * 6Mb for dma_atomic_pool_init()
+	 * 8Mb for kgsl snapshot
+	 * 4MB for sharedmem-uio
+	 * 13Mb for "qcom,memshare" device
+	 * 4.5Mb for minidump_memory
+	 * 0.5Mb spare.
+	 */
+	system_cma: linux,cma {
+		compatible = "shared-dma-pool";
+		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
+		reusable;
+		alignment = <0x0 0x400000>;
+		size = <0x0 0x2400000>;
+		linux,cma-default;
+	};
+};
+
 #include "art-pinctrl.dtsi"
 #include "art-regulators.dtsi"
+#include "msm-arm-smmu-art.dtsi"
 #include "art-usb.dtsi"

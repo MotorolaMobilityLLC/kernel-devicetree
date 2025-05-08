@@ -1,0 +1,255 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2025 Qualcomm Innovation Center, Inc. All rights reserved.
+ */
+
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+
+&soc {
+	apps_smmu: apps-smmu@15000000 {
+		compatible = "qcom,qsmmu-v500";
+		reg = <0x0 0x2e00000 0x0 0x100000>;
+		#iommu-cells = <2>;
+		qcom,use-3-lvl-tables;
+		qcom,handoff-smrs = <0x800 0x2>;
+		#global-interrupts = <1>;
+		#size-cells = <2>;
+		#address-cells = <2>;
+		ranges;
+		dma-coherent;
+
+		interrupts =	<GIC_ESPI 128 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 161 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 162 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 163 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 164 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 165 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 166 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 167 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 168 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 169 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 170 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 171 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 172 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 173 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 174 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 175 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 176 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 177 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 178 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 179 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 180 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 181 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 182 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 245 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 246 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 247 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 248 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 249 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 250 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 251 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 252 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 253 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 254 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 255 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 256 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 379 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 380 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 381 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 382 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 383 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 384 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 385 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 386 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 387 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 388 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 389 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 390 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 391 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 392 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 393 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 394 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 395 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 396 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 397 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 398 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 399 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 400 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 401 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 402 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 403 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 404 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 405 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 406 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 407 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 408 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 409 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 459 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 460 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 461 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 462 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 463 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 464 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 465 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 466 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 467 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 468 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 469 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 470 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 471 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 472 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 473 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 482 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 483 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 476 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 485 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 771 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 487 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 488 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 489 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 754 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 755 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 756 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 757 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 758 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 759 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 760 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 761 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 474 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 552 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 553 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 554 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 555 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 556 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 557 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 558 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 559 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 560 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 561 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 562 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 563 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 564 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 565 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 566 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 567 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 928 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 929 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 930 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 931 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 932 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 933 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 934 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 935 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 936 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 937 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 938 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 939 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 940 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 941 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 942 IRQ_TYPE_LEVEL_HIGH>;
+
+		anoc_1_qtb: anoc_1_qtb@16f2000 {
+			compatible = "qcom,qsmmuv500-tbu", "qcom,qtb500";
+			reg = <0x0 0xf51000 0x0 0x1000>;
+			qcom,stream-id-range = <0x0 0x400>;
+			qcom,iova-width = <36>;
+			qcom,num-qtb-ports = <1>;
+		};
+
+		mdp_hf_qtb: mdp_hf_qtb@17d0000 {
+			compatible = "qcom,qsmmuv500-tbu", "qcom,qtb500";
+			reg = <0x0 0x17d0000 0x0 0x1000>;
+			qcom,stream-id-range = <0x400 0x400>;
+			qcom,iova-width = <32>;
+			qcom,num-qtb-ports = <2>;
+		};
+
+		nsp_qtb: nsp_qtb@7d3000 {
+			compatible = "qcom,qsmmuv500-tbu", "qcom,qtb500";
+			reg = <0x0 0x7e3000 0x0 0x1000>;
+			qcom,stream-id-range = <0x800 0x400>;
+			qcom,iova-width = <40>;
+			qcom,num-qtb-ports = <4>;
+		};
+
+		lpass_qtb: lpass_qtb@7b3000 {
+			compatible = "qcom,qsmmuv500-tbu", "qcom,qtb500";
+			reg = <0x0 0x7c3000 0x0 0x1000>;
+			qcom,stream-id-range = <0xc00 0x400>;
+			qcom,iova-width = <32>;
+			qcom,num-qtb-ports = <1>;
+		};
+
+		pcie_qtb: pcie_qtb@16cd000 {
+			compatible = "qcom,qsmmuv500-tbu", "qcom,qtb500";
+			reg = <0x0 0x16CE000 0x0 0x1000>;
+			qcom,stream-id-range = <0x1000 0x400>;
+			qcom,iova-width = <36>;
+			qcom,num-qtb-ports = <1>;
+			qcom,opt-out-tbu-halting;
+		};
+
+		sf_qtb: sf_qtb@17d1000 {
+			compatible = "qcom,qsmmuv500-tbu", "qcom,qtb500";
+			reg = <0x0 0x17d1000 0x0 0x1000>;
+			qcom,stream-id-range = <0x1400 0x400>;
+			qcom,iova-width = <36>;
+			qcom,num-qtb-ports = <2>;
+		};
+
+		cam_hf_qtb: cam_hf_qtb@17d2000 {
+			compatible = "qcom,qsmmuv500-tbu", "qcom,qtb500";
+			reg = <0x0 0x17d2000 0x0 0x1000>;
+			qcom,stream-id-range = <0x1800 0x400>;
+			qcom,iova-width = <36>;
+			qcom,num-qtb-ports = <2>;
+		};
+
+		qpace_qtb: qpace_qtb@31483000 {
+			compatible = "qcom,qsmmuv500-tbu", "qcom,qtb500";
+			reg = <0x0 0x31483000 0x0 0x1000>;
+			qcom,stream-id-range = <0x1c00 0x400>;
+			qcom,iova-width = <36>;
+			qcom,num-qtb-ports = <1>;
+		};
+	};
+
+	dma_dev {
+		compatible = "qcom,iommu-dma";
+		memory-region = <&system_cma>;
+	};
+
+	iommu_test_device {
+		compatible = "qcom,iommu-debug-test";
+
+		usecase0_apps {
+			compatible = "qcom,iommu-debug-usecase";
+			iommus = <&apps_smmu 0x400 0x0>;
+		};
+
+		usecase1_apps_fastmap {
+			compatible = "qcom,iommu-debug-usecase";
+			iommus = <&apps_smmu 0x400 0x0>;
+			qcom,iommu-dma = "fastmap";
+		};
+
+		usecase2_apps_atomic {
+			compatible = "qcom,iommu-debug-usecase";
+			iommus = <&apps_smmu 0x400 0x0>;
+			qcom,iommu-dma = "atomic";
+		};
+
+		usecase3_apps_dma {
+			compatible = "qcom,iommu-debug-usecase";
+			iommus = <&apps_smmu 0x400 0x0>;
+			dma-coherent;
+		};
+
+		usecase4_apps_secure {
+			compatible = "qcom,iommu-debug-usecase";
+			iommus = <&apps_smmu 0x400 0x0>;
+			qcom,iommu-vmid = <0xa>; /* VMID_CP_PIXEL */
+		};
+
+	};
+};
