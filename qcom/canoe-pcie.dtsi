@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
- * Copyright (c) 2024-2025 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
 #include <dt-bindings/clock/qcom,gcc-canoe.h>
@@ -281,6 +281,7 @@
 					0x198c 0x0f 0x0
 					0x19ac 0xf2 0x0
 					0x19c0 0xf2 0x0
+					0X19d0 0x1f 0x0
 					0x1400 0x00 0x0
 					0x1444 0x03 0x0>;
 
