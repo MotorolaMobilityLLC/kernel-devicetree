@@ -17,6 +17,7 @@ description: |
   See also:
   - dt-bindings/clock/qcom,cambistmclkcc-sun.h
   - dt-bindings/clock/qcom,cambistmclkcc-canoe.h
+  - dt-bindings/clock/qcom,cambistmclkcc-art.h
 
 properties:
   compatible:
@@ -27,6 +28,7 @@ properties:
       - qcom,alor-cambistmclkcc
       - qcom,sun-cambistmclkcc
       - qcom,tuna-cambistmclkcc
+      - qcom,art-cambistmclkcc
 
   clocks:
     items:
