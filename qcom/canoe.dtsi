@@ -1081,6 +1081,8 @@
 		reg = <0x0 0x88e0000 0x0 0x2000>,
 				<0x0 0x88e2000 0x0 0x1000>;
 		reg-names = "eud_base", "eud_mode_mgr2";
+		phys = <&usb2_phy>;
+		phy-names = "usb2-phy";
 		qcom,secure-eud-en;
 		qcom,eud-utmi-delay = /bits/ 16 <255>;
 		status = "ok";
