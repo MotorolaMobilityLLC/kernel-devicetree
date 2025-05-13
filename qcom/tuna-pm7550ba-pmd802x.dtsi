@@ -4,7 +4,10 @@
  */
 
 #include "tuna-pm7550ba.dtsi"
-#include "pmd802x.dtsi"
+
+&spmi_bus {
+	#include "pmd802x.dtsi"
+};
 
 / {
 	qcom,pmic-id-size = <8>;
