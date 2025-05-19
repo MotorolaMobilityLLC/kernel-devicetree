@@ -214,17 +214,25 @@
 	};
 
 	pmih010x-ibat-lvl0 {
+		thermal-sensors = <&pmih010x_bcl 0>;
+
 		trips {
-			ibat-lvl0 {
+			ibat_lvl0:ibat-lvl0 {
 				temperature = <10000>;
+				hysteresis = <200>;
+				type = "passive";
 			};
 		};
 	};
 
 	pmih010x-ibat-lvl1 {
+		thermal-sensors = <&pmih010x_bcl 1>;
+
 		trips {
-			ibat-lvl1 {
+			ibat_lvl1:ibat-lvl1 {
 				temperature = <11500>;
+				hysteresis = <200>;
+				type = "passive";
 			};
 		};
 	};
@@ -257,7 +265,30 @@
 		};
 	};
 
-	pmih010x-bcl-lvl0 {
+pmih010x-bcl-lvl0 {
+		polling-delay-passive = <100>;
+		thermal-sensors = <&pmih010x_bcl 5>;
+
+		trips {
+			thermal-engine-trip {
+				temperature = <100>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
+			thermal-hal-trip {
+				temperature = <100>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
+			b_bcl_lvl0: b-bcl-lvl0 {
+				temperature = <1>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+		};
+
 		cooling-maps {
 			lbat_0_nr_scg {
 				trip = <&b_bcl_lvl0>;
@@ -282,6 +313,29 @@
 	};
 
 	pmih010x-bcl-lvl1 {
+		polling-delay-passive = <100>;
+		thermal-sensors = <&pmih010x_bcl 6>;
+
+		trips {
+			thermal-engine-trip {
+				temperature = <100>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
+			thermal-hal-trip {
+				temperature = <100>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
+			b_bcl_lvl1: b-bcl-lvl1 {
+				temperature = <1>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+		};
+
 		cooling-maps {
 			lbat_1_nr_scg {
 				trip = <&b_bcl_lvl1>;
@@ -306,6 +360,29 @@
 	};
 
 	pmih010x-bcl-lvl2 {
+		polling-delay-passive = <100>;
+		thermal-sensors = <&pmih010x_bcl 7>;
+
+		trips {
+			thermal-engine-trip {
+				temperature = <100>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
+			thermal-hal-trip {
+				temperature = <100>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
+			b_bcl_lvl2: b-bcl-lvl2 {
+				temperature = <1>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+		};
+
 		cooling-maps {
 			lbat_2_gpu {
 				trip = <&b_bcl_lvl2>;
@@ -315,6 +392,29 @@
 	};
 
 	socd {
+		polling-delay-passive = <100>;
+		thermal-sensors = <&bcl_soc>;
+
+		trips {
+			thermal-engine-trip {
+				temperature = <100>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
+			thermal-hal-trip {
+				temperature = <90>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
+			socd_trip: socd-trip {
+				temperature = <90>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+		};
+
 		cooling-maps {
 			socd_apc1 {
 				trip = <&socd_trip>;
