@@ -161,3 +161,19 @@
 
 	status = "ok";
 };
+
+&cam_rsc {
+	status = "disabled";
+};
+
+&cam_crm {
+	status = "disabled";
+};
+
+&pcie_crm {
+	status = "disabled";
+};
+
+&pcie_pdc {
+	status = "disabled";
+};
