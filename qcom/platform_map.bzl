@@ -386,6 +386,7 @@ _platform_map = {
         ],
     },
 }
+_platform_map["art16k"] = _platform_map["art"]
 
 def _get_dtb_lists(target, dt_overlay_supported):
     if not target in _platform_map:
