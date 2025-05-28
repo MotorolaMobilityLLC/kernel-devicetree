@@ -37,6 +37,7 @@ properties:
       - qcom,canoe-rpmh-clk
       - qcom,vienna-rpmh-clk
       - qcom,alor-rpmh-clk
+      - qcom,tuna-rpmh-clk
 
   clocks:
     maxItems: 1

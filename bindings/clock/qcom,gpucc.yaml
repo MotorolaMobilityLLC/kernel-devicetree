@@ -26,6 +26,7 @@ description: |
     dt-bindings/clock/qcom,gpucc-parrot.h
     dt-bindings/clock/qcom,gpucc-canoe.h
     dt-bindings/clock/qcom,gpucc-vienna.h
+    dt-bindings/clock/qcom,gpucc-tuna.h
 
 properties:
   compatible:
@@ -44,6 +45,7 @@ properties:
       - qcom,parrot-gpucc
       - qcom,canoe-gpucc
       - qcom,vienna-gpucc
+      - qcom,tuna-gpucc
 
   clocks:
     items:

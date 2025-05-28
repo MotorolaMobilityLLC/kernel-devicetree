@@ -22,6 +22,7 @@ properties:
       - qcom,pineapple-pcie-pdc
       - qcom,cliffs-pcie-pdc
       - qcom,canoe-pcie-pdc
+      - qcom,tuna-pcie-pdc
       - qcom,pcie-pdc
 
   reg:
