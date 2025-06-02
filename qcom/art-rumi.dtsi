@@ -448,3 +448,43 @@
 &VDD_MXC_LEVEL {
 	regulator-always-on;
 };
+
+&pcie0 {
+	reg = <0x0 0x1c00000 0x0 0x3000>,
+		<0x0 0x1c06000 0x0 0x2000>,
+		<0x4 0x00000000 0x0 0x10000000>,
+		<0x4 0x00000f20 0x0 0xa8>,
+		<0x4 0x10000000 0x0 0x1000>,
+		<0x0 0x01c05000 0x0 0x1000>;
+	reg-names = "parf", "phy", "dm_core", "elbi", "iatu", "rumi";
+
+	qcom,target-link-speed = <0x1>;
+	qcom,link-check-max-count = <200>; /* 1 sec */
+	qcom,no-l0s-supported;
+	qcom,no-l1-supported;
+	qcom,no-l1ss-supported;
+	qcom,no-aux-clk-sync;
+
+	power-domains = <&gcc GCC_PCIE_0_GDSC>;
+	power-domain-names = "gdsc-core-vdd";
+};
+
+&pcie1 {
+	reg = <0x0 0x1c18000 0x0 0x3000>,
+		<0x0 0x1c1e000 0x0 0x2000>,
+		<0x6 0x00000000 0x0 0x10000000>,
+		<0x6 0x00000f20 0x0 0xa8>,
+		<0x6 0x10000000 0x0 0x1000>,
+		<0x0 0x01c1d000 0x0 0x1000>;
+	reg-names = "parf", "phy", "dm_core", "elbi", "iatu", "rumi";
+
+	qcom,target-link-speed = <0x1>;
+	qcom,link-check-max-count = <200>; /* 1 sec */
+	qcom,no-l0s-supported;
+	qcom,no-l1-supported;
+	qcom,no-l1ss-supported;
+	qcom,no-aux-clk-sync;
+
+	power-domains = <&gcc GCC_PCIE_1_GDSC>;
+	power-domain-names = "gdsc-core-vdd";
+};
