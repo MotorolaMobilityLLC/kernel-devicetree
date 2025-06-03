@@ -152,6 +152,9 @@ $defs:
       input-enable: true
       output-high: true
       output-low: true
+      qcom,i2c_pull:
+        type: boolean
+        description: Configures an additional 2.2k drive strength for the specified pin.
 
     required:
       - pins
