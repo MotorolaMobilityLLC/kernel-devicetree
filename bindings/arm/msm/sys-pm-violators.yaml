@@ -30,6 +30,7 @@ properties:
       - qcom,sys-pm-vienna
       - qcom,sys-pm-alor
       - qcom,sys-pm-tuna
+      - qcom,sys-pm-art
 
   reg:
     maxItems: 1
