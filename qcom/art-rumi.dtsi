@@ -16,11 +16,11 @@
 };
 
 &arch_timer {
-	clock-frequency = <2000000>;
+	clock-frequency = <5000000>;
 };
 
 &memtimer {
-	clock-frequency = <2000000>;
+	clock-frequency = <5000000>;
 };
 
 &soc {
