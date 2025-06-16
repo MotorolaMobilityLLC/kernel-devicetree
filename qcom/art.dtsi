@@ -679,6 +679,22 @@
 		clock-frequency = <32768>;
 	};
 
+	tcsr_mutex_block: syscon@3a20000 {
+		compatible = "syscon";
+		reg = <0x0 0x3a20000 0x0 0x20000>;
+	};
+
+	tcsr: syscon@3aa0000 {
+		compatible = "syscon";
+		reg = <0x0 0x3aa0000 0x0 0x30000>;
+	};
+
+	tcsr_mutex: hwlock {
+		compatible = "qcom,tcsr-mutex";
+		syscon = <&tcsr_mutex_block 0 0x1000>;
+		#hwlock-cells = <1>;
+	};
+
 };
 
 &reserved_memory {
