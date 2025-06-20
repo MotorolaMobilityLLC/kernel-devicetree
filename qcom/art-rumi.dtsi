@@ -157,6 +157,7 @@
 
 	qcom,disable-lpm;
 	qcom,iommu-dma = "bypass";
+	qcom,ufs-is-rumi;
 
 	status = "ok";
 };
