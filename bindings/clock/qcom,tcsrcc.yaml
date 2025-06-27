@@ -9,6 +9,7 @@ title: Qualcomm Technologies, Inc. Top-Level CSR Clock & Reset Controller
 maintainers:
   - Xubin Bai <quic_xubibai@quicinc.com>
   - Dongfang Zhao <quic_doz@quicinc.com>
+  - Vivek Aknurwar <quic_viveka@quicinc.com>
 
 description: |
   Top-Level CSR Clock & Reset Controller
@@ -17,6 +18,7 @@ description: |
   - dt-bindings/clock/qcom,tcsrcc-pineapple.h
   - dt-bindings/clock/qcom,tcsrcc-sun.h
   - dt-bindings/clock/qcom,tcsrcc-canoe.h
+  - dt-bindings/clock/qcom,tcsrcc-art.h
 
 properties:
   compatible:
@@ -25,6 +27,7 @@ properties:
       - qcom,sun-tcsrcc
       - qcom,canoe-tcsrcc
       - qcom,tuna-tcsrcc
+      - qcom,art-tcsrcc
 
 required:
   - compatible
