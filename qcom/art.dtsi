@@ -433,12 +433,14 @@
 		#power-domain-cells = <1>;
 	};
 
-	tcsrcc: clock-controller@3a20000 {
-		compatible = "qcom,dummycc";
+	tcsrcc: clock-controller@3b13040 {
+		compatible = "qcom,art-tcsrcc", "syscon";
 		clock-output-names = "tcsrcc_clocks";
+		reg = <0x0 0x3b13040 0x0 0x4c>;
+		reg-name = "cc_base";
+
 		#clock-cells = <1>;
 		#reset-cells = <1>;
-		#power-domain-cells = <1>;
 	};
 
 	videocc: clock-controller@20f0000 {
