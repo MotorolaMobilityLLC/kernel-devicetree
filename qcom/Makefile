@@ -319,7 +319,7 @@ PARROT_4GB_BOARDS += \
 		 parrot-idp-wcn6750-amoled-rcm-4gb-overlay.dtbo \
 		 parrot-idp-wcn6750-amoled-4gb-overlay.dtbo \
 		 parrot-qrd-4gb-overlay.dtbo \
-		 parrot-qrd-wcn6750-4gb-overlay.dtbo \
+		 parrot-qrd-wcn6750-4gb-overlay.dtbo
 
 
 parrot-dtb-$(CONFIG_ARCH_PARROT) += \
@@ -555,23 +555,6 @@ canoe_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += alor-vm-atp-overlay.dtbo \
 				alor-oemvm-rcm-overlay.dtbo \
 				alor-oemvm-cdp-overlay.dtbo
 dtb-y += $(canoe_tuivm-dtb-y)
-
-endif
-endif
-
-ifeq ($(CONFIG_ARCH_PARROT), y)
-ifeq ($(CONFIG_ARCH_QTI_VM), y)
-parrot_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += parrot-vm-rumi.dtb \
-			parrot-vm-atp.dtb \
-			parrot-vm-idp.dtb \
-			parrot-vm-idp-wcn3990.dtb \
-			parrot-vm-idp-wcn3990-amoled-rcm.dtb \
-			parrot-vm-idp-wcn6750-amoled.dtb \
-			parrot-vm-idp-wcn6750-amoled-rcm.dtb \
-			parrot-vm-qrd.dtb \
-			parrot-vm-qrd-wcn6750.dtb
-
-dtb-y += $(parrot_tuivm-dtb-y)
 
 endif
 endif

@@ -404,26 +404,6 @@ _platform_map = {
             {"name": "tuna-rcm-overlay.dtbo"},
         ],
     },
-    "parrot-tuivm": {
-        "dtb_list": [
-            # keep sorted
-            {"name": "parrot-vm-rumi.dtb"},
-            {"name": "parrot-vm-atp.dtb"},
-            {"name": "parrot-vm-idp.dtb"},
-            {"name": "parrot-vm-idp-wcn3990.dtb"},
-            {"name": "parrot-vm-idp-wcn3990-amoled-rcm.dtb"},
-            {"name": "parrot-vm-idp-wcn6750-amoled.dtb"},
-            {"name": "parrot-vm-idp-wcn6750-amoled-rcm.dtb"},
-            {"name": "parrot-vm-qrd.dtb"},
-            {"name": "parrot-vm-qrd-wcn6750.dtb"},
-            {"name": "ravelin-vm-rumi.dtb"},
-            {"name": "ravelin-vm-atp.dtb"},
-            {"name": "ravelin-vm-idp.dtb"},
-            {"name": "ravelin-vm-idp-wcn3988.dtb"},
-            {"name": "ravelin-vm-idp-wcn3950-amoled-rcm.dtb"},
-            {"name": "ravelin-vm-qrd.dtb"},
-        ],
-    },
     "sun-tuivm": {
         "dtb_list": [
             # keep sorted
@@ -631,13 +611,6 @@ _platform_map = {
             {"name": "parrot-qrd-wcn6755-overlay.dtbo"},
             {"name": "parrot-idp-wcn6755-pm8350b-overlay.dtbo"},
             {"name": "parrot-idp-wcn6755-nopmi-overlay.dtbo"},
-            {"name": "ravelin-rumi-overlay.dtbo"},
-            {"name": "ravelin-atp-overlay.dtbo"},
-            {"name": "ravelin-idp-overlay.dtbo"},
-            {"name": "ravelin-idp-wcn3950-amoled-rcm-overlay.dtbo"},
-            {"name": "ravelin-qrd-overlay.dtbo"},
-            {"name": "ravelin-idp-wcn3988-4gb-overlay.dtbo"},
-            {"name": "ravelin-qrd-4gb-overlay.dtbo"},
         ],
     },
 }

@@ -32,23 +32,5 @@
 			qcom,dma-heap-type = <HEAP_TYPE_TVM_CARVEOUT>;
 			qcom,dynamic-heap;
 		};
-
-		qcom,ms1 {
-			qcom,dma-heap-name = "qcom,ms1";
-			qcom,dma-heap-type = <HEAP_TYPE_TVM_CARVEOUT>;
-			qcom,dynamic-heap;
-		};
-
-		qcom,ms2 {
-			qcom,dma-heap-name = "qcom,ms2";
-			qcom,dma-heap-type = <HEAP_TYPE_TVM_CARVEOUT>;
-			qcom,dynamic-heap;
-		};
-
-		qcom,ms3 {
-			qcom,dma-heap-name = "qcom,ms3";
-			qcom,dma-heap-type = <HEAP_TYPE_TVM_CARVEOUT>;
-			qcom,dynamic-heap;
-		};
 	};
 };
