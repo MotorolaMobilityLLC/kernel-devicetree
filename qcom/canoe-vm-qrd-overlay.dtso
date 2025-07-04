@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+/dts-v1/;
+/plugin/;
+
+#include "canoe-vm-avf.dtsi"
+#include "canoe-vm-qrd-avf.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Canoe SVM QRD";
+	compatible = "qcom,canoe-qrd", "qcom,canoe", "qcom,canoep-qrd", "qcom,canoep",
+			   "qcom,qrd";
+	qcom,board-id = <11 0>;
+};

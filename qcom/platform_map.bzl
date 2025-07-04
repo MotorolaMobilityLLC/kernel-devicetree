@@ -170,8 +170,10 @@ _platform_map = {
         "dtb_list": [
             # keep sorted
             {"name": "alor-interposer-oemvm-mtp.dtb"},
+            {"name": "alor-interposer-oemvm-qrd.dtb"},
             {"name": "alor-interposer-oemvm-rcm.dtb"},
             {"name": "alor-interposer-vm-mtp.dtb"},
+            {"name": "alor-interposer-vm-qrd.dtb"},
             {"name": "alor-interposer-vm-rcm.dtb"},
             {"name": "canoe-oemvm-cdp.dtb"},
             {"name": "canoe-oemvm-mtp.dtb"},
@@ -184,13 +186,25 @@ _platform_map = {
             {"name": "canoe-vm-rcm.dtb"},
             {"name": "canoe-vm-rumi.dtb"},
         ],
+        "dtbo_list": [
+            # keep sorted
+            {"name": "canoe-vm-mtp-overlay.dtbo"},
+            {"name": "canoe-vm-qrd-overlay.dtbo"},
+            {"name": "canoe-vm-rcm-overlay.dtbo"},
+            {"name": "canoe-vm-cdp-overlay.dtbo"},
+            {"name": "alor-interposer-vm-mtp-overlay.dtbo"},
+            {"name": "alor-interposer-vm-qrd-overlay.dtbo"},
+            {"name": "alor-interposer-vm-rcm-overlay.dtbo"},
+        ],
     },
     "canoe-oemvm": {
         "dtb_list": [
             # keep sorted
             {"name": "alor-interposer-oemvm-mtp.dtb"},
+            {"name": "alor-interposer-oemvm-qrd.dtb"},
             {"name": "alor-interposer-oemvm-rcm.dtb"},
             {"name": "alor-interposer-vm-mtp.dtb"},
+            {"name": "alor-interposer-vm-qrd.dtb"},
             {"name": "alor-interposer-vm-rcm.dtb"},
             {"name": "canoe-oemvm-cdp.dtb"},
             {"name": "canoe-oemvm-mtp.dtb"},
@@ -202,6 +216,16 @@ _platform_map = {
             {"name": "canoe-vm-qrd.dtb"},
             {"name": "canoe-vm-rcm.dtb"},
             {"name": "canoe-vm-rumi.dtb"},
+        ],
+        "dtbo_list": [
+            # keep sorted
+            {"name": "canoe-oemvm-mtp-overlay.dtbo"},
+            {"name": "canoe-oemvm-qrd-overlay.dtbo"},
+            {"name": "canoe-oemvm-rcm-overlay.dtbo"},
+            {"name": "canoe-oemvm-cdp-overlay.dtbo"},
+            {"name": "alor-interposer-oemvm-mtp-overlay.dtbo"},
+            {"name": "alor-interposer-oemvm-qrd-overlay.dtbo"},
+            {"name": "alor-interposer-oemvm-rcm-overlay.dtbo"},
         ],
     },
     "gen3auto": {
