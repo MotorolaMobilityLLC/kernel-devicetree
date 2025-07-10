@@ -1439,6 +1439,14 @@
 		qcom,target-dev = <&qcom_ddr_dcvs_hw>;
 	};
 
+	sdhc_1_dma_resv: sdhc_1_dma_resv_region {
+		/*
+		 * Restrict IOVA mappings for SDHC_1 buffers to the 3 GB region
+		 * from 0x1000 - 0xffffffff.
+		 */
+		iommu-addresses = <&sdhc_1 0x0 0x1000>;
+	};
+
 	sdhc_1: sdhci@7C4000 {
 		status = "disabled";
 
@@ -1490,9 +1498,7 @@
 
 		iommus = <&apps_smmu 0x60 0x0>;
 		qcom,iommu-dma = "fastmap";
-
-		qcom,iommu-dma-addr-pool = <0x40000000 0x10000000>;
-		qcom,iommu-geometry = <0x40000000 0x10000000>;
+		memory-region = <&sdhc_1_dma_resv>;
 
 		interconnects = <&aggre1_noc MASTER_SDCC_1 &mc_virt SLAVE_EBI1>,
 			      <&gem_noc MASTER_APPSS_PROC &cnoc2 SLAVE_SDC1>;
@@ -1508,6 +1514,15 @@
 			mask = <0x0f>;
 			vote = <44>;
 		};
+	};
+
+	sdhc_2_dma_resv: sdhc_2_dma_resv_region {
+		/*
+		 * Restrict IOVA mappings for SDHC2 buffers to the 256 MB region
+		 * from 0x40000000 - 0x4fffffff.
+		 */
+		iommu-addresses = <&sdhc_2 0x0 0x40000000>,
+				  <&sdhc_2 0x50000000 0xb0000000>;
 	};
 
 	sdhc2_opp_table: sdhc2-opp-table {
@@ -1552,8 +1567,7 @@
 
 		iommus = <&apps_smmu 0x540 0x0>;
 		qcom,iommu-dma = "fastmap";
-
-		qcom,iommu-dma-addr-pool = <0x40000000 0x10000000>;
+		memory-region = <&sdhc_2_dma_resv>;
 		qcom,iommu-geometry = <0x40000000 0x10000000>;
 
 		interconnects = <&aggre2_noc MASTER_SDCC_2 &mc_virt SLAVE_EBI1>,
