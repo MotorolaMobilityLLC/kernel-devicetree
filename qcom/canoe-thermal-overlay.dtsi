@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
- * Copyright (c) 2024-2025 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
 #include <dt-bindings/thermal/thermal_qti.h>
@@ -33,9 +33,9 @@
 		cooling-maps {
 			socd_map {
 				trip = <&socd_trip>;
-				cooling-device = <&APC1_MX_CX_PAUSE 1 1
-					&cdsp_sw 4 4
-					&msm_gpu 4 4>;
+				cooling-device = <&APC1_MX_CX_PAUSE 0 1>,
+						 <&cdsp_sw 0 4>,
+						 <&msm_gpu 0 4>;
 			};
 		};
 	};
@@ -83,7 +83,7 @@
 
 			b_bcl_lvl0: b-bcl-lvl0 {
 				temperature = <1>;
-				hysteresis = <1>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 		};
@@ -91,8 +91,8 @@
 		cooling-maps {
 			lbat_lvl0 {
 				trip = <&b_bcl_lvl0>;
-				cooling-device = <&modem_bcl 1 1
-					&msm_gpu 1 1>;
+				cooling-device = <&modem_bcl 0 1>,
+						 <&msm_gpu 0 1>;
 			};
 		};
 	};
@@ -116,7 +116,7 @@
 
 			b_bcl_lvl1: b-bcl-lvl1 {
 				temperature = <1>;
-				hysteresis = <1>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 		};
@@ -124,8 +124,8 @@
 		cooling-maps {
 			lbat_lvl1 {
 				trip = <&b_bcl_lvl1>;
-				cooling-device = <&modem_bcl 2 2
-					&msm_gpu 2 2>;
+				cooling-device = <&modem_bcl 0 2>,
+						 <&msm_gpu 0 2>;
 			};
 		};
 	};
@@ -149,7 +149,7 @@
 
 			b_bcl_lvl2: b-bcl-lvl2 {
 				temperature = <1>;
-				hysteresis = <1>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 		};
@@ -157,7 +157,7 @@
 		cooling-maps {
 			lbat_gpu2 {
 				trip = <&b_bcl_lvl2>;
-				cooling-device = <&msm_gpu 3 3>;
+				cooling-device = <&msm_gpu 0 3>;
 			};
 		};
 	};
@@ -169,7 +169,7 @@
 		trips {
 			bcl_lvl0: bcl-lvl0 {
 				temperature = <1>;
-				hysteresis = <1>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 		};
@@ -177,8 +177,8 @@
 		cooling-maps {
 			vph_lvl0 {
 				trip = <&bcl_lvl0>;
-				cooling-device = <&modem_bcl 1 1
-					&msm_gpu 1 1>;
+				cooling-device = <&modem_bcl 0 1>,
+						 <&msm_gpu 0 1>;
 			};
 		};
 	};
@@ -190,7 +190,7 @@
 		trips {
 			bcl_lvl1: bcl-lvl1 {
 				temperature = <1>;
-				hysteresis = <1>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 		};
@@ -198,8 +198,8 @@
 		cooling-maps {
 			vph_lvl1 {
 				trip = <&bcl_lvl1>;
-				cooling-device = <&modem_bcl 2 2
-					&msm_gpu 2 2>;
+				cooling-device = <&modem_bcl 0 2>,
+						 <&msm_gpu 0 2>;
 			};
 		};
 	};
@@ -211,7 +211,7 @@
 		trips {
 			bcl_lvl2: bcl-lvl2 {
 				temperature = <1>;
-				hysteresis = <1>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 		};
@@ -219,7 +219,7 @@
 		cooling-maps {
 			vph_gpu2 {
 				trip = <&bcl_lvl2>;
-				cooling-device = <&msm_gpu 3 3>;
+				cooling-device = <&msm_gpu 0 3>;
 			};
 		};
 	};
@@ -237,8 +237,8 @@
 			};
 
 			active-config1 {
-				temperature = <125000>;
-				hysteresis = <1000>;
+				temperature = <40000>;
+				hysteresis = <2000>;
 				type = "passive";
 			};
 

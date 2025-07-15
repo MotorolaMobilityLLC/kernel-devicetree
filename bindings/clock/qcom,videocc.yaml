@@ -42,6 +42,7 @@ properties:
       - qcom,canoe-videocc
       - qcom,alor-videocc
       - qcom,tuna-videocc
+      - qcom,canoe-videocc-v2
 
   clocks:
     items:

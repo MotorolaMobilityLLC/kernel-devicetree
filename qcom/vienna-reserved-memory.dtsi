@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
- * Copyright (c) 2024-2025 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
 &reserved_memory {
@@ -85,6 +85,11 @@
 		reg = <0x0 0x82700000 0x0 0x100000>;
 	};
 
+	ac_db_mem: ac_db_region@82B00000 {
+		no-map;
+		reg = <0x0 0x82B00000 0x0 0x300000>;
+	};
+
 	deepsleep_backup_mem: deepsleep_backup_region@82e00000 {
 		no-map;
 		reg = <0x0 0x82e00000 0x0 0x100000>;
@@ -145,14 +150,14 @@
 		reg = <0x0 0x93600000 0x0 0x3700000>;
 	};
 
-	wear_microcontroller_m55_mem: wear_microcontroller_m55_region@96E80000 {
+	wear_microcontroller_m55_mem: wear_microcontroller_m55_region@96e80000 {
 		no-map;
-		reg = <0x0 0x96e80000 0x0 0x500000>;
+		reg = <0x0 0x96e80000 0x0 0x400000>;
 	};
 
-	ambient_microcontroller_m55_mem: ambient_microcontroller_m55_region@97380000 {
+	ambient_microcontroller_m55_mem: ambient_microcontroller_m55_region@97280000 {
 		no-map;
-		reg = <0x0 0x97380000 0x0 0x500000>;
+		reg = <0x0 0x97280000 0x0 0x600000>;
 	};
 
 	ml_model_mem: ml_model_region@97880000 {
@@ -167,9 +172,19 @@
 		reg = <0x0 0xb8000000 0x0 0x1c0000>;
 	};
 
-	tz_smmu_pt: tz_smmu_pt_region@0xd7c00000 {
+	tz_smmu_pt_mem: tz_smmu_pt_region@0x84700000 {
 		no-map;
-		reg = <0x0 0xd7c00000 0x0 0x400000>;
+		reg = <0x0 0x84700000 0x0 0x400000>;
+	};
+
+	hyp_carveout_mem: hyp_carveout_region@0x84B00000 {
+		no-map;
+		reg = <0x0 0x84B00000 0x0 0x2D00000>;
+	};
+
+	thermisto_ramdump_mem: thermisto_ramdump_region@0xB81C0000 {
+		no-map;
+		reg = <0x0 0xB81C0000 0x0 0x40000>;
 	};
 
 	xbl_sc_mem: xbl_sc_region@d8000000 {
@@ -187,9 +202,22 @@
 		reg = <0x0 0xd8208000 0x0 0xa0000>;
 	};
 
+	va_md_mem: va_md_mem_region {
+		compatible = "shared-dma-pool";
+		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
+		reusable;
+		size = <0 0x1000000>;
+	};
+
 	qtee_mem: qtee_region@d82a8000 {
 		no-map;
 		reg = <0x0 0xd82a8000 0x0 0x520000>;
+	};
+
+	kinfo_mem: debug_kinfo_region {
+		alloc-ranges = <0x0 0x00000000 0xffffffff 0xffffffff>;
+		size = <0x0 0x1000>;
+		no-map;
 	};
 
 	/*

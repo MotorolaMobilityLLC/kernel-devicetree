@@ -46,6 +46,7 @@ properties:
       - qcom,canoe-gpucc
       - qcom,vienna-gpucc
       - qcom,tuna-gpucc
+      - qcom,alor-gpucc
 
   clocks:
     items:

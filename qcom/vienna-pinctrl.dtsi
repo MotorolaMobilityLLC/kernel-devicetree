@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
- *Copyright (c) 2024-2025 Qualcomm Innovation Center, Inc. All rights reserved.
+ *Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
 &soc {
@@ -14,7 +14,7 @@
 		interrupt-controller;
 		#interrupt-cells = <2>;
 		wakeup-parent = <&pdc>;
-		qcom,gpios-reserved = <0 1 2 3 14 15 73 74>;
+		qcom,gpios-reserved = <0 1 2 3 14 15 73 74 88>;
 
 		qupv3_se0_4uart_pins: qupv3_se0_4uart_pins {
 			qupv3_se0_default_cts: qupv3_se0_default_cts {
@@ -2657,6 +2657,7 @@
 					drive-strength = <2>;
 					bias-pull-up;
 					qcom,i2c_pull;
+					qcom,apps;
 				};
 			};
 
@@ -2671,6 +2672,7 @@
 					drive-strength = <2>;
 					bias-pull-up;
 					qcom,i2c_pull;
+					qcom,apps;
 				};
 			};
 
@@ -2683,6 +2685,7 @@
 				config {
 					pins = "gpio28", "gpio29";
 					drive-strength = <2>;
+					qcom,remote;
 				};
 			};
 		};
@@ -3024,6 +3027,169 @@
 				pins = "sdc1_rclk";
 				drive-strength = <2>;
 				bias-bus-hold;
+			};
+		};
+
+		pmx_sdc3_clk {
+			sdc3_clk_on: sdc3_clk_on {
+				mux {
+					pins = "gpio85";
+					function = "sdc2_clk";
+				};
+
+				config {
+					pins = "gpio85";
+					drive-strength = <4>; /* 4 MA */
+					bias-disable; /* NO pull */
+				};
+			};
+
+			sdc3_clk_off: sdc3_clk_off {
+				mux {
+					pins = "gpio85";
+					function = "sdc2_clk";
+				};
+
+				config {
+					pins = "gpio85";
+					bias-disable; /* NO pull */
+					drive-strength = <2>; /* 2 MA */
+				};
+			};
+		};
+
+		pmx_sdc3_cmd {
+			sdc3_cmd_on: sdc3_cmd_on {
+				mux {
+					pins = "gpio84";
+					function = "sdc2_cmd";
+				};
+
+				config {
+					pins = "gpio84";
+					bias-pull-up; /* pull up */
+					drive-strength = <8>; /* 8 MA */
+				};
+			};
+
+			sdc3_cmd_off: sdc3_cmd_off {
+				mux {
+					pins = "gpio84";
+					function = "sdc2_cmd";
+				};
+
+				config {
+					pins = "gpio84";
+					bias-pull-up; /* pull up */
+					drive-strength = <2>; /* 2 MA */
+				};
+			};
+		};
+
+		pmx_sdc3_data {
+			sdc3_data_on: sdc3_data_on {
+				mux {
+					pins = "gpio80","gpio81","gpio82","gpio83";
+					function = "sdc2_data";
+				};
+
+				config {
+					pins = "gpio80","gpio81","gpio82","gpio83";
+					bias-pull-up; /* pull up */
+					drive-strength = <8>; /* 8 MA */
+				};
+			};
+
+			sdc3_data_off: sdc3_data_off {
+				mux {
+					pins = "gpio80","gpio81","gpio82","gpio83";
+					function = "sdc2_data";
+				};
+
+				config {
+					pins = "gpio80","gpio81","gpio82","gpio83";
+					bias-pull-up; /* pull up */
+					drive-strength = <2>; /* 2 MA */
+				};
+			};
+		};
+
+		pmx_ts_int_active {
+			ts_int_active: ts_int_active {
+				mux {
+					pins = "gpio113";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio113";
+					drive-strength = <8>;
+					bias-pull-up;
+					qcom,apps;
+				};
+			};
+		};
+
+		pmx_ts_int_suspend {
+			ts_int_suspend: ts_int_suspend {
+				mux {
+					pins = "gpio113";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio113";
+					drive-strength = <2>;
+					bias-pull-down;
+					qcom,remote;
+				};
+			};
+		};
+
+		pmx_ts_reset_active {
+			ts_reset_active: ts_reset_active {
+				mux {
+					pins = "gpio114";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio114";
+					drive-strength = <8>;
+					bias-pull-up;
+					qcom,apps;
+				};
+			};
+		};
+
+		pmx_ts_reset_suspend {
+			ts_reset_suspend: ts_reset_suspend {
+				mux {
+					pins = "gpio114";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio114";
+					drive-strength = <2>;
+					bias-pull-down;
+					qcom,remote;
+				};
+			};
+		};
+
+		pmx_ts_release {
+			ts_release: ts_release {
+				mux {
+					pins = "gpio113", "gpio114";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio113", "gpio114";
+					drive-strength = <2>;
+					bias-pull-down;
+				};
 			};
 		};
 	};

@@ -31,7 +31,7 @@ art-dtb-$(CONFIG_ARCH_ART) += \
        $(call add-overlays, $(ART_BOARDS) $(APQ_ART_BOARDS),$(ART_APQ_BASE_DTB))
 dtb-y += $(art-dtb-y) $(art-overlays-dtb-y)
 
-CANOE_BASE_DTB += canoe.dtb canoe-v2.dtb canoe-tp.dtb canoe-tp-v2.dtb alor-interposer.dtb
+CANOE_BASE_DTB += canoe.dtb canoe-v2.dtb canoe-tp.dtb canoe-tp-v2.dtb alor-interposer.dtb alor-interposer-v2.dtb
 CANOE_APQ_BASE_DTB += canoep.dtb canoep-v2.dtb canoep-tp.dtb canoep-tp-v2.dtb
 
 CANOE_BOARDS += \
@@ -45,6 +45,7 @@ CANOE_BOARDS += \
 		canoe-mtp-st54l-pandeiro-overlay.dtbo \
 		canoe-cdp-kiwi-overlay.dtbo \
 		canoe-cdp-overlay.dtbo \
+		canoe-cdp-st54l-pandeiro-i2s-overlay.dtbo \
 		canoe-cdp-st54l-pandeiro-overlay.dtbo \
 		canoe-qrd-st54l-kundu-overlay.dtbo \
 		canoe-qrd-st54l-pandeiro-overlay.dtbo \
@@ -52,8 +53,10 @@ CANOE_BOARDS += \
 		canoe-rcm-overlay.dtbo \
 		canoe-rcm-st54l-pandeiro-overlay.dtbo \
 		canoe-atp-overlay.dtbo \
+		canoep-hdk-overlay.dtbo \
 		alor-interposer-mtp-overlay.dtbo \
-		alor-interposer-rcm-overlay.dtbo
+		alor-interposer-rcm-overlay.dtbo \
+		alor-interposer-qrd-st54l-pandeiro-overlay.dtbo
 
 NOAPQ_CANOE_BOARDS += \
 		canoe-rumi-overlay.dtbo
@@ -65,12 +68,43 @@ canoe-overlays-dtb-$(CONFIG_ARCH_CANOE) += $(CANOE_BOARDS) $(NOAPQ_CANOE_BOARDS)
 
 ALOR_BASE_DTB += alor.dtb
 
+ALOR_BOARDS += \
+	        alor-atp-overlay.dtbo \
+		alor-cdp-overlay.dtbo \
+		alor-cdp-peach-overlay.dtbo \
+		alor-mtp-overlay.dtbo \
+		alor-mtp-pmih010x-smb1398-overlay.dtbo \
+		alor-mtp-pm7550ba-smb1398-overlay.dtbo \
+		alor-rcm-overlay.dtbo \
+		alor-rcm-peach-overlay.dtbo \
+		alor-qrd-overlay.dtbo \
+		alor-qrd-peach-overlay.dtbo \
+		alor-qrd-ufcs-overlay.dtbo
+
 NOAPQ_ALOR_BOARDS += \
 		alor-rumi-overlay.dtbo
 
 canoe-dtb-$(CONFIG_ARCH_ALOR) += \
-	$(call add-overlays, $(NOAPQ_ALOR_BOARDS),$(ALOR_BASE_DTB))
-canoe-overlays-dtb-$(CONFIG_ARCH_ALOR) += $(NOAPQ_ALOR_BOARDS) $(ALOR_BASE_DTB)
+	$(call add-overlays, $(ALOR_BOARDS) $(NOAPQ_ALOR_BOARDS),$(ALOR_BASE_DTB))
+canoe-overlays-dtb-$(CONFIG_ARCH_ALOR) += $(ALOR_BOARDS) $(NOAPQ_ALOR_BOARDS) $(ALOR_BASE_DTB)
+
+CHORA_BASE_DTB += chora.dtb
+
+NOAPQ_CHORA_BOARDS += \
+		chora-rumi-overlay.dtbo
+
+canoe-dtb-$(CONFIG_ARCH_CHORA) += \
+	$(call add-overlays, $(NOAPQ_CHORA_BOARDS),$(CHORA_BASE_DTB))
+canoe-overlays-dtb-$(CONFIG_ARCH_CHORA) += $(NOAPQ_CHORA_BOARDS) $(CHORA_BASE_DTB)
+
+MALABAR_BASE_DTB += malabar.dtb
+
+NOAPQ_MALABAR_BOARDS += \
+		malabar-rumi-overlay.dtbo
+
+canoe-dtb-$(CONFIG_ARCH_MALABAR) += \
+	$(call add-overlays,$(NOAPQ_MALABAR_BOARDS), $(MALABAR_BASE_DTB))
+canoe-overlays-dtb-$(CONFIG_ARCH_MALABAR) += $(NOAPQ_MALABAR_BOARDS) $(MALABAR_BASE_DTB)
 
 dtb-y += $(canoe-dtb-y) $(canoe-overlays-dtb-y)
 
@@ -230,8 +264,10 @@ VIENNA_BOARDS += \
 		 vienna-rcm-overlay.dtbo \
 		 vienna-rcm-no-cam-overlay.dtbo \
 		 vienna-wdp-overlay.dtbo \
+		 vienna-wdp-ddsip-overlay.dtbo \
 		 vienna-wdp-no-cam-overlay.dtbo \
 		 vienna-wrd-overlay.dtbo \
+		 vienna-wrd-ddsip-overlay.dtbo \
 		 vienna-wrd-no-cam-overlay.dtbo
 
 NOAPQ_VIENNA_BOARDS += \
@@ -242,6 +278,16 @@ vienna-dtb-$(CONFIG_ARCH_VIENNA) += \
 	$(call add-overlays, $(VIENNA_BOARDS) $(APQ_VIENNA_BOARDS),$(VIENNA_APQ_BASE_DTB))
 vienna-overlays-dtb-$(CONFIG_ARCH_VIENNA) += $(VIENNA_BOARDS) $(NOAPQ_VIENNA_BOARDS) $(VIENNA_BASE_DTB) $(VIENNA_APQ_BASE_DTB)
 dtb-y += $(vienna-dtb-y)
+
+X1P42100_BASE_DTB += x1p42100.dtb
+
+X1P42100_BOARDS += \
+		   x1p42100-crd-overlay.dtbo
+
+x1p42100-dtb-$(CONFIG_ARCH_X1P42100) += \
+	$(call add-overlays, $(X1P42100_BOARDS),$(X1P42100_BASE_DTB))
+x1p42100-overlays-dtb-$(CONFIG_ARCH_X1P42100) += $(X1P42100_BOARDS) $(X1P42100_BASE_DTB)
+dtb-y += $(x1p42100-dtb-y)
 
 endif
 
@@ -319,12 +365,14 @@ canoe_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += canoe-vm-rumi.dtb \
 				canoe-vm-qrd.dtb \
 				canoe-vm-rcm.dtb \
 				canoe-vm-base.dtb \
+				canoep-vm-hdk.dtb \
 				canoe-oemvm-rumi.dtb \
 				canoe-oemvm-mtp.dtb \
 				canoe-oemvm-cdp.dtb \
 				canoe-oemvm-qrd.dtb \
 				canoe-oemvm-rcm.dtb \
 				canoe-oemvm-base.dtb \
+				canoep-oemvm-hdk.dtb \
 				alor-interposer-vm-mtp.dtb \
 				alor-interposer-vm-rcm.dtb \
 				alor-interposer-oemvm-mtp.dtb \
@@ -358,11 +406,36 @@ LEMANS_LA_GVM_BASE_DTB += lemans-vm-la.dtb
 LEMANS_LA_GVM_BOARDS += \
 		lemans-vm-la-overlay.dtbo
 
+LEMANS_MULTI_GVM_BASE_DTB += lemans-vm-lv-mt.dtb
+
+LEMANS_MULTI_GVM_BOARDS += \
+		lemans-vm-lv-mt-overlay.dtbo
+
 autogvm-dtb-$(CONFIG_ARCH_QTI_VM) += \
-	$(call add-overlays, $(LEMANS_LA_GVM_BOARDS),$(LEMANS_LA_GVM_BASE_DTB))
+	$(call add-overlays, $(LEMANS_LA_GVM_BOARDS),$(LEMANS_LA_GVM_BASE_DTB)) \
+	$(call add-overlays, $(LEMANS_MULTI_GVM_BOARDS),$(LEMANS_MULTI_GVM_BASE_DTB))
 
 autogvm-overlays-dtb-$(CONFIG_ARCH_QTI_VM) += \
-	$(LEMANS_LA_GVM_BOARDS) $(LEMANS_LA_GVM_BASE_DTB)
+	$(LEMANS_LA_GVM_BOARDS) $(LEMANS_LA_GVM_BASE_DTB) \
+	$(LEMANS_MULTI_GVM_BOARDS) $(LEMANS_MULTI_GVM_BASE_DTB)
+
+dtb-y += $(autogvm-dtb-y)
+
+endif
+endif
+
+ifeq ($(CONFIG_ARCH_DIREWOLF), y)
+ifeq ($(CONFIG_ARCH_QTI_VM), y)
+DIREWOLF_LA_GVM_BASE_DTB += direwolf-vm-la.dtb
+
+DIREWOLF_LA_GVM_BOARDS += \
+                   direwolf-vm-la-overlay.dtbo
+
+autogvm-dtb-$(CONFIG_ARCH_QTI_VM) += \
+	$(call add-overlays, $(DIREWOLF_LA_GVM_BOARDS),$(DIREWOLF_LA_GVM_BASE_DTB))
+
+autogvm-overlays-dtb-$(CONFIG_ARCH_QTI_VM) += \
+	$(DIREWOLF_LA_GVM_BOARDS) $(DIREWOLF_LA_GVM_BASE_DTB)
 
 dtb-y += $(autogvm-dtb-y)
 
@@ -380,6 +453,17 @@ autogvm-dtb-$(CONFIG_ARCH_QTI_VM) += \
 autogvm-overlays-dtb-$(CONFIG_ARCH_QTI_VM) += \
 	$(SA8797P_GH_LA_GVM_QAM_BOARDS) $(SA8797P_GH_LA_GVM_QAM_BASE_DTB) \
 
+SA8797P_LA_GVM_BOARDS += \
+		sa8797p-sdp8-vm-la-overlay.dtbo
+
+SA8797P_LA_GVM_BASE_DTB += sa8797p-sdp8-vm-la.dtb
+
+autogvm-dtb-$(CONFIG_ARCH_QTI_VM) += \
+	$(call add-overlays, $(SA8797P_LA_GVM_BOARDS),$(SA8797P_LA_GVM_BASE_DTB)) \
+
+autogvm-overlays-dtb-$(CONFIG_ARCH_QTI_VM) += \
+	$(SA8797P_LA_GVM_BOARDS) $(SA8797P_LA_GVM_BASE_DTB) \
+
 dtb-y += $(autogvm-dtb-y) $(autogvm-overlays-dtb-y)
 
 endif
@@ -392,13 +476,46 @@ MONACO_LA_GVM_BASE_DTB += monaco-vm-la.dtb
 MONACO_LA_GVM_BOARDS += \
 		monaco-vm-la-overlay.dtbo
 
+MONACO_FLEX_MULTI_GVM_BASE_DTB += \
+		monaco-vm-flex-lv-mt.dtb
+
+MONACO_FLEX_MULTI_GVM_BOARDS += \
+		monaco-vm-flex-lv-mt-overlay.dtbo
+
+MONACO_MULTI_GVM_BASE_DTB += \
+		monaco-vm-lv-mt.dtb
+
+MONACO_MULTI_GVM_BOARDS += \
+		monaco-vm-lv-mt-overlay.dtbo
+
 autogvm-dtb-$(CONFIG_ARCH_QTI_VM) += \
-	$(call add-overlays, $(MONACO_LA_GVM_BOARDS),$(MONACO_LA_GVM_BASE_DTB))
+	$(call add-overlays, $(MONACO_LA_GVM_BOARDS),$(MONACO_LA_GVM_BASE_DTB)) \
+	$(call add-overlays, $(MONACO_FLEX_MULTI_GVM_BOARDS),$(MONACO_FLEX_MULTI_GVM_BASE_DTB)) \
+	$(call add-overlays, $(MONACO_MULTI_GVM_BOARDS),$(MONACO_MULTI_GVM_BASE_DTB))
 
 autogvm-overlays-dtb-$(CONFIG_ARCH_QTI_VM) += \
-	$(MONACO_LA_GVM_BOARDS) $(MONACO_LA_GVM_BASE_DTB)
+	$(MONACO_LA_GVM_BOARDS) $(MONACO_LA_GVM_BASE_DTB) \
+	$(MONACO_FLEX_MULTI_GVM_BOARDS) $(MONACO_FLEX_MULTI_GVM_BASE_DTB) \
+	$(MONACO_MULTI_GVM_BOARDS) $(MONACO_MULTI_GVM_BASE_DTB)
 
 dtb-y += $(autogvm-dtb-y)
+
+endif
+endif
+
+ifeq ($(CONFIG_ARCH_ALOR), y)
+ifeq ($(CONFIG_ARCH_QTI_VM), y)
+canoe_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += alor-vm-atp-overlay.dtbo \
+				alor-vm-mtp-overlay.dtbo \
+				alor-vm-qrd-overlay.dtbo \
+				alor-vm-rcm-overlay.dtbo \
+				alor-vm-cdp-overlay.dtbo \
+				alor-oemvm-atp-overlay.dtbo \
+				alor-oemvm-mtp-overlay.dtbo \
+				alor-oemvm-qrd-overlay.dtbo \
+				alor-oemvm-rcm-overlay.dtbo \
+				alor-oemvm-cdp-overlay.dtbo
+dtb-y += $(canoe_tuivm-dtb-y)
 
 endif
 endif

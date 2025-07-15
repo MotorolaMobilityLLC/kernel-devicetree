@@ -287,7 +287,7 @@
 
 	qrtr_gunyah: qrtr-gunyah {
 		compatible = "qcom,qrtr-gunyah";
-		gunyah-label = <108>;
+		gunyah-label = <0x108>;
 	};
 
 	google_debug_kinfo: google,debug-kinfo {

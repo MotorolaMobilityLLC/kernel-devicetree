@@ -101,18 +101,40 @@ properties:
               - qcom,qrd
               - qcom,canoep-rcm
               - qcom,rcm
+              - qcom,canoep-hdk
+              - qcom,hdk
           - const: qcom,canoep
 
       - description: Qualcomm Technologies, Inc. ALOR
         items:
           - enum:
+              - qcom,alor-atp
+              - qcom,atp
+              - qcom,alor-cdp
+              - qcom,cdp
               - qcom,alor-mtp
               - qcom,mtp
+              - qcom,alor-qrd
+              - qcom,qrd
               - qcom,alor-rcm
               - qcom,rcm
               - qcom,alor-rumi
               - qcom,rumi
           - const: qcom,alor
+
+      - description: Qualcomm Technologies, Inc. Chora
+        items:
+          - enum:
+              - qcom,chora-rumi
+              - qcom,rumi
+          - const: qcom,chora
+
+      - description: Qualcomm Technologies, Inc. Malabar
+        items:
+          - enum:
+              - qcom,malabar-rumi
+              - qcom,rumi
+          - const: qcom,malabar
 
       - description: Qualcomm Technologies, Inc. PARROT
         items:
@@ -247,6 +269,13 @@ properties:
               - qcom,viennap-wrd
               - qcom,wrd
           - const: qcom,viennap
+
+      - description: Qualcomm Technologies, Inc. X1P42100
+        items:
+          - enum:
+              - qcom,x1p42100-crd
+              - qcom,crd
+          - const: qcom,x1p42100
 
       - description: Qualcomm Technologies, Inc. sa8155
         items:

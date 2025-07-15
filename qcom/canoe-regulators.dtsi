@@ -1025,8 +1025,8 @@
 		L4G: L4G_E0: pmh0110_g_l4: regulator-pmh0110-g-l4 {
 			regulator-name = "pmh0110_g_l4";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
-			regulator-min-microvolt = <880000>;
-			regulator-max-microvolt = <920000>;
+			regulator-min-microvolt = <912000>;
+			regulator-max-microvolt = <912000>;
 			qcom,init-voltage = <912000>;
 			qcom,init-mode = <RPMH_REGULATOR_MODE_AUTO>;
 		};
@@ -1372,7 +1372,7 @@
 			regulator-name = "pm8010_n_l1";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
 			regulator-min-microvolt = <1096000>;
-			regulator-max-microvolt = <1104000>;
+			regulator-max-microvolt = <1200000>;
 			qcom,init-voltage = <1096000>;
 			qcom,init-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};

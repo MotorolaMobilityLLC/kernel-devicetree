@@ -7,7 +7,7 @@ $schema: http://devicetree.org/meta-schemas/core.yaml#
 title: Qualcomm Technologies, Inc. (QTI) PCIe PDC Device
 
 maintainers:
-  - Maulik Shah <quic_mkshah@quicinc.com>
+  - Maulik Shah <maulik.shah@oss.qualcomm.com>
   - Rashid Zafar <quic_rzafar@quicinc.com>
 
 description:
@@ -23,6 +23,7 @@ properties:
       - qcom,cliffs-pcie-pdc
       - qcom,canoe-pcie-pdc
       - qcom,tuna-pcie-pdc
+      - qcom,alor-pcie-pdc
       - qcom,pcie-pdc
 
   reg:

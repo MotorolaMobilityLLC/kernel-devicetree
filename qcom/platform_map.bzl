@@ -27,14 +27,22 @@ _platform_map = {
         "dtb_list": [
             # keep sorted
             {"name": "lemans-vm-la.dtb"},
+            {"name": "lemans-vm-lv-mt.dtb"},
             {"name": "sa8797p-gunyah-vm-qam.dtb"},
             {"name": "monaco-vm-la.dtb"},
+            {"name": "monaco-vm-lv-mt.dtb"},
+            {"name": "monaco-vm-flex-lv-mt.dtb"},
+            {"name": "sa8797p-sdp8-vm-la.dtb"},
         ],
         "dtbo_list": [
             # keep sorted
             {"name": "lemans-vm-la-overlay.dtbo"},
+            {"name": "lemans-vm-lv-mt-overlay.dtbo"},
             {"name": "sa8797p-gunyah-vm-qam-overlay.dtbo"},
             {"name": "monaco-vm-la-overlay.dtbo"},
+            {"name": "monaco-vm-lv-mt-overlay.dtbo"},
+            {"name": "monaco-vm-flex-lv-mt-overlay.dtbo"},
+            {"name": "sa8797p-sdp8-vm-la-overlay.dtbo"},
         ],
     },
     "canoe": {
@@ -66,6 +74,7 @@ _platform_map = {
             {"name": "canoe-atp-overlay.dtbo"},
             {"name": "canoe-cdp-kiwi-overlay.dtbo"},
             {"name": "canoe-cdp-overlay.dtbo"},
+            {"name": "canoe-cdp-st54l-pandeiro-i2s-overlay.dtbo"},
             {"name": "canoe-cdp-st54l-pandeiro-overlay.dtbo"},
             {"name": "canoe-mtp-3.5mm-overlay.dtbo"},
             {"name": "canoe-mtp-kiwi-overlay.dtbo"},
@@ -80,30 +89,64 @@ _platform_map = {
             {"name": "canoe-rcm-kiwi-overlay.dtbo"},
             {"name": "canoe-rcm-overlay.dtbo"},
             {"name": "canoe-rcm-st54l-pandeiro-overlay.dtbo"},
+            {"name": "canoep-hdk-overlay.dtbo"},
             {"name": "canoe-rumi-overlay.dtbo"},
         ],
-        "binary_compatible_with": ["alor", "alor-interposer"],
+        "binary_compatible_with": ["chora", "malabar"],
     },
     "alor": {
         "dtb_list": [
+            # keep sorted
             {"name": "alor.dtb"},
         ],
         "dtbo_list": [
-            {
-                "name": "alor-rumi-overlay.dtbo",
-                "apq": False,
-            },
+            # keep sorted
+            {"name": "alor-atp-overlay.dtbo"},
+            {"name": "alor-cdp-overlay.dtbo"},
+            {"name": "alor-cdp-peach-overlay.dtbo"},
+            {"name": "alor-mtp-overlay.dtbo"},
+            {"name": "alor-mtp-pm7550ba-smb1398-overlay.dtbo"},
+            {"name": "alor-mtp-pmih010x-smb1398-overlay.dtbo"},
+            {"name": "alor-rcm-overlay.dtbo"},
+            {"name": "alor-rcm-peach-overlay.dtbo"},
+            {"name": "alor-qrd-overlay.dtbo"},
+            {"name": "alor-qrd-peach-overlay.dtbo"},
+            {"name": "alor-qrd-ufcs-overlay.dtbo"},
+            {"name": "alor-rumi-overlay.dtbo"},
         ],
     },
     "alor-interposer": {
         "dtb_list": [
             # keep sorted
             {"name": "alor-interposer.dtb"},
+            {"name": "alor-interposer-v2.dtb"},
         ],
         "dtbo_list": [
             # keep sorted
             {"name": "alor-interposer-mtp-overlay.dtbo"},
             {"name": "alor-interposer-rcm-overlay.dtbo"},
+            {"name": "alor-interposer-qrd-st54l-pandeiro-overlay.dtbo"},
+        ],
+    },
+    "chora": {
+        "dtb_list": [
+            # keep sorted
+            {"name": "chora.dtb"},
+        ],
+        "dtbo_list": [
+            # keep sorted
+            {"name": "chora-rumi-overlay.dtbo"},
+        ],
+    },
+    "malabar": {
+        "dtb_list": [
+            {"name": "malabar.dtb"},
+        ],
+        "dtbo_list": [
+            {
+                "name": "malabar-rumi-overlay.dtbo",
+                "apq": False,
+            },
         ],
     },
     "lahaina": {
@@ -166,6 +209,14 @@ _platform_map = {
             {"name": "katmaip-fp3-hsp-pm7250b-overlay.dtbo"},
         ],
     },
+    "x1p42100": {
+        "dtb_list": [
+            {"name": "x1p42100.dtb"},
+        ],
+        "dtbo_list": [
+            {"name": "x1p42100-crd-overlay.dtbo"},
+        ],
+    },
     "canoe-tuivm": {
         "dtb_list": [
             # keep sorted
@@ -180,12 +231,14 @@ _platform_map = {
             {"name": "canoe-oemvm-mtp.dtb"},
             {"name": "canoe-oemvm-qrd.dtb"},
             {"name": "canoe-oemvm-rcm.dtb"},
+            {"name": "canoep-oemvm-hdk.dtb"},
             {"name": "canoe-oemvm-rumi.dtb"},
             {"name": "canoe-vm-base.dtb"},
             {"name": "canoe-vm-cdp.dtb"},
             {"name": "canoe-vm-mtp.dtb"},
             {"name": "canoe-vm-qrd.dtb"},
             {"name": "canoe-vm-rcm.dtb"},
+            {"name": "canoep-vm-hdk.dtb"},
             {"name": "canoe-vm-rumi.dtb"},
         ],
         "dtbo_list": [
@@ -198,6 +251,7 @@ _platform_map = {
             {"name": "alor-interposer-vm-qrd-overlay.dtbo"},
             {"name": "alor-interposer-vm-rcm-overlay.dtbo"},
         ],
+        "binary_compatible_with": ["alor-vm"],
     },
     "canoe-oemvm": {
         "dtb_list": [
@@ -214,12 +268,14 @@ _platform_map = {
             {"name": "canoe-oemvm-qrd.dtb"},
             {"name": "canoe-oemvm-rcm.dtb"},
             {"name": "canoe-oemvm-rumi.dtb"},
+            {"name": "canoep-oemvm-hdk.dtb"},
             {"name": "canoe-vm-base.dtb"},
             {"name": "canoe-vm-cdp.dtb"},
             {"name": "canoe-vm-mtp.dtb"},
             {"name": "canoe-vm-qrd.dtb"},
             {"name": "canoe-vm-rcm.dtb"},
             {"name": "canoe-vm-rumi.dtb"},
+            {"name": "canoep-vm-hdk.dtb"},
         ],
         "dtbo_list": [
             # keep sorted
@@ -230,6 +286,27 @@ _platform_map = {
             {"name": "alor-interposer-oemvm-mtp-overlay.dtbo"},
             {"name": "alor-interposer-oemvm-qrd-overlay.dtbo"},
             {"name": "alor-interposer-oemvm-rcm-overlay.dtbo"},
+        ],
+        "binary_compatible_with": ["alor-oemvm"],
+    },
+    "alor-vm": {
+        "dtbo_list": [
+            # keep sorted
+            {"name": "alor-vm-atp-overlay.dtbo"},
+            {"name": "alor-vm-cdp-overlay.dtbo"},
+            {"name": "alor-vm-mtp-overlay.dtbo"},
+            {"name": "alor-vm-qrd-overlay.dtbo"},
+            {"name": "alor-vm-rcm-overlay.dtbo"},
+        ],
+    },
+    "alor-oemvm": {
+        "dtbo_list": [
+            # keep sorted
+            {"name": "alor-oemvm-atp-overlay.dtbo"},
+            {"name": "alor-oemvm-cdp-overlay.dtbo"},
+            {"name": "alor-oemvm-mtp-overlay.dtbo"},
+            {"name": "alor-oemvm-qrd-overlay.dtbo"},
+            {"name": "alor-oemvm-rcm-overlay.dtbo"},
         ],
     },
     "gen3auto": {
@@ -299,7 +376,6 @@ _platform_map = {
             {"name": "sunp-hdk-overlay.dtbo"},
             {"name": "sun-rumi-overlay.dtbo"},
         ],
-        "binary_compatible_with": ["tuna"],
     },
     "tuna": {
         "dtb_list": [
@@ -492,8 +568,10 @@ _platform_map = {
             {"name": "vienna-rcm-overlay.dtbo"},
             {"name": "vienna-rumi-overlay.dtbo"},
             {"name": "vienna-wdp-no-cam-overlay.dtbo"},
+            {"name": "vienna-wdp-ddsip-overlay.dtbo"},
             {"name": "vienna-wdp-overlay.dtbo"},
             {"name": "vienna-wrd-no-cam-overlay.dtbo"},
+            {"name": "vienna-wrd-ddsip-overlay.dtbo"},
             {"name": "vienna-wrd-overlay.dtbo"},
         ],
     },

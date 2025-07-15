@@ -23,7 +23,7 @@
 
 	memory {
 		device_type = "memory";
-		reg = <0x00 0x80000000 0x00 0x4f00000>;
+		reg = <0x00 0x80000000 0x00 0x4e00000>;
 	};
 
 	reserved-memory {
@@ -32,7 +32,7 @@
 		ranges;
 
 		restricted_dma_reserved@84c00000 {
-			reg = <0x00 0x84c00000 0x00 0x300000>;
+			reg = <0x00 0x84c00000 0x00 0x200000>;
 			phandle = <0x02>;
 			compatible = "restricted-dma-pool";
 			alignment = <0x00 0x1000>;

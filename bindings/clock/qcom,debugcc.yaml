@@ -26,6 +26,7 @@ properties:
       - qcom,vienna-debugcc
       - qcom,alor-debugcc
       - qcom,tuna-debugcc
+      - qcom,debugcc-sc7280
 
   clocks:
     items:

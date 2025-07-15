@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: (GPL-2.0-or-later OR BSD-2-Clause)
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 %YAML 1.2
 ---
 $id: http://devicetree.org/schemas/arm/msm/qcom,llcc.yaml#
@@ -38,6 +38,7 @@ properties:
       - qcom,tuna7-llcc
       - qcom,x1e80100-llcc
       - qcom,canoe-llcc
+      - qcom,yupik-llcc
       - qcom,vienna-llcc
       - qcom,sdmshrike-llcc
       - qcom,alor-llcc
@@ -54,13 +55,38 @@ properties:
     maxItems: 1
 
   child-node:
-    description: Container of llcc_perfmon node
+    description: |
+      - Container of llcc_perfmon node
+      - Container of slc_perfmon node
     type: object
     properties:
-        compatible:
-            const: qcom,llcc-perfmon
+      compatible:
+        items:
+          - const: qcom,llcc-perfmon
+          - const: qcom,slc-perfmon
+
+      reg:
+        description: |
+          MPAM Memory base address and PERFMON regmaps
+        minItems: 1
+        maxItems: 6
+      reg-names:
+        minItems: 1
+        maxItems: 6
+      perfmon_offset:
+        description: |
+          Offset to access perfmon memory
+        minItems: 1
+        maxItems: 2
+      llcc-scid-status-snapshot:
+        description:
+          Snapshot-based SCID capacity dump
+
+    required:
+      - compatible
 
     additionalProperties: false
+
 required:
   - compatible
   - reg
@@ -75,6 +101,7 @@ allOf:
               - qcom,pineapple-llcc
               - qcom,sun-llcc
               - qcom,x1e80100-llcc
+              - qcom,yupik-llcc
     then:
       properties:
         reg:

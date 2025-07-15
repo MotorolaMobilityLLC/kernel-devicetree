@@ -35,7 +35,7 @@
 	};
 };
 
-&pm8350c_pwm_2 {
+&pm8350c_pwm {
 	status = "ok";
 };
 
@@ -92,7 +92,6 @@
 &usb1 {
 	vbus_dwc3-supply = <&usb2_vbus_boost_reg>;
 	qcom,default-mode-none;
-	status = "ok";
 };
 
 &usb2_phy1 {
