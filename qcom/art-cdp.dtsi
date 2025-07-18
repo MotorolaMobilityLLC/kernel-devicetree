@@ -4,6 +4,8 @@
  */
 
 #include "art.dtsi"
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/clock/qcom,art-gcc.h>
 
 / {
 	aliases {
@@ -27,4 +29,59 @@
 &qup_uart7_rx {
 	drive-strength = <2>;
 	bias-disable;
+};
+
+&ufsphy_mem {
+	compatible = "qcom,ufs-phy-qmp-v5-art";
+
+	/* VDDA_UFS_CORE */
+	vdda-phy-supply = <&pmh0110_f_l3>;
+	vdda-phy-max-microamp = <398000>;
+	vdda-phy-min-microvolt = <912000>;
+
+	/* VDDA_UFS_0_1P2 */
+	vdda-pll-supply = <&pmh0110_d_l3>;
+	vdda-pll-max-microamp = <27000>;
+
+	/* Qref power supply, Refer Qref diagram */
+	vdda-qref-supply = <&pmh0110_d_l4>;
+	vdda-qref-max-microamp = <277000>;
+
+	/*
+	 * Refer to Art's Power Grid Analysis document.
+	 * Add vote for REFGEN_VDD_A_0P9/VDD_A_PCIE_0_0P9 regulator.
+	 */
+	vdda-refgen-supply = <&pmh0110_i_l1>;
+	vdda-refgen-max-microamp = <55100>;
+
+	status = "ok";
+};
+
+&ufshc_mem {
+	limit-tx-hs-gear = <5>;
+	limit-rx-hs-gear = <5>;
+
+	/* Initial HSG5 support for VCC/VCCQ */
+	vcc-supply = <&pmh0101_l17>;
+	vcc-max-microamp = <1200000>;
+
+	vccq-supply = <&pmh0110_g_l3>;
+	vccq-max-microamp = <1200000>;
+
+	qcom,vccq-proxy-vote-supply = <&pmh0110_g_l3>;
+	qcom,vccq-proxy-vote-max-microamp = <1200000>;
+
+	/* UFS Rst pin is always on. It is shared with VDD_PX14 */
+	qcom,vddp-ref-clk-supply = <&pmh0110_i_l3>;
+	qcom,vddp-ref-clk-max-microamp = <12000>;
+
+	qcom,vccq-parent-supply = <&pmh0104_c_s3>;
+	qcom,vccq-parent-max-microamp = <5680861>;
+
+	reset-gpios = <&tlmm 226 GPIO_ACTIVE_LOW>;
+
+	resets = <&gcc GCC_UFS_PHY_BCR>;
+	reset-names = "rst";
+
+	status = "ok";
 };
