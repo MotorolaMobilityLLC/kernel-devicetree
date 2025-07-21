@@ -1104,4 +1104,5 @@
 
 #include "art-regulators.dtsi"
 #include "msm-arm-smmu-art.dtsi"
+#include "art-debug.dtsi"
 #include "art-usb.dtsi"
