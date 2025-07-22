@@ -5054,6 +5054,8 @@
 		compatible = "qcom,art-pcie-pdc", "qcom,pcie-pdc";
 		reg = <0x0 0xb370000 0x0 0x10000>;
 	};
+
+	msm_gpu: qcom,kgsl-3d0@3d00000 { };
 };
 
 &reserved_memory {
