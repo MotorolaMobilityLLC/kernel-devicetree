@@ -8,6 +8,7 @@ title: Qualcomm Technologies, Inc. Graphics Clock & Reset Controller
 
 maintainers:
   - Taniya Das <quic_tdas@quicinc.com>
+  - Dongfang Zhao <dongfang.zhao@oss.qualcomm.com>
 
 description: |
   Graphics clock control module which supports the clocks, resets and
@@ -27,6 +28,7 @@ description: |
     dt-bindings/clock/qcom,gpucc-canoe.h
     dt-bindings/clock/qcom,gpucc-vienna.h
     dt-bindings/clock/qcom,gpucc-tuna.h
+    dt-bindings/clock/qcom,art-gpucc.h
 
 properties:
   compatible:
@@ -47,6 +49,7 @@ properties:
       - qcom,vienna-gpucc
       - qcom,tuna-gpucc
       - qcom,alor-gpucc
+      - qcom,art-gpucc
 
   clocks:
     items:

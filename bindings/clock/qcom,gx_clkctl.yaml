@@ -8,6 +8,7 @@ title: Qualcomm Technologies, Inc. GPU GX_CLKCTL controller
 
 maintainers:
   - Jagadeesh Kona <quic_jkona@quicinc.com>
+  - Dongfang Zhao <dongfang.zhao@oss.qualcomm.com>
 
 description: |
   Graphics GX_CLKCTL clock controller binding which supports
@@ -17,6 +18,7 @@ description: |
     dt-bindings/clock/qcom,gxclkctl-sun.h
     dt-bindings/clock/qcom,gxclkctl-canoe.h
     dt-bindings/clock/qcom,gpucc-tuna.h
+    dt-bindings/clock/qcom,art-gxclkctl.h
 
 properties:
   compatible:
@@ -24,6 +26,7 @@ properties:
       - qcom,sun-gx_clkctl
       - qcom,canoe-gx_clkctl
       - qcom,tuna-gx_clkctl
+      - qcom,art-gx_clkctl
 
   reg:
     maxItems: 1
