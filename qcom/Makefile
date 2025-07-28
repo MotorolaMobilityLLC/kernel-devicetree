@@ -291,6 +291,23 @@ dtb-y += $(x1p42100-dtb-y)
 
 endif
 
+ifeq ($(CONFIG_ARCH_ART), y)
+ifeq ($(CONFIG_ARCH_QTI_VM), y)
+art_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += art-vm-base.dtb \
+				art-vm-mtp-overlay.dtbo \
+				art-vm-qrd-overlay.dtbo \
+				art-vm-rcm-overlay.dtbo \
+				art-vm-cdp-overlay.dtbo \
+				art-oemvm-base.dtb \
+				art-oemvm-mtp-overlay.dtbo \
+				art-oemvm-qrd-overlay.dtbo \
+				art-oemvm-rcm-overlay.dtbo \
+				art-oemvm-cdp-overlay.dtbo
+dtb-y += $(art_tuivm-dtb-y)
+
+endif
+endif
+
 ifeq ($(CONFIG_ARCH_PINEAPPLE), y)
 ifeq ($(CONFIG_ARCH_QTI_VM), y)
 pineapple_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += pineapple-vm-rumi.dtb \

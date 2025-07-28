@@ -23,6 +23,34 @@ _platform_map = {
             {"name": "art-rumi-overlay.dtbo"},
         ],
     },
+    "art-tuivm": {
+        "dtb_list": [
+            # keep sorted
+            {"name": "art-oemvm-base.dtb"},
+            {"name": "art-vm-base.dtb"},
+        ],
+        "dtbo_list": [
+            # keep sorted
+            {"name": "art-vm-mtp-overlay.dtbo"},
+            {"name": "art-vm-qrd-overlay.dtbo"},
+            {"name": "art-vm-rcm-overlay.dtbo"},
+            {"name": "art-vm-cdp-overlay.dtbo"},
+        ],
+    },
+    "art-oemvm": {
+        "dtb_list": [
+            # keep sorted
+            {"name": "art-oemvm-base.dtb"},
+            {"name": "art-vm-base.dtb"},
+        ],
+        "dtbo_list": [
+            # keep sorted
+            {"name": "art-oemvm-mtp-overlay.dtbo"},
+            {"name": "art-oemvm-qrd-overlay.dtbo"},
+            {"name": "art-oemvm-rcm-overlay.dtbo"},
+            {"name": "art-oemvm-cdp-overlay.dtbo"},
+        ],
+    },
     "autogvm": {
         "dtb_list": [
             # keep sorted
