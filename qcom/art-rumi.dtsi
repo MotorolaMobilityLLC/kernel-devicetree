@@ -54,15 +54,138 @@
 / {
 	aliases {
 		serial0 = &uart7;
+		spi4 = &spi4;
+		i2c3 = &i2c3;
+		i2c5 = &i2c5;
 	};
+};
+
+&i2c_master_hub {
+	status = "okay";
 };
 
 &qupv3_id_1 {
 	status = "okay";
 };
 
+
+&qupv3_id_3 {
+	status = "okay";
+};
+
+&qupv3_id_4 {
+	status = "okay";
+};
+
+&gpi_dma1 {
+	status = "okay";
+};
+
+&gpi_dma3 {
+	status = "okay";
+};
+
+&gpi_dma4 {
+	status = "okay";
+};
+
 &uart7 {
 	status = "okay";
+};
+
+&qup_i2c3_data {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c3_clk {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c3_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_spi4_miso {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi4_mosi {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi4_clk {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi4_cs {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi4_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_i2c5_data {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c5_clk {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c5_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart6_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart6_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart6_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart6_rx {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart6_sleep_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart6_sleep_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart6_sleep_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart6_sleep_rx {
+	drive-strength = <2>;
+	bias-disable;
 };
 
 &qup_uart7_tx {
@@ -71,6 +194,151 @@
 };
 
 &qup_uart7_rx {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart7_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_spi15_miso {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi15_mosi {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi15_clk {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi15_cs {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi15_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_spi17_miso {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi17_mosi {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi17_clk {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi17_cs {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi17_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_spi19_miso {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi19_mosi {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi19_clk {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi19_cs {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi19_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_spi20_miso {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi20_mosi {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi20_clk {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi20_cs {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi20_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_i3c21_data_clk {
+	drive-strength = <6>;
+	bias-pull-up;
+};
+
+&qup_i3c21_sleep {
+	drive-strength = <6>;
+	bias-pull-up;
+};
+
+&hub_i2c0_data {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&hub_i2c0_clk {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&hub_i2c0_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&hub_i2c1_data {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&hub_i2c1_clk {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&hub_i2c1_sleep {
 	drive-strength = <2>;
 	bias-disable;
 };
