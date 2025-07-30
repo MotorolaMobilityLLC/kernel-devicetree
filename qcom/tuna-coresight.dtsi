@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
- * Copyright (c) 2024-2025 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
 &soc {
@@ -14,7 +14,7 @@
 		tgu-regs = <4>;
 		tgu-timer-counters = <8>;
 
-		coresight-name = "coresight-tgu-ipcb";
+		device-name = "tgu_ipcb";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -32,7 +32,7 @@
 		tgu-regs = <9>;
 		tgu-timer-counters = <8>;
 
-		coresight-name = "coresight-tgu-spmi0";
+		device-name = "tgu_spmi0";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -50,7 +50,7 @@
 		tgu-regs = <9>;
 		tgu-timer-counters = <8>;
 
-		coresight-name = "coresight-tgu-spmi1";
+		device-name = "tgu_spmi1";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -63,7 +63,7 @@
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
-		coresight-name = "coresight-csr";
+		device-name = "csr";
 
 		qcom,hwctrl-set-support;
 		qcom,set-byte-cntr-support;
@@ -76,7 +76,7 @@
 		      <0x10b110f8 0x78>;
 		reg-names = "csr-base", "msr-base";
 
-		coresight-name = "coresight-swao-csr";
+		device-name = "swao_csr";
 
 		qcom,timestamp-support;
 		qcom,msr-support;
@@ -87,12 +87,12 @@
 	};
 
 	tpdm_gfx: tpdm@10900000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10900000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-element-bits = <32>;
 
-		coresight-name = "coresight-tpdm-gpu";
+		device-name = "tpdm_gpu";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -114,7 +114,7 @@
 		reg = <0x10963000 0x1000>;
 		reg-names = "funnel-base";
 
-		coresight-name = "coresight-funnel-gfx";
+		device-name = "funnel_gfx";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -136,7 +136,7 @@
 		reg = <0x10902000 0x1000>;
 		reg-names = "funnel-base";
 
-		coresight-name = "coresight-funnel-gfx_dl";
+		device-name = "funnel_gfx_dl";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -186,12 +186,12 @@
 	};
 
 	tpdm_dl3: tpdm@10c28000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10C28000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-element-bits = <32>;
 
-		coresight-name = "coresight-tpdm-dl3";
+		device-name = "tpdm_dl3";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -208,14 +208,11 @@
 	};
 
 	tpda_dl3: tpda@10c2c000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb969>;
+		compatible = "qcom,coresight-tpda", "arm,primecell";
 		reg = <0x10c2c000 0x1000>;
 		reg-names = "tpda-base";
 
-		coresight-name = "coresight-tpda-dl3";
-
-		qcom,dsb-elem-size = <0 32>;
+		device-name = "tpda_dl3";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -273,7 +270,7 @@
 		reg = <0x10c2d000 0x1000>;
 		reg-names = "funnel-base";
 
-		coresight-name = "coresight-funnel-dl3";
+		device-name = "funnel_dl3";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -326,12 +323,12 @@
 	};
 
 	tpdm_video: tpdm@10830000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10830000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-element-bits = <32>;
 
-		coresight-name = "coresight-tpdm-video";
+		device-name = "tpdm_video";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -352,7 +349,7 @@
 		reg = <0x10832000 0x1000>;
 		reg-names = "funnel-base";
 
-		coresight-name = "coresight-funnel-video";
+		device-name = "funnel_video";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -393,12 +390,12 @@
 	};
 
 	tpdm_eva: tpdm@109c0000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x109c0000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-element-bits = <32>;
 
-		coresight-name = "coresight-tpdm-eva";
+		device-name = "tpdm_eva";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -419,7 +416,7 @@
 		reg = <0x109c2000 0x1000>;
 		reg-names = "funnel-base";
 
-		coresight-name = "coresight-funnel-eva";
+		device-name = "funnel_eva";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -460,12 +457,13 @@
 	};
 
 	tpdm_mdss: tpdm@10c60000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10c60000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-element-bits = <32>;
+		qcom,cmb-element-bits = <32>;
 
-		coresight-name = "coresight-tpdm-mdss";
+		device-name = "tpdm_mdss";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -482,12 +480,12 @@
 	};
 
 	tpdm_mdss_rscc: tpdm@10c61000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10c61000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-element-bits = <32>;
 
-		coresight-name = "coresight-tpdm-mdss-rscc";
+		device-name = "tpdm_mdss_rscc";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -509,7 +507,7 @@
 		reg = <0x10c63000 0x1000>;
 		reg-names = "funnel-base";
 
-		coresight-name = "coresight-funnel-mdss";
+		device-name = "funnel_mdss";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -550,17 +548,11 @@
 	};
 
 	tpda_dl5: tpda@10c08000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb969>;
+		compatible = "qcom,coresight-tpda", "arm,primecell";
 		reg = <0x10c08000 0x1000>;
 		reg-names = "tpda-base";
 
-		coresight-name = "coresight-tpda-dl5";
-
-		qcom,cmb-elem-size = <0 32>,
-							<1 32>,
-							<2 32>,
-							<3 32>;
+		device-name = "tpda_dl5";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -594,7 +586,7 @@
 		reg = <0x10c09000 0x1000>;
 		reg-names = "funnel-base";
 
-		coresight-name = "coresight-funnel-dl5";
+		device-name = "funnel_dl5";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -627,12 +619,13 @@
 	};
 
 	tpdm_soccp: tpdm@10ba4000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10ba4000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-elem-size = <32>;
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-soccp";
+		device-name = "tpdm_soccp";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -653,7 +646,7 @@
 		reg = <0x10ba0000 0x1000>;
 		reg-names = "traceNoc-base";
 
-		coresight-name = "coresight-tracenoc-soccp";
+		device-name = "tracenoc_soccp";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -679,12 +672,12 @@
 	};
 
 	tpdm_turing: tpdm@10980000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10980000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-element-bits = <32>;
 
-		coresight-name = "coresight-tpdm-turing";
+		device-name = "tpdm_turing";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -701,7 +694,8 @@
 
 	tpdm_turing_llm: tpdm@10981000 {
 		compatible = "qcom,coresight-static-tpdm";
-		coresight-name = "coresight-tpdm-turing-llm";
+		device-name = "tpdm_turing_llm";
+		qcom,cmb-element-bits = <32>;
 
 		out-ports {
 			port {
@@ -719,7 +713,7 @@
 		reg = <0x10983000 0x1000>;
 		reg-names = "funnel-base";
 
-		coresight-name = "coresight-funnel-turing";
+		device-name = "funnel_turing";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -787,15 +781,11 @@
 	};
 
 	tpda_dl4: tpda@10c14000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb969>;
+		compatible = "qcom,coresight-tpda", "arm,primecell";
 		reg = <0x10c14000 0x1000>;
 		reg-names = "tpda-base";
 
-		coresight-name = "coresight-tpda-dl4";
-
-		qcom,dsb-elem-size = <16 32>;
-		qcom,cmb-elem-size = <17 32>;
+		device-name = "tpda_dl4";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -837,7 +827,7 @@
 		reg = <0x10c15000 0x1000>;
 		reg-names = "funnel-base";
 
-		coresight-name = "coresight-funnel-dl4";
+		device-name = "funnel_dl4";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -878,12 +868,12 @@
 	};
 
 	tpdm_modem0: tpdm@10800000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10800000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-element-bits = <32>;
 
-		coresight-name = "coresight-tpdm-modem-0";
+		device-name = "tpdm_modem_0";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -900,8 +890,9 @@
 
 	tpdm_modem1: tpdm@10801000 {
 		compatible = "qcom,coresight-static-tpdm";
+		qcom,cmb-element-bits = <128>;
 
-		coresight-name = "coresight-tpdm-modem-1";
+		device-name = "tpdm_modem_1";
 
 		out-ports {
 			port {
@@ -915,8 +906,9 @@
 
 	tpdm_modem_rscc: tpdm@1080d000 {
 		compatible = "qcom,coresight-static-tpdm";
+		qcom,cmb-element-bits = <32>;
 
-		coresight-name = "coresight-tpdm-modem-rscc";
+		device-name = "tpdm_modem_rscc";
 
 		out-ports {
 			port {
@@ -931,7 +923,7 @@
 	turing-qmi {
 		compatible = "qcom,coresight-qmi";
 
-		coresight-name = "coresight-qmi-turing";
+		device-name = "qmi_turing";
 		qcom,inst-id = <13>;
 
 		in-ports {
@@ -947,7 +939,7 @@
 	turing_etm0: turing-etm0 {
 		compatible = "qcom,coresight-remote-etm";
 
-		coresight-name = "coresight-turing-etm0";
+		device-name = "turing_etm0";
 
 		qcom,atid-num = <2>;
 		atid = <38 39>;
@@ -976,7 +968,7 @@
 	wpss_etm: wpss_etm0 {
 		compatible = "qcom,coresight-remote-etm";
 
-		coresight-name = "coresight-wpss-etm0";
+		device-name = "wpss_etm0";
 		qcom,inst-id = <3>;
 		atid = <44>;
 
@@ -1002,7 +994,7 @@
 	wpss-qmi {
 		compatible = "qcom,coresight-qmi";
 
-		coresight-name = "coresight-qmi-wpss";
+		device-name = "qmi_wpss";
 		qcom,inst-id = <3>;
 
 		in-ports {
@@ -1022,7 +1014,7 @@
 			<0x10983000 0x1000>;
 		reg-names = "funnel-base-dummy", "funnel-base-real";
 
-		coresight-name = "coresight-funnel-turing_dup";
+		device-name = "funnel_turing_dup";
 
 		qcom,duplicate-funnel;
 		clocks = <&aoss_qmp>;
@@ -1053,7 +1045,7 @@
 	modem-etm0 {
 		compatible = "qcom,coresight-remote-etm";
 
-		coresight-name = "coresight-modem-etm0";
+		device-name = "modem_etm0";
 		qcom,atid-num = <2>;
 		atid = <36 37>;
 		trace-name = "modem-etm0";
@@ -1081,7 +1073,7 @@
 	modem2-etm0 {
 		compatible = "qcom,coresight-remote-etm";
 
-		coresight-name = "coresight-modem2-etm0";
+		device-name = "modem2_etm0";
 		qcom,atid-num = <1>;
 		atid = <39>;
 		trace-name = "modem2-etm0";
@@ -1108,7 +1100,7 @@
 	modem_diag: modem_diag {
 		compatible = "arm,coresight-dummy-source";
 
-		coresight-name = "coresight-modem-diag";
+		device-name = "modem_diag";
 		atid = <50>;
 
 		out-ports {
@@ -1122,15 +1114,11 @@
 	};
 
 	tpda_modem: tpda@10803000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb969>;
+		compatible = "qcom,coresight-tpda", "arm,primecell";
 		reg = <0x10803000 0x1000>;
 		reg-names = "tpda-base";
 
-		coresight-name = "coresight-tpda-modem";
-
-		qcom,dsb-elem-size = <0 32>;
-		qcom,cmb-elem-size = <0 64>;
+		device-name = "tpda_modem";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -1173,7 +1161,7 @@
 			<0x1080c000 0x1000>;
 		reg-names = "funnel-base-dummy", "funnel-base-real";
 
-		coresight-name = "coresight-funnel-modem_q6_dup";
+		device-name = "funnel_modem_q6_dup";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -1208,7 +1196,7 @@
 		reg = <0x1080c000 0x1000>;
 		reg-names = "funnel-base";
 
-		coresight-name = "coresight-funnel-modem_q6";
+		device-name = "funnel_modem_q6";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -1259,7 +1247,7 @@
 		reg = <0x10804000 0x1000>;
 		reg-names = "funnel-base";
 
-		coresight-name = "coresight-funnel-modem_dl";
+		device-name = "funnel_modem_dl";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -1306,12 +1294,12 @@
 	};
 
 	tpdm_tmess_prng: tpdm@10cc9000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10cc9000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-element-bits = <32>;
 
-		coresight-name = "coresight-tpdm-tmess-prng";
+		device-name = "tpdm_tmess_prng";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -1328,12 +1316,12 @@
 	};
 
 	tpdm_tmess0: tpdm@10cc0000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10cc0000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-element-bits = <32>;
 
-		coresight-name = "coresight-tpdm-tmess-0";
+		device-name = "tpdm_tmess_0";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -1352,12 +1340,13 @@
 	};
 
 	tpdm_tmess1: tpdm@10cc1000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10cc1000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-element-bits = <64>;
+		qcom,cmb-element-bits = <64>;
 
-		coresight-name = "coresight-tpdm-tmess-1";
+		device-name = "tpdm_tmess_1";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -1375,17 +1364,11 @@
 	};
 
 	tpda_tmess: tpda@10cc4000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb969>;
+		compatible = "qcom,coresight-tpda", "arm,primecell";
 		reg = <0x10cc4000 0x1000>;
 		reg-names = "tpda-base";
 
-		coresight-name = "coresight-tpda-tmess";
-
-		qcom,dsb-elem-size = <0 32>;
-		qcom,cmb-elem-size = <0 32>,
-				     <1 32>,
-				     <2 64>;
+		device-name = "tpda_tmess";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -1435,7 +1418,7 @@
 		reg = <0x10cc5000 0x1000>;
 		reg-names = "funnel-base";
 
-		coresight-name = "coresight-funnel-tmess";
+		device-name = "funnel_tmess";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -1472,8 +1455,9 @@
 		arm,primecell-periphid = <0x000bb968>;
 		reg = <0x10a04000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-element-bits = <32>;
 
-		coresight-name = "coresight-tpdm-titan-dsb";
+		device-name = "tpdm_titan_dsb";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -1494,8 +1478,9 @@
 		arm,primecell-periphid = <0x000bb968>;
 		reg = <0x10a0e000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-element-bits = <32>;
 
-		coresight-name = "coresight-tpdm-titan-rscc";
+		device-name = "tpdm_titan_rscc";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -1517,9 +1502,7 @@
 		reg = <0x10a0f000 0x1000>;
 		reg-names = "tpda-base";
 
-		coresight-name = "coresight-tpda-titan";
-
-		qcom,cmb-elem-size = <0 64>;
+		device-name = "tpda_titan";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -1558,7 +1541,7 @@
 		reg = <0x10a00000 0x1000>;
 		reg-names = "traceNoc-base";
 
-		coresight-name = "coresight-tracenoc-titan";
+		device-name = "tracenoc_titan";
 
 		status = "disabled";
 		clocks = <&aoss_qmp>;
@@ -1601,12 +1584,12 @@
 	};
 
 	tpdm_rscc: tpdm@10c70000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10c70000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-pcie-rscc";
+		device-name = "tpdm_pcie_rscc";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -1623,17 +1606,14 @@
 	};
 
 	tpda_pcie_rscc: tpda@10c71000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb969>;
+		compatible = "qcom,coresight-tpda", "arm,primecell";
 		reg = <0x10c71000 0x1000>;
 		reg-names = "tpda-base";
 
-		coresight-name = "coresight-tpda-pcie-rscc";
+		device-name = "tpda_pcie_rscc";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
-
-		qcom,cmb-elem-size = <0 8>;
 
 		in-ports {
 			#address-cells = <1>;
@@ -1659,12 +1639,12 @@
 	};
 
 	tpdm_llm_silver: tpdm@138a0000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x138a0000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-llm-silver";
+		device-name = "tpdm_llm_silver";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -1680,12 +1660,12 @@
 	};
 
 	tpdm_llm_gold: tpdm@138b0000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x138b0000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-llm-gold";
+		device-name = "tpdm_llm_gold";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -1701,12 +1681,12 @@
 	};
 
 	tpdm_llm_ext: tpdm@138c0000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x138c0000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-llm-ext";
+		device-name = "tpdm_llm_ext";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -1722,12 +1702,12 @@
 	};
 
 	tpdm_llm_apc2: tpdm@13880000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x13880000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-llm-gold-apc";
+		device-name = "tpdm_llm_gold_apc";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -1743,12 +1723,12 @@
 	};
 
 	tpdm_apc2: tpdm@13890000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x13890000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-apc2";
+		device-name = "tpdm_apc2";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -1764,12 +1744,12 @@
 	};
 
 	tpdm_int_cmb0:tpdm@13860000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x13860000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-elem-size = <64>;
 
-		coresight-name = "coresight-tpdm-int-cmb0";
+		device-name = "tpdm_int_cmb0";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -1785,12 +1765,12 @@
 	};
 
 	tpdm_int_cmb1:tpdm@13861000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x13861000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-elem-size = <64>;
 
-		coresight-name = "coresight-tpdm-int-cmb1";
+		device-name = "tpdm_int_cmb1";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -1806,12 +1786,12 @@
 	};
 
 	tpdm_int_dsb: tpdm@13862000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x13862000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-int-dsb";
+		device-name = "tpdm_int_dsb";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -1830,7 +1810,7 @@
 		compatible = "arm,embedded-trace-extension";
 		cpu = <&CPU0>;
 
-		coresight-name = "coresight-ete0";
+		device-name = "ete0";
 		qcom,skip-power-up;
 		atid = <1>;
 		out-ports {
@@ -1846,7 +1826,7 @@
 		compatible = "arm,embedded-trace-extension";
 		cpu = <&CPU1>;
 
-		coresight-name = "coresight-ete1";
+		device-name = "ete1";
 		qcom,skip-power-up;
 		atid = <2>;
 		out-ports {
@@ -1862,7 +1842,7 @@
 		compatible = "arm,embedded-trace-extension";
 		cpu = <&CPU2>;
 
-		coresight-name = "coresight-ete2";
+		device-name = "ete2";
 		qcom,skip-power-up;
 		atid = <3>;
 		out-ports {
@@ -1878,7 +1858,7 @@
 		compatible = "arm,embedded-trace-extension";
 		cpu = <&CPU3>;
 
-		coresight-name = "coresight-ete3";
+		device-name = "ete3";
 		qcom,skip-power-up;
 		atid = <4>;
 		out-ports {
@@ -1894,7 +1874,7 @@
 		compatible = "arm,embedded-trace-extension";
 		cpu = <&CPU4>;
 
-		coresight-name = "coresight-ete4";
+		device-name = "ete4";
 		qcom,skip-power-up;
 		atid = <5>;
 		out-ports {
@@ -1910,7 +1890,7 @@
 		compatible = "arm,embedded-trace-extension";
 		cpu = <&CPU5>;
 
-		coresight-name = "coresight-ete5";
+		device-name = "ete5";
 		qcom,skip-power-up;
 		atid = <6>;
 		out-ports {
@@ -1926,7 +1906,7 @@
 		compatible = "arm,embedded-trace-extension";
 		cpu = <&CPU6>;
 
-		coresight-name = "coresight-ete6";
+		device-name = "ete6";
 		qcom,skip-power-up;
 		atid = <7>;
 		out-ports {
@@ -1942,7 +1922,7 @@
 		compatible = "arm,embedded-trace-extension";
 		cpu = <&CPU7>;
 
-		coresight-name = "coresight-ete7";
+		device-name = "ete7";
 		qcom,skip-power-up;
 		atid = <8>;
 		out-ports {
@@ -1956,7 +1936,7 @@
 
 	funnel_ete {
 		compatible = "arm,coresight-static-funnel";
-		coresight-name = "coresight-funnel-ete";
+		device-name = "funnel_ete";
 
 		in-ports {
 			#address-cells = <1>;
@@ -2039,22 +2019,11 @@
 	};
 
 	tpda_apss: tpda@13864000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb969>;
+		compatible = "qcom,coresight-tpda", "arm,primecell";
 		reg = <0x13864000 0x1000>;
 		reg-names = "tpda-base";
 
-		coresight-name = "coresight-tpda-apss";
-
-		qcom,dsb-elem-size = <2 32>,
-				<5 32>,
-				<8 32>;
-
-		qcom,cmb-elem-size = <0 32>,
-				<1 32>,
-				<3 32>,
-				<6 64>,
-				<7 64>;
+		device-name = "tpda_apss";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -2145,7 +2114,7 @@
 		reg = <0x13810000 0x1000>;
 		reg-names = "funnel-base";
 
-		coresight-name = "coresight-funnel-apss";
+		device-name = "funnel_apss";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -2183,8 +2152,10 @@
 
 	tpdm_ddr_lpi: tpdm@10b34000 {
 		compatible = "arm,coresight-dummy-source";
-		coresight-name = "coresight-tpdm-ddr-lpi";
+		device-name = "tpdm_ddr_lpi";
 		trace-name = "tracenoc-ddr-lpi";
+		qcom,dsb-elem-size = <32>;
+		qcom,cmb-elem-size = <32>;
 
 		out-ports {
 			#address-cells = <1>;
@@ -2209,12 +2180,12 @@
 	};
 
 	tpdm_ddr_llcc0: tpdm@10f82000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10f82000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-ddr-llcc0";
+		device-name = "tpdm_ddr_llcc0";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -2230,12 +2201,12 @@
 	};
 
 	tpdm_ddr_llcc1: tpdm@10f84000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10f84000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-ddr-llcc1";
+		device-name = "tpdm_ddr_llcc1";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -2251,12 +2222,12 @@
 	};
 
 	tpdm_ddr_llcc2: tpdm@10f83000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10f83000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-ddr-llcc2";
+		device-name = "tpdm_ddr_llcc2";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -2272,12 +2243,12 @@
 	};
 
 	tpdm_ddr_llcc3: tpdm@10f85000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10f85000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-ddr-llcc3";
+		device-name = "tpdm_ddr_llcc3";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -2293,12 +2264,13 @@
 	};
 
 	tpdm_ddr_dpm: tpdm@10d04000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10d04000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-elem-size = <32>;
+		qcom,cmb-elem-size = <64>;
 
-		coresight-name = "coresight-tpdm-ddr-dpm";
+		device-name = "tpdm_ddr_dpm";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -2315,12 +2287,13 @@
 	};
 
 	tpdm_ddr_shrm: tpdm@10d03000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10d03000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-elem-size = <32>;
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-ddr-shrm";
+		device-name = "tpdm_ddr_shrm";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -2337,12 +2310,13 @@
 	};
 
 	tpdm_ddr_ch02: tpdm@10d06000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10d06000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-elem-size = <32>;
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-ddr-ch02";
+		device-name = "tpdm_ddr_ch02";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -2358,12 +2332,13 @@
 	};
 
 	tpdm_ddr_ch13: tpdm@10d08000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10d08000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-elem-size = <32>;
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-ddr-ch13";
+		device-name = "tpdm_ddr_ch13";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -2380,7 +2355,7 @@
 
 	gladiator {
 		compatible = "arm,coresight-dummy-source";
-		coresight-name = "coresight-gladiator";
+		device-name = "gladiator";
 		atid = <96>;
 
 		out-ports {
@@ -2399,7 +2374,7 @@
 		reg = <0x10d00000 0x1000>;
 		reg-names = "traceNoc-base";
 
-		coresight-name = "coresight-tracenoc-ddr";
+		device-name = "tracenoc_ddr";
 		qcom,interconnect-trace-noc;
 
 		clocks = <&aoss_qmp>;
@@ -2495,7 +2470,7 @@
 	audio_etm0 {
 		compatible = "qcom,coresight-remote-etm";
 
-		coresight-name = "coresight-audio-etm0";
+		device-name = "audio_etm0";
 		qcom,atid-num = <2>;
 		trace-name = "audio-etm0";
 		atid = <40 41>;
@@ -2521,7 +2496,8 @@
 
 	tpdm_lpass_lpi: tpdm@10b46000 {
 		compatible = "arm,coresight-dummy-source";
-		coresight-name = "coresight-tpdm-lpass-lpi";
+		device-name = "tpdm_lpass_lpi";
+		qcom,dsb-elem-size = <32>;
 
 		trace-name = "tpda-lpass-lpi";
 
@@ -2546,7 +2522,8 @@
 
 	tpdm_lpass_rscc: tpdm@10b52000 {
 		compatible = "arm,coresight-dummy-source";
-		coresight-name = "coresight-tpdm-lpass-rscc";
+		device-name = "tpdm_lpass_rscc";
+		qcom,cmb-elem-size = <32>;
 
 		trace-name = "tpda-lpass-rscc";
 
@@ -2571,7 +2548,8 @@
 
 	tpdm_lpass_audio: tpdm@10b54000 {
 		compatible = "arm,coresight-dummy-source";
-		coresight-name = "coresight-tpdm-lpass-audio";
+		device-name = "tpdm_lpass_audio";
+		qcom,dsb-elem-size = <32>;
 
 		trace-name = "tpda-lpass-audio";
 		status = "disabled";
@@ -2596,12 +2574,13 @@
 	};
 
 	tpdm_lpass_crdl: tpdm@10b84000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10b84000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-elem-size = <32>;
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-lpass-crdl";
+		device-name = "tpdm_lpass_crdl";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -2623,7 +2602,7 @@
 		reg = <0x10b80000 0x3400>;
 		reg-names = "traceNoc-base";
 
-		coresight-name = "coresight-tracenoc-lpass";
+		device-name = "tracenoc_lpass";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -2654,7 +2633,7 @@
 
 	lpass_stm: lpass-stm {
 		compatible = "arm,coresight-dummy-source";
-		coresight-name = "coresight-lpass-stm";
+		device-name = "lpass_stm";
 		trace-name = "lpass-stm";
 		atid = <25>;
 
@@ -2680,7 +2659,7 @@
 
 	funnel_lpass_lpi_1: funnel@10b50000 {
 		compatible = "arm,coresight-static-funnel";
-		coresight-name = "coresight-funnel-lpass_lpi_1";
+		device-name = "funnel_lpass_lpi_1";
 
 		in-ports {
 			#address-cells = <1>;
@@ -2732,7 +2711,7 @@
 
 	funnel_lpass_lpi_0: funnel@10b44000 {
 		compatible = "arm,coresight-static-funnel";
-		coresight-name = "coresight-funnel-lpass_lpi_0";
+		device-name = "funnel_lpass_lpi_0";
 
 		in-ports {
 			#address-cells = <1>;
@@ -2772,7 +2751,7 @@
 			<0x37280000 0x180000>;
 		reg-names = "stm-base", "stm-stimulus-base";
 
-		coresight-name = "coresight-stm";
+		device-name = "stm";
 		atid = <16>;
 
 		clocks = <&aoss_qmp>;
@@ -2789,12 +2768,12 @@
 	};
 
 	tpdm_dcc: tpdm@10003000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10003000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-dcc";
+		device-name = "tpdm_dcc";
 
 		qcom,hw-enable-check;
 		clocks = <&aoss_qmp>;
@@ -2811,12 +2790,12 @@
 	};
 
 	tpdm_ufs: tpdm@10c23000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10c23000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-ufs";
+		device-name = "tpdm_ufs";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -2833,12 +2812,12 @@
 	};
 
 	tpdm_sdcc5_2: tpdm@10c20000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10c20000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-sdcc2";
+		device-name = "tpdm_sdcc2";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -2855,12 +2834,13 @@
 	};
 
 	tpdm_ipa: tpdm@10c22000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10c22000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-elem-size = <32>;
+		qcom,cmb-elem-size = <64>;
 
-		coresight-name = "coresight-tpdm-ipa";
+		device-name = "tpdm_ipa";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -2877,12 +2857,12 @@
 	};
 
 	tpdm_vsense: tpdm@10840000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10840000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-vsense";
+		device-name = "tpdm_vsense";
 		status = "disabled";
 
 		clocks = <&aoss_qmp>;
@@ -2899,12 +2879,12 @@
 	};
 
 	tpdm_qm: tpdm@109d0000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x109d0000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-qm";
+		device-name = "tpdm_qm";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -2920,12 +2900,12 @@
 	};
 
 	tpdm_prng: tpdm@10841000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10841000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-prng";
+		device-name = "tpdm_prng";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -2941,12 +2921,12 @@
 	};
 
 	tpdm_gcc: tpdm@1082c000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x1082c000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-gcc";
+		device-name = "tpdm_gcc";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -2962,12 +2942,13 @@
 	};
 
 	tpdm_dl_mm: tpdm@109a4000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x109a4000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-elem-size = <32>;
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-dlmm";
+		device-name = "tpdm_dlmm";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -2983,12 +2964,13 @@
 	};
 
 	tpdm_north: tpdm@109a6000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x109a6000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-elem-size = <32>;
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-north-dsb";
+		device-name = "tpdm_north_dsb";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3004,12 +2986,13 @@
 	};
 
 	tpdm_south: tpdm@109a5000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x109a5000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-elem-size = <32>;
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-south-dsb";
+		device-name = "tpdm_south_dsb";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3025,12 +3008,13 @@
 	};
 
 	tpdm_ipcc_cmb: tpdm@109ab000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x109ab000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-elem-size = <32>;
+		qcom,cmb-elem-size = <64>;
 
-		coresight-name = "coresight-tpdm-ipcc";
+		device-name = "tpdm_ipcc";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3046,12 +3030,13 @@
 	};
 
 	tpdm_pmu: tpdm@109aa000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x109aa000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-elem-size = <32>;
+		qcom,cmb-elem-size = <64>;
 
-		coresight-name = "coresight-tpdm-pmu";
+		device-name = "tpdm_pmu";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3067,12 +3052,13 @@
 	};
 
 	tpdm_rdpm_cmb0: tpdm@109a7000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x109a7000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-elem-size = <32>;
+		qcom,cmb-elem-size = <64>;
 
-		coresight-name = "coresight-tpdm-rdpm-cmb0";
+		device-name = "tpdm_rdpm_cmb0";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3089,12 +3075,13 @@
 	};
 
 	tpdm_rdpm_cmb1: tpdm@109a9000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x109a9000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-elem-size = <32>;
+		qcom,cmb-elem-size = <64>;
 
-		coresight-name = "coresight-tpdm-rdpm-cmb1";
+		device-name = "tpdm_rdpm_cmb1";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3111,12 +3098,13 @@
 	};
 
 	tpdm_rdpm_cmb2: tpdm@109a8000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x109a8000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-elem-size = <32>;
+		qcom,cmb-elem-size = <64>;
 
-		coresight-name = "coresight-tpdm-rdpm-cmb2";
+		device-name = "tpdm_rdpm_cmb2";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3133,12 +3121,13 @@
 	};
 
 	tpdm_dch: tpdm@109ad000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x109ad000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-elem-size = <32>;
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-dch";
+		device-name = "tpdm_dch";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3155,12 +3144,13 @@
 	};
 
 	tpdm_channel: tpdm@109ae000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x109ae000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-elem-size = <32>;
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-channel";
+		device-name = "tpdm_channel";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3182,7 +3172,7 @@
 		reg = <0x109a0000  0x3080>;
 		reg-names = "traceNoc-base";
 
-		coresight-name = "coresight-tracenoc-ag";
+		device-name = "tracenoc_ag";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3436,12 +3426,12 @@
 	};
 
 	tpdm_spdm: tpdm@1000f000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x1000f000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-spdm";
+		device-name = "tpdm_spdm";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3457,15 +3447,11 @@
 	};
 
 	tpda_qdss: tpda@10004000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb969>;
+		compatible = "qcom,coresight-tpda", "arm,primecell";
 		reg = <0x10004000 0x1000>;
 		reg-names = "tpda-base";
 
-		coresight-name = "coresight-tpda-qdss";
-
-		qcom,cmb-elem-size = <0 32>,
-				<1 32>;
+		device-name = "tpda_qdss";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3508,7 +3494,7 @@
 		reg = <0x10041000 0x1000>;
 		reg-names = "funnel-base";
 
-		coresight-name = "coresight-funnel-in0";
+		device-name = "funnel_in0";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3553,12 +3539,12 @@
 	};
 
 	tpdm_swao_prio0: tpdm@10b09000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10b09000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-elem-size = <64>;
 
-		coresight-name = "coresight-tpdm-swao-prio-0";
+		device-name = "tpdm_swao_prio_0";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3574,12 +3560,12 @@
 	};
 
 	tpdm_swao_prio1: tpdm@10b0a000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10b0a000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-elem-size = <64>;
 
-		coresight-name = "coresight-tpdm-swao-prio-1";
+		device-name = "tpdm_swao_prio_1";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3595,12 +3581,12 @@
 	};
 
 	tpdm_swao_prio2: tpdm@10b0b000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10b0b000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-elem-size = <64>;
 
-		coresight-name = "coresight-tpdm-swao-prio-2";
+		device-name = "tpdm_swao_prio_2";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3616,12 +3602,12 @@
 	};
 
 	tpdm_swao_prio3: tpdm@10b0c000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10b0c000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-elem-size = <64>;
 
-		coresight-name = "coresight-tpdm-swao-prio-3";
+		device-name = "tpdm_swao_prio_3";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3637,12 +3623,12 @@
 	};
 
 	tpdm_swao: tpdm@10b0d000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10b0d000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-elem-size = <32>;
 
-		coresight-name = "coresight-tpdm-swao-1";
+		device-name = "tpdm_swao_1";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3658,19 +3644,11 @@
 	};
 
 	tpda_aoss: tpda@10b08000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb969>;
+		compatible = "qcom,coresight-tpda", "arm,primecell";
 		reg = <0x10b08000 0x1000>;
 		reg-names = "tpda-base";
 
-		coresight-name = "coresight-tpda-aoss";
-
-		qcom,cmb-elem-size = <0 64>,
-				     <1 64>,
-				     <2 64>,
-				     <3 64>;
-
-		qcom,dsb-elem-size = <4 32>;
+		device-name = "tpda_aoss";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3737,7 +3715,7 @@
 		reg = <0x10b04000 0x1000>;
 		reg-names = "funnel-base";
 
-		coresight-name = "coresight-funnel-aoss";
+		device-name = "funnel_aoss";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3796,7 +3774,7 @@
 		reg = <0x10b05000 0x1000>;
 		reg-names = "tmc-base";
 
-		coresight-name = "coresight-tmc-etf";
+		device-name = "tmc_etf";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3826,7 +3804,7 @@
 		reg = <0x10b06000 0x1000>;
 		reg-names = "replicator-base";
 
-		coresight-name = "coresight-replicator_swao";
+		device-name = "replicator_swao";
 
 		qcom,replicator-loses-context;
 		clocks = <&aoss_qmp>;
@@ -3865,7 +3843,7 @@
 	dummy_eud: dummy-eud {
 		compatible = "arm,coresight-dummy-sink";
 
-		coresight-name = "coresight-eud";
+		device-name = "eud";
 
 		in-ports {
 			port {
@@ -3883,7 +3861,7 @@
 		reg = <0x10046000 0x1000>;
 		reg-names = "replicator-base";
 
-		coresight-name = "coresight-replicator_qdss";
+		device-name = "replicator_qdss";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3916,7 +3894,7 @@
 		reg = <0x1004e000 0x1000>;
 		reg-names = "replicator-base";
 
-		coresight-name = "coresight-replicator_etr";
+		device-name = "replicator_etr";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3955,7 +3933,7 @@
 	etr1-replicator {
 		compatible = "arm,coresight-static-replicator";
 
-		coresight-name = "coresight-replicator-etr1";
+		device-name = "replicator_etr1";
 
 		in-ports {
 			port {
@@ -3991,7 +3969,7 @@
 	tmc_modem: tmc-modem {
 		compatible = "qcom,coresight-secure-etr";
 
-		coresight-name = "coresight-modem-etr1";
+		device-name = "modem_etr1";
 
 		real-name = "coresight-tmc-etr1";
 		qdss,buffer-size = <0x2000000>;
@@ -4028,7 +4006,7 @@
 		reg = <0x10048000 0x1000>;
 		reg-names = "tmc-base";
 
-		coresight-name = "coresight-tmc-etr";
+		device-name = "tmc_etr";
 
 		qcom,iommu-dma = "bypass";
 		iommus = <&apps_smmu 0x04e0 0x0>;
@@ -4064,7 +4042,7 @@
 		reg = <0x1004f000 0x1000>;
 		reg-names = "tmc-base";
 
-		coresight-name = "coresight-tmc-etr1";
+		device-name = "tmc_etr1";
 
 		iommus = <&apps_smmu 0x0500 0x0>;
 		dma-coherent;
@@ -4092,12 +4070,12 @@
 	};
 
 	tpdm_wpss: tpdm@10880000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10880000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,dsb-element-bits = <32>;
 
-		coresight-name = "coresight-tpdm-wpss";
+		device-name = "tpdm_wpss";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4113,12 +4091,12 @@
 	};
 
 	tpdm_wpss1: tpdm@10881000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb968>;
+		compatible = "qcom,coresight-tpdm", "arm,primecell";
 		reg = <0x10881000 0x1000>;
 		reg-names = "tpdm-base";
+		qcom,cmb-element-bits = <32>;
 
-		coresight-name = "coresight-tpdm-wpss1";
+		device-name = "tpdm_wpss1";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4139,7 +4117,7 @@
 		reg = <0x10883000 0x1000>;
 		reg-names = "funnel-base";
 
-		coresight-name = "coresight-funnel-wpss";
+		device-name = "funnel_wpss";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4208,14 +4186,11 @@
 	};
 
 	tpda_dl2: tpda@10c34000 {
-		compatible = "arm,primecell";
-		arm,primecell-periphid = <0x000bb969>;
+		compatible = "qcom,coresight-tpda", "arm,primecell";
 		reg = <0x10c34000 0x1000>;
 		reg-names = "tpda-base";
 
-		coresight-name = "coresight-tpda-dl2";
-
-		qcom,dsb-elem-size = <0 32>;
+		device-name = "tpda_dl2";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4257,7 +4232,7 @@
 		reg = <0x10c35000 0x1000>;
 		reg-names = "funnel-base";
 
-		coresight-name = "coresight-funnel-dl2";
+		device-name = "funnel_dl2";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4297,7 +4272,7 @@
 	audio-qmi {
 		compatible = "qcom,coresight-qmi";
 
-		coresight-name = "coresight-qmi-auido";
+		device-name = "qmi_auido";
 		qcom,inst-id = <5>;
 
 		in-ports {
@@ -4354,7 +4329,7 @@
 	modem0-qmi {
 		compatible = "qcom,coresight-qmi";
 
-		coresight-name = "coresight-qmi-modem0";
+		device-name = "qmi_modem0";
 		qcom,inst-id = <2>;
 
 		in-ports {
@@ -4379,7 +4354,7 @@
 	modem2-qmi {
 		compatible = "qcom,coresight-qmi";
 
-		coresight-name = "coresight-qmi-modem2";
+		device-name = "qmi_modem2";
 		qcom,inst-id = <11>;
 
 		in-ports {
@@ -4397,7 +4372,7 @@
 		reg = <0x10010000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-qdss";
+		device-name = "cti_qdss";
 
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
@@ -4410,7 +4385,7 @@
 
 		status = "disabled";
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-wpss";
+		device-name = "cti_wpss";
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4421,7 +4396,7 @@
 		reg = <0x1088b000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-wpss-q6";
+		device-name = "cti_wpss_q6";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4433,7 +4408,7 @@
 		reg = <0x10b00000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-swao";
+		device-name = "cti_swao";
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4444,7 +4419,7 @@
 		reg = <0x10b21000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-aoss";
+		device-name = "cti_aoss";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4456,7 +4431,7 @@
 		reg = <0x10a05000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-camera";
+		device-name = "cti_camera";
 
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
@@ -4469,7 +4444,7 @@
 		reg = <0x1098b000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-turing_qdsp";
+		device-name = "cti_turing_qdsp";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4480,7 +4455,7 @@
 		reg = <0x10982000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-turing";
+		device-name = "cti_turing";
 
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
@@ -4492,7 +4467,7 @@
 		reg = <0x10c32000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-dl2-cti0";
+		device-name = "cti_dl2_cti0";
 
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
@@ -4504,7 +4479,7 @@
 		reg = <0x10c33000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-dl2-cti1";
+		device-name = "cti_dl2_cti1";
 
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
@@ -4516,7 +4491,7 @@
 		reg = <0x10d21000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-ddr_shrm";
+		device-name = "cti_ddr_shrm";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4528,7 +4503,7 @@
 		reg = <0x10b35000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-ddr_lpi";
+		device-name = "cti_ddr_lpi";
 
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
@@ -4541,7 +4516,7 @@
 		reg = <0x10d05000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-ddr_center";
+		device-name = "cti_ddr_center";
 
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
@@ -4553,7 +4528,7 @@
 		reg = <0x10d07000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-ddr_chhm02";
+		device-name = "cti_ddr_chhm02";
 
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
@@ -4565,7 +4540,7 @@
 		reg = <0x10d09000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-ddr_chhm13";
+		device-name = "cti_ddr_chhm13";
 
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
@@ -4577,7 +4552,7 @@
 		reg = <0x10c62000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-mdss";
+		device-name = "cti_mdss";
 
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
@@ -4589,7 +4564,7 @@
 		reg = <0x10961000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-a6x_isdb";
+		device-name = "cti_a6x_isdb";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4601,7 +4576,7 @@
 		reg = <0x10962000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-a6x_gpmu";
+		device-name = "cti_a6x_gpmu";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4613,7 +4588,7 @@
 		reg = <0x10901000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-a6x_dragonlink";
+		device-name = "cti_a6x_dragonlink";
 
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
@@ -4626,7 +4601,7 @@
 		reg = <0x10b42000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-lpass_lpi";
+		device-name = "cti_lpass_lpi";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4638,7 +4613,7 @@
 		reg = <0x10b4b000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-lpass_lpi_qdsp";
+		device-name = "cti_lpass_lpi_qdsp";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4650,7 +4625,7 @@
 		reg = <0x10b41000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-lpass_lpi_cti_1";
+		device-name = "cti_lpass_lpi_cti_1";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4662,7 +4637,7 @@
 		reg = <0x10b51000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-lpass_lpi_cti_3";
+		device-name = "cti_lpass_lpi_cti_3";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4674,7 +4649,7 @@
 		reg = <0x10b85000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-lpass";
+		device-name = "cti_lpass";
 
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
@@ -4686,7 +4661,7 @@
 		reg = <0x10813000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-mss_vdsp6";
+		device-name = "cti_mss_vdsp6";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4698,7 +4673,7 @@
 		reg = <0x1080b000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-mss_qdsp6";
+		device-name = "cti_mss_qdsp6";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4709,7 +4684,7 @@
 		reg = <0x10802000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-mss";
+		device-name = "cti_mss";
 
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
@@ -4721,7 +4696,7 @@
 		reg = <0x10cd1000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-tmess_rvss";
+		device-name = "cti_tmess_rvss";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4733,7 +4708,7 @@
 		reg = <0x10cc2000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-tmess_dragonlink_cti0";
+		device-name = "cti_tmess_dragonlink_cti0";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4746,7 +4721,7 @@
 		reg = <0x10cc3000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-tmess_dragonlink_cti1";
+		device-name = "cti_tmess_dragonlink_cti1";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4759,7 +4734,7 @@
 		reg = <0x109b0000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-trace_noc_cti0";
+		device-name = "cti_trace_noc_cti0";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4771,7 +4746,7 @@
 		reg = <0x109b1000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-trace_noc_cti1";
+		device-name = "cti_trace_noc_cti1";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4783,7 +4758,7 @@
 		reg = <0x109b2000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-trace_noc_cti2";
+		device-name = "cti_trace_noc_cti2";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4795,7 +4770,7 @@
 		reg = <0x109c1000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-eva";
+		device-name = "cti_eva";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4807,7 +4782,7 @@
 		reg = <0x10ba5000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-soccp";
+		device-name = "cti_soccp";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4819,7 +4794,7 @@
 		reg = <0x10831000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-venus";
+		device-name = "cti_venus";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4831,7 +4806,7 @@
 		reg = <0x10c2a000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-dl3";
+		device-name = "cti_dl3";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4843,7 +4818,7 @@
 		reg = <0x10c2b000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-dl3-1";
+		device-name = "cti_dl3_1";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4855,7 +4830,7 @@
 		reg = <0x10c12000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-dl4";
+		device-name = "cti_dl4";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4867,7 +4842,7 @@
 		reg = <0x10c13000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-dl4-1";
+		device-name = "cti_dl4_1";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4879,7 +4854,7 @@
 		reg = <0x13863000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-apss-dl";
+		device-name = "cti_apss_dl";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4891,7 +4866,7 @@
 		reg = <0x138e0000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-apss_cti_0";
+		device-name = "cti_apss_cti_0";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4903,7 +4878,7 @@
 		reg = <0x138e1000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-apss_cti_3";
+		device-name = "cti_apss_cti_3";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4915,7 +4890,7 @@
 		reg = <0x138e2000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-apss_cti_4";
+		device-name = "cti_apss_cti_4";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4927,7 +4902,7 @@
 		reg = <0x138f0000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-apss_cti_1";
+		device-name = "cti_apss_cti_1";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -4939,7 +4914,7 @@
 		reg = <0x13900000 0x1000>;
 
 		arm,primecell-periphid = <0x000bb922>;
-		coresight-name = "coresight-cti-apss_cti_2";
+		device-name = "cti_apss_cti_2";
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
