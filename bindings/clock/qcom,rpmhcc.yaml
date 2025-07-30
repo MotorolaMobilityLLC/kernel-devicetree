@@ -39,6 +39,7 @@ properties:
       - qcom,alor-rpmh-clk
       - qcom,tuna-rpmh-clk
       - qcom,x1e80100-rpmh-clk
+      - qcom,art-rpmh-clk
 
   clocks:
     maxItems: 1
