@@ -240,6 +240,20 @@ properties:
       - qcom,tuna-nsp_noc
       - qcom,tuna-pcie_anoc
       - qcom,tuna-system_noc
+      - qcom,art-clk_virt
+      - qcom,art-mc_virt
+      - qcom,art-stdst_cfg
+      - qcom,art-stdst_main
+      - qcom,art-cnoc_main
+      - qcom,art-system_noc
+      - qcom,art-pcie_anoc
+      - qcom,art-aggre_noc
+      - qcom,art-mmss_noc
+      - qcom,art-gem_noc
+      - qcom,art-nsp_noc
+      - qcom,art-lpass_ag_noc
+      - qcom,art-lpass_lpiaon_noc
+      - qcom,art-lpass_lpicx_noc
 
   '#interconnect-cells': true
 
