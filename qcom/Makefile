@@ -29,6 +29,16 @@ NOAPQ_ART_BOARDS += \
 art-dtb-$(CONFIG_ARCH_ART) += \
        $(call add-overlays, $(ART_BOARDS) $(NOAPQ_ART_BOARDS),$(ART_BASE_DTB))\
        $(call add-overlays, $(ART_BOARDS) $(APQ_ART_BOARDS),$(ART_APQ_BASE_DTB))
+
+PEBBLE_BASE_DTB += pebble.dtb
+
+NOAPQ_PEBBLE_BOARDS += \
+		pebble-rumi-overlay.dtbo
+
+art-dtb-$(CONFIG_ARCH_PEBBLE) += \
+	$(call add-overlays, $(NOAPQ_PEBBLE_BOARDS),$(PEBBLE_BASE_DTB))
+art-overlays-dtb-$(CONFIG_ARCH_PEBBLE) += $(NOAPQ_PEBBLE_BOARDS) $(PEBBLE_BASE_DTB)
+
 dtb-y += $(art-dtb-y) $(art-overlays-dtb-y)
 
 CANOE_BASE_DTB += canoe.dtb canoe-v2.dtb canoe-tp.dtb canoe-tp-v2.dtb alor-interposer.dtb alor-interposer-v2.dtb

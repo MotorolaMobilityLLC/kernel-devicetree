@@ -22,6 +22,17 @@ _platform_map = {
             {"name": "art-rcm-overlay.dtbo"},
             {"name": "art-rumi-overlay.dtbo"},
         ],
+        "binary_compatible_with": ["pebble"],
+    },
+    "pebble": {
+        "dtb_list": [
+            # keep sorted
+            {"name": "pebble.dtb"},
+        ],
+        "dtbo_list": [
+            # keep sorted
+            {"name": "pebble-rumi-overlay.dtbo"},
+        ],
     },
     "art-tuivm": {
         "dtb_list": [
