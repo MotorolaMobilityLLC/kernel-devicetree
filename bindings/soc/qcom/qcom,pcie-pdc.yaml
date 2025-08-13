@@ -24,6 +24,7 @@ properties:
       - qcom,canoe-pcie-pdc
       - qcom,tuna-pcie-pdc
       - qcom,alor-pcie-pdc
+      - qcom,art-pcie-pdc
       - qcom,pcie-pdc
 
   reg:
