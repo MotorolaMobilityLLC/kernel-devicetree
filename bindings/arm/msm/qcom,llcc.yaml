@@ -39,6 +39,7 @@ properties:
       - qcom,x1e80100-llcc
       - qcom,canoe-llcc
       - qcom,yupik-llcc
+      - qcom,parrot-llcc
       - qcom,vienna-llcc
       - qcom,sdmshrike-llcc
       - qcom,alor-llcc

@@ -221,14 +221,14 @@
 				type = "passive";
 			};
 
-			pm7250b_trip1: trip1 {
+			trip1 {
 				temperature = <115000>;
 
 				hysteresis = <0>;
-				type = "critical";
+				type = "hot";
 			};
 
-			pm7250b_trip2: trip2 {
+			trip2 {
 				temperature = <145000>;
 				hysteresis = <0>;
 				type = "critical";
