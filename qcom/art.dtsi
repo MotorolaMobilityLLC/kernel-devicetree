@@ -4361,7 +4361,6 @@
 		#interrupt-cells = <3>;
 		interrupt-controller;
 		#redistributor-regions = <1>;
-		redistributor-stride = <0x0 0x40000>;
 		reg = <0 0x17000000 0 0x10000>,	/* GICD */
 		      <0 0x17080000 0 0x200000>;	/* GICR * 8 */
 		interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH>;
