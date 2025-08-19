@@ -26,15 +26,6 @@
 	resets = <&gcc GCC_SDCC2_BCR>;
 	reset-names = "core_reset";
 
-	/*
-	 * By default, the Alor reference platforms use Level Shifter
-	 * devices with its Feedback Clock signal connects to the MSM.
-	 * Without the external feedback clock, the HS50 mode works at
-	 * reduced frequency at 37.5MHz.
-	 */
-	qcom,uses_level_shifter;
-	qcom,external-fb-clk;
-
 	status = "ok";
 };
 
@@ -105,55 +96,11 @@
 	};
 };
 
-&qupv3_se20_i2c {
-	status = "ok";
-
-	#address-cells = <1>;
-	#size-cells = <0>;
-
-	redriver: redriver@1c {
-		compatible = "onnn,redriver";
-		reg = <0x1c>;
-
-		vdd-supply = <&L15B>;
-
-		lane-channel-swap;
-
-		eq = /bits/ 8 <
-				/* Parameters for USB */
-				0x4 0x4 0x4 0x4
-				/* Parameters for DP */
-				0x5 0x7 0x7 0x5>;
-		flat-gain = /bits/ 8 <
-				/* Parameters for USB */
-				0x3 0x1 0x1 0x3
-				/* Parameters for DP */
-				0x0 0x3 0x3 0x0>;
-		output-comp = /bits/ 8 <
-				/* Parameters for USB */
-				0x3 0x3 0x3 0x3
-				/* Parameters for DP */
-				0x3 0x3 0x3 0x3>;
-		loss-match = /bits/ 8 <
-				/* Parameters for USB */
-				0x1 0x3 0x3 0x1
-				/* Parameters for DP */
-				0x3 0x3 0x3 0x3>;
-	};
-};
-
-&usb_qmp_dp_phy {
-	pinctrl-names = "unused";
-
-};
 
 &usb0 {
-	pinctrl-names = "default";
-	pinctrl-0 = <&usb3phy_portselect_gpio>;
-	gpios = <&tlmm 60 0>;
 	usb-role-switch;
+	qcom,wcd_usbss = <&wcd_usbss>;
 
-	ssusb_redriver = <&redriver>;
 
 	port {
 		usb_port0: endpoint {
@@ -271,4 +218,12 @@
 &eusb2_phy0 {
 	dummy-supply = <&pmih010x_eusb2_repeater>;
 	usb-repeater = <&pmih010x_eusb2_repeater>;
+};
+
+&pmk8550_vadc {
+	/delete-node/ pm8550_sys_therm_12;
+};
+
+&thermal_zones {
+	/delete-node/ sys-therm-12;
 };

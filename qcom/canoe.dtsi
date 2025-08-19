@@ -1100,13 +1100,6 @@
 		cap-based-alloc-and-pwr-collapse;
 		ranges;
 
-		llcc_perfmon {
-			compatible = "qcom,llcc-perfmon";
-			clocks = <&aoss_qmp QDSS_CLK>;
-			clock-names = "qdss_clk";
-			llcc-scid-status-snapshot;
-		};
-
 		scid_heuristics {
 			compatible = "qcom,scid-heuristics";
 			qcom,heuristics-scid = <28>;
@@ -2078,6 +2071,17 @@
 		};
 	};
 
+	spmi-err@c426000 {
+		compatible = "qcom,spmi-pmic-err-debug";
+		reg = <0x0 0xc426000 0x0 0x4000>,
+		      <0x0 0xc425000 0x0 0x4c>;
+		reg-names = "cnfg", "geni";
+		interrupts-extended = <&pdc 23 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-names = "protocol_irq";
+		nvmem-cells = <&tz_dbg_en>;
+		nvmem-cell-names = "tz_dbg";
+	};
+
 	pmic-arb-debug@11314000 {
 		compatible = "qcom,spmi-pmic-arb-debug-v8";
 		reg = <0x0 0x11314000 0x0 0x64>,
@@ -2324,6 +2328,13 @@
 	qcom,qrtr-mhi-cnss {
 		compatible = "qcom,qrtr-mhi";
 		qcom,dev-id = <0x110E>;
+		qcom,net-id = <1>;
+		qcom,low-latency;
+	};
+
+	qcom,qrtr-mhi-cnss {
+		compatible = "qcom,qrtr-mhi";
+		qcom,dev-id = <0x1111>;
 		qcom,net-id = <1>;
 		qcom,low-latency;
 	};
@@ -2724,6 +2735,18 @@
 				qcom,glinkpkt-edge = "cdsp";
 				qcom,glinkpkt-ch-name = "LOOPBACK_DATA_CDSP";
 				qcom,glinkpkt-dev-name = "glink_pkt_data_cdsp";
+		};
+
+		qcom,glinkpkt-ctrl-soccp {
+				qcom,glinkpkt-edge = "soccp";
+				qcom,glinkpkt-ch-name = "LOOPBACK_CTL_SOCCP";
+				qcom,glinkpkt-dev-name = "glink_pkt_ctrl_soccp";
+		};
+
+		qcom,glinkpkt-data-soccp {
+				qcom,glinkpkt-edge = "soccp";
+				qcom,glinkpkt-ch-name = "LOOPBACK_DATA_SOCCP";
+				qcom,glinkpkt-dev-name = "glink_pkt_data_soccp";
 		};
 
 		qcom,glinkpkt-ctrl-lpass {
@@ -3763,9 +3786,13 @@
 		read-only;
 		ranges;
 
+		tz_dbg_en: tz_dbg_en@781 {
+			reg = <0x781 0x1>;
+			bits = <2 1>;
+		};
+
 		ssip_config: ssip_config@148 {
-			reg = <0x148 0x2>;
-			bit = <3 3>;
+			reg = <0x148 0x4>;
 		};
 
 		disp_qultiv_fuse:disp_qultiv_fuse@144 {
@@ -3780,6 +3807,11 @@
 		gpu_speed_bin: gpu_speed_bin@142 {
 			reg = <0x142 0x2>;
 			bits = <3 9>;
+		};
+
+		cpr_gfx_rc: cpr_gfx_rc@999 {
+			reg = <0x999 0x1>;
+			bits = <0 3>;
 		};
 	};
 
@@ -4138,11 +4170,6 @@
 	/* UEFI region at 0xc4800000 is reclaimed by Linux */
 
 	/* Linux kernel image is loaded at 0xc7800000 */
-
-	hwfence_shbuf: hwfence-shmem {
-		no-map;
-		reg = <0x0 0xd4e23000 0x0 0x2dd000>;
-	};
 
 	xbl_ramdump_mem: xbl_ramdump_region@d7800000 {
 		no-map;

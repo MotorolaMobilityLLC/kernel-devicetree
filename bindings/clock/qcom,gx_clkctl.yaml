@@ -27,6 +27,7 @@ properties:
       - qcom,canoe-gx_clkctl
       - qcom,tuna-gx_clkctl
       - qcom,art-gx_clkctl
+      - qcom,chora-gx_clkctl
 
   reg:
     maxItems: 1

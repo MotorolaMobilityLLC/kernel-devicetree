@@ -34,6 +34,7 @@
 	qcom,vdd-io-current-level = <200 22697>;
 
 	keep-power-in-suspend;
+	non-removable;
 	qcom,core_3_0v_support;
 	no-sd;
 	no-mmc;
@@ -91,4 +92,13 @@
 	periph-c44-supply = <&L5M>;
 	periph-c45-supply = <&L6M>;
 	periph-c46-supply = <&L7M>;
+};
+
+&soc {
+	st54spi_gpio {
+		status = "ok";
+		compatible = "st,st54spi_gpio";
+		/* gpio used as SE_nRESET */
+		gpio-power_nreset = <&pmw6100_gpios 18 0x00>;
+	};
 };

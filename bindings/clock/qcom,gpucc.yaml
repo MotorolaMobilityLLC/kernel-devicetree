@@ -29,6 +29,7 @@ description: |
     dt-bindings/clock/qcom,gpucc-vienna.h
     dt-bindings/clock/qcom,gpucc-tuna.h
     dt-bindings/clock/qcom,art-gpucc.h
+    dt-bindings/clock/qcom,gpucc-chora.h
 
 properties:
   compatible:
@@ -50,6 +51,7 @@ properties:
       - qcom,tuna-gpucc
       - qcom,alor-gpucc
       - qcom,art-gpucc
+      - qcom,chora-gpucc
 
   clocks:
     items:

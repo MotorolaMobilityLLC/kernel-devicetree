@@ -74,6 +74,7 @@
 
 &usb0 {
 	usb-role-switch;
+	qcom,wcd_usbss = <&wcd_usbss>;
 
 	port {
 		usb_port0: endpoint {
@@ -126,15 +127,6 @@
 
 	resets = <&gcc GCC_SDCC2_BCR>;
 	reset-names = "core_reset";
-
-	/*
-	 * By default, the Alor reference platforms use Level Shifter
-	 * devices with its Feedback Clock signal connects to the MSM.
-	 * Without the external feedback clock, the HS50 mode works at
-	 * reduced frequency at 37.5MHz.
-	 */
-	qcom,uses_level_shifter;
-	qcom,external-fb-clk;
 
 	status = "ok";
 };
@@ -203,11 +195,6 @@
 
 &wcd_usbss {
 	status = "ok";
-	interrupt-parent = <&spmi0_bus>;
-	interrupts = <0x0 0xb6 0x1 IRQ_TYPE_EDGE_BOTH>;
-	interrupt-names = "usb_wcd";
-	nvmem-cells = <&usb_mode>;
-	nvmem-cell-names = "usb_mode";
 
 	mode-switch;
 

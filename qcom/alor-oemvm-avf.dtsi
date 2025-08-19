@@ -63,7 +63,8 @@
 			0x00 0x2e000000 0x00 0x1000000>;                /* PCI CAM */
 
 		segments {
-			ramdisk = <2>;
+			fallback-dtb = <2>;
+			ramdisk = <3>;
 		};
 
 		vcpus {
@@ -71,6 +72,7 @@
 		};
 
 		vdevices {
+			generate = "/hypervisor";
 
 			minidump {
 				vdevice-type = "minidump";
@@ -78,8 +80,18 @@
 				minidump_allowed;
 			};
 
+			rm-rpc {
+				vdevice-type = "rm-rpc";
+				generate = "/hypervisor/qcom,resource-mgr";
+				console-dev;
+				message-size = <0x000000f0>;
+				queue-depth = <0x00000008>;
+				qcom,label = <0x1>;
+			};
+
 			mem-buf-message-queue-pair {
 				vdevice-type = "message-queue-pair";
+				generate = "/hypervisor/membuf-msgq-pair";
 				message-size = <0x000000f0>;
 				queue-depth = <0x00000008>;
 				peer-default;
@@ -100,18 +112,21 @@
 
 			test-dbl-oemvm {
 				vdevice-type = "doorbell";
+				generate = "/hypervisor/test-dbl-oemvm";
 				qcom,label = <0x105>;
 				peer-default;
 			};
 
 			test-dbl-oemvm-source {
 				vdevice-type = "doorbell-source";
+				generate = "/hypervisor/test-dbl-oemvm-source";
 				qcom,label = <0x105>;
 				peer-default;
 			};
 
 			test-msgq-oemvm {
 				vdevice-type = "message-queue-pair";
+				generate = "/hypervisor/test-msgq-oemvm-pair";
 				message-size = <0xf0>;
 				queue-depth = <0x8>;
 				qcom,label = <0x105>;
@@ -149,6 +164,14 @@
 	};
 };
 
+&reserved_memory {
+	kinfo_mem: debug_kinfo_region {
+		alloc-ranges = <0x0 0x00000000 0xffffffff 0xffffffff>;
+		size = <0x0 0x1000>;
+		no-map;
+	};
+};
+
 &soc {
 	#address-cells = <2>;
 	#size-cells = <2>;
@@ -165,6 +188,8 @@
 				&qmsgq_gunyah
 				&qcom_qrtr
 				&qrtr_gunyah
+				&google_debug_kinfo
+				&kinfo_mem
 				>;
 	};
 
@@ -194,6 +219,7 @@
 	qmsgq_gunyah: msgq-gunyah {
 		compatible = "qcom,qmsgq-gh";
 		msgq-label = <0x103>;
+		peer = <2>;
 	};
 
 	gh_qtimer: qcom,gh-qtimer@1781b000 {
@@ -238,6 +264,10 @@
 		qcom,initial-movable-zone-size = <0x2000000>;
 	};
 
+	google_debug_kinfo: google,debug-kinfo {
+		compatible = "google,debug-kinfo";
+		memory-region = <&kinfo_mem>;
+	};
 };
 
 #include "alor-oemvm-rm-info-avf.dtsi"

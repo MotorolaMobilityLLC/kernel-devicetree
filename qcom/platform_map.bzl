@@ -126,6 +126,10 @@ _platform_map = {
         "dtb_list": [
             # keep sorted
             {"name": "alor.dtb"},
+            {
+                "name": "alorp.dtb",
+                "apq": True,
+            },
         ],
         "dtbo_list": [
             # keep sorted
@@ -236,6 +240,15 @@ _platform_map = {
             {"name": "katmaip-fp3-hsp-overlay.dtbo"},
             {"name": "katmaip-fp3-hsp-pm7250b-overlay.dtbo"},
         ],
+    },
+    "hamoa": {
+        "dtb_list": [
+            {"name": "x1e80100.dtb"},
+        ],
+        "dtbo_list": [
+            {"name": "x1e80100-crd-overlay.dtbo"},
+        ],
+        "binary_compatible_with": ["x1p42100"],
     },
     "x1p42100": {
         "dtb_list": [
