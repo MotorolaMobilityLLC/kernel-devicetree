@@ -577,9 +577,9 @@
 				 /bits/ 64 <0>;
 		};
 
-		// NOM/TURBO for Gear5 support
+		// NOM/TURBO initial support for HSG5.
 		opp-403000000 {
-			opp-hz = /bits/ 64 <450000000>,
+			opp-hz = /bits/ 64 <403000000>,
 				 /bits/ 64 <0>,
 				 /bits/ 64 <0>,
 				 /bits/ 64 <403000000>,
@@ -650,6 +650,9 @@
 
 		iommus = <&apps_smmu 0x60 0x0>;
 
+// The art-rumi.dtsi file configures to "bypass" mode for rumi.
+//		qcom,iommu-dma = "fastmap";
+
 		qcom,iommu-msi-size = <0x1000>;
 		memory-region = <&ufshc_dma_resv>;
 		dma-coherent;
@@ -659,18 +662,18 @@
 
 // Disable irq affinity in rumi
 //		qcom,enforce-high-irq-cpus;
+
+// Disable msi interrupt in rumi
 //		msi-parent = <&gic_its 0x60>;
 
 		status = "disabled";
 
 		qos0 {
-			mask = <0xc0>;
 			vote = <44>;
 			perf;
 		};
 
 		qos1 {
-			mask = <0x3f>;
 			vote = <44>;
 		};
 	};
