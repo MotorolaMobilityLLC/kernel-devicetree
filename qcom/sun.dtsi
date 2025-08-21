@@ -2544,7 +2544,8 @@
 	};
 
 	sdhc_2: sdhci@8804000 {
-		status = "disabled";
+		#address-cells = <1>;
+		#size-cells = <1>;
 
 		compatible = "qcom,sdhci-msm-v5";
 		reg = <0x08804000 0x1000>;
@@ -2582,6 +2583,8 @@
 			      SLAVE_SDCC_2>;
 		interconnect-names = "sdhc-ddr","cpu-sdhc";
 		operating-points-v2 = <&sdhc2_opp_table>;
+
+		status = "disabled";
 
 		qos0 {
 			mask = <0xf0>;
