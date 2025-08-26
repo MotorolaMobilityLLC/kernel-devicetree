@@ -17,6 +17,7 @@
 #include <dt-bindings/interconnect/qcom,art.h>
 #include <dt-bindings/interconnect/qcom,icc.h>
 #include <dt-bindings/soc/qcom,rpmh-rsc.h>
+#include <dt-bindings/mailbox/qcom-ipcc-art.h>
 
 / {
 	model = "Qualcomm Technologies, Inc. Art";
@@ -4367,6 +4368,15 @@
 		interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH>;
 	};
 
+	ipcc_mproc: qcom,ipcc@1106000 {
+		compatible = "qcom,ipcc";
+		reg = <0x0 0x1106000 0x0 0x1000>;
+		interrupts = <GIC_ESPI 310 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-controller;
+		#interrupt-cells = <3>;
+		#mbox-cells = <2>;
+	};
+
 	memtimer: timer@17810000 {
 		#address-cells = <1>;
 		#size-cells = <1>;
@@ -5384,3 +5394,8 @@
 #include "msm-arm-smmu-art.dtsi"
 #include "art-debug.dtsi"
 #include "art-usb.dtsi"
+#include "ipcc-test-art.dtsi"
+/delete-node/ &ipcc_self_ping_adsp;
+/delete-node/ &ipcc_self_ping_cdsp;
+/delete-node/ &ipcc_self_ping_slpi;
+
