@@ -5304,7 +5304,9 @@
 
 	smem_mem: smem_region@82700000 {
 		no-map;
+		compatible = "qcom,smem";
 		reg = <0x0 0x82700000 0x0 0x400000>;
+		hwlocks = <&tcsr_mutex 3>;
 	};
 
 	oem_pd_mem: oem_pd_region@84a00000 {
