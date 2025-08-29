@@ -19,6 +19,7 @@ properties:
           - qcom,alor-qfprom
           - qcom,apq8064-qfprom
           - qcom,apq8084-qfprom
+          - qcom,art-qfprom
           - qcom,canoe-qfprom
           - qcom,ipq8064-qfprom
           - qcom,msm8974-qfprom
