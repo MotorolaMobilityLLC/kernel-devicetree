@@ -4,12 +4,11 @@
  */
 /dts-v1/;
 
-#include "canoe-vm-avf.dtsi"
-#include "canoe-vm-rcm-avf.dtsi"
+#include "art-vm-avf.dtsi"
+#include "art-vm-rcm-avf.dtsi"
 
 / {
-	model = "Qualcomm Technologies, Inc. Canoe SVM RCM";
-	compatible = "qcom,canoe-rcm", "qcom,canoe", "qcom,canoep-rcm", "qcom,canoep",
-			   "qcom,rcm";
+	model = "Qualcomm Technologies, Inc. Art SVM RCM";
+	compatible = "qcom,art-rcm", "qcom,art", "qcom,rcm";
 	qcom,board-id = <0x15 0>;
 };

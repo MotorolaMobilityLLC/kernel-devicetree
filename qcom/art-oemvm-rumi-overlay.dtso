@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+/dts-v1/;
+/plugin/;
+
+#include "art-oemvm-avf.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Art OEMVM RUMI";
+	compatible = "qcom,art-rumi", "qcom,art", "qcom,rumi";
+	qcom,board-id = <15 0>;
+};
