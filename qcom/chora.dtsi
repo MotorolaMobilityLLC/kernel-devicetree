@@ -307,6 +307,14 @@
 		reg = <0x0 0x1fc0000 0x0 0x30000>;
 	};
 
+	vendor_hooks: qcom,cpu-vendor-hooks {
+		compatible = "qcom,cpu-vendor-hooks";
+	};
+
+	logbuf: qcom,logbuf-vendor-hooks {
+		compatible = "qcom,logbuf-vendor-hooks";
+	};
+
 	qfprom: qfprom@221c8000 {
 		compatible = "qcom,chora-qfprom", "qcom,qfprom";
 		reg = <0x0 0x221c8000 0x0 0x1000>;
