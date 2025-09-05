@@ -301,6 +301,15 @@
 		reg = <0x0 0x1fc0000 0x0 0x30000>;
 	};
 
+	qfprom: qfprom@221c8000 {
+		compatible = "qcom,chora-qfprom", "qcom,qfprom";
+		reg = <0x0 0x221c8000 0x0 0x1000>;
+		#address-cells = <1>;
+		#size-cells = <1>;
+		read-only;
+		ranges;
+	};
+
 	qcom,memshare {
 		compatible = "qcom,memshare";
 
