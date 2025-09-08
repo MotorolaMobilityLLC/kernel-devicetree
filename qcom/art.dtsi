@@ -6972,6 +6972,7 @@
 };
 
 #include "art-pinctrl.dtsi"
+#include "art-dma-heaps.dtsi"
 #include "art-regulators.dtsi"
 #include "msm-arm-smmu-art.dtsi"
 #include "art-debug.dtsi"
