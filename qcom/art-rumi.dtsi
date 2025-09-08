@@ -8,6 +8,8 @@
 #include <dt-bindings/clock/qcom,rpmh.h>
 #include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
 
+#include "art-pmic-overlay.dtsi"
+
 &arch_timer {
 	clock-frequency = <5000000>;
 };
@@ -33,6 +35,13 @@
 			0x00100000 0x3c
 			0x0 0x3c
 			0x0 0x4>;
+	};
+
+	sdcard_vdd_3p0: sdcard-vdd-3p0 {
+		compatible = "qti-regulator-fixed";
+		regulator-name = "sdc-vdd";
+		regulator-min-microvolt = <3000000>;
+		regulator-max-microvolt = <3000000>;
 	};
 };
 

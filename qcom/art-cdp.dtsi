@@ -5,6 +5,9 @@
 
 #include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/clock/qcom,art-gcc.h>
+#include <dt-bindings/input/input.h>
+
+#include "art-pmic-overlay.dtsi"
 
 &qupv3_id_1 {
 	status = "okay";
@@ -1977,3 +1980,85 @@
 	bias-disable;
 };
 
+&pmh0104_c_gpios {
+	sd_card_eldo_en: sd-card-eldo-en {
+		pins = "gpio5";
+		function = "normal";
+		qcom,drive-strength = <2>;
+		input-disable;
+		output-low;
+		power-source = <0>; /* 1.8 V */
+	};
+};
+
+&pmh0110_d_gpios {
+	ts0_rst_1p2_active: ts-rst-1p2-active-state {
+		pins = "gpio5";
+		function = "paired";
+		input-enable;
+		output-disable;
+		power-source = <2>; /* 1.2 V */
+	};
+
+	ts0_rst_1p8_active: ts-rst-1p8-active-state {
+		pins = "gpio6";
+		function = "paired";
+		input-disable;
+		output-enable;
+		power-source = <1>; /* 1.8 V */
+	};
+
+	ts0_int_1p2_active: ts-int-1p2-active-state {
+		pins = "gpio11";
+		function = "paired";
+		input-disable;
+		output-enable;
+		power-source = <1>; /* 1.2 V */
+	};
+
+	ts0_int_1p8_active: ts-int-1p8-active-state {
+		pins = "gpio12";
+		function = "paired";
+		input-enable;
+		output-disable;
+		power-source = <0>; /* 1.8 V */
+	};
+};
+
+&pmk8850_vadc {
+	pinctrl-0 = <&pa_therm2_default>, <&qtm_therm_default>;
+	pinctrl-names = "default";
+};
+
+&soc {
+	gpio_keys {
+		compatible = "gpio-keys";
+		label = "gpio-keys";
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&key_vol_up_default>;
+
+		vol_up {
+			label = "volume_up";
+			gpios = <&tlmm 101 GPIO_ACTIVE_LOW>;
+			linux,input-type = <EV_KEY>;
+			linux,code = <KEY_VOLUMEUP>;
+			gpio-key,wakeup;
+			debounce-interval = <15>;
+			linux,can-disable;
+		};
+	};
+
+	sdcard_vdd_3p0: sdcard-vdd-3p0 {
+		compatible = "qti-regulator-fixed";
+		pinctrl-0 = <&sd_card_eldo_en>;
+		pinctrl-names = "default";
+		regulator-name = "sdc-vdd";
+		regulator-min-microvolt = <3000000>;
+		regulator-max-microvolt = <3000000>;
+		gpio = <&pmh0104_c_gpios 5 GPIO_ACTIVE_HIGH>;
+		regulator-enable-ramp-delay = <1500>;
+		enable-active-high;
+		vin-supply = <&BOB1>;
+	};
+};
