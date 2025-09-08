@@ -152,6 +152,7 @@
 
 
 #include "pebble-reserved-memory.dtsi"
+#include "msm-arm-smmu-pebble.dtsi"
 
 &reserved_memory {
 	#address-cells = <2>;
