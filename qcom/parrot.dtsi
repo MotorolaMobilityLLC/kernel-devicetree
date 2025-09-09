@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
- * Copyright (c) 2024-2025 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
 #include <dt-bindings/interconnect/qcom,icc.h>
@@ -1450,6 +1450,9 @@
 	sdhc_1: sdhci@7C4000 {
 		status = "disabled";
 
+		#address-cells = <1>;
+		#size-cells = <1>;
+
 		compatible = "qcom,sdhci-msm-v5";
 		reg = <0x007C4000 0x1000>, <0x007C5000 0x1000>,
 				<0x007C8000 0x18000>;
@@ -1543,6 +1546,9 @@
 
 	sdhc_2: sdhci@8804000 {
 		status = "disabled";
+
+		#address-cells = <1>;
+		#size-cells = <1>;
 
 		compatible = "qcom,sdhci-msm-v5";
 		reg = <0x08804000 0x1000>;
