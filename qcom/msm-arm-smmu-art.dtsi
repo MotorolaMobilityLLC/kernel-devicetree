@@ -6,6 +6,66 @@
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 
 &soc {
+
+	kgsl_smmu: kgsl-smmu@3da0000 {
+		compatible = "qcom,qsmmu-v500", "qcom,adreno-smmu";
+		reg = <0x0 0x3da0000 0x0 0x40000>;
+		#iommu-cells = <2>;
+		#size-cells = <2>;
+		#address-cells = <2>;
+		#global-interrupts = <1>;
+		ranges;
+		dma-coherent;
+		qcom,use-3-lvl-tables;
+
+		/*
+		 * When gdsc is enabled, and cpu enters cpuidle, DDR
+		 * bandwidth vote must be present to prevent DDR
+		 * shutdown.
+		 */
+		power-domains = <&gpucc GPU_CC_CX_SMMU_GDSC>;
+		interconnects = <&gem_noc MASTER_GPU_TCU &mc_virt SLAVE_EBI1>;
+
+		clocks = <&gpucc GPU_CC_GPU_SMMU_VOTE_CLK>;
+		clock-names = "gpu_cc_gpu_smmu_vote_clk";
+
+		interrupts =    <GIC_ESPI 738 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 742 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 743 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 744 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 745 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 746 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 747 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 748 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 749 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 750 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 751 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 752 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 486 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 540 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 638 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 639 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 640 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 641 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 724 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 726 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 729 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 730 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 731 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 733 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 734 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 764 IRQ_TYPE_LEVEL_HIGH>;
+
+		gpu_qtb: gpu_qtb@3de8000 {
+			compatible = "qcom,qsmmuv500-tbu", "qcom,qtb500";
+			reg = <0x0 0x3de8000 0x0 0x1000>;
+			qcom,stream-id-range = <0x0 0x400>;
+			qcom,iova-width = <49>;
+			interconnects = <&gem_noc MASTER_GPU_TCU &mc_virt SLAVE_EBI1>;
+			qcom,num-qtb-ports = <2>;
+		};
+	};
+
 	apps_smmu: apps-smmu@15000000 {
 		compatible = "qcom,qsmmu-v500";
 		reg = <0x0 0x2e00000 0x0 0x100000>;
@@ -251,5 +311,15 @@
 			qcom,iommu-vmid = <0xa>; /* VMID_CP_PIXEL */
 		};
 
+		usecase5_kgsl {
+			compatible = "qcom,iommu-debug-usecase";
+			iommus = <&kgsl_smmu 0x7 0x0>;
+		};
+
+		usecase6_kgsl_dma {
+			compatible = "qcom,iommu-debug-usecase";
+			iommus = <&kgsl_smmu 0x7 0x0>;
+			dma-coherent;
+		};
 	};
 };
