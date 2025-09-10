@@ -4492,31 +4492,6 @@
 		};
 	};
 
-	cxo: bi_tcxo {
-		compatible = "fixed-factor-clock";
-		clocks = <&xo_board>;
-		clock-mult = <1>;
-		clock-div = <4>;
-		#clock-cells = <0>;
-		clock-output-names = "bi_tcxo";
-	};
-
-	cxo_a: bi_tcxo_ao {
-		compatible = "fixed-factor-clock";
-		clocks = <&xo_board>;
-		clock-mult = <1>;
-		clock-div = <4>;
-		#clock-cells = <0>;
-		clock-output-names = "bi_tcxo_ao";
-	};
-
-	rpmhcc: clock-controller {
-		compatible = "fixed-clock";
-		clock-output-names = "rpmh_clocks";
-		clock-frequency = <19200000>;
-		#clock-cells = <1>;
-	};
-
 	cambistmclkcc: clock-controller@1760000 {
 		compatible = "qcom,art-cambistmclkcc", "syscon";
 		reg = <0x0 0x1760000 0x0 0x6000>;
@@ -4617,83 +4592,155 @@
 		#reset-cells = <1>;
 	};
 
+	pcie_crm_hw_0_bcm_voter: bcm_voter@0 {
+		compatible = "qcom,bcm-voter";
+		qcom,crm-name = "pcie_crm";
+		qcom,crm-client-idx = <0>;
+		qcom,crm-pwr-states = <5>;
+		status = "disabled";
+	};
+
+	pcie_crm_hw_1_bcm_voter: bcm_voter@1 {
+		compatible = "qcom,bcm-voter";
+		qcom,crm-name = "pcie_crm";
+		qcom,crm-client-idx = <1>;
+		qcom,crm-pwr-states = <5>;
+		status = "disabled";
+	};
+
 	clk_virt: interconnect@0 {
-		compatible = "qcom,canoe-clk_virt";
-		qcom,stub;
+		compatible = "qcom,art-clk_virt";
 		#interconnect-cells = <1>;
+		qcom,bcm-voter-names = "hlos";
+		qcom,bcm-voters = <&apps_bcm_voter>;
+		qcom,disabled-voters = "pcie_crm_hw_0",
+				       "pcie_crm_hw_1";
 	};
 
 	mc_virt: interconnect@1 {
-		compatible = "qcom,canoe-mc_virt";
-		qcom,stub;
+		compatible = "qcom,art-mc_virt";
 		#interconnect-cells = <1>;
+		qcom,bcm-voter-names = "hlos";
+		qcom,bcm-voters = <&apps_bcm_voter>;
+		qcom,disabled-voters = "cam_ife_0",
+				       "cam_ife_1",
+				       "cam_ife_2",
+				       "pcie_crm_hw_0",
+				       "pcie_crm_hw_1";
 	};
 
-	config_noc: interconnect@1600000 {
-		compatible = "qcom,canoe-cnoc_cfg";
-		qcom,stub;
+	config_noc: stdst_cfg_noc:interconnect@3010000 {
+		compatible = "qcom,art-stdst_cfg";
 		#interconnect-cells = <1>;
+		qcom,bcm-voter-names = "hlos";
+		qcom,bcm-voters = <&apps_bcm_voter>;
+	};
+
+	stdst_noc:interconnect@3000000 {
+		compatible = "qcom,art-stdst_main";
+		reg = <0x0 0x3000000 0x0 0xC1000>;
+		#interconnect-cells = <1>;
+		qcom,bcm-voter-names = "hlos";
+		qcom,bcm-voters = <&apps_bcm_voter>;
 	};
 
 	cnoc_main: interconnect@1500000 {
-		compatible = "qcom,canoe-cnoc_main";
-		qcom,stub;
+		compatible = "qcom,art-cnoc_main";
+		reg = <0x0 0x1500000 0x0 0x20000>;
 		#interconnect-cells = <1>;
+		qcom,bcm-voter-names = "hlos";
+		qcom,bcm-voters = <&apps_bcm_voter>;
 	};
 
 	system_noc: interconnect@1680000 {
-		compatible = "qcom,canoe-system_noc";
-		qcom,stub;
+		compatible = "qcom,art-system_noc";
+		reg = <0x0 0x1680000 0x0 0x20080>;
 		#interconnect-cells = <1>;
+		qcom,bcm-voter-names = "hlos";
+		qcom,bcm-voters = <&apps_bcm_voter>;
 	};
 
 	pcie_noc: interconnect@16c0000 {
-		compatible = "qcom,canoe-pcie_anoc";
-		qcom,stub;
+		compatible = "qcom,art-pcie_anoc";
+		reg = <0x0 0x16c0000 0x0 0x12400>;
 		#interconnect-cells = <1>;
+		clocks = <&gcc GCC_AGGRE_NOC_PCIE_AXI_CLK>,
+			 <&gcc GCC_CFG_NOC_PCIE_ANOC_AHB_CLK>;
+		qcom,bcm-voter-names = "hlos";
+		qcom,bcm-voters = <&apps_bcm_voter>;
+		qcom,disabled-voters = "pcie_crm_hw_0",
+				       "pcie_crm_hw_1";
+		qcom,skip-qos;
 	};
 
 	aggre2_noc: aggre1_noc:
 	aggre_noc: interconnect@f00000 {
-		compatible = "qcom,canoe-aggre_noc";
-		qcom,stub;
+		compatible = "qcom,art-aggre_noc";
+		reg = <0x0 0xf00000 0x0 0x54400>;
 		#interconnect-cells = <1>;
+		clocks = <&gcc GCC_AGGRE_UFS_PHY_AXI_CLK>,
+			 <&rpmhcc RPMH_IPA_CLK>;
+		qcom,bcm-voter-names = "hlos";
+		qcom,bcm-voters = <&apps_bcm_voter>;
+		qcom,skip-qos;
 	};
 
 	mmss_noc: interconnect@1780000 {
-		compatible = "qcom,canoe-mmss_noc";
-		qcom,stub;
+		compatible = "qcom,art-mmss_noc";
+		reg = <0x0 0x1780000 0x0 0x5F800>;
 		#interconnect-cells = <1>;
+		qcom,bcm-voter-names = "hlos";
+		qcom,bcm-voters = <&apps_bcm_voter>;
+		qcom,disabled-voters = "cam_ife_0",
+				       "cam_ife_1",
+				       "cam_ife_2";
+		qcom,skip-qos;
 	};
 
 	gem_noc: interconnect@31100000 {
-		compatible = "qcom,canoe-gem_noc";
-		qcom,stub;
+		compatible = "qcom,art-gem_noc";
+		reg = <0x0 0x31100000 0x0 0x160200>;
 		#interconnect-cells = <1>;
+		qcom,bcm-voter-names = "hlos";
+		qcom,bcm-voters = <&apps_bcm_voter>;
+		qcom,disabled-voters = "cam_ife_0",
+				       "cam_ife_1",
+				       "cam_ife_2",
+				       "pcie_crm_hw_0",
+				       "pcie_crm_hw_1";
+		qcom,skip-qos;
 	};
 
 	nsp_noc: interconnect@260c0000 {
-		compatible = "qcom,canoe-nsp_noc";
-		qcom,stub;
+		compatible = "qcom,art-nsp_noc";
+		reg = <0x0 0x260c0000 0x0 0x21280>;
 		#interconnect-cells = <1>;
+		qcom,bcm-voter-names = "hlos";
+		qcom,bcm-voters = <&apps_bcm_voter>;
 	};
 
 	lpass_ag_noc: interconnect@8f40000 {
-		compatible = "qcom,canoe-lpass_ag_noc";
-		qcom,stub;
+		compatible = "qcom,art-lpass_ag_noc";
+		reg = <0x0 0x8f40000 0x0 0xC080>;
 		#interconnect-cells = <1>;
+		qcom,bcm-voter-names = "hlos";
+		qcom,bcm-voters = <&apps_bcm_voter>;
 	};
 
 	lpass_lpiaon_noc: interconnect@7c00000 {
-		compatible = "qcom,canoe-lpass_lpiaon_noc";
-		qcom,stub;
+		compatible = "qcom,art-lpass_lpiaon_noc";
+		reg = <0x0 0x7c00000 0x0 0x19080>;
 		#interconnect-cells = <1>;
+		qcom,bcm-voter-names = "hlos";
+		qcom,bcm-voters = <&apps_bcm_voter>;
 	};
 
 	lpass_lpicx_noc: interconnect@7c20000 {
-		compatible = "qcom,canoe-lpass_lpicx_noc";
-		qcom,stub;
+		compatible = "qcom,art-lpass_lpicx_noc";
+		reg = <0x0 0x7c20000 0x0 0x46080>;
 		#interconnect-cells = <1>;
+		qcom,bcm-voter-names = "hlos";
+		qcom,bcm-voters = <&apps_bcm_voter>;
 	};
 
 	ufsphy_mem: ufsphy_mem@1d80000 {
@@ -4969,6 +5016,15 @@
 						  <CONTROL_TCS   0>,
 						  <FAST_PATH_TCS 1>;
 			};
+
+			apps_bcm_voter: bcm_voter {
+				compatible = "qcom,bcm-voter";
+			};
+
+			rpmhcc: clock-controller {
+				compatible = "qcom,art-rpmh-clk";
+				#clock-cells = <1>;
+			};
 		};
 	};
 
@@ -5005,6 +5061,11 @@
 						  <CONTROL_TCS   0>,
 						  <FAST_PATH_TCS 0>;
 			};
+
+			cam_bcm_voter0: bcm_voter {
+				compatible = "qcom,bcm-voter";
+				qcom,no-amc;
+			};
 		};
 
 		cam_rsc_drv1: drv@1 {
@@ -5026,6 +5087,11 @@
 						  <CONTROL_TCS   0>,
 						  <FAST_PATH_TCS 0>;
 			};
+
+			cam_bcm_voter1: bcm_voter {
+				compatible = "qcom,bcm-voter";
+				qcom,no-amc;
+			};
 		};
 
 		cam_rsc_drv2: drv@2 {
@@ -5046,6 +5112,11 @@
 						  <SLEEP_TCS     1>,
 						  <CONTROL_TCS   0>,
 						  <FAST_PATH_TCS 0>;
+			};
+
+			cam_bcm_voter2: bcm_voter {
+				compatible = "qcom,bcm-voter";
+				qcom,no-amc;
 			};
 		};
 	};
