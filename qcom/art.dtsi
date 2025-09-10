@@ -159,9 +159,20 @@
 		};
 	};
 
+	firmware: firmware {
+		qcom_scm: qcom_scm { };
+	};
+
 	reserved_memory: reserved-memory { };
 
 	soc: soc { };
+};
+
+&firmware {
+	qcom_scm {
+		compatible = "qcom,scm";
+		qcom,dload-mode = <&tcsr 0x19000>;
+	};
 };
 
 &soc {
