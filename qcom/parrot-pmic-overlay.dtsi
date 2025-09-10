@@ -421,176 +421,141 @@
 	qcom,critical-devices = <&qupv3_se2_i2c>;
 };
 
+&tlmm {
+	pm8010i_int_default: pm8010i-int-default-state {
+		pins = "gpio57";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
+
+	pm8010j_int_default: pm8010j-int-default-state {
+		pins = "gpio28";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
+};
+
 &qupv3_se2_i2c {
 	#address-cells = <1>;
 	#size-cells = <0>;
 	status = "ok";
 	qcom,old-i2c-freq-cfg;
 
-	pm8010i@8 {
-		compatible = "qcom,i2c-pmic";
+	pm8010i: pmic@8 {
+		compatible = "qcom,pm8008";
 		reg = <0x8>;
-		#address-cells = <1>;
-		#size-cells = <0>;
+		interrupts-extended = <&tlmm 57 IRQ_TYPE_EDGE_RISING>;
+		reset-gpios = <&pm6450_gpios 3 GPIO_ACTIVE_LOW>;
+
+		vdd-l1-l2-supply = <&S8B>;
+		vdd-l3-l4-supply = <&BOB>;
+		vdd-l6-supply = <&BOB>;
+		vdd-l7-supply = <&BOB>;
 
 		pinctrl-names = "default";
-		pinctrl-0 = <&pm8010i_active>;
+		pinctrl-0 = <&pm8010i_active>, <&pm8010i_int_default>;
 
-		pm8010-chip@900 {
-			compatible = "qcom,pm8008-chip";
-			reg = <0x900>;
+		gpio-controller;
+		#gpio-cells = <2>;
+		gpio-ranges = <&pm8010i 0 0 2>;
 
-			PM8010I_EN: qcom,pm8008-chip-en {
-				regulator-name = "pm8010i-chip-en";
-			};
-		};
-	};
+		interrupt-controller;
+		#interrupt-cells = <2>;
 
-	pm8010i@9 {
-		compatible = "qcom,i2c-pmic";
-		reg = <0x9>;
-		#address-cells = <1>;
-		#size-cells = <0>;
-
-		qcom,pm8010i-regulator {
-			compatible = "qcom,pm8010-regulator";
-			#address-cells = <1>;
-			#size-cells = <0>;
-
-			pm8008_en-supply = <&PM8010I_EN>;
-			vdd_l1_l2-supply = <&S8B>;
-			vdd_l3_l4-supply = <&BOB>;
-			vdd_l5-supply = <&BOB>;
-			vdd_l6-supply = <&BOB>;
-			vdd_l7-supply = <&BOB>;
-
-			L1I: pm8010i_l1: regulator@4000 {
-				reg = <0x4000>;
+		regulators {
+			L1I: pm8010i_l1: ldo1 {
 				regulator-name = "pm8010i_l1";
 				regulator-min-microvolt = <1000000>;
 				regulator-max-microvolt = <1200000>;
-				qcom,min-dropout-voltage = <88000>;
-				qcom,hpm-min-load = <30000>;
+				regulator-allow-set-load;
 			};
 
-			L2I: pm8010i_l2: regulator@4100 {
-				reg = <0x4100>;
+			L2I: pm8010i_l2: ldo2 {
 				regulator-name = "pm8010i_l2";
 				regulator-min-microvolt = <950000>;
 				regulator-max-microvolt = <1150000>;
-				qcom,min-dropout-voltage = <64000>;
-				qcom,hpm-min-load = <30000>;
+				regulator-allow-set-load;
 			};
 
-			L3I: pm8010i_l3: regulator@4200 {
-				reg = <0x4200>;
+			L3I: pm8010i_l3: ldo3 {
 				regulator-name = "pm8010i_l3";
 				regulator-min-microvolt = <1328000>;
 				regulator-max-microvolt = <3000000>;
-				qcom,min-dropout-voltage = <176000>;
-				qcom,hpm-min-load = <0>;
+				regulator-allow-set-load;
 			};
 
-			L4I: pm8010i_l4: regulator@4300 {
-				reg = <0x4300>;
+			L4I: pm8010i_l4: ldo4 {
 				regulator-name = "pm8010i_l4";
 				regulator-min-microvolt = <1376000>;
 				regulator-max-microvolt = <2900000>;
-				qcom,min-dropout-voltage = <128000>;
-				qcom,hpm-min-load = <0>;
+				regulator-allow-set-load;
 			};
 
-			L6I: pm8010i_l6: regulator@4500 {
-				reg = <0x4500>;
+			L6I: pm8010i_l6: ldo6 {
 				regulator-name = "pm8010i_l6";
 				regulator-min-microvolt = <1376000>;
 				regulator-max-microvolt = <2900000>;
-				qcom,min-dropout-voltage = <128000>;
-				qcom,hpm-min-load = <0>;
+				regulator-allow-set-load;
 			};
 
-			L7I: pm8010i_l7: regulator@4600 {
-				reg = <0x4600>;
+			L7I: pm8010i_l7: ldo7 {
 				regulator-name = "pm8010i_l7";
 				regulator-min-microvolt = <1248000>;
 				regulator-max-microvolt = <3000000>;
-				qcom,min-dropout-voltage = <256000>;
-				qcom,hpm-min-load = <0>;
+				regulator-allow-set-load;
 			};
 		};
 	};
 
-	pm8010j@c {
-		compatible = "qcom,i2c-pmic";
+	pm8010j: pmic@c {
+		compatible = "qcom,pm8008";
 		reg = <0xc>;
-		#address-cells = <1>;
-		#size-cells = <0>;
+		interrupts-extended = <&tlmm 28 IRQ_TYPE_EDGE_RISING>;
+		reset-gpios = <&pm6450_gpios 4 GPIO_ACTIVE_LOW>;
+
+		vdd-l1-l2-supply = <&S8B>;
+		vdd-l3-l4-supply = <&S8E>;
+		vdd-l6-supply = <&BOB>;
 
 		pinctrl-names = "default";
-		pinctrl-0 = <&pm8010j_active>;
+		pinctrl-0 = <&pm8010j_active>, <&pm8010j_int_default>;
 
-		pm8010-chip@900 {
-			compatible = "qcom,pm8008-chip";
-			reg = <0x900>;
+		gpio-controller;
+		#gpio-cells = <2>;
+		gpio-ranges = <&pm8010j 0 0 2>;
 
-			PM8010J_EN: qcom,pm8008-chip-en {
-				regulator-name = "pm8010j-chip-en";
-			};
-		};
-	};
+		interrupt-controller;
+		#interrupt-cells = <2>;
 
-	pm8010j@d {
-		compatible = "qcom,i2c-pmic";
-		reg = <0xd>;
-		#address-cells = <1>;
-		#size-cells = <0>;
-
-		qcom,pm8010j-regulator {
-			compatible = "qcom,pm8010-regulator";
-			#address-cells = <1>;
-			#size-cells = <0>;
-
-			pm8008_en-supply = <&PM8010J_EN>;
-			vdd_l1_l2-supply = <&S8B>;
-			vdd_l3_l4-supply = <&S8E>;
-			vdd_l5-supply = <&BOB>;
-			vdd_l6-supply = <&BOB>;
-			vdd_l7-supply = <&BOB>;
-
-			L1J: pm8010j_l1: regulator@4000 {
-				reg = <0x4000>;
+		regulators {
+			L1J: pm8010j_l1: ldo1 {
 				regulator-name = "pm8010j_l1";
 				regulator-min-microvolt = <950000>;
 				regulator-max-microvolt = <1150000>;
-				qcom,min-dropout-voltage = <48000>;
-				qcom,hpm-min-load = <30000>;
+				regulator-allow-set-load;
 			};
 
-			L3J: pm8010j_l3: regulator@4200 {
-				reg = <0x4200>;
+			L3J: pm8010j_l3: ldo3 {
 				regulator-name = "pm8010j_l3";
 				regulator-min-microvolt = <1744000>;
-				regulator-max-microvolt = <1900000>;
-				qcom,min-dropout-voltage = <72000>;
-				qcom,hpm-min-load = <0>;
+				regulator-max-microvolt = <1904000>;
+				regulator-allow-set-load;
 			};
 
-			L4J: pm8010j_l4: regulator@4300 {
-				reg = <0x4300>;
+			L4J: pm8010j_l4: ldo4 {
 				regulator-name = "pm8010j_l4";
 				regulator-min-microvolt = <1664000>;
 				regulator-max-microvolt = <1888000>;
-				qcom,min-dropout-voltage = <152000>;
-				qcom,hpm-min-load = <0>;
+				regulator-allow-set-load;
 			};
 
-			L6J: pm8010j_l6: regulator@4500 {
-				reg = <0x4500>;
+			L6J: pm8010j_l6: ldo6 {
 				regulator-name = "pm8010j_l6";
 				regulator-min-microvolt = <1376000>;
 				regulator-max-microvolt = <2900000>;
-				qcom,min-dropout-voltage = <128000>;
-				qcom,hpm-min-load = <0>;
+				regulator-allow-set-load;
 			};
 		};
 	};
