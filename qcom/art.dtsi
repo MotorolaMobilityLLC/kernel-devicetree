@@ -4928,7 +4928,7 @@
 		clock-frequency = <32768>;
 	};
 
-	tcsr_mutex_block: syscon@3a20000 {
+	tcsr_mutex_block: syscon@3ad3000 {
 		compatible = "syscon";
 		reg = <0x0 0x3ad3000 0x0 0x20000>;
 	};
