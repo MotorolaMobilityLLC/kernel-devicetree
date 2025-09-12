@@ -77,7 +77,8 @@
 			dma-coherent;
 
 			interrupts = <GIC_SPI 133 IRQ_TYPE_LEVEL_HIGH>;
-			usb-phy = <&eusb2_phy0>, <&usb_qmp_dp_phy>;
+			phys = <&usb2_phy>, <&usb3_phy QMP_USB43DP_USB3_PHY>;
+			phy-names = "usb2-phy", "usb3-phy";
 			snps,disable-clk-gating;
 			snps,has-lpm-erratum;
 			snps,hird-threshold = /bits/ 8 <0x0>;
@@ -121,6 +122,7 @@
 
 		resets = <&gcc GCC_QUSB2PHY_PRIM_BCR>;
 		reset-names = "phy_reset";
+		status = "disabled";
 	};
 
 	/* USB port related QMP USB DP Combo PHY */
@@ -335,6 +337,8 @@
 			USB3_DP_PCS_USB3_RXEQTRAINING_DFE_TIME_S2 0x07
 			USB3_DP_PCS_USB3_RCVR_DTCT_DLY_U3_L 0x40
 			USB3_DP_PCS_USB3_RCVR_DTCT_DLY_U3_H 0x00>;
+
+		status = "disabled";
 	};
 
 	/* Generic eUSB2 Phy */
@@ -359,7 +363,7 @@
 		#phy-cells = <0>;
 		resets = <&gcc GCC_QUSB2PHY_PRIM_BCR>;
 		reset-names = "phy_reset";
-		status = "disabled";
+		status = "okay";
 	};
 
 	/* Generic QMP Phy */
@@ -394,7 +398,7 @@
 
 		vdda-phy-supply = <&pmh0110_d_l1>;
 		vdda-pll-supply = <&pmh0110_f_l4>;
-		status = "disabled";
+		status = "okay";
 	};
 
 	usb_audio_qmi_dev {

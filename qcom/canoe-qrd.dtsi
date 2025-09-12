@@ -37,6 +37,10 @@
 	usb-repeater = <&pmih010x_eusb2_repeater>;
 };
 
+&usb2_phy {
+	phys = <&pmih010x_eusb2_repeater>;
+};
+
 &pmih010x_haptics {
 	qcom,vmax-mv = <1850>;
 	qcom,lra-period-us = <7692>;
@@ -180,6 +184,23 @@
 	pinctrl-names = "unused";
 };
 
+&usb3_phy {
+	orientation-switch;
+
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+
+			qmp_combo_phy_in: endpoint {
+				remote-endpoint = <&dwc3_msm_out>;
+			};
+		};
+	};
+};
+
 &usb0 {
 	usb-role-switch;
 	pinctrl-names = "default";
@@ -188,9 +209,24 @@
 
 	ssusb_redriver = <&redriver>;
 
-	port {
-		usb_port0: endpoint {
-			remote-endpoint = <&usb_port0_connector>;
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+
+			usb_port0: endpoint {
+				remote-endpoint = <&usb_port0_connector>;
+			};
+		};
+
+		port@1 {
+			reg = <1>;
+
+			dwc3_msm_out: endpoint {
+				remote-endpoint = <&qmp_combo_phy_in>;
+			};
 		};
 	};
 };
