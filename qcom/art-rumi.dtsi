@@ -497,3 +497,31 @@
 	power-domains = <&gcc GCC_PCIE_1_GDSC>;
 	power-domain-names = "gdsc-core-vdd";
 };
+
+&tsens0 {
+	status = "disabled";
+};
+
+&tsens1 {
+	status = "disabled";
+};
+
+&tsens2 {
+	status = "disabled";
+};
+
+&tsens3 {
+	status = "disabled";
+};
+
+&tsens4 {
+	status = "disabled";
+};
+
+&tsens5 {
+	status = "disabled";
+};
+
+&tsens6 {
+	status = "disabled";
+};

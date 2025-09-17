@@ -1,0 +1,263 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+#include <dt-bindings/thermal/thermal_qti.h>
+
+&thermal_zones {
+	socd {
+		polling-delay-passive = <100>;
+		thermal-sensors = <&bcl_soc>;
+		status = "disabled";
+
+		trips {
+			thermal-engine-trip {
+				temperature = <100>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
+			thermal-hal-trip {
+				temperature = <90>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
+			socd_trip: socd-trip {
+				temperature = <90>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+		};
+
+		cooling-maps {
+			socd_map {
+				trip = <&socd_trip>;
+				cooling-device = <&APC2_MX_CX_PAUSE 0 1>,
+						 <&APC0_MX_CX_PAUSE 0 1>,
+						 <&cdsp_sw 0 THERMAL_NO_LIMIT>,
+						 <&msm_gpu 0 THERMAL_NO_LIMIT>;
+			};
+		};
+	};
+
+	pmih010x-ibat-lvl0 {
+		thermal-sensors = <&pmih010x_bcl 0>;
+		status = "disabled";
+
+		trips {
+			ibat_lvl0:ibat-lvl0 {
+				temperature = <13500>;
+				hysteresis = <200>;
+				type = "passive";
+			};
+		};
+	};
+
+	pmih010x-ibat-lvl1 {
+		thermal-sensors = <&pmih010x_bcl 1>;
+		status = "disabled";
+
+		trips {
+			ibat_lvl1:ibat-lvl1 {
+				temperature = <15000>;
+				hysteresis = <200>;
+				type = "passive";
+			};
+		};
+	};
+
+	pmih010x-bcl-lvl0 {
+		polling-delay-passive = <100>;
+		thermal-sensors = <&pmih010x_bcl 5>;
+		status = "disabled";
+
+		trips {
+			thermal-engine-trip {
+				temperature = <100>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
+			thermal-hal-trip {
+				temperature = <100>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
+			b_bcl_lvl0: b-bcl-lvl0 {
+				temperature = <1>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+		};
+
+		cooling-maps {
+			lbat_lvl0 {
+				trip = <&b_bcl_lvl0>;
+				cooling-device = <&modem_bcl 0 1>,
+						 <&msm_gpu 0 1>;
+			};
+		};
+	};
+
+	pmih010x-bcl-lvl1 {
+		polling-delay-passive = <100>;
+		thermal-sensors = <&pmih010x_bcl 6>;
+		status = "disabled";
+
+		trips {
+			thermal-engine-trip {
+				temperature = <100>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
+			thermal-hal-trip {
+				temperature = <100>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
+			b_bcl_lvl1: b-bcl-lvl1 {
+				temperature = <1>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+		};
+
+		cooling-maps {
+			lbat_lvl1 {
+				trip = <&b_bcl_lvl1>;
+				cooling-device = <&modem_bcl 0 2>,
+						 <&msm_gpu 0 2>;
+			};
+		};
+	};
+
+	pmih010x-bcl-lvl2 {
+		polling-delay-passive = <100>;
+		thermal-sensors = <&pmih010x_bcl 7>;
+		status = "disabled";
+
+		trips {
+			thermal-engine-trip {
+				temperature = <100>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
+			thermal-hal-trip {
+				temperature = <100>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
+			b_bcl_lvl2: b-bcl-lvl2 {
+				temperature = <1>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+		};
+
+		cooling-maps {
+			lbat_gpu2 {
+				trip = <&b_bcl_lvl2>;
+				cooling-device = <&msm_gpu 0 3>;
+			};
+		};
+	};
+
+	pmh0101-bcl-lvl0 {
+		polling-delay-passive = <100>;
+		thermal-sensors = <&pmh0101_bcl 5>;
+		status = "disabled";
+
+		trips {
+			bcl_lvl0: bcl-lvl0 {
+				temperature = <1>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+		};
+
+		cooling-maps {
+			vph_lvl0 {
+				trip = <&bcl_lvl0>;
+				cooling-device = <&modem_bcl 0 1>,
+						 <&msm_gpu 0 1>;
+			};
+		};
+	};
+
+	pmh0101-bcl-lvl1 {
+		polling-delay-passive = <100>;
+		thermal-sensors = <&pmh0101_bcl 6>;
+		status = "disabled";
+
+		trips {
+			bcl_lvl1: bcl-lvl1 {
+				temperature = <1>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+		};
+
+		cooling-maps {
+			vph_lvl1 {
+				trip = <&bcl_lvl1>;
+				cooling-device = <&modem_bcl 0 2>,
+						 <&msm_gpu 0 2>;
+			};
+		};
+	};
+
+	pmh0101-bcl-lvl2 {
+		polling-delay-passive = <100>;
+		thermal-sensors = <&pmh0101_bcl 7>;
+		status = "disabled";
+
+		trips {
+			bcl_lvl2: bcl-lvl2 {
+				temperature = <1>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+		};
+
+		cooling-maps {
+			vph_gpu2 {
+				trip = <&bcl_lvl2>;
+				cooling-device = <&msm_gpu 0 3>;
+			};
+		};
+	};
+
+	vbat {
+		polling-delay-passive = <0>;
+		polling-delay = <0>;
+		thermal-sensors = <&pmih010x_bcl 2>;
+		status = "disabled";
+
+		trips {
+			vbat_lvl0:vbat-lvl0 {
+				temperature = <2800>;
+				hysteresis = <100>;
+				type = "passive";
+			};
+
+			vbat_lvl1:vbat-lvl1 {
+				temperature = <2600>;
+				hysteresis = <100>;
+				type = "passive";
+			};
+
+			vbat_lvl2:vbat-lvl2 {
+				temperature = <2300>;
+				hysteresis = <100>;
+				type = "passive";
+			};
+		};
+	};
+};

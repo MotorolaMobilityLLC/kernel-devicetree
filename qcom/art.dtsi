@@ -64,6 +64,7 @@
 			power-domain-names = "psci";
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <100>;
+			#cooling-cells = <2>;
 			clocks = <&pdp_scmi_perf 1>;
 			next-level-cache = <&L2_0>;
 			L2_0: l2-cache {
@@ -82,6 +83,7 @@
 			power-domain-names = "psci";
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <100>;
+			#cooling-cells = <2>;
 			clocks = <&pdp_scmi_perf 1>;
 			next-level-cache = <&L2_0>;
 		};
@@ -96,6 +98,7 @@
 			power-domain-names = "psci";
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <100>;
+			#cooling-cells = <2>;
 			clocks = <&pdp_scmi_perf 1>;
 			next-level-cache = <&L2_0>;
 		};
@@ -110,6 +113,7 @@
 			power-domain-names = "psci";
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <110>;
+			#cooling-cells = <2>;
 			clocks = <&pdp_scmi_perf 2>;
 			next-level-cache = <&L2_0>;
 		};
@@ -124,6 +128,7 @@
 			power-domain-names = "psci";
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <110>;
+			#cooling-cells = <2>;
 			clocks = <&pdp_scmi_perf 2>;
 			next-level-cache = <&L2_0>;
 		};
@@ -138,6 +143,7 @@
 			power-domain-names = "psci";
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <110>;
+			#cooling-cells = <2>;
 			clocks = <&pdp_scmi_perf 2>;
 			next-level-cache = <&L2_0>;
 		};
@@ -152,6 +158,7 @@
 			power-domain-names = "psci";
 			capacity-dmips-mhz = <1382>;
 			dynamic-power-coefficient = <243>;
+			#cooling-cells = <2>;
 			clocks = <&pdp_scmi_perf 0>;
 			next-level-cache = <&L2_0>;
 		};
@@ -166,6 +173,7 @@
 			power-domain-names = "psci";
 			capacity-dmips-mhz = <1382>;
 			dynamic-power-coefficient = <243>;
+			#cooling-cells = <2>;
 			clocks = <&pdp_scmi_perf 0>;
 			next-level-cache = <&L2_0>;
 		};
@@ -6498,6 +6506,9 @@
 
 	msm_gpu: qcom,kgsl-3d0@3d00000 { };
 
+	thermal_zones: thermal-zones {
+	};
+
 	cpucp_sram: cpucp-sram@0x1d838000 {
 		#address-cells = <1>;
 		#size-cells = <1>;
@@ -6991,3 +7002,4 @@
 	};
 };
 
+#include "art-thermal.dtsi"

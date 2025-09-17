@@ -8,6 +8,7 @@
 #include <dt-bindings/input/input.h>
 
 #include "art-pmic-overlay.dtsi"
+#include "art-thermal-overlay.dtsi"
 
 &qupv3_id_1 {
 	status = "okay";
