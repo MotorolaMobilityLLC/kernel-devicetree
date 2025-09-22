@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
- * Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
 #include <dt-bindings/clock/qcom,rpmh.h>
@@ -169,6 +169,26 @@
 	};
 };
 
+&pm6150l_pwm_lpg {
+	qcom,power-source = <1>;
+	status = "ok";
+
+	led@1 {
+		reg = <1>;
+		color = <LED_COLOR_ID_RED>;
+	};
+
+	led@2 {
+		reg = <2>;
+		color = <LED_COLOR_ID_GREEN>;
+	};
+
+	led@3 {
+		reg = <3>;
+		color = <LED_COLOR_ID_BLUE>;
+	};
+};
+
 &pm6150l_4 {
 	qcom,power-on@800 {
 		status = "disabled";
@@ -263,9 +283,8 @@
 	};
 };
 
-&flash_led {
+&pm6150l_flash {
 	status = "ok";
-	qcom,use-qti-battery-interface;
 };
 
 &pmr735a_spmi {
