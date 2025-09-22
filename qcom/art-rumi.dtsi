@@ -429,3 +429,22 @@
 &pcie_pdc {
 	status = "disabled";
 };
+
+
+&VDD_MMCX_LEVEL {
+	regulator-always-on;
+};
+
+&VDD_GFX_LEVEL {
+	regulator-always-on;
+};
+
+&VDD_GFX_MXC_LEVEL {
+	regulator-always-on;
+	regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_MIN_SVS>;
+	qcom,init-voltage-level = <RPMH_REGULATOR_LEVEL_MIN_SVS>;
+};
+
+&VDD_MXC_LEVEL {
+	regulator-always-on;
+};
