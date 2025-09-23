@@ -468,8 +468,9 @@
 		<0x4 0x00000000 0x0 0x10000000>,
 		<0x4 0x00000f20 0x0 0xa8>,
 		<0x4 0x10000000 0x0 0x1000>,
-		<0x0 0x01c05000 0x0 0x1000>;
-	reg-names = "parf", "phy", "dm_core", "elbi", "iatu", "rumi";
+		<0x0 0x01c05000 0x0 0x1000>,
+		<0x0 0x01d07000 0x0 0x7000>;
+	reg-names = "parf", "phy", "dm_core", "elbi", "iatu", "rumi", "pcie_sm";
 
 	qcom,target-link-speed = <0x1>;
 	qcom,link-check-max-count = <200>; /* 1 sec */
@@ -478,8 +479,8 @@
 	qcom,no-l1ss-supported;
 	qcom,no-aux-clk-sync;
 
-	power-domains = <&gcc GCC_PCIE_0_GDSC>;
-	power-domain-names = "gdsc-core-vdd";
+	power-domains;
+	power-domain-names;
 };
 
 &pcie1 {
