@@ -32,7 +32,7 @@
 	memory { device_type = "memory"; reg = <0 0 0 0>; };
 
 	chosen: chosen {
-		bootargs = "rootwait console=ttyMSM0,115200n8 qcom_geni_serial.con_enabled=1 earlycon=qcom_geni,0x00a9c000 nokaslr rcupdate.rcu_expedited=1 printk.devkmsg=on console_msg_format=syslog loglevel=8 kpti=0 log_buf_len=256K swiotlb=0 bootconfig androidboot.serialconsole=1 softlockup_panic=0 ";
+		bootargs = "android_arch_task_struct_size=512 rootwait console=ttyMSM0,115200n8 qcom_geni_serial.con_enabled=1 earlycon=qcom_geni,0x00a9c000 nokaslr rcupdate.rcu_expedited=1 printk.devkmsg=on console_msg_format=syslog loglevel=8 kpti=0 log_buf_len=256K swiotlb=0 bootconfig androidboot.serialconsole=1 softlockup_panic=0 ";
 		stdout-path = "/soc/geniqup@ac0000/serial@a9c000:115200n8";
 	};
 
