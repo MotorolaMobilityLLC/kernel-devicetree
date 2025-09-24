@@ -5566,6 +5566,11 @@
 		#power-domain-cells = <1>;
 	};
 
+	camcc_crmc: syscon@954a600 {
+		compatible = "syscon";
+		reg = <0x0 0x954a600 0x0 0x2000>;
+	};
+
 	camcc: clock-controller@956d000 {
 		compatible = "qcom,art-camcc", "syscon";
 		reg = <0x0 0x956d000 0x0 0x80000>;
@@ -5585,6 +5590,7 @@
 			      "iface";
 		interconnects = <&mmss_noc MASTER_CAMNOC_HF &mc_virt SLAVE_EBI1>;
 		interconnect-names = "cam-to-ddr";
+		qcom,cam_crm-crmc = <&camcc_crmc>;
 		#clock-cells = <1>;
 		#reset-cells = <1>;
 		#power-domain-cells = <1>;
