@@ -4836,6 +4836,10 @@
 		iommu-addresses = <&ufshc_mem 0x0 0x0 0x0 0x1000>;
 	};
 
+	vendor_hooks: qcom,cpu-vendor-hooks {
+		compatible = "qcom,cpu-vendor-hooks";
+	};
+
 	ufshc_opp_table: ufshc-opp-table {
 		compatible = "operating-points-v2";
 
