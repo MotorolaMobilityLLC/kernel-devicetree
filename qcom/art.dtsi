@@ -166,12 +166,23 @@
 		};
 	};
 
+	firmware: firmware {
+		qcom_scm: qcom_scm { };
+	};
+
 	reserved_memory: reserved-memory { };
 
 	soc: soc { };
 	psci {
 		compatible = "arm,psci-1.0";
 		method = "smc";
+	};
+};
+
+&firmware {
+	qcom_scm {
+		compatible = "qcom,scm";
+		qcom,dload-mode = <&tcsr 0x19000>;
 	};
 };
 
