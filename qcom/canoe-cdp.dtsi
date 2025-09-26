@@ -307,7 +307,7 @@
 	#address-cells = <1>;
 	#size-cells = <0>;
 
-	status = "ok";
+	status = "disabled";
 	qcom,touch-active = "st,fts2";
 
 	st_fts@49 {

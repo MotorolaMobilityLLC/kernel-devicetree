@@ -43,6 +43,7 @@ properties:
           - qcom,tuna-pdc
           - qcom,art-pdc
           - qcom,x1e80100-pdc
+          - qcom,x1p42100-pdc
       - const: qcom,pdc
 
   reg:

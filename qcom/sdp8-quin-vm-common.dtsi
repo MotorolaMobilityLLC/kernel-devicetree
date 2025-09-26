@@ -14,7 +14,7 @@
 &{/} {
 	chosen: chosen {
 		bootargs = "rcupdate.rcu_expedited=1 rcu_nocbs=0-7 cgroup.memory=nokmem,nosocket kpti=0 ufshcd-core.use_mcq_mode=n qcom_dma_heaps.enable_bitstream_contig_heap=y arm64.nopauth kasan=off msm_show_resume_irq.debug_mask=1 fw_devlink.strict=1 driver_async_probe=arm-scmi";
-		bootconfig = "androidboot.dtbo_idx=4";
+		bootconfig = "androidboot.dtbo_idx=4 androidboot.fstab_suffix=hqx.nord.qcom";
 		rng-seed = <0xef 0x4e 0x6a 0xb7 0xf2 0xb5 0xb0 0x23 0xdf 0xa7 0xeb 0x2b 0x44 0x40 0x11 0x7d 0x5c 0xbb 0xf1 0x21 0x5d 0x82 0x1a 0x4a 0x04 0xf5 0x93 0x8a 0x7f 0x2a 0xee 0x56>;
 	};
 
@@ -212,8 +212,8 @@
 
 		qcom,mem-buf {
 			compatible = "qcom,mem-buf";
-			qcom,mem-buf-capabilities = "supplier";
-			qcom,vmid = <3>;
+			qcom,mem-buf-capabilities = "consumer";
+			qcom,vmid = <52>;
 		};
 
 		qcom,mem-buf-msgq {
@@ -282,5 +282,12 @@
 				reg = <0xc8 0xc8>;
 			};
 		};
+
+		qcom,mpm2-sleep-counter@c221000 {
+			compatible = "qcom,mpm2-sleep-counter";
+			reg = <0xc221000 0x1000>;
+			clock-frequency = <32768>;
+		};
+
 	};
 };

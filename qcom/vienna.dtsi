@@ -26,7 +26,7 @@
 	memory { device_type = "memory"; reg = <0 0 0 0>; };
 
 	chosen: chosen {
-		bootargs = "android_arch_task_struct_size=512 kasan=off kpti=0 log_buf_len=256K swiotlb=0 loop.max_part=7 irqaffinity=0-1 cpufreq.default_governor=performance printk.console_no_auto_verbose=1 rcupdate.rcu_expedited=1 rcu_nocbs=0-4 kernel.panic_on_rcu_stall=1 androidboot.usbcontroller=a600000.dwc3";
+		bootargs = "android_arch_task_struct_size=512 kasan=off kpti=0 log_buf_len=256K swiotlb=0 loop.max_part=7 hibernate=nocompress irqaffinity=0-1 cpufreq.default_governor=performance fw_devlink.strict=1 printk.console_no_auto_verbose=1 rcupdate.rcu_expedited=1 rcu_nocbs=0-4 kernel.panic_on_rcu_stall=1 androidboot.usbcontroller=a600000.dwc3";
 	};
 
 	aliases {
@@ -304,6 +304,13 @@
 	};
 
 	reserved_memory: reserved-memory { };
+
+	mem-offline {
+		compatible = "qcom,mem-offline";
+		granule = <512>;  // Minimum granule size in MB
+		offline-sizes = <0x0 0xc0000000 0x0 0x20000000>;  // 512MB offlinable region for 4GB DDR
+		qcom,qmp = <&aoss_qmp>;  // Reference to the mailbox used for memory requests
+	};
 
 	soc: soc { };
 };
@@ -841,7 +848,25 @@
 		max-frequency = <86000000>;
 
 		iommus = <&apps_smmu 0x140 0x0>;
-		qcom,iommu-dma = "bypass";
+		qcom,iommu-dma = "fastmap";
+
+		/*
+		 * iommu-addresses - Indicate the range of data addresses which will be
+		 * used in dma allocation.
+		 *
+		 * iommu-geometry -  This is specific for fastmap which Allow clients
+		 * to save SMMU page table memory.
+		 *
+		 * The 2nd parameter indicates size of the smmu page table memory.
+		 * If its exceeds beyond this size, last unused entry from page table
+		 * memory will be invalidated.
+		 *
+		 * It's better to provide range of dma address, hence provide
+		 * iommu-dma-addr-pool property along with iommu-geometry property.
+		 */
+
+		qcom,iommu-addresses = <0x40000000 0x10000000>;
+		qcom,iommu-geometry = <0x40000000 0x10000000>;
 
 		qos0 {
 			mask = <0x10>;
@@ -994,12 +1019,12 @@
 			#interrupt-cells = <2>;
 		};
 
-		sleepstate_smp2p_out: sleepstate-out {
+		adsp_sleepstate_smp2p_out: sleepstate-out {
 			qcom,entry-name = "sleepstate";
 			#qcom,smem-state-cells = <1>;
 		};
 
-		sleepstate_smp2p_in: qcom,sleepstate-in {
+		adsp_sleepstate_smp2p_in: qcom,sleepstate-in {
 			qcom,entry-name = "sleepstate_see";
 			interrupt-controller;
 			#interrupt-cells = <2>;
@@ -1137,6 +1162,17 @@
 			interrupt-controller;
 			#interrupt-cells = <2>;
 		};
+
+		wm_sleepstate_smp2p_out: sleepstate-out {
+			qcom,entry-name = "sleepstate";
+			#qcom,smem-state-cells = <1>;
+		};
+
+		wm_sleepstate_smp2p_in: qcom,sleepstate-in {
+			qcom,entry-name = "sleepstate_see";
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
 	};
 
 	qcom,smp2p-am {
@@ -1161,11 +1197,21 @@
 		};
 	};
 
-	qcom,smp2p_sleepstate {
+	qcom,smp2p_sleepstate_adsp {
 		compatible = "qcom,smp2p-sleepstate";
-		qcom,smem-states = <&sleepstate_smp2p_out 0>;
-		interrupt-parent = <&sleepstate_smp2p_in>;
+		qcom,smem-states = <&adsp_sleepstate_smp2p_out 0>;
+		interrupt-parent = <&adsp_sleepstate_smp2p_in>;
 		interrupts = <0 0>;
+		label = "adsp";
+		interrupt-names = "smp2p-sleepstate-in";
+	};
+
+	qcom,smp2p_sleepstate_wm {
+		compatible = "qcom,smp2p-sleepstate";
+		qcom,smem-states = <&wm_sleepstate_smp2p_out 0>;
+		interrupt-parent = <&wm_sleepstate_smp2p_in>;
+		interrupts = <0 0>;
+		label = "wm";
 		interrupt-names = "smp2p-sleepstate-in";
 	};
 
@@ -1216,7 +1262,7 @@
 		reg = <0x0c3f0000 0x400>;
 		qcom,qmp = <&aoss_qmp>;
 		ss-name = "modem", "adsp", "adsp_island",
-			  "cdsp", "apss", "soccp", "dcp";
+			  "cdsp", "apss", "dcp", "am", "wm";
 	};
 
 	gcc: clock-controller@100000 {
@@ -1536,6 +1582,7 @@
 		firmware-name = "adsp.mdt", "adsp_dtb.mdt";
 
 		memory-region = <&adspslpi_mem &q6_adsp_dtb_mem>;
+		subdev-memory-region = <&wear_microcontroller_m55_mem &ambient_microcontroller_m55_mem>;
 
 		/* Inputs from ssc */
 		interrupts-extended = <&pdc 6 IRQ_TYPE_EDGE_RISING>,
@@ -1894,37 +1941,37 @@
 		qcom,glinkpkt-am-diag-cntl {
 			qcom,glinkpkt-edge = "am";
 			qcom,glinkpkt-ch-name = "DIAG_AM_CNTL";
-			qcom,glinkpkt-dev-name = "am_cntl";
+			qcom,glinkpkt-dev-name = "diag_am_cntl";
 		};
 
 		qcom,glinkpkt-am-diag-cmd {
 			qcom,glinkpkt-edge = "am";
 			qcom,glinkpkt-ch-name = "DIAG_AM_CMD";
-			qcom,glinkpkt-dev-name = "am_cmd";
+			qcom,glinkpkt-dev-name = "diag_am_cmd";
 		};
 
 		qcom,glinkpkt-am-diag-data {
 			qcom,glinkpkt-edge = "am";
 			qcom,glinkpkt-ch-name = "DIAG_AM_DATA";
-			qcom,glinkpkt-dev-name = "am_data";
+			qcom,glinkpkt-dev-name = "diag_am_data";
 		};
 
 		qcom,glinkpkt-wm-diag-cntl {
 			qcom,glinkpkt-edge = "wm";
 			qcom,glinkpkt-ch-name = "DIAG_WM_CNTL";
-			qcom,glinkpkt-dev-name = "wm_cntl";
+			qcom,glinkpkt-dev-name = "diag_wm_cntl";
 		};
 
 		qcom,glinkpkt-wm-diag-cmd {
 			qcom,glinkpkt-edge = "wm";
 			qcom,glinkpkt-ch-name = "DIAG_WM_CMD";
-			qcom,glinkpkt-dev-name = "wm_cmd";
+			qcom,glinkpkt-dev-name = "diag_wm_cmd";
 		};
 
 		qcom,glinkpkt-wm-diag-data {
 			qcom,glinkpkt-edge = "wm";
 			qcom,glinkpkt-ch-name = "DIAG_WM_DATA";
-			qcom,glinkpkt-dev-name = "wm_data";
+			qcom,glinkpkt-dev-name = "diag_wm_data";
 		};
 
 		qcom,glinkpkt-at-mdm0 {
@@ -1988,7 +2035,6 @@
 			qcom,glinkpkt-ch-name = "hci_arbiter_chnl";
 			qcom,glinkpkt-dev-name = "glink_pkt_hci_arbiter_chnl";
 			qcom,intents = <0x1000 10>;
-			qcom,glinkpkt-enable-ch-close;
 		};
 
 		qcom,glinkpkt-socket-offload {
@@ -1996,7 +2042,6 @@
 			qcom,glinkpkt-ch-name = "bt_socket_hal_chnl";
 			qcom,glinkpkt-dev-name = "glink_pkt_bt_socket_hal_chnl";
 			qcom,intents = <0x1000 10>;
-			qcom,glinkpkt-enable-ch-close;
 		};
 
 		qcom,glinkpkt-gatt-offload {
@@ -2004,7 +2049,6 @@
 			qcom,glinkpkt-ch-name = "gatt_offload_chnl";
 			qcom,glinkpkt-dev-name = "glink_pkt_bt_gatt_offload_chnl";
 			qcom,intents = <0x1000 10>;
-			qcom,glinkpkt-enable-ch-close;
 		 };
 
 		qcom,glinkpkt-wm-qsh-0 {
@@ -2075,7 +2119,6 @@
 			qcom,glinkpkt-ch-name = "contexthub_hal_app_mgr_chnl";
 			qcom,glinkpkt-dev-name = "glink_pkt_contexthub_hal_app_mgr_chnl";
 			qcom,intents = <0x1000 10>;
-			qcom,glinkpkt-enable-ch-close;
 		};
 
 		qcom,glinkpkt-contexthub-hal-offload-mgr-chnl {
@@ -2083,7 +2126,6 @@
 			qcom,glinkpkt-ch-name = "contexthub_hal_offload_mgr_chnl";
 			qcom,glinkpkt-dev-name = "glink_pkt_contexthub_hal_offload_mgr_chnl";
 			qcom,intents = <0x1000 10>;
-			qcom,glinkpkt-enable-ch-close;
 		};
 	};
 
@@ -2146,7 +2188,13 @@
 		depends-on-supply = <&ipcc_mproc>;
 
 		battery_charger: qcom,battery_charger {
-			compatible = "qcom,battery-charger";
+			compatible = "qcom,pmw6100-battery-charger";
+
+			nfc_vreg: qcom,nfc-vreg {
+				regulator-name = "nfc-vreg";
+				regulator-min-microvolt = <4100000>;
+				regulator-max-microvolt = <5600000>;
+			};
 		};
 
 		ucsi: qcom,ucsi {
@@ -2285,10 +2333,9 @@
 					<  249600  200000 >,
 					<  460800  451200 >,
 					<  595200  547200 >,
-					< 1363200  681000 >,
-					< 1478400  768000 >,
-					< 1747200 1353600 >,
-					< 1958400 1555200 >;
+					< 1036800 1353600 >,
+					< 1478400 2092800 >,
+					< 1958400 3187200 >;
 			};
 
 			gold {
@@ -2298,11 +2345,10 @@
 				qcom,cpufreq-memfreq-tbl =
 					<  268800  451200 >,
 					<  508800  547200 >,
-					< 1190000  768000 >,
-					< 1440000 1353600 >,
-					< 1612000 1555200 >,
-					< 1785000 1708800 >,
-					< 2122000 2092800 >;
+					<  960000 1353600 >,
+					< 1440000 2092800 >,
+					< 1785600 3187200 >,
+					< 2112000 4224000 >;
 			};
 
 			silver-compute {
@@ -2321,8 +2367,9 @@
 				qcom,sampling-enabled;
 				qcom,compute-mon;
 				qcom,cpufreq-memfreq-tbl =
-					< 1785000 547200 >,
-					< 2122000 768000 >;
+					< 1190000  451200 >,
+					< 1785000  547200 >,
+					< 2112000 1353600 >;
 			};
 		};
 
@@ -2456,12 +2503,10 @@
 		qcom,log-type = <0>;
 	};
 
-	cnss_audio_iommu_group0: cnss_audio_iommu_group0 {
-		qcom,iommu-msi-size = <0x1000>;
-		qcom,iommu-geometry = <0x24000000 0x98010000>;
-		qcom,iommu-dma = "fastmap";
-		qcom,iommu-pagetable = "coherent";
-		qcom,iommu-faults = "stall-disable", "HUPCF", "non-fatal";
+	qcom,power-state {
+		compatible = "qcom,power-state";
+		qcom,subsys-name = "lpass", "cdsp", "mpss";
+		qcom,rproc-handle = <&adsp_pas>, <&cdsp_pas>, <&modem_pas>;
 	};
 
 };

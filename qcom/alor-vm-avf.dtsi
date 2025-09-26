@@ -113,7 +113,8 @@
 				  625 625>; /* PVM->SVM IRQ transfer */
 
 		segments {
-			ramdisk = <2>;
+			fallback-dtb = <2>;
+			ramdisk = <3>;
 		};
 
 		vcpus {
@@ -121,6 +122,7 @@
 		};
 
 		vdevices {
+			generate = "/hypervisor";
 
 			minidump {
 				vdevice-type = "minidump";
@@ -128,20 +130,32 @@
 				minidump_allowed;
 			};
 
+			rm-rpc {
+				vdevice-type = "rm-rpc";
+				generate = "/hypervisor/qcom,resource-mgr";
+				console-dev;
+				message-size = <0x000000f0>;
+				queue-depth = <0x00000008>;
+				qcom,label = <0x1>;
+			};
+
 			test-dbl-tuivm {
 				vdevice-type = "doorbell";
+				generate = "/hypervisor/test-dbl-tuivm";
 				qcom,label = <0x104>;
 				peer-default;
 			};
 
 			test-dbl-tuivm-source {
 				vdevice-type = "doorbell-source";
+				generate = "/hypervisor/test-dbl-tuivm-source";
 				qcom,label = <0x104>;
 				peer-default;
 			};
 
 			test-msgq-tuivm {
 				vdevice-type = "message-queue-pair";
+				generate = "/hypervisor/test-msgq-tuivm-pair";
 				message-size = <0xf0>;
 				queue-depth = <0x8>;
 				qcom,label = <0x104>;
@@ -162,6 +176,7 @@
 
 			mem-buf-message-queue-pair {
 				vdevice-type = "message-queue-pair";
+				generate = "/hypervisor/membuf-msgq-pair";
 				message-size = <0x000000f0>;
 				queue-depth = <0x00000008>;
 				peer-default;
@@ -179,6 +194,7 @@
 
 			smmu-proxy-message-queue-pair {
 				vdevice-type = "message-queue-pair";
+				generate = "/hypervisor/smmu-proxy-msgq-pair";
 				message-size = <0x000000f0>;
 				queue-depth = <0x00000008>;
 				peer-default;
@@ -187,6 +203,7 @@
 
 			ddump-shm {
 				vdevice-type = "shm-doorbell";
+				generate = "/hypervisor/ddump-shm";
 				push-compatible = "qcom,ddump-gunyah-gen";
 				peer-default;
 				memory {
@@ -198,6 +215,7 @@
 
 			gunyah-panic-notifier-shm {
 				vdevice-type = "shm-doorbell";
+				generate = "/hypervisor/gpn-shm";
 				push-compatible = "qcom,gunyah-panic-gen";
 				peer-default;
 				memory {
@@ -261,6 +279,14 @@
 	};
 };
 
+&reserved_memory {
+	kinfo_mem: debug_kinfo_region {
+		alloc-ranges = <0x0 0x00000000 0xffffffff 0xffffffff>;
+		size = <0x0 0x1000>;
+		no-map;
+	};
+};
+
 &soc {
 	#address-cells = <2>;
 	#size-cells = <2>;
@@ -275,6 +301,7 @@
 		reg = <0x0 0x0 0x0 0x0>;
 		required-subnodes = <&qcom_scm
 			&dmesg_dump
+			&kinfo_mem
 			&tlmm_vm_mem_access
 			&tlmm_vm_test
 			&qcom_test_dbl_tuivm
@@ -285,6 +312,7 @@
 			&mem_buf_msgq
 			&virtio_mem_device
 			&qcom_gunyah_panic_notifier
+			&google_debug_kinfo
 			&qcom_dma_heaps
 			&qcom_smcinvoke
 			&qcom_mem_object
@@ -311,21 +339,22 @@
 
 	tlmm: pinctrl@f000000 {
 		compatible = "qcom,alor-vm-tlmm";
-		reg = <0x0 0xf000000 0x0 0x1000000>;
+		reg = <0x0 0xf000000 0x0 0x0202000>;
 		interrupts-extended = <&vm_tlmm_irq 1 IRQ_TYPE_LEVEL_HIGH>;
 		gpio-controller;
 		#gpio-cells = <2>;
 		interrupt-controller;
 		#interrupt-cells = <2>;
 		/* Valid pins */
-		gpios = /bits/ 16 <12 48 49 50 51 68 69 70 71 87 100 128>;
+		gpios = /bits/ 16 <12 48 49 50 51 68 69 70 71 87 100 128 146 86 88 161 55>;
 	};
 
 	tlmm_vm_mem_access: tlmm-vm-mem-access {
 		compatible = "qcom,tlmm-vm-mem-access";
 		tlmm-vm-gpio-list = <&tlmm 12 0 &tlmm 48 0 &tlmm 49 0 &tlmm 50 0 &tlmm 51 0
 					&tlmm 68 0 &tlmm 69 0 &tlmm 70 0 &tlmm 71 0 &tlmm 87 0
-					&tlmm 100 0 &tlmm 128 0>;
+					&tlmm 100 0 &tlmm 128 0 &tlmm 146 0 &tlmm 86 0 &tlmm 88 0
+					&tlmm 161 0 &tlmm 55 0>;
 	};
 
 	wdog: qcom,wdt@17600000 {
@@ -403,6 +432,7 @@
 	qmsgq_gunyah: qmsgq-gunyah {
 		compatible = "qcom,qmsgq-gh";
 		msgq-label = <0x103>;
+		peer = <4>;
 	};
 
 	qcom_gh_qtimer: qcom,gh-qtimer@1781b000 {
@@ -454,6 +484,11 @@
 	qcom_gunyah_panic_notifier: qcom,gunyah-panic-notifier {
 		compatible = "qcom,gh-panic-notifier";
 		gunyah-label = <0x109>;
+	};
+
+	google_debug_kinfo: google,debug-kinfo {
+		compatible = "google,debug-kinfo";
+		memory-region = <&kinfo_mem>;
 	};
 
 	tlmm_vm_test: tlmm-vm-test {
@@ -541,7 +576,7 @@
 		qcom,ev-factor = <1>;
 		qcom,gpi-ee-offset = <0x10000>;
 		qcom,le-vm;
-		status = "disabled";
+		status = "ok";
 	};
 
 	/* QUPv3_1 wrapper instance */
@@ -558,7 +593,7 @@
 		memory-region = <&qup_iommu_group>;
 		dma-coherent;
 		ranges;
-		status = "disabled";
+		status = "ok";
 		required-subnodes = <&qupv3_se4_i2c &qupv3_se4_spi>;
 
 		/* Touchscreen I2C Instance */

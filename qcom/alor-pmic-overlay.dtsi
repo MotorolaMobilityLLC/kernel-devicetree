@@ -70,6 +70,22 @@
 	};
 };
 
+&pmk8550_gpios {
+	pinctrl-0 = <&alt_sleep_clk_default>;
+	pinctrl-names = "default";
+
+	alt_sleep_clk {
+		alt_sleep_clk_default: alt_sleep_clk_default {
+			pins = "gpio3";
+			function = "func1";
+			input-disable;
+			output-enable;
+			bias-disable;
+			power-source = <0>;
+		};
+	};
+};
+
 &spmi0_bus {
 	#address-cells = <2>;
 	#size-cells = <0>;
@@ -135,6 +151,30 @@
 &pmk8550_vadc {
 	pinctrl-0 = <&sys_therm_5_gpio3_default>, <&sys_therm_12_gpio2_default>;
 	pinctrl-names = "default";
+
+	pm8550ve_d_die_temp {
+		reg = <PM8550VX_ADC5_GEN3_DIE_TEMP(3)>;
+		label = "pm8550ve_d_die_temp";
+		qcom,pre-scaling = <1 1>;
+	};
+
+	pm8550ve_f_die_temp {
+		reg = <PM8550VX_ADC5_GEN3_DIE_TEMP(5)>;
+		label = "pm8550ve_f_die_temp";
+		qcom,pre-scaling = <1 1>;
+	};
+
+	pm8550ve_g_die_temp {
+		reg = <PM8550VX_ADC5_GEN3_DIE_TEMP(6)>;
+		label = "pm8550ve_g_die_temp";
+		qom,pre-scaling = <1 1>;
+	};
+
+	pm8550ve_i_die_temp {
+		reg = <PM8550VX_ADC5_GEN3_DIE_TEMP(8)>;
+		label = "pm8550ve_i_die_temp";
+		qcom,pre-scaling = <1 1>;
+	};
 
 	pmk8550_sys_therm_0 {
 		reg = <PMK8550_ADC5_GEN3_AMUX_THM1_XO_THERM_100K_PU>;
