@@ -4672,6 +4672,52 @@
 		#power-domain-cells = <1>;
 	};
 
+	apsscc: syscon@17c00000 {
+		compatible = "syscon";
+		reg = <0x0 0x17c00000 0x0 0x1dc0000>;
+	};
+
+	gxclkctldebugcc: syscon@3d64000 {
+		compatible = "syscon";
+		reg = <0x0 0x3d64000 0x0 0x5000>;
+	};
+
+	mccc: syscon@310ba000 {
+		compatible = "syscon";
+		reg = <0x0 0x310ba000 0x0 0x800>;
+	};
+
+	debugcc: clock-controller@0 {
+		compatible = "qcom,art-debugcc";
+		qcom,apsscc = <&apsscc>;
+		qcom,cambistmclkcc = <&cambistmclkcc>;
+		qcom,camcc = <&camcc>;
+		qcom,evacc = <&evacc>;
+		qcom,gcc = <&gcc>;
+		qcom,gpucc = <&gpucc>;
+		qcom,gxclkctl = <&gxclkctldebugcc>;
+		qcom,tcsrcc = <&tcsrcc>;
+		qcom,videocc = <&videocc>;
+		qcom,mccc = <&mccc>;
+		clocks = <&rpmhcc RPMH_CXO_CLK>,
+			 <&cambistmclkcc 0>,
+			 <&camcc 0>,
+			 <&evacc 0>,
+			 <&gcc 0>,
+			 <&gpucc 0>,
+			 <&tcsrcc 0>,
+			 <&videocc 0>;
+		clock-names = "xo_clk_src",
+			      "cambistmclkcc",
+			      "camcc",
+			      "evacc",
+			      "gcc",
+			      "gpucc",
+			      "tcsrcc",
+			      "videocc";
+		#clock-cells = <1>;
+	};
+
 	pcie_crm_hw_0_bcm_voter: bcm_voter@0 {
 		compatible = "qcom,bcm-voter";
 		qcom,crm-name = "pcie_crm";
