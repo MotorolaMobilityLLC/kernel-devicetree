@@ -36,7 +36,7 @@
 		stdout-path = "/soc/geniqup@ac0000/serial@a9c000:115200n8";
 	};
 
-	aliases {
+	aliases: aliases {
 		ufshc1 = &ufshc_mem; /* Embedded UFS Slot */
 		serial0 = &uart7;
 		spi4 = &spi4;
