@@ -4512,6 +4512,11 @@
 		};
 	};
 
+	rng: rng@10c3000 {
+		compatible = "qcom,trng";
+		reg = <0x0 0x10c3000 0x0 0x1000>;
+	};
+
 	cambistmclkcc: clock-controller@1760000 {
 		compatible = "qcom,art-cambistmclkcc", "syscon";
 		reg = <0x0 0x1760000 0x0 0x6000>;
