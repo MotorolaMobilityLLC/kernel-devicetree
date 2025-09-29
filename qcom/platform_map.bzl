@@ -428,6 +428,7 @@ _platform_map = {
             {"name": "sunp-hdk-overlay.dtbo"},
             {"name": "sun-rumi-overlay.dtbo"},
         ],
+        "binary_compatible_with": ["tuna"],
     },
     "tuna": {
         "dtb_list": [
