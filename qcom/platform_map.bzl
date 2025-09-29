@@ -456,6 +456,20 @@ _platform_map = {
             {"name": "tuna-rcm-overlay.dtbo"},
         ],
     },
+    "parrot-tuivm": {
+        "dtb_list": [
+            # keep sorted
+            {"name": "parrot-vm-rumi.dtb"},
+            {"name": "parrot-vm-atp.dtb"},
+            {"name": "parrot-vm-idp.dtb"},
+            {"name": "parrot-vm-idp-wcn3990.dtb"},
+            {"name": "parrot-vm-idp-wcn3990-amoled-rcm.dtb"},
+            {"name": "parrot-vm-idp-wcn6750-amoled.dtb"},
+            {"name": "parrot-vm-idp-wcn6750-amoled-rcm.dtb"},
+            {"name": "parrot-vm-qrd.dtb"},
+            {"name": "parrot-vm-qrd-wcn6750.dtb"},
+        ],
+    },
     "sun-tuivm": {
         "dtb_list": [
             # keep sorted
