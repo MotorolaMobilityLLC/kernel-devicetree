@@ -1744,7 +1744,7 @@
 				    "rx";
 			pinctrl-0 = <&qup_spi17_miso>, <&qup_spi17_mosi>,
 				    <&qup_spi17_clk>, <&qup_spi17_cs>;
-			pinctrl-1 = <&qup_spi17_sleep>;
+			pinctrl-1 = <&qup_spi17_sleep>, <&qup_spi17_cs_sleep>;
 			pinctrl-names = "default", "sleep";
 			#address-cells = <1>;
 			#size-cells = <0>;
@@ -1816,7 +1816,7 @@
 				    "rx";
 			pinctrl-0 = <&qup_spi18_miso>, <&qup_spi18_mosi>,
 				    <&qup_spi18_clk>, <&qup_spi18_cs>;
-			pinctrl-1 = <&qup_spi18_sleep>;
+			pinctrl-1 = <&qup_spi18_sleep>, <&qup_spi18_cs_sleep>;
 			pinctrl-names = "default", "sleep";
 			#address-cells = <1>;
 			#size-cells = <0>;
@@ -3447,9 +3447,14 @@
 			function = "qup3_se4_l3";
 		};
 
+		qup_spi17_cs_sleep: qup_spi17-cs-sleep-state {
+			pins = "gpio23";
+			function = "gpio";
+		};
+
 		qup_spi17_sleep: qup_spi17-sleep-state {
 			pins = "gpio20", "gpio21",
-			       "gpio22", "gpio23";
+			       "gpio22";
 			function = "gpio";
 		};
 
@@ -3473,9 +3478,14 @@
 			function = "qup3_se5_l3";
 		};
 
+		qup_spi18_cs_sleep: qup_spi18-cs-sleep-state {
+			pins = "gpio27";
+			function = "gpio";
+		};
+
 		qup_spi18_sleep: qup_spi18-sleep-state {
 			pins = "gpio24", "gpio25",
-			       "gpio26", "gpio27";
+			       "gpio26";
 			function = "gpio";
 		};
 
