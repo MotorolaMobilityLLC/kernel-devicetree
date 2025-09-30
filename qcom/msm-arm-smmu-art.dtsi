@@ -66,7 +66,7 @@
 		};
 	};
 
-	apps_smmu: apps-smmu@15000000 {
+	apps_smmu: apps-smmu@2e00000 {
 		compatible = "qcom,qsmmu-v500";
 		reg = <0x0 0x2e00000 0x0 0x100000>;
 		#iommu-cells = <2>;
