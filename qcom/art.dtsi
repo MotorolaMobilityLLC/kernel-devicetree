@@ -5059,6 +5059,10 @@
 		clock-frequency = <32768>;
 	};
 
+	logbuf: qcom,logbuf-vendor-hooks {
+		compatible = "qcom,logbuf-vendor-hooks";
+	};
+
 	tcsr_mutex_block: syscon@3ad3000 {
 		compatible = "syscon";
 		reg = <0x0 0x3ad3000 0x0 0x20000>;
