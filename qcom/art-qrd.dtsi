@@ -1897,6 +1897,14 @@
 	bias-disable;
 };
 
+&usb2_phy {
+	status = "okay";
+};
+
+&usb3_phy {
+	status = "okay";
+};
+
 &ufsphy_mem {
 	compatible = "qcom,ufs-phy-qmp-v5-art";
 
