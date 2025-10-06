@@ -39,9 +39,13 @@
 	aliases: aliases {
 		ufshc1 = &ufshc_mem; /* Embedded UFS Slot */
 		serial0 = &uart7;
+		hsuart0 = &uart18;
+		spi2 = &spi2;
 		spi4 = &spi4;
 		i2c3 = &i2c3;
 		i2c5 = &i2c5;
+		i2c9 = &i2c9;
+		i2c21 = &i2c21;
 	};
 
 	cpus {
