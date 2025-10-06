@@ -5,6 +5,7 @@
 
 #include <dt-bindings/clock/qcom,art-gcc.h>
 #include <dt-bindings/phy/qcom,usb3-3nm-qmp-combo.h>
+#include "art-pinctrl.dtsi"
 
 &soc {
 	usb0: ssusb@a600000 {
@@ -28,13 +29,30 @@
 		resets = <&gcc GCC_USB30_PRIM_BCR>;
 		reset-names = "core_reset";
 
-		interrupts-extended = <&intc GIC_ESPI 194 IRQ_TYPE_LEVEL_HIGH>;
-		interrupt-names = "pwr_event_irq";
+		interrupts-extended = <&intc GIC_ESPI 194 IRQ_TYPE_LEVEL_HIGH>,
+			<&pdc 14 IRQ_TYPE_EDGE_RISING>,
+			<&pdc 15 IRQ_TYPE_EDGE_RISING>,
+			<&pdc 17 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-names = "pwr_event_irq","dp_hs_phy_irq",
+			"dm_hs_phy_irq", "ss_phy_irq";
+		qcom,use-pdc-interrupts;
+		qcom,use-eusb2-phy;
 
 		qcom,dis-sending-cm-l1-quirk;
 		qcom,core-clk-rate = <200000000>;
 		qcom,core-clk-rate-hs = <66666667>;
 		qcom,core-clk-rate-disconnected = <133333333>;
+
+		interconnect-names = "usb-ddr", "usb-ipa", "ddr-usb";
+		interconnects = <&aggre1_noc MASTER_USB3 &mc_virt SLAVE_EBI1>,
+				<&aggre1_noc MASTER_USB3 &config_noc SLAVE_IPA_CFG>,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_USB3>;
+
+		qcom,pm-qos-latency = <2>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&usb3phy_portselect_gpio>;
+		gpios = <&tlmm 60 0>;
 
 		qcom,num-gsi-evt-buffs = <0x3>;
 		qcom,gsi-reg-offset =
