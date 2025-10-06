@@ -392,6 +392,8 @@
 
 &usb2_phy {
 	status = "okay";
+
+	phys = <&pmih010x_eusb2_repeater>;
 };
 
 &usb3_phy {
