@@ -11,11 +11,15 @@ maintainers:
 
 description:
   Qualcomm G-Link subnode represents communication edge, channels and devices
-  related to the remote processor.
+  related to the remote processor. In the case of a remote processor that is
+  not managed by remoteproc, G-Link can be described as a platform device.
 
 properties:
   $nodename:
     const: "glink-edge"
+
+  compatible:
+    const: qcom,glink-smem
 
   apr:
     $ref: /schemas/soc/qcom/qcom,apr.yaml#
