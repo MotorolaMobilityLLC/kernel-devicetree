@@ -2572,6 +2572,7 @@
 		#gpio-cells = <2>;
 		interrupt-controller;
 		#interrupt-cells = <2>;
+		wakeup-parent = <&pdc>;
 
 		hub_i2c0_data: hub-i2c0-data-state {
 			pins = "gpio66";
@@ -5196,6 +5197,15 @@
 		compatible = "qcom,tcsr-mutex";
 		syscon = <&tcsr_mutex_block 0 0x1000>;
 		#hwlock-cells = <1>;
+	};
+
+	pdc: interrupt-controller@b220000 {
+		compatible = "qcom,pdc", "qcom,art-pdc";
+		reg = <0x0 0xb220000 0x0 0x10000>, <0x0 0x179600f0 0x0 0xf4>;
+		qcom,pdc-ranges = <0 256 196>;
+		#interrupt-cells = <2>;
+		interrupt-parent = <&intc>;
+		interrupt-controller;
 	};
 
 	aoss_qmp: power-controller@c300000 {
