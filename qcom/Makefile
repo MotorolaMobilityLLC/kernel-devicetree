@@ -19,11 +19,20 @@ ART_BASE_DTB += art.dtb art-v2.dtb
 ART_APQ_BASE_DTB += artp.dtb artp-v2.dtb
 
 ART_BOARDS += \
-		art-mtp-overlay.dtbo \
+		art-atp-overlay.dtbo \
 		art-cdp-overlay.dtbo \
-		art-qrd-overlay.dtbo \
-		art-rcm-overlay.dtbo \
-		art-atp-overlay.dtbo
+		art-mtp-fig-st54l-overlay.dtbo \
+		art-mtp-fig-bt-st54l-overlay.dtbo \
+		art-mtp-fig-qmp1000-3.5mm-overlay.dtbo \
+		art-mtp-fig-pro-overlay.dtbo \
+		art-mtp-peach-st54l-overlay.dtbo \
+		art-mtp-peach-qmp1000-overlay.dtbo \
+		art-omtp-overlay.dtbo \
+		art-qrd-fig-qmp1000-overlay.dtbo \
+		art-qrd-fig-harmonium-overlay.dtbo \
+		art-rcm-fig-overlay.dtbo \
+		art-rcm-peach-sn300u-overlay.dtbo
+
 NOAPQ_ART_BOARDS += \
                art-rumi-overlay.dtbo
 art-dtb-$(CONFIG_ARCH_ART) += \

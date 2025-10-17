@@ -6,12 +6,12 @@
 /dts-v1/;
 /plugin/;
 
-#include "art-rcm.dtsi"
+#include "art-mtp-fig.dtsi"
 
 / {
-	model = "Qualcomm Technologies, Inc. Art RCM";
-	compatible = "qcom,art-rcm", "qcom,art", "qcom,artp-rcm", "qcom,artp",
-			   "qcom,rcm";
+	model = "Qualcomm Technologies, Inc. Art MTP + Fig + BT (UART) + ST54L";
+	compatible = "qcom,art-mtp", "qcom,art", "qcom,artp-mtp", "qcom,artp",
+			"qcom,mtp";
 	qcom,msm-id = <707 0x10000>, <707 0x20000>, <708 0x10000>, <708 0x20000>;
-	qcom,board-id = <0x15 0>;
+	qcom,board-id = <0x10108 0>;
 };
