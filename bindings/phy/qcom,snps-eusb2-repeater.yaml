@@ -23,6 +23,7 @@ properties:
       - enum:
           - qcom,pm8550b-eusb2-repeater
           - qcom,smb2360-eusb2-repeater
+          - qcom,pmih010x-eusb2-repeater
 
   reg:
     maxItems: 1
