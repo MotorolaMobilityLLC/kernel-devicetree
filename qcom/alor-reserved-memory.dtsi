@@ -15,7 +15,7 @@
 
 	reserved: reserved_region@80e00000 {
 		no-map;
-		reg = <0x0 0xD63D0000 0x0 0x800000>;
+ 		reg = <0x0 0x80e00000 0x0 0x400000>;
 	};
 
 	cpucp_mem: cpucp_region@81200000 {
