@@ -6256,6 +6256,20 @@
 		qcom,use-cluster-bias-timer;
 	};
 
+	sram@c30f000 {
+		compatible = "qcom,rpmh-stats-v4";
+		reg = <0x0 0x0c30f000 0x0 0x400>;
+		qcom,qmp = <&aoss_qmp>;
+		ss-name = "modem", "adsp", "adsp_island",
+			  "cdsp", "apss";
+	};
+
+	sys-pm-vx@c302000 {
+		compatible = "qcom,sys-pm-violators", "qcom,sys-pm-art";
+		reg = <0x0 0xc302000 0x0 0x400>;
+		qcom,qmp = <&aoss_qmp>;
+	};
+
 	msm_gpu: qcom,kgsl-3d0@3d00000 { };
 
 	cpucp_sram: cpucp-sram@0x1d838000 {
