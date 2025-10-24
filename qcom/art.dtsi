@@ -2577,6 +2577,7 @@
 		interrupt-controller;
 		#interrupt-cells = <2>;
 		wakeup-parent = <&pdc>;
+		qcom,gpios-reserved = <36 37 38 39 119 120 144 145>;
 
 		hub_i2c0_data: hub-i2c0-data-state {
 			pins = "gpio66";
