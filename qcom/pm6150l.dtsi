@@ -134,7 +134,7 @@
 			reg = <0xd300>;
 			status = "disabled";
 
-			led-0 {
+			pm6150l_flash_led0: led-0 {
 				function = LED_FUNCTION_FLASH;
 				color = <LED_COLOR_ID_YELLOW>;
 				led-sources = <1>;
@@ -143,7 +143,7 @@
 				flash-max-timeout-us = <1280000>;
 			};
 
-			led-1 {
+			pm6150l_flash_led1: led-1 {
 				function = LED_FUNCTION_FLASH;
 				color = <LED_COLOR_ID_WHITE>;
 				led-sources = <2>;
@@ -152,7 +152,7 @@
 				flash-max-timeout-us = <1280000>;
 			};
 
-			led-2 {
+			pm6150l_flash_led2: led-2 {
 				function = LED_FUNCTION_FLASH;
 				color = <LED_COLOR_ID_AMBER>;
 				led-sources = <3>;
