@@ -72,6 +72,27 @@
 			usb-role-switch;
 			xhci-skip-phy-init-quirk;
 		};
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+
+				usb_port0: endpoint {
+					// UCSI connector EP
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+
+				dwc3_msm_out: endpoint {
+					remote-endpoint = <&qmp_combo_phy_in>;
+				};
+			};
+		};
 	};
 
 	dwc3_mem_region: dwc3_mem_region {
@@ -137,5 +158,20 @@
 		vdda-phy-supply = <&L3D>;
 		vdda-pll-supply = <&L4F>;
 		status = "disabled";
+
+		orientation-switch;
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+
+				qmp_combo_phy_in: endpoint {
+					remote-endpoint = <&dwc3_msm_out>;
+				};
+			};
+		};
 	};
 };
