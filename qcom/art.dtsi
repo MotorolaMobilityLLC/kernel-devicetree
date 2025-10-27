@@ -274,6 +274,18 @@
 		compatible = "qcom,scm";
 		qcom,dload-mode = <&tcsr 0x19000>;
 	};
+
+	qcom_smcinvoke {
+		compatible = "qcom,smcinvoke";
+	};
+
+	qcom_mem_object {
+		compatible = "qcom,mem-object";
+	};
+
+	qtee_shmbridge {
+		compatible = "qcom,tee-shared-memory-bridge";
+	};
 };
 
 &soc {
@@ -5911,7 +5923,12 @@
 		#mbox-cells = <1>;
 	};
 
-	qcom_tzlog: tz-log@0 {
+	qcom_tzlog: tz-log@14680720 {
+		compatible = "qcom,tz-log";
+		reg = <0x0 0x14680720 0x0 0x3000>;
+		qcom,hyplog-enabled;
+		hyplog-address-offset = <0x410>;
+		hyplog-size-offset = <0x414>;
 	};
 
 	qcom,smp2p-adsp {
@@ -6564,6 +6581,22 @@
 	cpucp_mem: cpucp_region@81200000 {
 		no-map;
 		reg = <0x0 0x81200000 0x0 0x100000>;
+	};
+
+	qseecom_mem: qseecom_region {
+		compatible = "shared-dma-pool";
+		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
+		reusable;
+		alignment = <0x0 0x400000>;
+		size = <0x0 0x1400000>;
+	};
+
+	qseecom_ta_mem: qseecom_ta_region {
+		compatible = "shared-dma-pool";
+		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
+		reusable;
+		alignment = <0x0 0x400000>;
+		size = <0x0 0x1400000>;
 	};
 
 	pdp_mem: pdp_region@81300000 {
