@@ -17,13 +17,12 @@
 };
 
 &soc {
-
+/*
 	qup1_gpi_iommu_region: qup1_gpi_iommu_region {
 		iommu-addresses =  <&gpi_dma1 0x0 0x0 0x0 0x100000>,
 				   <&gpi_dma1 0x0 0x200000 0xffffffff 0xffe00000>;
 	};
 
-	/* GPI Instance */
 	gpi_dma1: qcom,gpi-dma@a00000 {
 		iommus = <&apps_smmu 0xb6 0x0>;
 		memory-region = <&qup1_gpi_iommu_region>;
@@ -41,6 +40,7 @@
 		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 	};
+*/
 };
 
 &videocc {
