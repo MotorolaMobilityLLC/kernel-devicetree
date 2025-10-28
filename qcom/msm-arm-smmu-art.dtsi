@@ -66,7 +66,7 @@
 		};
 	};
 
-	apps_smmu: apps-smmu@15000000 {
+	apps_smmu: apps-smmu@2e00000 {
 		compatible = "qcom,qsmmu-v500";
 		reg = <0x0 0x2e00000 0x0 0x100000>;
 		#iommu-cells = <2>;
@@ -284,30 +284,30 @@
 
 		usecase0_apps {
 			compatible = "qcom,iommu-debug-usecase";
-			iommus = <&apps_smmu 0x400 0x0>;
+			iommus = <&apps_smmu 0x01A0 0x0>;
 		};
 
 		usecase1_apps_fastmap {
 			compatible = "qcom,iommu-debug-usecase";
-			iommus = <&apps_smmu 0x400 0x0>;
+			iommus = <&apps_smmu 0x01A0 0x0>;
 			qcom,iommu-dma = "fastmap";
 		};
 
 		usecase2_apps_atomic {
 			compatible = "qcom,iommu-debug-usecase";
-			iommus = <&apps_smmu 0x400 0x0>;
+			iommus = <&apps_smmu 0x01A0 0x0>;
 			qcom,iommu-dma = "atomic";
 		};
 
 		usecase3_apps_dma {
 			compatible = "qcom,iommu-debug-usecase";
-			iommus = <&apps_smmu 0x400 0x0>;
+			iommus = <&apps_smmu 0x01A0 0x0>;
 			dma-coherent;
 		};
 
 		usecase4_apps_secure {
 			compatible = "qcom,iommu-debug-usecase";
-			iommus = <&apps_smmu 0x400 0x0>;
+			iommus = <&apps_smmu 0x01A0 0x0>;
 			qcom,iommu-vmid = <0xa>; /* VMID_CP_PIXEL */
 		};
 
