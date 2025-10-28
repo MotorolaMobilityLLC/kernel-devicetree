@@ -33,7 +33,7 @@
 	memory { device_type = "memory"; reg = <0 0 0 0>; };
 
 	chosen: chosen {
-		bootargs = "android_arch_task_struct_size=512 rootwait console=ttyMSM0,115200n8 qcom_geni_serial.con_enabled=1 earlycon=qcom_geni,0x00a9c000 nokaslr rcupdate.rcu_expedited=1 printk.devkmsg=on console_msg_format=syslog loglevel=8 kpti=0 log_buf_len=256K swiotlb=0 bootconfig androidboot.serialconsole=1 softlockup_panic=0 irqaffinity=0-2";
+		bootargs = "android_arch_task_struct_size=512 rootwait console=ttyMSM0,115200n8 qcom_geni_serial.con_enabled=1 earlycon=qcom_geni,0x00a9c000 nokaslr rcupdate.rcu_expedited=1 printk.devkmsg=on console_msg_format=syslog loglevel=8 kpti=0 log_buf_len=256K swiotlb=0 bootconfig androidboot.serialconsole=1 softlockup_panic=0 pcie_ports=compat irqaffinity=0-2";
 		stdout-path = "/soc/geniqup@ac0000/serial@a9c000:115200n8";
 	};
 
@@ -4591,6 +4591,114 @@
 			function = "gpio";
 		};
 
+		pcie0 {
+			pcie0_perst_default: pcie0_perst_default {
+				mux {
+					pins = "gpio102";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio102";
+					drive-strength = <2>;
+					bias-pull-down;
+				};
+			};
+
+			pcie0_clkreq_default: pcie0_clkreq_default {
+				mux {
+					pins = "gpio103";
+					function = "pcie0_clk_req_n";
+				};
+
+				config {
+					pins = "gpio103";
+					drive-strength = <2>;
+					bias-pull-up;
+				};
+			};
+
+			pcie0_wake_default: pcie0_wake_default {
+				mux {
+					pins = "gpio104";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio104";
+					drive-strength = <2>;
+					bias-pull-up;
+				};
+			};
+
+			pcie0_clkreq_sleep: pcie0_clkreq_sleep {
+				mux {
+					pins = "gpio103";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio103";
+					drive-strength = <2>;
+					bias-pull-up;
+				};
+			};
+		};
+
+		pcie1 {
+			pcie1_perst_default: pcie1_perst_default {
+				mux {
+					pins = "gpio220";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio220";
+					drive-strength = <2>;
+					bias-pull-down;
+				};
+			};
+
+			pcie1_clkreq_default: pcie1_clkreq_default {
+				mux {
+					pins = "gpio221";
+					function = "pcie1_clk_req_n";
+				};
+
+				config {
+					pins = "gpio221";
+					drive-strength = <2>;
+					bias-pull-up;
+				};
+			};
+
+			pcie1_wake_default: pcie1_wake_default {
+				mux {
+					pins = "gpio222";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio222";
+					drive-strength = <2>;
+					bias-pull-up;
+				};
+			};
+
+			pcie1_clkreq_sleep: pcie1_clkreq_sleep {
+				mux {
+					pins = "gpio221";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio221";
+					drive-strength = <2>;
+					bias-pull-up;
+				};
+			};
+		};
+
 		i2s0_sck {
 			i2s0_sck_sleep: i2s0_sck_sleep {
 				mux {
@@ -6805,6 +6913,7 @@
 #include "msm-arm-smmu-art.dtsi"
 #include "art-debug.dtsi"
 #include "art-usb.dtsi"
+#include "art-pcie.dtsi"
 #include "ipcc-test-art.dtsi"
 /delete-node/ &ipcc_self_ping_adsp;
 /delete-node/ &ipcc_self_ping_cdsp;
