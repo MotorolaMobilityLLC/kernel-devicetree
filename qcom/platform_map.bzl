@@ -46,6 +46,7 @@ _platform_map = {
             {"name": "art-vm-qrd-overlay.dtbo"},
             {"name": "art-vm-rcm-overlay.dtbo"},
             {"name": "art-vm-cdp-overlay.dtbo"},
+            {"name": "art-vm-rumi-overlay.dtbo"},
         ],
     },
     "art-oemvm": {
@@ -60,6 +61,7 @@ _platform_map = {
             {"name": "art-oemvm-qrd-overlay.dtbo"},
             {"name": "art-oemvm-rcm-overlay.dtbo"},
             {"name": "art-oemvm-cdp-overlay.dtbo"},
+            {"name": "art-oemvm-rumi-overlay.dtbo"},
         ],
     },
     "autogvm": {

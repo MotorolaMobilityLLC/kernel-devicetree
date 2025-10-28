@@ -5,12 +5,10 @@
 /dts-v1/;
 /plugin/;
 
-#include "canoe-oemvm-avf.dtsi"
-#include "canoe-oemvm-qrd-avf.dtsi"
+#include "art-oemvm-avf.dtsi"
 
 / {
-	model = "Qualcomm Technologies, Inc. Canoe OEMVM QRD";
-	compatible = "qcom,canoe-qrd", "qcom,canoe", "qcom,canoep-qrd", "qcom,canoep",
-			   "qcom,qrd";
+	model = "Qualcomm Technologies, Inc. Art OEMVM QRD";
+	compatible = "qcom,art-qrd", "qcom,art", "qcom,qrd";
 	qcom,board-id = <11 0>;
 };

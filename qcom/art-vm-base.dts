@@ -37,6 +37,7 @@
 			compatible = "restricted-dma-pool";
 			alignment = <0x00 0x1000>;
 		};
+
 	};
 
 	cpus {
@@ -133,19 +134,6 @@
 		};
 
 		vdevices {
-			shm-1 {
-				vdevice-type = "shm";
-				peer-default;
-				dma_base = <0x00 0x00>;
-
-				memory {
-					optional;
-					label = <0x01>;
-					#address-cells = <0x02>;
-					base = <0x00 0x84000000>;
-				};
-			};
-
 			bell-f {
 				vdevice-type = "doorbell";
 				generate = "/hypervisor/bell-f";

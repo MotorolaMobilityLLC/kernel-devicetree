@@ -5848,6 +5848,13 @@
 		};
 	};
 
+	gunyah-cma-mem {
+		compatible = "gunyah-cma-vm-mem";
+		memory-region = <&trust_ui_vm_mem &oem_vm_mem>;
+		memory-region-names = "trustedvm_cma" , "oemvm_cma";
+	};
+
+
 	qcom,mpm2-sleep-counter@c221000 {
 		compatible = "qcom,mpm2-sleep-counter";
 		reg = <0x0 0xc221000 0x0 0x1000>;
@@ -6860,16 +6867,16 @@
 	};
 
 	/* vm_kernel_memoem_configurable_mem was split into trust_ui_vm_mem & oem_vm_mem below */
-	trust_ui_vm_mem: trust_ui_vm_region@efc60000 {
+	trust_ui_vm_mem: trust_ui_vm_region@f0000000 {
 		compatible = "shared-dma-pool";
-		reg = <0x0 0xefc60000 0x0 0x4400000>;
+		reg = <0x0 0xf0000000 0x0 0x4000000>;
 		reusable;
 		alignment = <0x0 0x400000>;
 	};
 
-	oem_vm_mem: oem_vm_region@f4060000 {
+	oem_vm_mem: oem_vm_region@f4000000 {
 		compatible = "shared-dma-pool";
-		reg = <0x0 0xf4060000 0x0 0x4c00000>;
+		reg = <0x0 0xf4000000 0x0 0x4000000>;
 		reusable;
 		alignment = <0x0 0x400000>;
 	};
