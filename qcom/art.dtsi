@@ -6574,6 +6574,14 @@
 		mboxes = <&pdp 2>;
 		qcom,log-type = <1>;
 	};
+
+	cnss_audio_iommu_group0: cnss_audio_iommu_group0 {
+		qcom,iommu-msi-size = <0x1000>;
+		qcom,iommu-geometry = <0x0 0x18000000 0x0 0x98010000>;
+		qcom,iommu-dma = "fastmap";
+		qcom,iommu-pagetable = "coherent";
+		qcom,iommu-faults = "stall-disable", "HUPCF", "non-fatal";
+	};
 };
 
 &reserved_memory {
