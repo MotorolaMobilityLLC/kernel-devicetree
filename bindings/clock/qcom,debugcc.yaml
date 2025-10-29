@@ -28,6 +28,9 @@ properties:
       - qcom,tuna-debugcc
       - qcom,debugcc-sc7280
       - qcom,art-debugcc
+      - qcom,khaje-debugcc
+      - qcom,x1p42100-debugcc
+      - qcom,monaco-debugcc
 
   clocks:
     items:

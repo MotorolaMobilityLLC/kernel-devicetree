@@ -26,7 +26,7 @@
 	memory { device_type = "memory"; reg = <0 0 0 0>; };
 
 	chosen: chosen {
-		bootargs = "android_arch_task_struct_size=512 kasan=off kpti=0 log_buf_len=256K swiotlb=0 loop.max_part=7 hibernate=nocompress irqaffinity=0-1 cpufreq.default_governor=performance fw_devlink.strict=1 printk.console_no_auto_verbose=1 rcupdate.rcu_expedited=1 rcu_nocbs=0-4 kernel.panic_on_rcu_stall=1 androidboot.usbcontroller=a600000.dwc3";
+		bootargs = "android_arch_task_struct_size=512 kasan=off kpti=0 log_buf_len=256K swiotlb=0 loop.max_part=7 hibernate=nocompress irqaffinity=0-1 cpufreq.default_governor=performance fw_devlink.strict=1 printk.console_no_auto_verbose=1 rcupdate.rcu_expedited=1 rcu_nocbs=0-4 sysctl.kernel.panic_on_rcu_stall=1";
 	};
 
 	aliases {
@@ -545,8 +545,8 @@
 
 		opp-384000000 {
 			opp-hz = /bits/ 64 <384000000>;
-			opp-peak-kBps = <800000 300000>;
-			opp-avg-kBps = <400000 0>;
+			opp-peak-kBps = <1600000 300000>;
+			opp-avg-kBps = <1200000 0>;
 		};
 	};
 
@@ -566,9 +566,20 @@
 		};
 	};
 
+	sdhc_1_dma_resv: sdhc_1_dma_resv_region {
+		/*
+		 * Restrict IOVA mappings for SDHC1 buffers to the 256 MB region
+		 * from 0x40000000 - 0x4fffffff.
+		 */
+		iommu-addresses = <&sdhc_1 0x0 0x0 0x0 0x40000000>,
+						  <&sdhc_1 0x0 0x50000000 0xffffffff 0xb0000000>;
+	};
+
 	sdhc_1: sdhci@8804000 {
 		compatible = "qcom,sdhci-msm-v5";
 		status = "disabled";
+		#address-cells = <2>;
+		#size-cells = <2>;
 
 		reg = <0x08804000 0x1000>,<0x08805000 0x1000>,<0x08808000 0x18000>;
 		reg-names = "hc", "cqhci", "ice";
@@ -577,8 +588,8 @@
 		qcom,iommu-dma = "fastmap";
 
 		/*
-		 * iommu-addresses - Indicate the range of data addresses which will be
-		 * used in dma allocation.
+		 * iommu-addresses - Indicate the range of data addresses which will NOT
+		 * be used in dma allocation.
 		 *
 		 * iommu-geometry -  This is specific for fastmap which Allow clients
 		 * to save SMMU page table memory.
@@ -591,8 +602,8 @@
 		 * iommu-dma-addr-pool property along with iommu-geometry property.
 		 */
 
-		qcom,iommu-addresses = <0x40000000 0x10000000>;
-		qcom,iommu-geometry = <0x40000000 0x10000000>;
+		memory-region = <&sdhc_1_dma_resv>;
+		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
 
 		interrupts = <GIC_SPI 207 IRQ_TYPE_LEVEL_HIGH>,
 			<GIC_SPI 223 IRQ_TYPE_LEVEL_HIGH>;
@@ -818,9 +829,20 @@
 		};
 	};
 
+	sdhc_3_dma_resv: sdhc_3_dma_resv_region {
+		/*
+		 * Restrict IOVA mappings for SDHC3 buffers to the 256 MB region
+		 * from 0x40000000 - 0x4fffffff.
+		 */
+		iommu-addresses = <&sdhc_3 0x0 0x0 0x0 0x40000000>,
+						  <&sdhc_3 0x0 0x50000000 0xffffffff 0xb0000000>;
+	};
+
 	sdhc_3: sdhci@8844000 {
 		compatible = "qcom,sdhci-msm-v5";
 		status = "disabled";
+		#address-cells = <2>;
+		#size-cells = <2>;
 		reg = <0x08844000 0x1000>;
 		reg-names = "hc";
 
@@ -851,8 +873,8 @@
 		qcom,iommu-dma = "fastmap";
 
 		/*
-		 * iommu-addresses - Indicate the range of data addresses which will be
-		 * used in dma allocation.
+		 * iommu-addresses - Indicate the range of data addresses which will NOT
+		 * be used in dma allocation.
 		 *
 		 * iommu-geometry -  This is specific for fastmap which Allow clients
 		 * to save SMMU page table memory.
@@ -865,8 +887,9 @@
 		 * iommu-dma-addr-pool property along with iommu-geometry property.
 		 */
 
-		qcom,iommu-addresses = <0x40000000 0x10000000>;
-		qcom,iommu-geometry = <0x40000000 0x10000000>;
+		dma-coherent;
+		memory-region = <&sdhc_3_dma_resv>;
+		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
 
 		qos0 {
 			mask = <0x10>;
@@ -1626,6 +1649,26 @@
 
 				qcom,no-wake-svc = <0x190>;
 			};
+
+			qcom,glinkpkt-hci-aribter {
+				qcom,glink-channels = "hci_arbiter_chnl";
+				qcom,intents = <0x1000 10>;
+			};
+
+			qcom,glinkpkt-socket-offload {
+				qcom,glink-channels = "bt_socket_hal_chnl";
+				qcom,intents = <0x1000 10>;
+			};
+
+			qcom,glinkpkt-gatt-offload {
+				qcom,glink-channels = "gatt_offload_chnl";
+				qcom,intents = <0x1000 10>;
+			};
+
+			qcom,glinkpkt-contexthub-hal-offload-mgr-chnl {
+				qcom,glink-channels = "contexthub_hal_offload_mgr_chnl";
+				qcom,intents = <0x1000 10>;
+			};
 		};
 	};
 
@@ -1866,6 +1909,10 @@
 			qcom,glink-channels = "touch-ctrl";
 			qcom,intents = <0x200 1>;
 			};
+			qcom,glinkpkt-contexthub-hal-app-mgr-chnl {
+				qcom,glinkpkt-ch-name = "contexthub_hal_app_mgr_chnl";
+				qcom,intents = <0x1000 10>;
+			};
 		};
 	};
 
@@ -2034,22 +2081,22 @@
 			qcom,glinkpkt-edge = "lpass";
 			qcom,glinkpkt-ch-name = "hci_arbiter_chnl";
 			qcom,glinkpkt-dev-name = "glink_pkt_hci_arbiter_chnl";
-			qcom,intents = <0x1000 10>;
+			qcom,glinkpkt-enable-ch-close;
 		};
 
 		qcom,glinkpkt-socket-offload {
 			qcom,glinkpkt-edge = "lpass";
 			qcom,glinkpkt-ch-name = "bt_socket_hal_chnl";
 			qcom,glinkpkt-dev-name = "glink_pkt_bt_socket_hal_chnl";
-			qcom,intents = <0x1000 10>;
+			qcom,glinkpkt-enable-ch-close;
 		};
 
 		qcom,glinkpkt-gatt-offload {
 			qcom,glinkpkt-edge = "lpass";
 			qcom,glinkpkt-ch-name = "gatt_offload_chnl";
 			qcom,glinkpkt-dev-name = "glink_pkt_bt_gatt_offload_chnl";
-			qcom,intents = <0x1000 10>;
-		 };
+			qcom,glinkpkt-enable-ch-close;
+		};
 
 		qcom,glinkpkt-wm-qsh-0 {
 			qcom,glinkpkt-edge = "wm";
@@ -2119,13 +2166,14 @@
 			qcom,glinkpkt-ch-name = "contexthub_hal_app_mgr_chnl";
 			qcom,glinkpkt-dev-name = "glink_pkt_contexthub_hal_app_mgr_chnl";
 			qcom,intents = <0x1000 10>;
+			qcom,glinkpkt-enable-ch-close;
 		};
 
 		qcom,glinkpkt-contexthub-hal-offload-mgr-chnl {
 			qcom,glinkpkt-edge = "lpass";
 			qcom,glinkpkt-ch-name = "contexthub_hal_offload_mgr_chnl";
 			qcom,glinkpkt-dev-name = "glink_pkt_contexthub_hal_offload_mgr_chnl";
-			qcom,intents = <0x1000 10>;
+			qcom,glinkpkt-enable-ch-close;
 		};
 	};
 
@@ -2567,7 +2615,6 @@
 };
 
 &uart6 {
-	qcom,auto-suspend-disable;
 	status = "ok";
 };
 
@@ -2637,3 +2684,4 @@
 
 #include "vienna-thermal.dtsi"
 #include "vienna-thermal-overlay.dtsi"
+#include "vienna-qpt-overlay.dtsi"

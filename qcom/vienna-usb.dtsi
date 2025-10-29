@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
- * Copyright (c) 2024-2025, Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
 &soc {
@@ -9,8 +9,8 @@
 		reg = <0xa600000 0x100000>;
 		reg-names = "core_base";
 
-		#address-cells = <1>;
-		#size-cells = <1>;
+		#address-cells = <2>;
+		#size-cells = <2>;
 		ranges;
 
 		USB3_GDSC-supply = <&gcc_usb30_prim_gdsc>;
@@ -51,13 +51,17 @@
 
 		extcon = <&eud>;
 
-		qcom,default-bus-vote = <2>; /* use svs bus voting */
+		qcom,default-bus-vote = <1>; /* use nominal bus voting */
+		qcom,pm-qos-latency = <2>;
 
-		dwc3@a600000 {
+		dummy-supply = <&apps_smmu>;
+
+		dwc3_0: dwc3@a600000 {
 			compatible = "snps,dwc3";
-			reg = <0xa600000 0xE000>;
+			reg = <0x0 0xa600000 0x0 0xD800>;
 			iommus = <&apps_smmu 0x40 0x0>;
-			qcom,iommu-dma = "bypass";
+			qcom,iommu-dma = "atomic";
+			memory-region = <&dwc3_mem_region>;
 			dma-coherent;
 
 			interrupts = <GIC_SPI 83 IRQ_TYPE_LEVEL_HIGH>;
@@ -68,11 +72,17 @@
 			snps,is-utmi-l1-suspend;
 			snps,dis-u1-entry-quirk;
 			snps,dis-u2-entry-quirk;
+			snps,dis_u2_susphy_quirk;
 			snps,usb2-gadget-lpm-disable;
 			maximum-speed = "high-speed";
 			dr_mode = "otg";
 			usb-role-switch;
 		};
+	};
+
+	dwc3_mem_region: dwc3_mem_region {
+		iommu-addresses = <&dwc3_0 0x0 0x0 0x0 0x90000000>,
+					<&dwc3_0 0x0 0xf0000000 0xffffffff 0x10000000>;
 	};
 
 	eusb2_phy0: hsphy@88e3000 {

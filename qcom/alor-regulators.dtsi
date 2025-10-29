@@ -62,9 +62,9 @@
 		compatible = "qcom,rpmh-arc-regulator";
 		qcom,resource-name = "ebi.lvl";
 		VDD_EBI_LEVEL:
-		S1C_LEVEL: S1C_E0_LEVEL:
-		pmg1110_c_s1_level: vreg-pmg1110-c-s1-level {
-			regulator-name = "pmg1110_c_s1_level";
+		S6F_LEVEL: S6F_E0_LEVEL:
+		pm8550ve_f_s6_level: vreg-pm8550ve-f-s6-level {
+			regulator-name = "pm8550ve_f_s6_level";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
 			regulator-min-microvolt =
 				<RPMH_REGULATOR_LEVEL_RETENTION>;
@@ -354,6 +354,7 @@
 			<RPMH_REGULATOR_MODE_LPM
 			 RPMH_REGULATOR_MODE_HPM>;
 		qcom,mode-threshold-currents = <0 10000>;
+		status = "disabled";
 
 		L3B: L3B_E0: pm_humu_l3: vreg-pm-humu-l3 {
 			regulator-name = "pm_humu_l3";
@@ -776,6 +777,7 @@
 			<RPMH_REGULATOR_MODE_LPM
 			RPMH_REGULATOR_MODE_HPM>;
 		qcom,mode-threshold-currents = <0 10000>;
+		status = "disabled";
 
 		L5M: L5M_E0: pm8010_m_l5: vreg-pm8010-m-l5 {
 			regulator-name = "pm8010_m_l5";
@@ -909,6 +911,7 @@
 			<RPMH_REGULATOR_MODE_LPM
 			RPMH_REGULATOR_MODE_HPM>;
 		qcom,mode-threshold-currents = <0 10000>;
+		status = "disabled";
 
 		L5N: L5N_E0: pm8010_n_l5: regulator-pm8010-n-l5 {
 			regulator-name = "pm8010_n_l5";
@@ -1111,7 +1114,7 @@
 
 		S2D: S2D_E0:
 		pm8550ve_d_s2: vreg-pm8550ve-d-s2 {
-			regulator-name = "pm8550ve_d_s3";
+			regulator-name = "pm8550ve_d_s2";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
 			regulator-min-microvolt = <864000>;
 			regulator-max-microvolt = <1100000>;
@@ -1183,7 +1186,6 @@
 			regulator-min-microvolt = <1620000>;
 			regulator-max-microvolt = <2000000>;
 			qcom,init-voltage = <1800000>;
-			qcom,init-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};
 	};
 
@@ -1203,7 +1205,6 @@
 			regulator-min-microvolt = <1080000>;
 			regulator-max-microvolt = <1980000>;
 			qcom,init-voltage = <1200000>;
-			qcom,init-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};
 	};
 
@@ -1212,9 +1213,10 @@
 		qcom,resource-name = "L1F_E0";
 		qcom,regulator-type = "pmic5-ldo";
 		qcom,supported-modes =
-			<RPMH_REGULATOR_MODE_LPM
+			<RPMH_REGULATOR_MODE_RET
+			 RPMH_REGULATOR_MODE_LPM
 			 RPMH_REGULATOR_MODE_HPM>;
-		qcom,mode-threshold-currents = <0 30000>;
+		qcom,mode-threshold-currents = <0 10000 30000>;
 
 		L1F: L1F_E0:
 		pm8550ve_f_l1: vreg-pm8550ve-f-l1 {

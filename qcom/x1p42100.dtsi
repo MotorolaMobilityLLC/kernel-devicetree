@@ -7,7 +7,6 @@
 #include "x1e80100.dtsi"
 #include "x1p42100-regulators.dtsi"
 #include "x1e80100-pmic-overlay.dtsi"
-#include "x1e80100-thermal-overlay.dtsi"
 #include "x1p42100-debug.dtsi"
 #include <dt-bindings/interconnect/qcom,icc.h>
 #include <dt-bindings/interconnect/qcom,x1p42100.h>
@@ -17,12 +16,7 @@
 /delete-node/ &CPU10;
 /delete-node/ &CPU11;
 /delete-node/ &cpu_map_cluster2;
-
-/ {
-	hypervisor: hypervisor {
-		gh_watchdog: qcom,gh-watchdog { };
-	};
-};
+/delete-node/ &cluster_device2;
 
 &pdc {
 	compatible = "qcom,x1p42100-pdc", "qcom,pdc";
@@ -200,5 +194,36 @@
 
 };
 
-#include "x1p42100-pcie.dtsi"
+&gcc {
+	compatible = "qcom,x1p42100-gcc", "syscon";
+	protected-clocks = <GCC_SDCC1_AHB_CLK>, <GCC_SDCC1_APPS_CLK>,
+			<GCC_SDCC1_APPS_CLK_SRC>, <GCC_SDCC1_ICE_CORE_CLK>,
+			<GCC_SDCC1_ICE_CORE_CLK_SRC>;
+};
+
+&gpucc {
+	compatible = "qcom,x1p42100-gpucc", "syscon";
+};
+
+&camcc {
+	compatible = "qcom,x1p42100-camcc", "syscon";
+};
+
+&videocc {
+	compatible = "qcom,x1p42100-videocc", "syscon";
+};
+
+&adreno_smmu {
+	qcom,actlr =
+		<0x0000 0x0000 0x0000032b>,
+		<0x0002 0x0000 0x0000032b>,
+		<0x0004 0x0000 0x0000032b>,
+		<0x0005 0x0000 0x0000032b>,
+		<0x0007 0x0000 0x0000032b>;
+};
+
+&gpu_qtb {
+	qcom,num-qtb-ports = <2>;
+};
+
 

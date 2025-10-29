@@ -30,7 +30,7 @@
 	#size-cells = <2>;
 
 	chosen: chosen {
-		bootargs = "loglevel=6 log_buf_len=512K earlycon=qcom_geni,0x994000 rcupdate.rcu_expedited=1  printk.console_no_auto_verbose=1 rcu_nocbs=0-7 kpti=0 cpufreq.default_governor=performance printk.devkmsg=on pcie_ports=compat fw_devlink.strict=1 android_arch_task_struct_size=512 androidboot.usbcontroller=a600000.dwc3";
+		bootargs = "loglevel=6 log_buf_len=512K rcupdate.rcu_expedited=1 printk.console_no_auto_verbose=1 rcu_nocbs=0-7 kpti=0 cpufreq.default_governor=performance pcie_ports=compat fw_devlink.strict=1 android_arch_task_struct_size=512 arm64.nosme sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc swiotlb=0 loop.max_part=7 irqaffinity=0-1 kasan=off cgroup_disable=pressure sysctl.kernel.panic_on_rcu_stall=1 ftrace_dump_on_oops restrict_cma_redirect=false slub_debug=-";
 		stdout-path = "/soc/qcom,qupv3_0_geni_se@9c0000/qcom,qup_uart@994000:115200n8";
 	};
 
@@ -343,12 +343,11 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		compatible = "mmio-sram";
-		no-memory-wc;
 		reg = <0x0 0x18509400 0x0 0x400>;
 		ranges = <0x0 0x0 0x0 0x18509400 0x0 0x400>;
 
-		cpu_scp_lpri: scp-shmem@0 {
-			compatible = "arm,scp-shmem";
+		cpu_scmi_lpri: scmi-shmem@0 {
+			compatible = "arm,scmi-shmem";
 			reg = <0x0 0x0 0x0 0x80>;
 		};
 	};
@@ -532,11 +531,6 @@
 		reusable;
 		alignment = <0x0 0x400000>;
 		size = <0x0 0x6400000>;
-	};
-
-	splash_memory:splash_region {
-		reg = <0x0 0xe1000000 0x0 0x02400000>;
-		label = "cont_splash_region";
 	};
 
 	qseecom_ta_mem: qseecom_ta_region {
@@ -1551,7 +1545,6 @@
 
 	qcom_pmu: qcom,pmu {
 		compatible = "qcom,pmu";
-		qcom,long-counter;
 		qcom,pmu-events-tbl =
 			< 0x0008 0xFF 0xFF 0xFF >,
 			< 0x0011 0xFF 0xFF 0xFF >,
@@ -1590,8 +1583,8 @@
 
 	ddrqos_freq_table: ddrqos-freq-table {
 		qcom,freq-tbl =
-			< 0 >,
-			< 1 >;
+			< 1 >,
+			< 2 >;
 	};
 
 	qcom_dcvs: qcom,dcvs {
@@ -1632,7 +1625,6 @@
 			compatible = "qcom,dcvs-hw";
 			qcom,dcvs-hw-type = <2>;
 			qcom,bus-width = <32>;
-			qcom,ftbl-row-size = <0x20>;
 			reg = <0x18590000 0x4000>, <0x18590100 0xa0>;
 			reg-names = "l3-base", "l3tbl-base";
 
@@ -1827,12 +1819,52 @@
 			qcom,sampling-path = <&l3_dcvs_sp>;
 			qcom,miss-ev = <0x17>;
 
+			silver {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU0 &CPU1 &CPU2 &CPU3>;
+				qcom,cpufreq-memfreq-tbl =
+					<  300000  300000 >,
+					<  691200  556800 >,
+					<  806400  652800 >,
+					<  940800  768000 >,
+					< 1152000  844800 >,
+					< 1324800 1065600 >,
+					< 1516800 1190400 >,
+					< 1651200 1305600 >,
+					< 1804800 1516800 >;
+				qcom,sampling-enabled;
+			};
+
+			gold {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU4 &CPU5 &CPU6>;
+				qcom,cpufreq-memfreq-tbl =
+					<  940800  556800 >,
+					< 1228800  768000 >,
+					< 1651200 1190400 >,
+					< 1900800 1401600 >,
+					< 2400000 1516800 >;
+				qcom,sampling-enabled;
+			};
+
+			prime {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU7>;
+				qcom,cpufreq-memfreq-tbl =
+					< 1056000  556800 >,
+					< 1324800  768000 >,
+					< 1766400 1190400 >,
+					< 2208000 1401600 >,
+					< 2707200 1516800 >;
+				qcom,sampling-enabled;
+			};
+
 			prime-compute {
 				compatible = "qcom,memlat-mon";
 				qcom,cpulist = <&CPU7>;
 				qcom,cpufreq-memfreq-tbl =
-					< 2035200  300000000 >,
-					< 2707200 1516800000 >;
+					< 2035200  300000 >,
+					< 2707200 1516800 >;
 				qcom,sampling-enabled;
 				qcom,compute-mon;
 			};
@@ -1846,7 +1878,7 @@
 
 			ddrqos_gold_lat: gold {
 				compatible = "qcom,memlat-mon";
-				qcom,cpulist = <&CPU4 &CPU5 &CPU6 &CPU7>;
+				qcom,cpulist = <&CPU4 &CPU5 &CPU6>;
 				qcom,cpufreq-memfreq-tbl =
 					<  300000 1 >,
 					< 3000000 2 >;
@@ -1915,7 +1947,7 @@
 		compatible = "arm,scmi";
 		mboxes = <&cpucp 0>;
 		mbox-names = "tx";
-		shmem = <&cpu_scp_lpri>;
+		shmem = <&cpu_scmi_lpri>;
 
 		scmi_memlat: protocol@80 {
 			reg = <0x80>;
@@ -1933,6 +1965,7 @@
 		reg = <0x18509C00 0x200>,
 			<0x18509E00 0x200>;
 		mboxes = <&cpucp 1>;
+		qcom,log-type = <0>;
 	};
 
 	apps_rsc: rsc@18200000 {
@@ -2804,7 +2837,7 @@
 				qcom,intents = <0x800  5
 						0x2000 3
 						0x4400 2>;
-				qcom,non-wake-svc = <0x51
+				qcom,no-wake-svc = <0x51
 						0x190>;
 
 			};
