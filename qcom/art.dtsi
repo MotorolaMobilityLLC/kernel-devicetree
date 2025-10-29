@@ -6257,6 +6257,7 @@
 			"llcc_broadcast_and_base", "slc_mem_base";
 		interrupts = <GIC_ESPI 644 IRQ_TYPE_LEVEL_HIGH>;
 		cap-based-alloc-and-pwr-collapse;
+		qcom,sct-initialized;
 		ranges;
 	};
 
