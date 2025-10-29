@@ -403,9 +403,9 @@
 		compatible = "smmu-proxy-cb";
 		qti,cb-id = <QTI_SMMU_PROXY_CAMERA_CB>;
 		qcom,iommu-defer-smr-config;
-		iommus = <&apps_smmu 0x1830 0x20>,
-			 <&apps_smmu 0x1C10 0x0>,
-			 <&apps_smmu 0x18F0 0x0>;
+		iommus = <&apps_smmu 0x1430 0x20>,
+			 <&apps_smmu 0x1810 0x0>,
+			 <&apps_smmu 0x14F0 0x0>;
 		dma-coherent;
 	};
 
@@ -414,7 +414,7 @@
 		qti,cb-id = <QTI_SMMU_PROXY_DISPLAY_CB>;
 		qcom,iommu-defer-smr-config;
 		memory-region = <&smmu_proxy_iommu_region>;
-		iommus = <&apps_smmu 0x801 0x0>;
+		iommus = <&apps_smmu 0x401 0x0>;
 		dma-coherent;
 	};
 
@@ -422,7 +422,7 @@
 		compatible = "smmu-proxy-cb";
 		qti,cb-id = <QTI_SMMU_PROXY_EVA_CB>;
 		qcom,iommu-defer-smr-config;
-		iommus = <&apps_smmu 0x1927 0x0>;
+		iommus = <&apps_smmu 0x1527 0x0>;
 		dma-coherent;
 	};
 
