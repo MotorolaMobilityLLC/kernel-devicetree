@@ -20,11 +20,12 @@
 
 &soc {
 	usb_nop_phy: usb_nop_phy {
-		compatible = "usb-nop-xceiv";
+		compatible = "qcom,usb-nop-phy";
+		#phy-cells = <0>;
 	};
 
 	usb_emuphy: phy@a784000 {
-		compatible = "qcom,usb-emu-phy";
+		compatible = "qcom,usb2-emu-phy";
 		reg = <0x0 0x0a784000 0x0 0x9500>;
 
 		qcom,emu-init-seq = <0xfffff 0x4
@@ -35,6 +36,8 @@
 			0x00100000 0x3c
 			0x0 0x3c
 			0x0 0x4>;
+
+		#phy-cells = <0>;
 	};
 
 	sdcard_vdd_3p0: sdcard-vdd-3p0 {
@@ -47,7 +50,8 @@
 
 &usb0 {
 	dwc3@a600000 {
-		usb-phy = <&usb_emuphy>, <&usb_nop_phy>;
+		phys = <&usb_emuphy>, <&usb_nop_phy>;
+		phy-names = "usb2-phy", "usb3-phy";
 		dr_mode = "peripheral";
 		maximum-speed = "high-speed";
 	};
