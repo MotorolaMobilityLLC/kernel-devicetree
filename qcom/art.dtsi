@@ -1867,7 +1867,8 @@
 				    "rx";
 			pinctrl-0 = <&qup_spi18_miso>, <&qup_spi18_mosi>,
 				    <&qup_spi18_clk>, <&qup_spi18_cs>;
-			pinctrl-1 = <&qup_spi18_sleep>, <&qup_spi18_cs_sleep>;
+			pinctrl-1 = <&qup_spi18_sleep>, <&qup_spi18_cs_sleep>,
+				    <&qup_spi18_mosi_sleep>;
 			pinctrl-names = "default", "sleep";
 			#address-cells = <1>;
 			#size-cells = <0>;
@@ -3672,9 +3673,13 @@
 			function = "gpio";
 		};
 
+		qup_spi18_mosi_sleep: qup_spi18-mosi-sleep-state {
+			pins = "gpio25";
+			function = "gpio";
+		};
+
 		qup_spi18_sleep: qup_spi18-sleep-state {
-			pins = "gpio24", "gpio25",
-			       "gpio26";
+			pins = "gpio24", "gpio26";
 			function = "gpio";
 		};
 

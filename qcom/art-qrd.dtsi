@@ -964,7 +964,7 @@
 
 &qup_spi18_mosi {
 	drive-strength = <6>;
-	bias-disable;
+	bias-pull-down;
 };
 
 &qup_spi18_clk {
@@ -975,6 +975,11 @@
 &qup_spi18_cs {
 	drive-strength = <6>;
 	bias-pull-up;
+};
+
+&qup_spi18_mosi_sleep {
+	drive-strength = <2>;
+	bias-pull-down;
 };
 
 &qup_spi18_cs_sleep {
