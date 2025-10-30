@@ -6986,6 +6986,14 @@
 		size = <0x0 0x400000>;
 	};
 
+	non_secure_display_memory: non_secure_display_region {
+		compatible = "shared-dma-pool";
+		reusable;
+		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
+		size = <0x0 0xc800000>;
+		alignment = <0x0 0x400000>;
+	};
+
 	/*
 	 * 6Mb for dma_atomic_pool_init()
 	 * 8Mb for kgsl snapshot
@@ -7024,6 +7032,7 @@
 };
 
 #include "art-pinctrl.dtsi"
+#include "art-dma-heaps.dtsi"
 #include "art-regulators.dtsi"
 #include "msm-arm-smmu-art.dtsi"
 #include "art-debug.dtsi"
