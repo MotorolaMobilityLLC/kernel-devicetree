@@ -47,6 +47,12 @@ properties:
               - qcom,pcie-crm-v3
               - qcom,disp-crm-v3
 
+      - description: v4 of CESTA HW
+        items:
+          - enum:
+              - qcom,cam-crm-v4
+              - qcom,pcie-crm-v4
+
   reg:
     minItems: 6
 
