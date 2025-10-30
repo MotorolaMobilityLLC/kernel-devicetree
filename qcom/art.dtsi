@@ -5689,7 +5689,6 @@
 		qcom,bcm-voters = <&apps_bcm_voter>;
 		qcom,disabled-voters = "pcie_crm_hw_0",
 				       "pcie_crm_hw_1";
-		qcom,skip-qos;
 	};
 
 	aggre2_noc: aggre1_noc:
@@ -5698,10 +5697,10 @@
 		reg = <0x0 0xf00000 0x0 0x54400>;
 		#interconnect-cells = <1>;
 		clocks = <&gcc GCC_AGGRE_UFS_PHY_AXI_CLK>,
+			 <&gcc GCC_CFG_NOC_USB3_PRIM_AXI_CLK>,
 			 <&rpmhcc RPMH_IPA_CLK>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 	};
 
 	mmss_noc: interconnect@1780000 {
@@ -5713,7 +5712,6 @@
 		qcom,disabled-voters = "cam_ife_0",
 				       "cam_ife_1",
 				       "cam_ife_2";
-		qcom,skip-qos;
 	};
 
 	gem_noc: interconnect@31100000 {
@@ -5727,7 +5725,6 @@
 				       "cam_ife_2",
 				       "pcie_crm_hw_0",
 				       "pcie_crm_hw_1";
-		qcom,skip-qos;
 	};
 
 	nsp_noc: interconnect@260c0000 {
