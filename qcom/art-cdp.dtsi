@@ -390,6 +390,16 @@
 	bias-disable;
 };
 
+&usb2_phy {
+	status = "okay";
+
+	phys = <&pmih010x_eusb2_repeater>;
+};
+
+&usb3_phy {
+	status = "okay";
+};
+
 &ufsphy_mem {
 	compatible = "qcom,ufs-phy-qmp-v5-art";
 

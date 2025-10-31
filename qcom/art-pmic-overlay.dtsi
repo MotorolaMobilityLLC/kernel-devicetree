@@ -411,6 +411,8 @@
 };
 
 &pmih010x_eusb2_repeater {
+	compatible = "qcom,pmih010x-eusb2-repeater";
+	#phy-cells = <0>;
 	vdd18-supply = <&L15B>;
 	vdd3-supply = <&L5B>;
 };
