@@ -5922,6 +5922,12 @@
 		memory-region-names = "trustedvm_cma" , "oemvm_cma";
 	};
 
+	qcom,rmtfs_sharedmem@0 {
+		compatible = "qcom,sharedmem-uio";
+		reg = <0x0 0x0 0x0 0x680000>;
+		reg-names = "rmtfs";
+		qcom,client-id = <0x00000001>;
+	};
 
 	qcom,mpm2-sleep-counter@c221000 {
 		compatible = "qcom,mpm2-sleep-counter";
