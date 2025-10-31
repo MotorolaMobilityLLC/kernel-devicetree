@@ -7251,6 +7251,11 @@
 		hwlocks = <&tcsr_mutex 3>;
 	};
 
+	qecp_mem: qecp_region@82b00000 {
+		no-map;
+		reg = <0x0 0x82b00000 0x0 0x360000>;
+	};
+
 	oem_pd_mem: oem_pd_region@84a00000 {
 		no-map;
 		reg = <0x0 0x84a00000 0x0 0xc00000>;
@@ -7314,11 +7319,6 @@
 	q6_cdsp_dtb_mem: q6_cdsp_dtb_region@9d200000 {
 		no-map;
 		reg = <0x0 0x9d200000 0x0 0x80000>;
-	};
-
-	qecp_mem: qecp_region@9fca0000 {
-		no-map;
-		reg = <0x0 0x9fca0000 0x0 0x360000>;
 	};
 
 	dcp_dtb_mem: dcp_dtb_region@a0000000 {
