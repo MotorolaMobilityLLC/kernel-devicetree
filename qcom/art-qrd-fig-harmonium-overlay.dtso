@@ -6,12 +6,12 @@
 /dts-v1/;
 /plugin/;
 
-#include "art-qrd.dtsi"
+#include "art-qrd-fig-harmonium.dtsi"
 
 / {
-	model = "Qualcomm Technologies, Inc. Art QRD";
+	model = "Qualcomm Technologies, Inc. Art QRD + Fig + ST54L + Harmonium + Pandeiro + 1s battery, Alioth";
 	compatible = "qcom,art-qrd", "qcom,art", "qcom,artp-qrd", "qcom,artp",
-			   "qcom,qrd";
+			"qcom,qrd";
 	qcom,msm-id = <707 0x10000>, <707 0x20000>, <708 0x10000>, <708 0x20000>;
-	qcom,board-id = <11 0>;
+	qcom,board-id = <0x2000b 0>;
 };
