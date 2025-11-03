@@ -6345,6 +6345,11 @@
 		qcom,qmp = <&aoss_qmp>;
 	};
 
+	adsp_sleepmon: adsp-sleepmon {
+		compatible = "qcom,adsp-sleepmon";
+		qcom,rproc-handle = <&adsp_pas>;
+	};
+
 	modem_pas: remoteproc-mss@04000000 {
 		compatible = "qcom,art-modem-pas";
 		reg = <0x0 0x4000000 0x0 0x10000>;
@@ -6413,6 +6418,13 @@
 				qcom,glink-channels = "DS";
 				qcom,intents = <0x4000 0x2>;
 			};
+
+			qcom,msm_adspsleepmon_rpmsg {
+				compatible = "qcom,msm-adspsleepmon-rpmsg";
+				qcom,glink-channels = "sleepmonglink-apps-adsp";
+				qcom,intents = <0x1000 8>;
+			};
+
 		};
 	};
 
