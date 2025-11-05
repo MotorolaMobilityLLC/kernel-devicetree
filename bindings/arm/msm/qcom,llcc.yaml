@@ -38,6 +38,7 @@ properties:
       - qcom,tuna7-llcc
       - qcom,x1e80100-llcc
       - qcom,canoe-llcc
+      - qcom,art-llcc
       - qcom,yupik-llcc
       - qcom,parrot-llcc
       - qcom,vienna-llcc
@@ -54,6 +55,10 @@ properties:
 
   interrupts:
     maxItems: 1
+
+  qcom,sct-initialized:
+    description: Defines whether the sct descriptors are initialized the llcc driver
+    type: boolean
 
   child-node:
     description: |
@@ -101,6 +106,7 @@ allOf:
               - qcom,sun-llcc
               - qcom,x1e80100-llcc
               - qcom,yupik-llcc
+              - qcom,canoe-llcc
     then:
       properties:
         reg:
@@ -117,6 +123,33 @@ allOf:
             - const: llcc2_base
             - const: llcc3_base
             - const: llcc_broadcast_base
+        qcom,sct-initialized: false
+  - if:
+      properties:
+        compatible:
+          contains:
+            enum:
+              - qcom,art-llcc
+    then:
+      required:
+        - qcom,sct-initialized
+      properties:
+        reg:
+          items:
+            - description: LLCC0 base register region
+            - description: LLCC1 base register region
+            - description: LLCC2 base register region
+            - description: LLCC3 base register region
+            - description: LLCC broadcast base register region
+            - description: LLCC shared memory region
+        reg-names:
+            items:
+            - const: llcc0_base
+            - const: llcc1_base
+            - const: llcc2_base
+            - const: llcc3_base
+            - const: llcc_broadcast_base
+            - const: slc_mem_base
 
 additionalProperties: false
 
