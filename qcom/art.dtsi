@@ -7490,6 +7490,7 @@
 #include "art-debug.dtsi"
 #include "art-usb.dtsi"
 #include "art-pcie.dtsi"
+#include "art-walt.dtsi"
 #include "ipcc-test-art.dtsi"
 #include "msm-rdbg.dtsi"
 /delete-node/ &ipcc_self_ping_adsp;
