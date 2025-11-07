@@ -6635,12 +6635,6 @@
 				qcom,intents = <0x4000 0x2>;
 			};
 
-			qcom,msm_adspsleepmon_rpmsg {
-				compatible = "qcom,msm-adspsleepmon-rpmsg";
-				qcom,glink-channels = "sleepmonglink-apps-adsp";
-				qcom,intents = <0x1000 8>;
-			};
-
 		};
 	};
 
@@ -6710,6 +6704,13 @@
 
 				qcom,no-wake-svc = <0x190>;
 			};
+
+			qcom,msm_adspsleepmon_rpmsg {
+				compatible = "qcom,msm-adspsleepmon-rpmsg";
+				qcom,glink-channels = "sleepmonglink-apps-adsp";
+				qcom,intents = <0x1000 8>;
+			};
+
 		};
 	};
 
