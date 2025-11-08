@@ -133,7 +133,7 @@
 
 		qcom,pcie-phy-ver = <91>;
 		qcom,phy-status-offset = <0x414>;
-		qcom,phy-status-bit = <7>;
+		qcom,phy-status-bit = <6>;
 		qcom,phy-power-down-offset = <0x440>;
 
 		qcom,phy-sequence = <0x0440 0x03 0x0
