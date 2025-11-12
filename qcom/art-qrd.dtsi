@@ -934,12 +934,12 @@
 
 &qup_spi17_mosi {
 	drive-strength = <6>;
-	bias-disable;
+	bias-pull-down;
 };
 
 &qup_spi17_clk {
 	drive-strength = <6>;
-	bias-disable;
+	bias-pull-down;
 };
 
 &qup_spi17_cs {
@@ -947,14 +947,27 @@
 	bias-pull-up;
 };
 
+&qup_spi17_miso_sleep {
+	output-disable;
+	input-enable;
+	bias-disable;
+	drive-strength = <6>;
+};
+
 &qup_spi17_cs_sleep {
-	drive-strength = <2>;
+	input-disable;
+	output-enable;
+	output-high;
+	drive-strength = <6>;
 	bias-pull-up;
 };
 
 &qup_spi17_sleep {
-	drive-strength = <2>;
-	bias-disable;
+	input-disable;
+	output-enable;
+	output-low;
+	drive-strength = <6>;
+	bias-pull-down;
 };
 
 &qup_spi18_miso {
@@ -969,7 +982,7 @@
 
 &qup_spi18_clk {
 	drive-strength = <6>;
-	bias-disable;
+	bias-pull-down;
 };
 
 &qup_spi18_cs {
@@ -977,19 +990,27 @@
 	bias-pull-up;
 };
 
-&qup_spi18_mosi_sleep {
-	drive-strength = <2>;
-	bias-pull-down;
+&qup_spi18_miso_sleep {
+	output-disable;
+	input-enable;
+	bias-disable;
+	drive-strength = <6>;
 };
 
 &qup_spi18_cs_sleep {
-	drive-strength = <2>;
+	input-disable;
+	output-enable;
+	output-high;
+	drive-strength = <6>;
 	bias-pull-up;
 };
 
 &qup_spi18_sleep {
-	drive-strength = <2>;
-	bias-disable;
+	input-disable;
+	output-enable;
+	output-low;
+	drive-strength = <6>;
+	bias-pull-down;
 };
 
 &qup_spi19_miso {
