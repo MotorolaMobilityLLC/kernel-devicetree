@@ -4,7 +4,7 @@
  */
 &soc {
 };
-
+/*
 &qupv3_se19_i2c  {
 	status = "ok";
 	qcom,touch-active = "st,fts";
@@ -29,3 +29,4 @@
 						&tlmm 51 0 &tlmm 66 0 &tlmm 158 0x2008>;
 	};
 };
+*/
