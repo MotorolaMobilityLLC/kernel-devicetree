@@ -1,0 +1,27 @@
+/*
+ * Copyright (C) 2023 Motorola Inc.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 as
+ * published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See http://www.gnu.org/licenses/gpl-2.0.html for more details.
+ */
+sa11-atl-1100mah {
+    serialnum = "SB18F04016";
+    fcc_design = <1100>;
+    ui_full = <95>;
+    config_profile_info = [2d 00 00 00 00 00 00 00
+                ac be bc ca b8 af c5 9b
+                82 f7 d2 9c 84 68 55 48
+                3b 38 32 82 4a e1 f3 cd
+                d8 cd cc d2 d8 d8 d9 e6
+                e5 ce c5 b8 bc c2 c7 c9
+                ce 8b 88 e1 fd ff ff a4
+                20 7e 7b 10 00 81 2e 00
+                00 00 64 10 90 58 00 00
+                00 00 00 00 00 00 00 07];
+};

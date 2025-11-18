@@ -1,7 +1,7 @@
 /dts-v1/;
 /plugin/;
 // This file is copied from: cliffs-arcfox-pvt2-overlay.dts
-#include "cliffs-arcfox-device-common-overlay.dtsi"
+#include "cliffs-eiger-device-common-overlay.dtsi"
 
 / {
 	model = "eiger";
