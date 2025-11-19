@@ -5815,9 +5815,9 @@
 				 /bits/ 64 <0>;
 		};
 
-		// NOM/TURBO initial support for HSG5.
-		opp-403000000 {
-			opp-hz = /bits/ 64 <403000000>,
+		// NOM/TURBO initial support for HSG6.
+		opp-450000000 {
+			opp-hz = /bits/ 64 <450000000>,
 				 /bits/ 64 <0>,
 				 /bits/ 64 <0>,
 				 /bits/ 64 <403000000>,
