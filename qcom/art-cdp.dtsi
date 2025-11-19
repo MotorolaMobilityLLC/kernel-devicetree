@@ -401,6 +401,10 @@
 	status = "okay";
 };
 
+&usb0 {
+	usb-role-switch;
+};
+
 &ufsphy_mem {
 	compatible = "qcom,ufs-phy-qmp-v5-art";
 
