@@ -183,6 +183,7 @@
 
 #include "pebble-reserved-memory.dtsi"
 #include "msm-arm-smmu-pebble.dtsi"
+#include "pebble-dma-heaps.dtsi"
 
 &reserved_memory {
 	#address-cells = <2>;
