@@ -7025,6 +7025,9 @@
 		qcom,smem-states = <&cdsp_smp2p_out 0>;
 		qcom,smem-state-names = "stop";
 
+		#address-cells = <2>;
+		#size-cells = <2>;
+
 		remoteproc_cdsp_glink: glink-edge {
 			qcom,remote-pid = <5>;
 			transport = "smem";
