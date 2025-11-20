@@ -404,7 +404,6 @@
 	usb_audio_qmi_dev {
 		compatible = "qcom,usb-audio-qmi-dev";
 		iommus = <&apps_smmu 0x100b 0x0>;
-		qcom,iommu-dma = "disabled";
 		qcom,usb-audio-stream-id = <0xb>;
 		qcom,usb-audio-intr-num = <2>;
 	};
