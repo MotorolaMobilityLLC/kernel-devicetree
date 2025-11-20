@@ -1949,13 +1949,6 @@
 	vdda-qref-supply = <&pmh0110_d_l4>;
 	vdda-qref-max-microamp = <277000>;
 
-	/*
-	 * Refer to Art's Power Grid Analysis document.
-	 * Add vote for REFGEN_VDD_A_0P9/VDD_A_PCIE_0_0P9 regulator.
-	 */
-	vdda-refgen-supply = <&pmh0110_i_l1>;
-	vdda-refgen-max-microamp = <55100>;
-
 	status = "ok";
 };
 
@@ -1964,13 +1957,13 @@
 	limit-rx-hs-gear = <5>;
 
 	/* Initial HSG5 support for VCC/VCCQ */
-	vcc-supply = <&pmh0101_l17>;
+	vcc-supply = <&pmh0101_l9>;
 	vcc-max-microamp = <1200000>;
 
-	vccq-supply = <&pmh0110_g_l3>;
+	vccq-supply = <&pmh0110_g_l4>;
 	vccq-max-microamp = <1200000>;
 
-	qcom,vccq-proxy-vote-supply = <&pmh0110_g_l3>;
+	qcom,vccq-proxy-vote-supply = <&pmh0110_g_l4>;
 	qcom,vccq-proxy-vote-max-microamp = <1200000>;
 
 	/* UFS Rst pin is always on. It is shared with VDD_PX14 */
