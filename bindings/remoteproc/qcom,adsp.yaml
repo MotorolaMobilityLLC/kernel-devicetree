@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 %YAML 1.2
 ---
 $id: http://devicetree.org/schemas/remoteproc/qcom,adsp.yaml#
@@ -79,6 +79,8 @@ properties:
       - qcom,canoe-cdsp-pas
       - qcom,canoe-modem-pas
       - qcom,canoe-soccp-pas
+      - qcom,chora-adsp-pas
+      - qcom,chora-modem-pas
       - qcom,vienna-cdsp-pas
       - qcom,vienna-modem-pas
       - qcom,vienna-adsp-pas
