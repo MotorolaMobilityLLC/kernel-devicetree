@@ -6959,6 +6959,18 @@
 			qcom,glinkpkt-dev-name = "glink_pkt_data_mpss";
 		};
 
+		qcom,glinkpkt-ctrl-dcp {
+				qcom,glinkpkt-edge = "dcp";
+				qcom,glinkpkt-ch-name = "LOOPBACK_CTL_DCP";
+				qcom,glinkpkt-dev-name = "glink_pkt_ctrl_dcp";
+		};
+
+		qcom,glinkpkt-data-dcp {
+				qcom,glinkpkt-edge = "dcp";
+				qcom,glinkpkt-ch-name = "LOOPBACK_DATA_DCP";
+				qcom,glinkpkt-dev-name = "glink_pkt_data_dcp";
+		};
+
 		qcom,glinkpkt-at-mdm0 {
 			qcom,glinkpkt-edge = "mpss";
 			qcom,glinkpkt-ch-name = "DS";
