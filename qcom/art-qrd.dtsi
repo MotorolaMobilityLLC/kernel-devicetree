@@ -2041,3 +2041,8 @@
 	qcom,vmax-mv = <1850>;
 	qcom,lra-period-us = <7692>;
 };
+
+&battery_charger {
+	qcom,ship-mode-immediate;
+	qcom,wireless-fw-name = "cps4061.bin";
+};
