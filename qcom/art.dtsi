@@ -6041,6 +6041,10 @@
 		hyplog-size-offset = <0x414>;
 	};
 
+	qcom,glink {
+		compatible = "qcom,glink";
+	};
+
 	qcom,smp2p-adsp {
 		compatible = "qcom,smp2p";
 		qcom,smem = <443>, <429>;
