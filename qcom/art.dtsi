@@ -5475,7 +5475,6 @@
 			<&apps_smmu 0x01E1 0x0>;
 		qcom,iommu-dma = "atomic";
 		dma-coherent;
-		status = "disabled";
 
 		qcom_cedev_ns_cb {
 			compatible = "qcom,qcedev,context-bank";
