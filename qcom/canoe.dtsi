@@ -3198,6 +3198,13 @@
 		qcom,primary;
 	};
 
+	gh_ssr_notifier {
+		compatible = "qcom,gh-ssr-notif";
+		gunyah-label = <0x10a>;
+		qcom,ss-name = "cdsp";
+		qcom,primary-vm;
+	};
+
 	arch_timer: timer {
 		compatible = "arm,armv8-timer";
 		interrupts = <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(8) | IRQ_TYPE_LEVEL_LOW)>,
