@@ -5943,7 +5943,7 @@
 		phy-names = "ufsphy";
 		#reset-cells = <1>;
 
-// Disable ice in rumi
+// Disable ice in during initial bring up. To be enabled by ssg team
 //		qcom,ice-use-hwkm;
 
 		qcom,prime-mask = <0xc0>;
@@ -5951,8 +5951,7 @@
 		qcom,cluster-mask = <0x3f 0xc0>;
 
 		/* affine cpu for each CQ starting from CQ:0 to CQ:max_cqs */
-// Disable esi affinity in rumi
-//		qcom,esi-affinity-mask = <4 5 3 4 5 3 7 7>;
+		qcom,esi-affinity-mask = <4 5 3 4 5 3 7 7>;
 
 		power-domains = <&gcc GCC_UFS_PHY_GDSC>;
 		lanes-per-direction = <2>;
@@ -5988,6 +5987,9 @@
 		/* set the dependency that smmu being probed before ufs */
 		depends-on-supply = <&apps_smmu>;
 
+		#address-cells = <2>;
+		#size-cells = <2>;
+
 		iommus = <&apps_smmu 0x60 0x0>;
 
 // The art-rumi.dtsi file configures to "bypass" mode for rumi.
@@ -6000,11 +6002,9 @@
 		qcom,bypass-pbl-rst-wa;
 		qcom,max-cpus = <8>;
 
-// Disable irq affinity in rumi
-//		qcom,enforce-high-irq-cpus;
+		qcom,enforce-high-irq-cpus;
 
-// Disable msi interrupt in rumi
-//		msi-parent = <&gic_its 0x60>;
+		msi-parent = <&gic_its 0x60>;
 
 		status = "disabled";
 
