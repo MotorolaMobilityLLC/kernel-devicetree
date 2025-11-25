@@ -25,7 +25,12 @@
 			<0x0005 0x0000 0x0000032b>,
 			<0x0007 0x0000 0x0000032b>;
 
-		interrupts =    <GIC_ESPI 738 IRQ_TYPE_LEVEL_HIGH>,
+		power-domains = <&gpucc GPU_CC_CX_SMMU_GDSC>;
+
+		clocks = <&gpucc GPU_CC_GPU_SMMU_VOTE_CLK>;
+		clock-names = "gpu_cc_gpu_smmu_vote_clk";
+
+		interrupts =	<GIC_ESPI 738 IRQ_TYPE_LEVEL_HIGH>,
 				<GIC_ESPI 742 IRQ_TYPE_LEVEL_HIGH>,
 				<GIC_ESPI 743 IRQ_TYPE_LEVEL_HIGH>,
 				<GIC_ESPI 744 IRQ_TYPE_LEVEL_HIGH>,
