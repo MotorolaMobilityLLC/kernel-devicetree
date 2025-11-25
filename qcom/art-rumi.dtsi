@@ -443,7 +443,6 @@
 	status = "disabled";
 };
 
-
 &VDD_MMCX_LEVEL {
 	regulator-always-on;
 };
@@ -528,4 +527,12 @@
 
 &tsens6 {
 	status = "disabled";
+};
+
+&bwmon_llcc {
+	qcom,hw-timer-hz = <192000>;
+};
+
+&bwmon_ddr {
+	qcom,hw-timer-hz = <192000>;
 };
