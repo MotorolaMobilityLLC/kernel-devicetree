@@ -31,6 +31,7 @@ properties:
       - qcom,sys-pm-alor
       - qcom,sys-pm-tuna
       - qcom,sys-pm-art
+      - qcom,sys-pm-x1e80100
 
   reg:
     maxItems: 1

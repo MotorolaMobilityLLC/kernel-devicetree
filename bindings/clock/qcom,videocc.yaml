@@ -26,6 +26,7 @@ description: |
     dt-bindings/clock/qcom,videocc-tuna.h
     dt-bindings/clock/qcom,videocc-art.h
     dt-bindings/clock/qcom,chora-videocc.h
+    dt-bindings/clock/qcom,x1p42100-videocc.h
 
 properties:
   compatible:
@@ -47,6 +48,8 @@ properties:
       - qcom,canoe-videocc-v2
       - qcom,art-videocc
       - qcom,chora-videocc
+      - qcom,x1p42100-videocc
+      - qcom,whale-videocc
 
   clocks:
     items:

@@ -30,6 +30,8 @@ description: |
     dt-bindings/clock/qcom,gpucc-tuna.h
     dt-bindings/clock/qcom,art-gpucc.h
     dt-bindings/clock/qcom,gpucc-chora.h
+    dt-bindings/clock/qcom,gpucc-khaje.h
+    dt-bindings/clock/qcom,gpucc-monaco.h
 
 properties:
   compatible:
@@ -52,6 +54,9 @@ properties:
       - qcom,alor-gpucc
       - qcom,art-gpucc
       - qcom,chora-gpucc
+      - qcom,khaje-gpucc
+      - qcom,monaco-gpucc
+      - qcom,whale-gpucc
 
   clocks:
     items:

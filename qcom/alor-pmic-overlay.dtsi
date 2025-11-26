@@ -29,6 +29,87 @@
 	status = "ok";
 };
 
+&spmi0_bus {
+	#address-cells = <2>;
+	#size-cells = <0>;
+	interrupt-controller;
+	#interrupt-cells = <4>;
+
+	pmg1110c: qcom,pmg1110@2 {
+		compatible = "qcom,spmi-pmic";
+		reg = <2 SPMI_USID>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		status = "disabled";
+
+		pmg1110c_tz: qcom,temp-alarm@a00 {
+			compatible = "qcom,spmi-temp-alarm";
+			reg = <0xa00>;
+			interrupts = <0x2 0xa 0x0 IRQ_TYPE_EDGE_BOTH>;
+			#thermal-sensor-cells = <0>;
+		};
+	};
+
+	pmg1110j: qcom,pmg1110@9 {
+		compatible = "qcom,spmi-pmic";
+		reg = <9 SPMI_USID>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		status = "disabled";
+
+		pmg1110j_tz: qcom,temp-alarm@a00 {
+			compatible = "qcom,spmi-temp-alarm";
+			reg = <0xa00>;
+			interrupts = <0x9 0xa 0x0 IRQ_TYPE_EDGE_BOTH>;
+			#thermal-sensor-cells = <0>;
+		};
+	};
+
+	pmg1110l: qcom,pmg1110@b {
+		compatible = "qcom,spmi-pmic";
+		reg = <11 SPMI_USID>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		status = "disabled";
+
+		pmg1110l_tz: qcom,temp-alarm@a00 {
+			compatible = "qcom,spmi-temp-alarm";
+			reg = <0xa00>;
+			interrupts = <0xb 0xa 0x0 IRQ_TYPE_EDGE_BOTH>;
+			#thermal-sensor-cells = <0>;
+		};
+	};
+};
+
+&spmi0_debug_bus {
+	pmg1110c_debug: pmg1110@2 {
+		compatible = "qcom,spmi-pmic";
+		reg = <2 SPMI_USID>;
+		#address-cells = <2>;
+		#size-cells = <0>;
+		qcom,can-sleep;
+		status = "disabled";
+	};
+
+	pmg1110j_debug: pmg1110@9 {
+		compatible = "qcom,spmi-pmic";
+		reg = <9 SPMI_USID>;
+		#address-cells = <2>;
+		#size-cells = <0>;
+		qcom,can-sleep;
+		status = "disabled";
+	};
+
+	pmg1110l_debug: pmg1110@b {
+		compatible = "qcom,spmi-pmic";
+		reg = <11 SPMI_USID>;
+		#address-cells = <2>;
+		#size-cells = <0>;
+		qcom,can-sleep;
+		status = "disabled";
+	};
+};
+
 &pm8550_tz {
 	io-channels = <&pmk8550_vadc PM8550_ADC5_GEN3_DIE_TEMP>;
 	io-channel-names = "thermal";
@@ -86,27 +167,6 @@
 	};
 };
 
-&spmi0_bus {
-	#address-cells = <2>;
-	#size-cells = <0>;
-	interrupt-controller;
-	#interrupt-cells = <4>;
-
-	qcom,pmg1110@9 {
-		compatible = "qcom,spmi-pmic";
-		reg = <9 SPMI_USID>;
-		#address-cells = <1>;
-		#size-cells = <0>;
-
-		pmg1110_tz: qcom,temp-alarm@a00 {
-			compatible = "qcom,spmi-temp-alarm";
-			reg = <0xa00>;
-			interrupts = <0x9 0xa 0x0 IRQ_TYPE_EDGE_BOTH>;
-			#thermal-sensor-cells = <0>;
-		};
-	};
-};
-
 &pm8550_led_flash {
 	status = "ok";
 };
@@ -146,6 +206,14 @@
 		nvmem-names = "pon_log0", "pon_log1";
 		depends-on-supply = <&wdog>;
 	};
+
+	regulator_ocp_notifier: regulator-ocp-notifier {
+		compatible = "qcom,regulator-ocp-notifier";
+		interrupt-parent = <&spmi0_bus>;
+		interrupts = <0x0 0x71 0x1 IRQ_TYPE_EDGE_RISING>;
+		nvmem-cells = <&ocp_log>;
+		nvmem-cell-names = "ocp_log";
+	};
 };
 
 &pmk8550_vadc {
@@ -167,7 +235,7 @@
 	pm8550ve_g_die_temp {
 		reg = <PM8550VX_ADC5_GEN3_DIE_TEMP(6)>;
 		label = "pm8550ve_g_die_temp";
-		qom,pre-scaling = <1 1>;
+		qcom,pre-scaling = <1 1>;
 	};
 
 	pm8550ve_i_die_temp {
@@ -232,31 +300,6 @@
 };
 
 &thermal_zones {
-	pmg1110_temp_alarm: pmg1110_tz {
-		polling-delay-passive = <100>;
-		thermal-sensors = <&pmg1110_tz>;
-
-		trips {
-			trip0 {
-				temperature = <95000>;
-				hysteresis = <0>;
-				type = "passive";
-			};
-
-			trip1 {
-				temperature = <115000>;
-				hysteresis = <0>;
-				type = "critical";
-			};
-
-			trip2 {
-				temperature = <145000>;
-				hysteresis = <0>;
-				type = "critical";
-			};
-		};
-	};
-
 	pm8550_temp_alarm: pm8550_tz {
 		polling-delay-passive = <100>;
 		thermal-sensors = <&pm8550_tz>;
@@ -450,6 +493,84 @@
 			};
 
 			pmr735d_trip2: trip2 {
+				temperature = <145000>;
+				hysteresis = <0>;
+				type = "critical";
+			};
+		};
+	};
+
+	pmg1110c_temp_alarm: pmg1110c_tz {
+		polling-delay-passive = <100>;
+		thermal-sensors = <&pmg1110c_tz>;
+		status = "disabled";
+
+		trips {
+			trip0 {
+				temperature = <95000>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
+			trip1 {
+				temperature = <115000>;
+				hysteresis = <0>;
+				type = "critical";
+			};
+
+			trip2 {
+				temperature = <145000>;
+				hysteresis = <0>;
+				type = "critical";
+			};
+		};
+	};
+
+	pmg1110j_temp_alarm: pmg1110j_tz {
+		polling-delay-passive = <100>;
+		thermal-sensors = <&pmg1110j_tz>;
+		status = "disabled";
+
+		trips {
+			trip0 {
+				temperature = <95000>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
+			trip1 {
+				temperature = <115000>;
+				hysteresis = <0>;
+				type = "critical";
+			};
+
+			trip2 {
+				temperature = <145000>;
+				hysteresis = <0>;
+				type = "critical";
+			};
+		};
+	};
+
+	pmg1110l_temp_alarm: pmg1110l_tz {
+		polling-delay-passive = <100>;
+		thermal-sensors = <&pmg1110l_tz>;
+		status = "disabled";
+
+		trips {
+			trip0 {
+				temperature = <95000>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
+			trip1 {
+				temperature = <115000>;
+				hysteresis = <0>;
+				type = "critical";
+			};
+
+			trip2 {
 				temperature = <145000>;
 				hysteresis = <0>;
 				type = "critical";

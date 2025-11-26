@@ -244,12 +244,28 @@
 		#address-cells = <1>;
 		#size-cells = <0>;
 
-		status = "disabled";
-
 		smb2360_0_eusb2_repeater: phy@fd00 {
 			compatible = "qcom,smb2360-eusb2-repeater";
 			reg = <0xfd00>;
 			#phy-cells = <0>;
+		};
+
+		smb2360_0_bcl: bcl@4700 {
+			compatible = "qcom,bcl-v5";
+			reg = <0x4700 0x100>;
+			interrupts = <0x7 0x47 0x0 IRQ_TYPE_NONE>,
+					<0x7 0x47 0x1 IRQ_TYPE_NONE>,
+					<0x7 0x47 0x2 IRQ_TYPE_NONE>;
+			interrupt-names = "bcl-lvl0",
+					"bcl-lvl1",
+					"bcl-lvl2";
+			qcom,pmic7-threshold;
+			#thermal-sensor-cells = <1>;
+		};
+
+		bcl_soc: bcl-soc {
+			compatible = "qcom,msm-bcl-soc";
+			#thermal-sensor-cells = <0>;
 		};
 	};
 
@@ -258,8 +274,6 @@
 		reg = <10 SPMI_USID>;
 		#address-cells = <1>;
 		#size-cells = <0>;
-
-		status = "disabled";
 
 		smb2360_1_eusb2_repeater: phy@fd00 {
 			compatible = "qcom,smb2360-eusb2-repeater";
@@ -274,8 +288,6 @@
 		#address-cells = <1>;
 		#size-cells = <0>;
 
-		status = "disabled";
-
 		smb2360_2_eusb2_repeater: phy@fd00 {
 			compatible = "qcom,smb2360-eusb2-repeater";
 			reg = <0xfd00>;
@@ -289,12 +301,42 @@
 		#address-cells = <1>;
 		#size-cells = <0>;
 
-		status = "disabled";
-
 		smb2360_3_eusb2_repeater: phy@fd00 {
 			compatible = "qcom,smb2360-eusb2-repeater";
 			reg = <0xfd00>;
 			#phy-cells = <0>;
+		};
+	};
+};
+
+&pmic_glink_debug {
+	spmi@1 {
+		reg = <0>;
+		#address-cells = <2>;
+		#size-cells = <0>;
+
+		smb2360_0_debug: pmic@7 {
+			compatible = "qcom,spmi-pmic";
+			reg = <7 SPMI_USID>;
+			qcom,can-sleep;
+		};
+
+		smb2360_1_debug: pmic@a {
+			compatible = "qcom,spmi-pmic";
+			reg = <10 SPMI_USID>;
+			qcom,can-sleep;
+		};
+
+		smb2360_2_debug: pmic@b {
+			compatible = "qcom,spmi-pmic";
+			reg = <11 SPMI_USID>;
+			qcom,can-sleep;
+		};
+
+		smb2360_3_debug: pmic@c {
+			compatible = "qcom,spmi-pmic";
+			reg = <12 SPMI_USID>;
+			qcom,can-sleep;
 		};
 	};
 };

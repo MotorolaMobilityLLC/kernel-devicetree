@@ -50,8 +50,8 @@ art-overlays-dtb-$(CONFIG_ARCH_PEBBLE) += $(NOAPQ_PEBBLE_BOARDS) $(PEBBLE_BASE_D
 
 dtb-y += $(art-dtb-y) $(art-overlays-dtb-y)
 
-CANOE_BASE_DTB += canoe.dtb canoe-v2.dtb canoe-tp.dtb canoe-tp-v2.dtb alor-interposer.dtb alor-interposer-v2.dtb
-CANOE_APQ_BASE_DTB += canoep.dtb canoep-v2.dtb canoep-tp.dtb canoep-tp-v2.dtb
+CANOE_BASE_DTB += canoe.dtb canoe-v2.dtb canoe-tp.dtb canoe-tp-v2.dtb alor-interposer.dtb alor-interposer-v2.dtb whale.dtb
+CANOE_APQ_BASE_DTB += canoep.dtb canoep-v2.dtb canoep-tp.dtb canoep-tp-v2.dtb whalep.dtb canoep-sg.dtb canoep-sg-v2.dtb
 
 CANOE_BOARDS += \
 		canoe-mtp-3.5mm-overlay.dtbo \
@@ -62,9 +62,11 @@ CANOE_BOARDS += \
 		canoe-mtp-pictor-overlay.dtbo \
 		canoe-mtp-qmp1000-overlay.dtbo \
 		canoe-mtp-st54l-pandeiro-overlay.dtbo \
+		canoe-cdp-kiwi-no-l3k-overlay.dtbo \
 		canoe-cdp-kiwi-overlay.dtbo \
 		canoe-cdp-overlay.dtbo \
 		canoe-cdp-st54l-pandeiro-i2s-overlay.dtbo \
+		canoe-cdp-st54l-pandeiro-no-l3k-overlay.dtbo \
 		canoe-cdp-st54l-pandeiro-overlay.dtbo \
 		canoe-qrd-st54l-kundu-overlay.dtbo \
 		canoe-qrd-st54l-pandeiro-overlay.dtbo \
@@ -109,6 +111,17 @@ canoe-dtb-$(CONFIG_ARCH_ALOR) += \
 	$(call add-overlays, $(ALOR_BOARDS),$(ALOR_APQ_BASE_DTB))
 canoe-overlays-dtb-$(CONFIG_ARCH_ALOR) += $(ALOR_BOARDS) $(NOAPQ_ALOR_BOARDS) $(ALOR_BASE_DTB) $(ALOR_APQ_BASE_DTB)
 
+PIKACHU_BASE_DTB += pikachu.dtb
+
+NOAPQ_PIKACHU_BOARDS += \
+                  pikachu-rumi-overlay.dtbo
+
+pikachu-dtb-$(CONFIG_ARCH_PIKACHU) += \
+	$(call add-overlays, $(PIKACHU_BOARDS) $(NOAPQ_PIKACHU_BOARDS),$(PIKACHU_BASE_DTB))\
+	$(call add-overlays, $(PIKACHU_BOARDS) $(APQ_PIKACHU_BOARDS),$(PIKACHU_APQ_BASE_DTB))
+pikachu-overlays-dtb-$(CONFIG_ARCH_PIKACHU) += $(NOAPQ_PIKACHU_BOARDS) $(PIKACHU_BASE_DTB) $(PIKACHU_APQ_BASE_DTB)
+dtb-y += $(pikachu-dtb-y)
+
 CHORA_BASE_DTB += chora.dtb
 
 NOAPQ_CHORA_BOARDS += \
@@ -118,16 +131,69 @@ canoe-dtb-$(CONFIG_ARCH_CHORA) += \
 	$(call add-overlays, $(NOAPQ_CHORA_BOARDS),$(CHORA_BASE_DTB))
 canoe-overlays-dtb-$(CONFIG_ARCH_CHORA) += $(NOAPQ_CHORA_BOARDS) $(CHORA_BASE_DTB)
 
+dtb-y += $(canoe-dtb-y) $(canoe-overlays-dtb-y)
+
 MALABAR_BASE_DTB += malabar.dtb
 
 NOAPQ_MALABAR_BOARDS += \
 		malabar-rumi-overlay.dtbo
 
-canoe-dtb-$(CONFIG_ARCH_MALABAR) += \
+malabar-dtb-$(CONFIG_ARCH_MALABAR) += \
 	$(call add-overlays,$(NOAPQ_MALABAR_BOARDS), $(MALABAR_BASE_DTB))
-canoe-overlays-dtb-$(CONFIG_ARCH_MALABAR) += $(NOAPQ_MALABAR_BOARDS) $(MALABAR_BASE_DTB)
+malabar-overlays-dtb-$(CONFIG_ARCH_MALABAR) += $(NOAPQ_MALABAR_BOARDS) $(MALABAR_BASE_DTB)
 
-dtb-y += $(canoe-dtb-y) $(canoe-overlays-dtb-y)
+dtb-y += $(malabar-dtb-y) $(malabar-overlays-dtb-y)
+
+KHAJE_BASE_DTB += khaje.dtb khajep.dtb khajeq.dtb khajeg.dtb khaje-3gb.dtb
+
+
+KHAJE_BOARDS += \
+		khaje-idp-overlay.dtbo \
+		khaje-qrd-overlay.dtbo \
+		khaje-qrd-hvdcp3p5-overlay.dtbo \
+		khaje-qrd-nowcd9375-overlay.dtbo \
+		khaje-idp-nopmi-overlay.dtbo \
+		khaje-qrd-nopmi-overlay.dtbo \
+		khaje-idps-display-90hz-overlay.dtbo \
+		khaje-atp-overlay.dtbo \
+		khaje-idp-usbc-overlay.dtbo \
+		khaje-idp-pm8010-overlay.dtbo \
+		khajep-atp-overlay.dtbo \
+		khajep-qrd-overlay.dtbo \
+		khajep-qrd-hvdcp3p5-overlay.dtbo \
+		khajep-qrd-nowcd9375-overlay.dtbo \
+		khajep-qrd-nopmi-overlay.dtbo \
+		khajep-idp-overlay.dtbo \
+		khajep-idp-nopmi-overlay.dtbo \
+		khajep-idp-usbc-overlay.dtbo \
+		khajep-idp-pm8010-overlay.dtbo \
+		khajep-idps-display-90hz-overlay.dtbo \
+		khajeq-atp-overlay.dtbo \
+		khajeq-qrd-overlay.dtbo \
+		khajeq-qrd-hvdcp3p5-overlay.dtbo \
+		khajeq-qrd-nowcd9375-overlay.dtbo \
+		khajeq-qrd-nopmi-overlay.dtbo \
+		khajeq-idp-overlay.dtbo \
+		khajeq-idp-nopmi-overlay.dtbo \
+		khajeq-idp-usbc-overlay.dtbo \
+		khajeq-idp-pm8010-overlay.dtbo \
+		khajeq-idps-display-90hz-overlay.dtbo \
+		khajeg-atp-overlay.dtbo \
+		khajeg-qrd-overlay.dtbo \
+		khajeg-qrd-hvdcp3p5-overlay.dtbo \
+		khajeg-qrd-nowcd9375-overlay.dtbo \
+		khajeg-qrd-nopmi-overlay.dtbo \
+		khajeg-idp-overlay.dtbo \
+		khajeg-idp-nopmi-overlay.dtbo \
+		khajeg-idp-usbc-overlay.dtbo \
+		khajeg-idp-pm8010-overlay.dtbo \
+		khajeg-idps-display-90hz-overlay.dtbo
+
+bengal-dtb-$(CONFIG_ARCH_KHAJE) += \
+        $(call add-overlays, $(KHAJE_BOARDS) ,$(KHAJE_BASE_DTB))
+bengal-overlays-dtb-$(CONFIG_ARCH_KHAJE) += $(KHAJE_BOARDS) $(KHAJE_BASE_DTB)
+
+dtb-y += $(bengal-dtb-y) $(bengal-overlays-dtb-y)
 
 YUPIK_BASE_DTB += yupik-iot.dtb katmai.dtb katmai-fp2.dtb katmai-fp2p5.dtb katmai-fp3.dtb
 YUPIK_APQ_BASE_DTB += yupikp-iot.dtb katmaip.dtb katmaip-fp2.dtb katmaip-fp2p5.dtb katmaip-fp3.dtb
@@ -170,6 +236,27 @@ lahaina-dtb-$(CONFIG_ARCH_YUPIK) += \
 lahaina-overlays-dtb-$(CONFIG_ARCH_YUPIK) += $(NOAPQ_YUPIK_BOARDS) $(YUPIK_BASE_DTB) $(YUPIK_APQ_BASE_DTB) $(YUPIK_BOARDS)
 
 dtb-y += $(lahaina-dtb-y) $(lahaina-overlays-dtb-y)
+
+MONACO_BASE_DTB += monaco.dtb monacop.dtb
+
+MONACO_BOARDS += \
+        monaco-idp-v1-overlay.dtbo \
+        monaco-standalone-idp-v1-overlay.dtbo \
+        monaco-idp-v2-overlay.dtbo \
+        monaco-standalone-idp-v2-overlay.dtbo \
+        monaco-idp-v3-overlay.dtbo \
+        monaco-standalone-idp-v3-overlay.dtbo \
+        monaco-idp-v1.1-overlay.dtbo \
+        monaco-wdp-v1-overlay.dtbo \
+        monaco-wdp-v1.1-overlay.dtbo \
+        monaco-standalone-wdp-v1-overlay.dtbo \
+        monaco-atp-v1-overlay.dtbo \
+        monaco-standalone-atp-v1-overlay.dtbo
+
+monaco-dtb-$(CONFIG_ARCH_MONACO) += \
+        $(call add-overlays, $(MONACO_BOARDS) ,$(MONACO_BASE_DTB))
+monaco-overlays-dtb-$(CONFIG_ARCH_MONACO) += $(MONACO_BOARDS) $(MONACO_BASE_DTB)
+dtb-y += $(monaco-dtb-y)
 
 SA8155_BASE_DTB += sa8155.dtb sa8155-v2.dtb
 SA8155P_BASE_DTB += sa8155p.dtb sa8155p-v2.dtb
@@ -282,11 +369,13 @@ VIENNA_BOARDS += \
 		 vienna-atp-no-cam-overlay.dtbo \
 		 vienna-idp-overlay.dtbo \
 		 vienna-idp-no-cam-overlay.dtbo \
+		 vienna-idp-se8-overlay.dtbo \
 		 vienna-rcm-overlay.dtbo \
 		 vienna-rcm-no-cam-overlay.dtbo \
 		 vienna-wdp-overlay.dtbo \
 		 vienna-wdp-ddsip-overlay.dtbo \
 		 vienna-wdp-no-cam-overlay.dtbo \
+		 vienna-wdp-se8-overlay.dtbo \
 		 vienna-wrd-overlay.dtbo \
 		 vienna-wrd-ddsip-overlay.dtbo \
 		 vienna-wrd-no-cam-overlay.dtbo
@@ -359,6 +448,16 @@ parrot-dtb-$(CONFIG_ARCH_PARROT) += \
 parrot-overlays-dtb-$(CONFIG_ARCH_PARROT) += $(PARROT_BOARDS) $(PARROT_BASE_DTB) $(PARROT_4GB_BOARDS) $(PARROT_4GB_BASE_DTB)
 dtb-y += $(parrot-dtb-y)
 
+
+COLIBRI_BASE_DTB += colibri.dtb
+
+NOAPQ_COLIBRI_BOARDS += \
+		 colibri-rumi-overlay.dtbo
+
+colibri-dtb-$(CONFIG_ARCH_COLIBRI) += \
+	$(call add-overlays, $(COLIBRI_BOARDS) $(NOAPQ_COLIBRI_BOARDS),$(COLIBRI_BASE_DTB))
+colibri-overlays-dtb-$(CONFIG_ARCH_COLIBRI) += $(COLIBRI_BOARDS) $(NOAPQ_COLIBRI_BOARDS) $(COLIBRI_BASE_DTB)
+dtb-y += $(colibri-dtb-y)
 endif
 
 ifeq ($(CONFIG_ARCH_ART), y)
@@ -533,7 +632,7 @@ endif
 
 ifeq ($(CONFIG_ARCH_NORD), y)
 ifeq ($(CONFIG_ARCH_QTI_VM), y)
-SA8797P_GH_LA_GVM_QAM_BASE_DTB += sa8797p-gunyah-vm-qam.dtb
+SA8797P_GH_LA_GVM_QAM_BASE_DTB += sa8797p-gunyah-vm-qam.dtb sa8797p-v2-gunyah-vm-qam.dtb
 SA8797P_GH_LA_GVM_QAM_BOARDS += sa8797p-gunyah-vm-qam-overlay.dtbo
 
 autogvm-dtb-$(CONFIG_ARCH_QTI_VM) += \
@@ -625,6 +724,45 @@ dtb-y += $(parrot_tuivm-dtb-y)
 
 endif
 endif
+
+ifeq ($(CONFIG_ARCH_LEMANS), y)
+ifeq ($(CONFIG_ARCH_QTI_VM), y)
+LEMANS_MULTI_GVM_BASE_DTB += \
+                lemans-vm-la-mt.dtb
+
+LEMANS_MULTI_GVM_BOARDS += \
+                lemans-vm-la-mt-overlay.dtbo
+
+autogvm-dtb-$(CONFIG_ARCH_QTI_VM) += \
+                $(call add-overlays, $(LEMANS_MULTI_GVM_BOARDS),$(LEMANS_MULTI_GVM_BASE_DTB))
+
+autogvm-overlays-dtb-$(CONFIG_ARCH_QTI_VM) += \
+                $(LEMANS_MULTI_GVM_BOARDS) $(LEMANS_MULTI_GVM_BASE_DTB)
+
+dtb-y += $(autogvm-dtb-y)
+
+endif
+endif
+
+ifeq ($(CONFIG_ARCH_MONACO_AUTO), y)
+ifeq ($(CONFIG_ARCH_QTI_VM), y)
+LEMANS_MULTI_GVM_BASE_DTB += \
+                monaco-vm-la-mt.dtb
+
+LEMANS_MULTI_GVM_BOARDS += \
+                monaco-vm-la-mt-overlay.dtbo
+
+autogvm-dtb-$(CONFIG_ARCH_QTI_VM) += \
+                $(call add-overlays, $(MONACO_MULTI_GVM_BOARDS),$(MONACO_MULTI_GVM_BASE_DTB))
+
+autogvm-overlays-dtb-$(CONFIG_ARCH_QTI_VM) += \
+                $(MONACO_MULTI_GVM_BOARDS) $(MONACO_MULTI_GVM_BASE_DTB)
+
+dtb-y += $(autogvm-dtb-y)
+
+endif
+endif
+
 
 always-y        := $(dtb-y)
 subdir-y        := $(dts-dirs)

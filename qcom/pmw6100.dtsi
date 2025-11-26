@@ -88,6 +88,14 @@
 			fmd_set: fmd-set@9a {
 				reg = <0x9a 0x1>;
 			};
+
+			fmd_cnt2_stop: fmd-cnt2-stop@9b {
+				reg = <0x9b 0x1>;
+			};
+
+			fmd_chg_pon: fmd-chg-pon@9f {
+				reg = <0x9f 0x1>;
+			};
 		};
 
 		pmic_lpm: qti,pmic-lpm@7200 {
@@ -98,6 +106,21 @@
 		pmw6100_sdam_5: sdam@7400 {
 			compatible = "qcom,spmi-sdam";
 			reg = <0x7400>;
+		};
+
+		pmw6100_sdam_25: sdam@8800 {
+			compatible = "qcom,spmi-sdam";
+			reg = <0x8800>;
+		};
+
+		pmw6100_sdam_26: sdam@8900 {
+			compatible = "qcom,spmi-sdam";
+			reg = <0x8900>;
+		};
+
+		pmw6100_sdam_27: sdam@8a00 {
+			compatible = "qcom,spmi-sdam";
+			reg = <0x8a00>;
 		};
 
 		pmw6100_eusb2_repeater: qcom,eusb2-repeater@fd00 {
@@ -196,6 +219,20 @@
 		bcl_soc: bcl-soc {
 			compatible = "qcom,msm-bcl-soc";
 			#thermal-sensor-cells = <0>;
+		};
+
+		pmw6100_qpt: qcom,power-telemetry-device {
+			compatible = "qcom,power-telemetry";
+			status = "disabled";
+			interrupts = <0x0 0x8a 0x1 IRQ_TYPE_EDGE_RISING>,
+				<0x0 0x89 0x1 IRQ_TYPE_EDGE_RISING>;
+			nvmem = <&pmw6100_sdam_25>,
+					<&pmw6100_sdam_26>,
+					<&pmw6100_sdam_27>;
+			nvmem-names = "qpt-config-sdam",
+					"qpt-frac-sdam",
+					"qpt-data-sdam";
+			#powerzone-cells = <1>;
 		};
 	};
 };
@@ -389,6 +426,12 @@
 
 		trips {
 			socd_trip:socd-trip {
+				temperature = <90>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
+			socd_hal_trip:socd-hal-trip {
 				temperature = <90>;
 				hysteresis = <0>;
 				type = "passive";
