@@ -571,6 +571,7 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
+		qcom,iommu-dma = "fastmap";
 		status = "disabled";
 
 		qupv3_se8_i2c: i2c@880000 {
@@ -1239,6 +1240,7 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
+		qcom,iommu-dma = "fastmap";
 		status = "disabled";
 
 		qupv3_se13_i2c: i2c@1980000 {
@@ -1522,6 +1524,7 @@
 		iommus = <&apps_smmu 0x523 0x0>;
 		dma-coherent;
 		ranges;
+		qcom,iommu-dma = "fastmap";
 		status = "disabled";
 
 		qupv3_se19_i2c: i2c@1a80000 {
