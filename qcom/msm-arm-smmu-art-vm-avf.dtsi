@@ -8,19 +8,19 @@
 / {
 	vm-config {
 		vdevices {
-			vsmmu@15000000 {
+			vsmmu@2e00000 {
 				vdevice-type = "vsmmu-v2";
-				smmu-handle = <0x15000000>;
+				smmu-handle = <0x2e00000>;
 				num-cbs = <0x7>;
 				num-smrs = <0xe>;
-				patch = "/soc/apps-smmu@15000000";
+				patch = "/soc/apps-smmu@2e00000";
 			};
 		};
 	};
 };
 
 &soc {
-	apps_smmu: apps-smmu@15000000 {
+	apps_smmu: apps-smmu@2e00000 {
 		/*
 		 * reg, #global-interrupts & interrupts  properties will
 		 * be added dynamically by bootloader.
