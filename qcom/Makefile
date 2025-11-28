@@ -57,6 +57,15 @@ art-dtb-$(CONFIG_ARCH_PEBBLE) += \
 	$(call add-overlays, $(NOAPQ_PEBBLE_BOARDS),$(PEBBLE_BASE_DTB))
 art-overlays-dtb-$(CONFIG_ARCH_PEBBLE) += $(NOAPQ_PEBBLE_BOARDS) $(PEBBLE_BASE_DTB)
 
+COAST_BASE_DTB += coast.dtb
+
+NOAPQ_COAST_BOARDS += \
+		coast-rumi-overlay.dtbo
+
+art-dtb-$(CONFIG_ARCH_COAST) += \
+	$(call add-overlays, $(NOAPQ_COAST_BOARDS),$(COAST_BASE_DTB))
+art-overlays-dtb-$(CONFIG_ARCH_COAST) += $(NOAPQ_COAST_BOARDS) $(COAST_BASE_DTB)
+
 dtb-y += $(art-dtb-y) $(art-overlays-dtb-y)
 
 CANOE_BASE_DTB += canoe.dtb canoe-v2.dtb canoe-tp.dtb canoe-tp-v2.dtb alor-interposer.dtb alor-interposer-v2.dtb whale.dtb

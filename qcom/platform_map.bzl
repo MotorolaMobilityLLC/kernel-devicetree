@@ -30,7 +30,7 @@ _platform_map = {
             {"name": "art-rcm-peach-sn300u-overlay.dtbo"},
             {"name": "art-rumi-overlay.dtbo"},
         ],
-        "binary_compatible_with": ["pebble", "artl", "arth"],
+        "binary_compatible_with": ["pebble", "artl", "arth", "coast"],
     },
     "artl": {
         "dtb_list": [
@@ -99,6 +99,16 @@ _platform_map = {
             {"name": "art-oemvm-qrd-overlay.dtbo"},
             {"name": "art-oemvm-rcm-overlay.dtbo"},
             {"name": "art-oemvm-rumi-overlay.dtbo"},
+        ],
+    },
+    "coast": {
+        "dtb_list": [
+            # keep sorted
+            {"name": "coast.dtb"},
+        ],
+        "dtbo_list": [
+            # keep sorted
+            {"name": "coast-rumi-overlay.dtbo"},
         ],
     },
     "autogvm": {
