@@ -397,6 +397,14 @@ properties:
           - const: qcom,pebble
           - const: qcom,arth
 
+      - description: Qualcomm Technologies, Inc. COAST
+        items:
+          - enum:
+              - qcom,coast-rumi
+              - qcom,rumi
+          - const: qcom,coast
+
+
       - description: Qualcomm Technologies, Inc. PEBBLE
         items:
           - enum:
