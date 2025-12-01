@@ -135,12 +135,12 @@
 			serialnum = "SB18F04017";
 			mmi,chrg-iterm-ma = <268>;
 			mmi,fg-iterm-ma = <268>;
-			mmi,max-fv-mv = <4570>;
+			mmi,max-fv-mv = <4510>;
 			mmi,max-fcc-ma = <1948>;
 			mmi,demo-fv-mv = <4000>;
 			mmi,mmi-temp-zones = <0 4200 107 0>,
 					<10 4200 535 321>,
-					<15 4570 535 0>,
+					<15 4510 535 0>,
 					<35 4150 1948 1584>,
 					<35 4250 1584 1284>,
 					<35 4350 1284 1070>,
@@ -172,7 +172,7 @@
 };
 
 &qti_glink_charger {
-	mmi,max-fv-mv = <4540>;
+	mmi,max-fv-mv = <4560>;
 	mmi,max-fcc-ma = <5000>;
 	mmi,main-battery-enabled;
 	mmi,paired-id = <0x00010000>;
