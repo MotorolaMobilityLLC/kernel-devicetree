@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+#include "art.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Arth SoC";
+	compatible = "qcom,arth", "qcom,pebble";
+	qcom,msm-id = <760 0x10000>;
+};
