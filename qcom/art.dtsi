@@ -7830,6 +7830,14 @@
 		qcom,iommu-pagetable = "coherent";
 		qcom,iommu-faults = "stall-disable", "HUPCF", "non-fatal";
 	};
+
+	qcom,cache-allocation {
+		compatible = "qcom,cache-allocation-art";
+		reg = <0x0 0x1d83a400 0x0 0x400>;
+		reg-names = "mon-base";
+		qcom,cluster-num = <2>;
+		qcom,devfreq = <&msm_gpu>;
+	};
 };
 
 &reserved_memory {
