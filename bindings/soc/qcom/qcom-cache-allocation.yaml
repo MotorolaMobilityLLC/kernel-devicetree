@@ -20,6 +20,7 @@ properties:
     enum:
       - qcom,cache-allocation-canoe
       - qcom,cache-allocation-alor
+      - qcom,cache-allocation-art
 
   reg:
     description: |
