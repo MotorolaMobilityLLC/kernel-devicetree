@@ -36,6 +36,11 @@ properties:
     description: |
       The quantity of cpu cluster.
 
+  qcom,slc-size-kb:
+    $ref: /schemas/types.yaml#/definitions/uint32
+    description: |
+      The size of slc.
+
   qcom,devfreq:
     $ref: /schemas/types.yaml#/definitions/phandle
     description: |
@@ -46,6 +51,7 @@ required:
   - reg
   - reg-names
   - qcom,cluster-num
+  - qcom,slc-size-kb
   - qcom,devfreq
 
 additionalProperties: false
@@ -57,5 +63,6 @@ examples:
        reg = <0x0 0x1d83a400 0x0 0x400>;
        reg-names = "mon-base";
        qcom,cluster-num = <2>;
+       qcom,slc-size-kb = <8192>;
        qcom,devfreq = <&msm_gpu>;
     };
