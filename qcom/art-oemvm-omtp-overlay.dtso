@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+/dts-v1/;
+/plugin/;
+
+#include "art-vm-avf.dtsi"
+#include "art-vm-omtp-avf.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Art OEMVM OMTP";
+	compatible = "qcom,art-omtp", "qcom,art", "qcom,artp-omtp", "qcom,artp",
+			"qcom,omtp";
+	qcom,board-id = <0x10031 0>;
+
+	host {
+	};
+
+};
