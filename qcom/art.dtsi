@@ -289,8 +289,9 @@
 		compatible = "qcom,smcinvoke";
 	};
 
-	qcom_mem_object {
-		compatible = "qcom,mem-object";
+	qcom_si_core {
+		compatible = "qcom,si-core";
+		interrupts = <GIC_SPI 541 IRQ_TYPE_EDGE_RISING>;
 	};
 
 	qtee_shmbridge {
