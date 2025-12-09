@@ -2163,3 +2163,57 @@
 	periph-d45-supply = <&L6N>;
 	periph-d46-supply = <&L7N>;
 };
+
+&spi19 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "ok";
+	qcom,touch-active = "synaptics,tcm-spi";
+
+	synaptics_tcm@0 {
+		compatible = "synaptics,tcm-spi";
+		reg = <0x0>;
+		pinctrl-names = "ts_active", "ts_suspend", "ts_release";
+		pinctrl-0 = <&ts0_active>;
+		pinctrl-1 = <&ts0_int_suspend &ts0_reset_suspend>;
+		pinctrl-2 = <&ts0_release>;
+
+		spi-max-frequency = <10000000>;
+		synaptics,spi-mode = <0>;
+		synaptics,spi-byte-delay-us = <0>;
+		synaptics,spi-block-delay-us = <0>;
+
+		interrupt-parent = <&tlmm>;
+		interrupts = <158 0x2008>;
+		synaptics,irq-gpio = <&tlmm 158 0x2008>;
+		synaptics,irq-flag = <0x2008>;
+		synaptics,irq-on-state = <0>;
+
+		vdd-supply = <&L4B>;
+		synaptics,power-delay-ms = <200>;
+
+		synaptics,vdd-control = <1>;
+		synaptics,vdd-power-on-delay-ms = <1>;
+		synaptics,vdd-power-off-delay-ms = <0>;
+		synaptics,vdd-name = "vdd";
+
+		avdd-supply = <&L14B>;
+		synaptics,vio-control = <1>;
+		synaptics,vio-power-on-delay-ms = <1>;
+		synaptics,vio-power-off-delay-ms = <1>;
+		synaptics,vio-name = "avdd";
+
+		synaptics,reset-gpio = <&tlmm 66 0x00>;
+		synaptics,reset-on-state = <0>;
+		synaptics,reset-active-ms = <20>;
+		synaptics,reset-delay-ms = <100>;
+
+		synaptics,chunks = <1024 1024>;
+		synaptics,command-timeout-ms = <3000>;
+		synaptics,command-polling-ms = <20 100>;
+		synaptics,command-turnaround-us = <50 100>;
+		synaptics,command-retry-us = <5000 10000>;
+		synaptics,fw-switch-delay-ms = <100>;
+		synaptics,flash-access-delay-us = <20000 50 10>;
+	};
+};
