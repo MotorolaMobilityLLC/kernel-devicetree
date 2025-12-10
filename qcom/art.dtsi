@@ -5460,8 +5460,8 @@
 		reg = <0x0 0x1d40000 0x0 0x20000>,
 			<0x0 0x1d24000 0x0 0x22000>;
 		reg-names = "crypto-base","crypto-bam-base";
-		interrupts = <GIC_SPI 272 IRQ_TYPE_LEVEL_HIGH>,
-			<GIC_SPI 274 IRQ_TYPE_EDGE_RISING>;
+		interrupts = <GIC_ESPI 336 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 338 IRQ_TYPE_LEVEL_HIGH>;
 		interrupt-names = "bam-irq", "core-irq";
 		qcom,bam-pipe-pair = <2>;
 		qcom,offload-ops-support;
