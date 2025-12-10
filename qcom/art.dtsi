@@ -6822,6 +6822,11 @@
 			  "cdsp", "apss";
 	};
 
+	cpuss-sleep-stats {
+		compatible = "qcom,cpuss-sleep-stats-v6";
+		num-clusters = <2>;
+	};
+
 	sys-pm-vx@c302000 {
 		compatible = "qcom,sys-pm-violators", "qcom,sys-pm-art";
 		reg = <0x0 0xc302000 0x0 0x400>;
