@@ -6819,7 +6819,7 @@
 		reg = <0x0 0x0c30f000 0x0 0x400>;
 		qcom,qmp = <&aoss_qmp>;
 		ss-name = "modem", "adsp", "adsp_island",
-			  "cdsp", "apss";
+			  "cdsp", "apss", "soccp", "dcp";
 	};
 
 	sys-pm-vx@c302000 {
