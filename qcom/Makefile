@@ -15,7 +15,7 @@ add-overlays = $(foreach o,$1,$(foreach b,$2,$(eval $(basename $b)-$(basename $o
 
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
 
-ART_BASE_DTB += art.dtb art-v2.dtb
+ART_BASE_DTB += art.dtb art-v2.dtb artl.dtb arth.dtb
 ART_APQ_BASE_DTB += artp.dtb artp-v2.dtb
 
 ART_BOARDS += \
@@ -31,7 +31,16 @@ ART_BOARDS += \
 		art-qrd-fig-qmp1000-overlay.dtbo \
 		art-qrd-fig-harmonium-overlay.dtbo \
 		art-rcm-fig-overlay.dtbo \
-		art-rcm-peach-sn300u-overlay.dtbo
+		art-rcm-peach-sn300u-overlay.dtbo \
+		artl-qrd-fig-qmp1000-overlay.dtbo \
+		artl-qrd-fig-harmonium-overlay.dtbo \
+		artl-mtp-fig-st54l-overlay.dtbo \
+		artl-mtp-fig-bt-st54l-overlay.dtbo \
+		artl-mtp-fig-qmp1000-3.5mm-overlay.dtbo \
+		artl-mtp-fig-pro-overlay.dtbo \
+		artl-mtp-peach-st54l-overlay.dtbo \
+		artl-mtp-peach-qmp1000-overlay.dtbo \
+		arth-mtp-overlay.dtbo
 
 NOAPQ_ART_BOARDS += \
                art-rumi-overlay.dtbo

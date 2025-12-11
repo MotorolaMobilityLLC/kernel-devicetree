@@ -370,6 +370,33 @@ properties:
           - enum:
               - qcom,art
 
+      - description: |
+                Qualcomm Technologies, Inc. ARTL
+                It uses ART HW (SoC derived + Board) & PEBBLE SW.
+                Add "qcom,pebble" for SW compatibility.
+        items:
+          - enum:
+              - qcom,art-qrd
+              - qcom,artl-qrd
+              - qcom,qrd
+              - qcom,art-mtp
+              - qcom,artl-mtp
+              - qcom,mtp
+          - const: qcom,pebble
+          - const: qcom,artl
+
+      - description: |
+                Qualcomm Technologies, Inc. ARTH
+                It uses ART SoC derived + PEBBLE Board & PEBBLE SW.
+                Add "qcom,pebble" for SW compatibility.
+        items:
+          - enum:
+              - qcom,pebble-mtp
+              - qcom,arth-mtp
+              - qcom,mtp
+          - const: qcom,pebble
+          - const: qcom,arth
+
       - description: Qualcomm Technologies, Inc. PEBBLE
         items:
           - enum:
