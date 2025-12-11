@@ -4,5 +4,13 @@
  */
 
 &tlmm {
+	qup_uart7_tx: qup-uart7-tx-state {
+		pins = "gpio62";
+		function = "qup1_se7_l2";
+	};
 
+	qup_uart7_rx: qup-uart7-rx-state {
+		pins = "gpio63";
+		function = "qup1_se7_l3";
+	};
 };
