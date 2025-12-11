@@ -2898,17 +2898,20 @@
 			pins = "gpio4";
 			function = "qup2_se1_l0";
 			qcom,i2c_pull;
+			qcom,apps;
 		};
 
 		qup_i2c9_clk: qup-i2c9-clk-state {
 			pins = "gpio5";
 			function = "qup2_se1_l1";
 			qcom,i2c_pull;
+			qcom,apps;
 		};
 
 		qup_i2c9_sleep: qup-i2c9-sleep-state {
 			pins = "gpio4", "gpio5";
 			function = "gpio";
+			qcom,remote;
 		};
 
 		qup_i2c10_data: qup-i2c10-data-state {
