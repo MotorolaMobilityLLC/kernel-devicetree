@@ -6857,7 +6857,7 @@
 		firmware-name = "modem.mdt", "modem_dtb.mdt";
 
 		/* Inputs from mss */
-		interrupts-extended = <&intc GIC_ESPI 264 IRQ_TYPE_EDGE_RISING>,
+		interrupts-extended = <&intc GIC_ESPI 328 IRQ_TYPE_EDGE_RISING>,
 					<&modem_smp2p_in 0 0>,
 					<&modem_smp2p_in 2 0>,
 					<&modem_smp2p_in 1 0>,
