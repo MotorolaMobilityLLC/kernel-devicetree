@@ -7182,6 +7182,27 @@
 			qcom,dynamic-size-max = <0x500000>;
 		};
 
+		qcom,client_qmc_dma {
+			compatible = "qcom,memshare-peripheral";
+			client_name = "qmc_dma";
+			qcom,peripheral-size = <0x1000000>;
+			qcom,client-id = <5>;
+			qcom,allocate-on-request;
+			qcom,shared;
+			memory-region = <&qmc_dma_mem>;
+			label = "modem";
+		};
+
+		qcom,client_qmc_cma {
+			compatible = "qcom,memshare-peripheral";
+			client_name = "qmc_cma";
+			qcom,peripheral-size = <0x400000>;
+			qcom,client-id = <6>;
+			qcom,allocate-on-request;
+			qcom,shared;
+			label = "modem";
+		};
+
 		qcom,client_ims_1 {
 			compatible = "qcom,memshare-peripheral";
 			client_name = "ims_1";
@@ -8175,6 +8196,14 @@
 		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
 		size = <0x0 0xc800000>;
 		alignment = <0x0 0x400000>;
+	};
+
+	qmc_dma_mem: qmc_dma_region {
+		compatible = "shared-dma-pool";
+		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
+		reusable;
+		alignment = <0x0 0x400000>;
+		size = <0x0 0x1000000>;
 	};
 
 	/*
