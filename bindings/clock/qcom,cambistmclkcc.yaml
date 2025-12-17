@@ -29,6 +29,7 @@ properties:
       - qcom,sun-cambistmclkcc
       - qcom,tuna-cambistmclkcc
       - qcom,art-cambistmclkcc
+      - qcom,pebble-cambistmclkcc
 
   clocks:
     items:

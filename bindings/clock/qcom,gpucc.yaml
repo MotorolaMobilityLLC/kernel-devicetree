@@ -57,6 +57,7 @@ properties:
       - qcom,khaje-gpucc
       - qcom,monaco-gpucc
       - qcom,whale-gpucc
+      - qcom,pebble-gpucc
 
   clocks:
     items:
