@@ -136,6 +136,9 @@
 			mmi,chrg-iterm-ma = <268>;
 			mmi,fg-iterm-ma = <268>;
 			mmi,max-fv-mv = <4510>;
+			mmi,support-batt-long-cycle;
+			mmi,max-fv-zones = <50 4560>,
+						<80 4540>;
 			mmi,max-fcc-ma = <1948>;
 			mmi,demo-fv-mv = <4000>;
 			mmi,mmi-temp-zones = <0 4200 107 0>,
