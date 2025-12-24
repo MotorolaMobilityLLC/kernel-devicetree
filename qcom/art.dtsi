@@ -5237,6 +5237,28 @@
 		};
 	};
 
+	tlmm-vm-mem-access {
+		compatible = "qcom,tlmm-vm-mem-access";
+		qcom,master;
+		tuivm {
+			qcom,label = <0x08>;
+			qcom,vmid = <45>;
+			tlmm-vm-gpio-list = <&tlmm 86 0 &tlmm 87 0 &tlmm 210 0 &tlmm 211 0 &tlmm 48 0
+					&tlmm 49 0 &tlmm 50 0 &tlmm 51 0 &tlmm 158 0 &tlmm 66 0
+					&tlmm 100 0 &tlmm 28 0 &tlmm 29 0 &tlmm 30 0 &tlmm 31 0
+					&tlmm 88 0>;
+		};
+	};
+
+	tlmm-vm-test {
+		compatible = "qcom,tlmm-vm-test";
+		qcom,master;
+		tlmm-vm-gpio-list = <&tlmm 86 0 &tlmm 87 0 &tlmm 210 0 &tlmm 211 0 &tlmm 48 0
+					&tlmm 49 0 &tlmm 50 0 &tlmm 51 0 &tlmm 158 0 &tlmm 66 0
+					&tlmm 100 0 &tlmm 28 0 &tlmm 29 0 &tlmm 30 0 &tlmm 31 0
+					&tlmm 88 0>;
+	};
+
 	intc: interrupt-controller@17000000 {
 		compatible = "arm,gic-v3";
 		#interrupt-cells = <3>;
