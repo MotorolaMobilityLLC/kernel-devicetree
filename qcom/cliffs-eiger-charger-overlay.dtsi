@@ -164,6 +164,7 @@
 	mmi,heartbeat-interval = <10000>;
 	mmi,upper-limit-capacity = <75>;
 	mmi,ibat-calc-alignment-time = <1000>;
+	mmi,factory-syspoweroff-wait;
 };
 
 &battery_charger {
