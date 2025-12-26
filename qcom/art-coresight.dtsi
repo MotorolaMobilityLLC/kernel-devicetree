@@ -1,0 +1,2771 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+&soc {
+	qmi_connections {
+		compatible = "qcom,coresight-qmi";
+		conn-0 {
+			qmi-id = <0x2>;
+			service-id = <0x33>;
+		};
+
+		conn-1 {
+			qmi-id = <0x5>;
+			service-id = <0x33>;
+		};
+
+		conn-2 {
+			qmi-id = <0xb>;
+			service-id = <0x33>;
+		};
+
+		conn-3 {
+			qmi-id = <0xd>;
+			service-id = <0x33>;
+		};
+
+		conn-4 {
+			qmi-id = <0x20>;
+			service-id = <0x453>;
+		};
+	};
+
+	csr: csr@10001000 {
+		compatible = "qcom,coresight-csr-qdcp";
+		reg = <0x0 0x10001000 0x0 0x1000>;
+		reg-names = "csr-base";
+		qcom,csr-id = <0x0 0x10001000>;
+
+		device-name = "csr";
+
+		qcom,hwctrl-set-support;
+		qcom,set-byte-cntr-support;
+		qcom,blk-size = <1>;
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+	};
+
+	swao_csr: csr@11311000 {
+		compatible = "qcom,coresight-csr-qdcp";
+		reg = <0x0 0x11311000 0x0 0x1000>,
+		      <0x0 0x113110f8 0x0 0x90>;
+		reg-names = "csr-base", "msr-base";
+		qcom,csr-id = <0x0 0x11311000>;
+
+		device-name = "swao_csr";
+
+		qcom,timestamp-support;
+		qcom,msr-support;
+		qcom,blk-size = <1>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+	};
+
+	rpmh_tgu: tgu@11301000 {
+		compatible = "qcom,coresight-tgu-qdcp";
+		qcom,tgu-id = <0x0 0x11301000>;
+		tgu-steps = <3>;
+		tgu-conditions = <4>;
+		tgu-regs = <17>;
+
+		device-name = "tgu_rpmh";
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+	};
+
+	ipcb_tgu: tgu@1130e000 {
+		compatible = "qcom,coresight-tgu-qdcp";
+		qcom,tgu-id = <0x0 0x1130e000>;
+		tgu-steps = <2>;
+		tgu-conditions = <4>;
+		tgu-regs = <4>;
+
+		device-name = "tgu_ipcb";
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+	};
+
+	spmi_tgu0: tgu@1130f000 {
+		compatible = "qcom,coresight-tgu-qdcp";
+
+		qcom,tgu-id = <0x0 0x1130f000>;
+
+		tgu-steps = <3>;
+		tgu-conditions = <4>;
+		tgu-regs = <8>;
+
+		device-name = "tgu_spmi0";
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+	};
+
+	spmi_tgu1: tgu@11310000 {
+		compatible = "qcom,coresight-tgu-qdcp";
+
+		qcom,tgu-id = <0x0 0x11310000>;
+
+		tgu-steps = <2>;
+		tgu-conditions = <4>;
+		tgu-regs = <8>;
+
+		device-name = "tgu_spmi1";
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+	};
+
+	tpdm_titan: tpdm@11204000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11204000>;
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_titan";
+		status = "disabled";
+
+		out-ports {
+			port {
+				tpdm_titan_out_funnel_camera: endpoint {
+					remote-endpoint =
+					<&funnel_camera_in_tpdm_titan>;
+				};
+			};
+		};
+	};
+
+	tpdm_titan_rscc: tpdm@11205000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11205000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_titan_rscc";
+		status = "disabled";
+
+		out-ports {
+			port {
+				tpdm_titan_rscc_out_funnel_camera: endpoint {
+					remote-endpoint =
+					<&funnel_camera_in_tpdm_titan_rscc>;
+				};
+			};
+		};
+	};
+
+	tpdm_titan_cmsr: tpdm@11206000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11206000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_titan_cmsr";
+		status = "disabled";
+
+		out-ports {
+			port {
+				tpdm_titan_cmsr_out_funnel_camera: endpoint {
+					remote-endpoint =
+					<&funnel_camera_in_tpdm_titan_cmsr>;
+				};
+			};
+		};
+	};
+
+	funnel_camera {
+		compatible = "arm,coresight-static-funnel";
+
+		device-name = "funnel_camera";
+
+		in-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				funnel_camera_in_tpdm_titan: endpoint {
+					remote-endpoint =
+					<&tpdm_titan_out_funnel_camera>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+				funnel_camera_in_tpdm_titan_rscc: endpoint {
+					remote-endpoint =
+					<&tpdm_titan_rscc_out_funnel_camera>;
+				};
+			};
+
+			port@2 {
+				reg = <2>;
+				funnel_camera_in_tpdm_titan_cmsr: endpoint {
+					remote-endpoint =
+					<&tpdm_titan_cmsr_out_funnel_camera>;
+				};
+			};
+		};
+
+		out-ports {
+			port {
+				funnel_camera_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_funnel_camera>;
+				};
+			};
+		};
+	};
+
+	tpdm_pcie: tpdm@112ca000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x112ca000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_pcie";
+
+		status = "disabled";
+		out-ports {
+			port {
+				tpdm_pcie_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_pcie>;
+				};
+			};
+		};
+	};
+
+	tpdm_tmess0: tpdm@114c0000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x114c0000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_tmess_0";
+
+		status = "disabled";
+
+		out-ports {
+			port {
+				tpdm_tmess_0_out_tpda_tmess: endpoint {
+					remote-endpoint =
+					<&tpda_tmess_in_tpdm_tmess_0>;
+				};
+			};
+		};
+	};
+
+	tpdm_tmess1: tpdm@114c1000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x114c1000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		status = "disabled";
+		device-name = "tpdm_tmess_1";
+
+		out-ports {
+			port {
+				tpdm_tmess_1_out_tpda_tmess: endpoint {
+					remote-endpoint =
+					<&tpda_tmess_in_tpdm_tmess_1>;
+				};
+			};
+		};
+	};
+
+	tpda_tmess: tpda@114c5000 {
+		compatible = "qcom,coresight-static-tpda";
+		device-name = "tpda_tmess";
+
+		in-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				tpda_tmess_in_tpdm_tmess_0: endpoint {
+					remote-endpoint =
+					<&tpdm_tmess_0_out_tpda_tmess>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+				tpda_tmess_in_tpdm_tmess_1: endpoint {
+					remote-endpoint =
+					<&tpdm_tmess_1_out_tpda_tmess>;
+				};
+			};
+		};
+
+		out-ports {
+			port {
+				tpda_tmess_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpda_tmess>;
+				};
+			};
+		};
+	};
+
+	tpdm_modem0: tpdm@11000000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11000000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_modem_0";
+		qcom,dsb-msrs-num = <16>;
+
+		out-ports {
+			port {
+				tpdm_modem0_out_funnel_modem: endpoint {
+					remote-endpoint =
+					<&funnel_modem_in_tpdm_modem0>;
+				};
+			};
+		};
+	};
+
+	tpdm_modem1: tpdm@11001000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11001000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+		qcom,qdcp-static-tpdm;
+		device-name = "tpdm_modem_1";
+
+		out-ports {
+			port {
+				tpdm_modem1_out_funnel_modem: endpoint {
+					remote-endpoint =
+					<&funnel_modem_in_tpdm_modem1>;
+				};
+			};
+		};
+	};
+
+	tpdm_modem2: tpdm@11002000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11002000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_modem_2";
+
+		out-ports {
+			port {
+				tpdm_modem2_out_funnel_modem: endpoint {
+					remote-endpoint =
+					<&funnel_modem_in_tpdm_modem2>;
+				};
+			};
+		};
+	};
+
+	tpdm_modem3: tpdm@11003000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11003000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_modem_3";
+
+		out-ports {
+			port {
+				tpdm_modem3_out_funnel_modem: endpoint {
+					remote-endpoint =
+					<&funnel_modem_in_tpdm_modem3>;
+				};
+			};
+		};
+	};
+
+	tpdm_modem4: tpdm@11004000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11004000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_modem_4";
+
+		out-ports {
+			port {
+				tpdm_modem4_out_funnel_modem: endpoint {
+					remote-endpoint =
+					<&funnel_modem_in_tpdm_modem4>;
+				};
+			};
+		};
+	};
+
+	funnel_modem {
+		compatible = "arm,coresight-static-funnel";
+
+		device-name = "funnel_modem";
+		in-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				funnel_modem_in_tpdm_modem0: endpoint {
+					remote-endpoint =
+					<&tpdm_modem0_out_funnel_modem>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+				funnel_modem_in_tpdm_modem1: endpoint {
+					remote-endpoint =
+					<&tpdm_modem1_out_funnel_modem>;
+				};
+			};
+
+			port@2 {
+				reg = <2>;
+				funnel_modem_in_tpdm_modem2: endpoint {
+					remote-endpoint =
+					<&tpdm_modem2_out_funnel_modem>;
+				};
+			};
+
+			port@3 {
+				reg = <3>;
+				funnel_modem_in_tpdm_modem3: endpoint {
+					remote-endpoint =
+					<&tpdm_modem3_out_funnel_modem>;
+				};
+			};
+
+			port@4 {
+				reg = <4>;
+				funnel_modem_in_tpdm_modem4: endpoint {
+					remote-endpoint =
+					<&tpdm_modem4_out_funnel_modem>;
+				};
+			};
+		};
+
+		out-ports {
+			port {
+				funnel_modem_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_funnel_modem>;
+				};
+			};
+		};
+	};
+
+	tpdm_turing: tpdm@11180000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11180000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_turing";
+		qcom,dsb-msrs-num = <32>;
+
+		out-ports {
+			port {
+				tpdm_turing_out_tpda_turing: endpoint {
+					remote-endpoint =
+					<&tpda_turing_in_tpdm_turing>;
+				};
+			};
+		};
+	};
+
+	tpdm_turing_llm: tpdm@11181000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11181000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+		qcom,qdcp-static-tpdm;
+		device-name = "tpdm_turing_llm";
+
+		out-ports {
+			port {
+				tpdm_turing_llm_out_tpda_turing: endpoint {
+					remote-endpoint =
+					<&tpda_turing_in_tpdm_turing_llm>;
+				};
+			};
+		};
+	};
+
+	tpdm_turing_llm2: tpdm@11182000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11182000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+		qcom,qdcp-static-tpdm;
+		device-name = "tpdm_turing_llm2";
+
+		out-ports {
+			port {
+				tpdm_turing_llm2_out_tpda_turing: endpoint {
+					remote-endpoint =
+					<&tpda_turing_in_tpdm_turing_llm2>;
+				};
+			};
+		};
+	};
+
+	tpdm_turing_cmsr1: tpdm@11183000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11183000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_turing_cmsr1";
+
+		out-ports {
+			port {
+				tpdm_turing_cmsr1_out_tpda_turing: endpoint {
+					remote-endpoint =
+					<&tpda_turing_in_tpdm_turing_cmsr1>;
+				};
+			};
+		};
+	};
+
+	tpdm_turing_cmsr2: tpdm@11184000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11184000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_turing_cmsr2";
+
+		out-ports {
+			port {
+				tpdm_turing_cmsr2_out_tpda_turing: endpoint {
+					remote-endpoint =
+					<&tpda_turing_in_tpdm_turing_cmsr2>;
+				};
+			};
+		};
+	};
+
+	tpdm_turing_dpm1: tpdm@11185000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11185000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+		qcom,qdcp-static-tpdm;
+		device-name = "tpdm_turing_dpm1";
+
+		out-ports {
+			port {
+				tpdm_turing_dpm1_out_tpda_turing: endpoint {
+					remote-endpoint =
+					<&tpda_turing_in_tpdm_turing_dpm1>;
+				};
+			};
+		};
+	};
+
+	tpdm_turing_dpm2: tpdm@11186000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11186000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+		qcom,qdcp-static-tpdm;
+		device-name = "tpdm_turing_dpm2";
+
+		out-ports {
+			port {
+				tpdm_turing_dpm2_out_tpda_turing: endpoint {
+					remote-endpoint =
+					<&tpda_turing_in_tpdm_turing_dpm2>;
+				};
+			};
+		};
+	};
+
+	tpda_turing {
+		compatible = "qcom,coresight-static-tpda";
+
+		device-name = "tpda_turing";
+		in-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				tpda_turing_in_tpdm_turing: endpoint {
+					remote-endpoint =
+					<&tpdm_turing_out_tpda_turing>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+				tpda_turing_in_tpdm_turing_llm: endpoint {
+					remote-endpoint =
+					<&tpdm_turing_llm_out_tpda_turing>;
+				};
+			};
+
+			port@2 {
+				reg = <2>;
+				tpda_turing_in_tpdm_turing_llm2: endpoint {
+					remote-endpoint =
+					<&tpdm_turing_llm2_out_tpda_turing>;
+				};
+			};
+
+			port@3 {
+				reg = <3>;
+				tpda_turing_in_tpdm_turing_cmsr1: endpoint {
+					remote-endpoint =
+					<&tpdm_turing_cmsr1_out_tpda_turing>;
+				};
+			};
+
+			port@4 {
+				reg = <4>;
+				tpda_turing_in_tpdm_turing_cmsr2: endpoint {
+					remote-endpoint =
+					<&tpdm_turing_cmsr2_out_tpda_turing>;
+				};
+			};
+
+			port@5 {
+				reg = <5>;
+				tpda_turing_in_tpdm_turing_dpm1: endpoint {
+					remote-endpoint =
+					<&tpdm_turing_dpm1_out_tpda_turing>;
+				};
+			};
+
+			port@6 {
+				reg = <6>;
+				tpda_turing_in_tpdm_turing_dpm2: endpoint {
+					remote-endpoint =
+					<&tpdm_turing_dpm2_out_tpda_turing>;
+				};
+			};
+		};
+
+		out-ports {
+			port {
+				tpda_turing_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpda_turing>;
+				};
+			};
+		};
+	};
+
+	tpdm_gcc: tpdm@1102c000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x1102c000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_gcc";
+		qcom,dsb-msrs-num = <32>;
+
+		out-ports {
+			port {
+				tpdm_gcc_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_gcc>;
+				};
+			};
+		};
+	};
+
+	tpdm_qrng: tpdm@112c1000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x112c1000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_qrng";
+
+		out-ports {
+			port {
+				tpdm_qrng_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_qrng>;
+				};
+			};
+		};
+	};
+
+	tpdm_qm: tpdm@111d0000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x111d0000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_qm";
+
+		out-ports {
+			port {
+				tpdm_qm_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_qm>;
+				};
+			};
+		};
+	};
+
+	tpdm_vsense: tpdm@11040000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11040000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_vsense";
+
+		out-ports {
+			port {
+				tpdm_vsense_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_vsense>;
+				};
+			};
+		};
+	};
+
+
+	tpdm_ipa: tpdm@11422000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11422000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_ipa";
+		qcom,dsb-msrs-num = <32>;
+
+		out-ports {
+			port {
+				tpdm_ipa_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_ipa>;
+				};
+			};
+		};
+	};
+
+	tpdm_sdcc2: tpdm@11420000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11420000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_sdcc2";
+
+		out-ports {
+			port {
+				tpdm_sdcc2_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_sdcc2>;
+				};
+			};
+		};
+	};
+
+	tpdm_sdcc4: tpdm@11421000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11421000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_sdcc4";
+
+		out-ports {
+			port {
+				tpdm_sdcc4_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_sdcc4>;
+				};
+			};
+		};
+	};
+
+	tpdm_ufs: tpdm@11423000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11423000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		status = "disabled";
+		device-name = "tpdm_ufs";
+
+		out-ports {
+			port {
+				tpdm_ufs_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_ufs>;
+				};
+			};
+		};
+	};
+
+	tpdm_mm: tpdm@112c2000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x112c2000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_mm";
+		qcom,dsb-msrs-num = <32>;
+
+		out-ports {
+			port {
+				tpdm_mm_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_mm>;
+				};
+			};
+		};
+	};
+
+	tpdm_north: tpdm@112c3000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x112c3000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_north";
+		qcom,dsb-msrs-num = <32>;
+
+		out-ports {
+			port {
+				tpdm_north_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_north>;
+				};
+			};
+		};
+	};
+
+	tpdm_south: tpdm@112c4000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x112c4000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_south";
+		qcom,dsb-msrs-num = <32>;
+
+		out-ports {
+			port {
+				tpdm_south_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_south>;
+				};
+			};
+		};
+	};
+
+	tpdm_ipcc_0: tpdm@112c5000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x112c5000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_ipcc_0";
+
+		out-ports {
+			port {
+				tpdm_ipcc_0_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_ipcc_0>;
+				};
+			};
+		};
+	};
+
+	tpdm_ipcc_1: tpdm@112c6000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x112c6000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_ipcc_1";
+
+		out-ports {
+			port {
+				tpdm_ipcc_1_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_ipcc_1>;
+				};
+			};
+		};
+	};
+
+	tpdm_ipcc_2: tpdm@112c7000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x112c7000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_ipcc_2";
+
+		out-ports {
+			port {
+				tpdm_ipcc_2_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_ipcc_2>;
+				};
+			};
+		};
+	};
+
+	tpdm_ipcc_3: tpdm@112c8000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x112c8000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_ipcc_3";
+
+		out-ports {
+			port {
+				tpdm_ipcc_3_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_ipcc_3>;
+				};
+			};
+		};
+	};
+
+	tpdm_ipcc_4: tpdm@112c9000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x112c9000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_ipcc_4";
+
+		out-ports {
+			port {
+				tpdm_ipcc_4_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_ipcc_4>;
+				};
+			};
+		};
+	};
+
+	tpdm_pmu: tpdm@112c0000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x112c0000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_pmu";
+		qcom,dsb-msrs-num = <32>;
+
+		out-ports {
+			port {
+				tpdm_pmu_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_pmu>;
+				};
+			};
+		};
+	};
+
+	tpdm_spel: tpdm@112cb000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x112cb000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_spel";
+
+		out-ports {
+			port {
+				tpdm_spel_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_spel>;
+				};
+			};
+		};
+	};
+
+	tpdm_lpass_audio: tpdm@1135c000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x1135c000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+		qcom,qdcp-static-tpdm;
+
+		device-name = "tpdm_lpass_audio";
+
+		out-ports {
+			port {
+				tpdm_lpass_audio_out_funnel_lpass: endpoint {
+					remote-endpoint =
+					<&funnel_lpass_in_tpdm_lpass_audio>;
+				};
+			};
+		};
+	};
+
+	tpdm_lpass_ssc: tpdm@11358000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11358000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+		qcom,qdcp-static-tpdm;
+		device-name = "tpdm_lpass_ssc";
+
+		out-ports {
+			port {
+				tpdm_lpass_ssc_out_funnel_lpass: endpoint {
+					remote-endpoint =
+					<&funnel_lpass_in_tpdm_lpass_ssc>;
+				};
+			};
+		};
+	};
+
+	funnel_lpass {
+		compatible = "arm,coresight-static-funnel";
+
+		device-name = "funnel_lpass";
+
+		in-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				funnel_lpass_in_tpdm_lpass_audio: endpoint {
+					remote-endpoint =
+					<&tpdm_lpass_audio_out_funnel_lpass>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+				funnel_lpass_in_tpdm_lpass_ssc: endpoint {
+					remote-endpoint =
+					<&tpdm_lpass_ssc_out_funnel_lpass>;
+				};
+			};
+		};
+
+		out-ports {
+			port {
+				funnel_lpass_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_funnel_lpass>;
+				};
+			};
+		};
+	};
+
+	tpdm_soccp: tpdm@113a4000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x113a4000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_soccp";
+		qcom,dsb-msrs-num = <32>;
+
+		out-ports {
+			port {
+				tpdm_soccp_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_soccp>;
+				};
+			};
+		};
+	};
+
+	tpdm_qecp: tpdm@113c4000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x113c4000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_qecp";
+
+		out-ports {
+			port {
+				tpdm_qecp_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_qecp>;
+				};
+			};
+		};
+	};
+
+	tpdm_venus: tpdm@11034000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11034000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_venus";
+		qcom,dsb-msrs-num = <32>;
+
+		out-ports {
+			port {
+				tpdm_venus_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_venus>;
+				};
+			};
+		};
+	};
+
+	tpdm_eva: tpdm@111c4000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x111c4000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_eva";
+		qcom,dsb-msrs-num = <32>;
+
+		out-ports {
+			port {
+				tpdm_eva_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_eva>;
+				};
+			};
+		};
+	};
+
+	tpdm_mdss_0: tpdm@11463000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11463000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_mdss_0";
+		qcom,dsb-msrs-num = <16>;
+
+		out-ports {
+			port {
+				tpdm_mdss_0_out_funnel_mdss: endpoint {
+					remote-endpoint =
+					<&funnel_mdss_in_tpdm_mdss_0>;
+				};
+			};
+		};
+	};
+
+	tpdm_mdss_1: tpdm@11464000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11464000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_mdss_1";
+
+		out-ports {
+			port {
+				tpdm_mdss_1_out_funnel_mdss: endpoint {
+					remote-endpoint =
+					<&funnel_mdss_in_tpdm_mdss_1>;
+				};
+			};
+		};
+	};
+
+	tpdm_mdss_2: tpdm@11465000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11465000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_mdss_2";
+
+		out-ports {
+			port {
+				tpdm_mdss_2_out_funnel_mdss: endpoint {
+					remote-endpoint =
+					<&funnel_mdss_in_tpdm_mdss_2>;
+				};
+			};
+		};
+	};
+
+	funnel_mdss {
+		compatible = "arm,coresight-static-funnel";
+
+		device-name = "funnel_mdss";
+
+		in-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				funnel_mdss_in_tpdm_mdss_0: endpoint {
+					remote-endpoint =
+					<&tpdm_mdss_0_out_funnel_mdss>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+				funnel_mdss_in_tpdm_mdss_1: endpoint {
+					remote-endpoint =
+					<&tpdm_mdss_1_out_funnel_mdss>;
+				};
+			};
+
+			port@2 {
+				reg = <2>;
+				funnel_mdss_in_tpdm_mdss_2: endpoint {
+					remote-endpoint =
+					<&tpdm_mdss_2_out_funnel_mdss>;
+				};
+			};
+		};
+
+		out-ports {
+			port {
+				funnel_mdss_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_funnel_mdss>;
+				};
+			};
+		};
+	};
+
+	tpdm_gpu: tpdm@11103000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11103000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_gpu";
+		qcom,dsb-msrs-num = <16>;
+
+		out-ports {
+			port {
+				tpdm_gpu_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_gpu>;
+				};
+			};
+		};
+	};
+
+	tpdm_llcc_0: tpdm@11521000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11521000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_llcc_0";
+
+		out-ports {
+			port {
+				tpdm_llcc_0_out_funnel_ddr: endpoint {
+					remote-endpoint =
+					<&funnel_ddr_in_tpdm_llcc_0>;
+				};
+			};
+		};
+	};
+
+	tpdm_llcc_1: tpdm@11522000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11522000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_llcc_1";
+
+		out-ports {
+			port {
+				tpdm_llcc_1_out_funnel_ddr: endpoint {
+					remote-endpoint =
+					<&funnel_ddr_in_tpdm_llcc_1>;
+				};
+			};
+		};
+	};
+
+	tpdm_llcc_2: tpdm@11523000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11523000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_llcc_2";
+
+		out-ports {
+			port {
+				tpdm_llcc_2_out_funnel_ddr: endpoint {
+					remote-endpoint =
+					<&funnel_ddr_in_tpdm_llcc_2>;
+				};
+			};
+		};
+	};
+
+	tpdm_llcc_3: tpdm@11524000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11524000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_llcc_3";
+
+		out-ports {
+			port {
+				tpdm_llcc_3_out_funnel_ddr: endpoint {
+					remote-endpoint =
+					<&funnel_ddr_in_tpdm_llcc_3>;
+				};
+			};
+		};
+	};
+
+	tpdm_qpace: tpdm@11525000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11525000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_qpace";
+
+		status = "disabled";
+		out-ports {
+			port {
+				tpdm_qpace_out_funnel_ddr: endpoint {
+					remote-endpoint =
+					<&funnel_ddr_in_tpdm_qpace>;
+				};
+			};
+		};
+	};
+
+	tpdm_shrm: tpdm@11510000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11510000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_shrm";
+		qcom,dsb-msrs-num = <32>;
+
+		out-ports {
+			port {
+				tpdm_shrm_out_funnel_ddr: endpoint {
+					remote-endpoint =
+					<&funnel_ddr_in_tpdm_shrm>;
+				};
+			};
+		};
+	};
+
+	tpdm_ddr_ch02: tpdm@11511000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11511000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_ddr_ch02";
+		qcom,dsb-msrs-num = <16>;
+
+		out-ports {
+			port {
+				tpdm_ddr_ch02_out_funnel_ddr: endpoint {
+					remote-endpoint =
+					<&funnel_ddr_in_tpdm_ddr_ch02>;
+				};
+			};
+		};
+	};
+
+	tpdm_ddr_ch13: tpdm@11512000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11512000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_ddr_ch13";
+		qcom,dsb-msrs-num = <16>;
+
+		out-ports {
+			port {
+				tpdm_ddr_ch13_out_funnel_ddr: endpoint {
+					remote-endpoint =
+					<&funnel_ddr_in_tpdm_ddr_ch13>;
+				};
+			};
+		};
+	};
+
+	tpdm_ddr_lpi: tpdm@11334000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11334000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+		qcom,qdcp-static-tpdm;
+		device-name = "tpdm_ddr_lpi";
+
+		out-ports {
+			port {
+				tpdm_ddr_lpi_out_funnel_ddr: endpoint {
+					remote-endpoint =
+					<&funnel_ddr_in_tpdm_ddr_lpi>;
+				};
+			};
+		};
+	};
+
+	funnel_ddr {
+		compatible = "arm,coresight-static-funnel";
+
+		device-name = "funnel_ddr";
+
+		in-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				funnel_ddr_in_tpdm_llcc_0: endpoint {
+					remote-endpoint =
+					<&tpdm_llcc_0_out_funnel_ddr>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+				funnel_ddr_in_tpdm_llcc_1: endpoint {
+					remote-endpoint =
+					<&tpdm_llcc_1_out_funnel_ddr>;
+				};
+			};
+
+			port@2 {
+				reg = <2>;
+				funnel_ddr_in_tpdm_llcc_2: endpoint {
+					remote-endpoint =
+					<&tpdm_llcc_2_out_funnel_ddr>;
+				};
+			};
+
+			port@3 {
+				reg = <3>;
+				funnel_ddr_in_tpdm_llcc_3: endpoint {
+					remote-endpoint =
+					<&tpdm_llcc_3_out_funnel_ddr>;
+				};
+			};
+
+			port@4 {
+				reg = <4>;
+				funnel_ddr_in_tpdm_qpace: endpoint {
+					remote-endpoint =
+					<&tpdm_qpace_out_funnel_ddr>;
+				};
+			};
+
+			port@5 {
+				reg = <5>;
+				funnel_ddr_in_tpdm_shrm: endpoint {
+					remote-endpoint =
+					<&tpdm_shrm_out_funnel_ddr>;
+				};
+			};
+
+			port@6 {
+				reg = <6>;
+				funnel_ddr_in_tpdm_ddr_ch02: endpoint {
+					remote-endpoint =
+					<&tpdm_ddr_ch02_out_funnel_ddr>;
+				};
+			};
+
+			port@7 {
+				reg = <7>;
+				funnel_ddr_in_tpdm_ddr_ch13: endpoint {
+					remote-endpoint =
+					<&tpdm_ddr_ch13_out_funnel_ddr>;
+				};
+			};
+
+			port@8 {
+				reg = <8>;
+				funnel_ddr_in_tpdm_ddr_lpi: endpoint {
+					remote-endpoint =
+					<&tpdm_ddr_lpi_out_funnel_ddr>;
+				};
+			};
+		};
+
+		out-ports {
+			port {
+				funnel_ddr_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_funnel_ddr>;
+				};
+			};
+		};
+	};
+
+	tpdm_spdm: tpdm@1000f000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x1000f000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_spdm";
+
+		out-ports {
+			port {
+				tpdm_spdm_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tpdm_spdm>;
+				};
+			};
+		};
+	};
+
+	tpdm_llm_lmh: tpdm@12180000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x12180000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_llm_lmh";
+		qcom,cmb-msrs-num = <12>;
+
+		out-ports {
+			port {
+				tpdm_llm_lmh_out_funnel_apss: endpoint {
+					remote-endpoint =
+					<&funnel_apss_in_tpdm_llm_lmh>;
+				};
+			};
+		};
+	};
+
+	tpdm_ext_cmb: tpdm@12183000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x12183000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_ext_cmb";
+		qcom,cmb-msrs-num = <7>;
+
+		out-ports {
+			port {
+				tpdm_ext_cmb_out_funnel_apss: endpoint {
+					remote-endpoint =
+					<&funnel_apss_in_tpdm_ext_cmb>;
+				};
+			};
+		};
+	};
+
+	tpdm_ext_dsb: tpdm@12185000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x12185000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_ext_dsb";
+		qcom,dsb-msrs-num = <32>;
+
+		out-ports {
+			port {
+				tpdm_ext_dsb_out_funnel_apss: endpoint {
+					remote-endpoint =
+					<&funnel_apss_in_tpdm_ext_dsb>;
+				};
+			};
+		};
+	};
+
+	funnel_apss {
+		compatible = "arm,coresight-static-funnel";
+		device-name = "funnel_apss";
+
+		in-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				funnel_apss_in_tpdm_llm_lmh: endpoint {
+					remote-endpoint =
+					<&tpdm_llm_lmh_out_funnel_apss>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+				funnel_apss_in_tpdm_ext_cmb: endpoint {
+					remote-endpoint =
+					<&tpdm_ext_cmb_out_funnel_apss>;
+				};
+			};
+
+			port@2 {
+				reg = <2>;
+				funnel_apss_in_tpdm_ext_dsb: endpoint {
+					remote-endpoint =
+					<&tpdm_ext_dsb_out_funnel_apss>;
+				};
+			};
+		};
+
+		out-ports {
+			port {
+				funnel_apss_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_funnel_apss>;
+				};
+			};
+		};
+	};
+
+	uetm {
+		compatible = "qcom,coresight-uetm";
+
+		out-ports {
+			port {
+				uetm_out_funnel_gblano: endpoint {
+				remote-endpoint = <&funnel_gblano_in_uetm>;
+				};
+			};
+		};
+	};
+
+	funnel-gblaonstage2 {
+		compatible = "arm,coresight-static-funnel";
+		device-name = "funnel_gblaonstatge";
+
+		out-ports {
+			port {
+				funnel_gblaon_out_etf_ncc0: endpoint {
+				remote-endpoint = <&etf_ncc0_in_funnel_gblaon>;
+				};
+			};
+		};
+
+		in-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				funnel_gblano_in_uetm: endpoint {
+					remote-endpoint =
+					<&uetm_out_funnel_gblano>;
+				};
+			};
+		};
+	};
+
+	tmc@1d029000 {
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb961>;
+		reg = <0x0 0x1d029000 0x0 0x1000>;
+		reg-names = "tmc-base";
+
+		device-name = "tmc_etf_ncc0";
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+		power-domains = <&CLUSTER_PD>;
+
+		in-ports {
+			port {
+				etf_ncc0_in_funnel_gblaon: endpoint {
+					remote-endpoint =
+					<&funnel_gblaon_out_etf_ncc0>;
+				};
+			};
+		};
+
+		out-ports {
+			port {
+				etf_uc0_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_etf_uc0>;
+				};
+			};
+		};
+	};
+
+	tn_ag {
+		compatible = "qcom,coresight-static-trace-noc";
+
+		device-name = "tracenoc_ag";
+
+		in-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				tn_ag_in_funnel_camera: endpoint {
+					remote-endpoint =
+					<&funnel_camera_out_tn_ag>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+				tn_ag_in_tpdm_pcie: endpoint {
+					remote-endpoint =
+					<&tpdm_pcie_out_tn_ag>;
+				};
+			};
+
+			port@2 {
+				reg = <2>;
+				tn_ag_in_tpda_tmess: endpoint {
+					remote-endpoint =
+					<&tpda_tmess_out_tn_ag>;
+				};
+			};
+
+			port@3 {
+				reg = <3>;
+				tn_ag_in_funnel_modem: endpoint {
+					remote-endpoint =
+					<&funnel_modem_out_tn_ag>;
+				};
+			};
+
+			port@4 {
+				reg = <4>;
+				tn_ag_in_tpda_turing: endpoint {
+					remote-endpoint =
+					<&tpda_turing_out_tn_ag>;
+				};
+			};
+
+			port@5 {
+				reg = <5>;
+				tn_ag_in_tpdm_gcc: endpoint {
+					remote-endpoint =
+					<&tpdm_gcc_out_tn_ag>;
+				};
+			};
+
+			port@6 {
+				reg = <6>;
+				tn_ag_in_tpdm_qrng: endpoint {
+					remote-endpoint =
+					<&tpdm_qrng_out_tn_ag>;
+				};
+			};
+
+			port@7 {
+				reg = <7>;
+				tn_ag_in_tpdm_qm: endpoint {
+					remote-endpoint =
+					<&tpdm_qm_out_tn_ag>;
+				};
+			};
+
+			port@8 {
+				reg = <8>;
+				tn_ag_in_tpdm_vsense: endpoint {
+					remote-endpoint =
+					<&tpdm_vsense_out_tn_ag>;
+				};
+			};
+
+			port@9 {
+				reg = <9>;
+				tn_ag_in_tpdm_ipa: endpoint {
+					remote-endpoint =
+					<&tpdm_ipa_out_tn_ag>;
+				};
+			};
+
+			port@a {
+				reg = <10>;
+				tn_ag_in_tpdm_sdcc2: endpoint {
+					remote-endpoint =
+					<&tpdm_sdcc2_out_tn_ag>;
+				};
+			};
+
+			port@b {
+				reg = <11>;
+				tn_ag_in_tpdm_sdcc4: endpoint {
+					remote-endpoint =
+					<&tpdm_sdcc4_out_tn_ag>;
+				};
+			};
+
+			port@c {
+				reg = <12>;
+				tn_ag_in_tpdm_ufs: endpoint {
+					remote-endpoint =
+					<&tpdm_ufs_out_tn_ag>;
+				};
+			};
+
+			port@d {
+				reg = <13>;
+				tn_ag_in_tpdm_mm: endpoint {
+					remote-endpoint =
+					<&tpdm_mm_out_tn_ag>;
+				};
+			};
+
+			port@e {
+				reg = <14>;
+				tn_ag_in_tpdm_north: endpoint {
+					remote-endpoint =
+					<&tpdm_north_out_tn_ag>;
+				};
+			};
+
+			port@f {
+				reg = <15>;
+				tn_ag_in_tpdm_south: endpoint {
+					remote-endpoint =
+					<&tpdm_south_out_tn_ag>;
+				};
+			};
+
+			port@10 {
+				reg = <16>;
+				tn_ag_in_tpdm_ipcc_0: endpoint {
+					remote-endpoint =
+					<&tpdm_ipcc_0_out_tn_ag>;
+				};
+			};
+
+			port@11 {
+				reg = <17>;
+				tn_ag_in_tpdm_ipcc_1: endpoint {
+					remote-endpoint =
+					<&tpdm_ipcc_1_out_tn_ag>;
+				};
+			};
+
+			port@12 {
+				reg = <18>;
+				tn_ag_in_tpdm_ipcc_2: endpoint {
+					remote-endpoint =
+					<&tpdm_ipcc_2_out_tn_ag>;
+				};
+			};
+
+			port@13 {
+				reg = <19>;
+				tn_ag_in_tpdm_ipcc_3: endpoint {
+					remote-endpoint =
+					<&tpdm_ipcc_3_out_tn_ag>;
+				};
+			};
+
+			port@14 {
+				reg = <20>;
+				tn_ag_in_tpdm_ipcc_4: endpoint {
+					remote-endpoint =
+					<&tpdm_ipcc_4_out_tn_ag>;
+				};
+			};
+
+			port@15 {
+				reg = <21>;
+				tn_ag_in_tpdm_pmu: endpoint {
+					remote-endpoint =
+					<&tpdm_pmu_out_tn_ag>;
+				};
+			};
+
+			port@16 {
+				reg = <22>;
+				tn_ag_in_tpdm_spel: endpoint {
+					remote-endpoint =
+					<&tpdm_spel_out_tn_ag>;
+				};
+			};
+
+			port@17 {
+				reg = <23>;
+				tn_ag_in_funnel_lpass: endpoint {
+					remote-endpoint =
+					<&funnel_lpass_out_tn_ag>;
+				};
+			};
+
+			port@18 {
+				reg = <24>;
+				tn_ag_in_tpdm_soccp: endpoint {
+					remote-endpoint =
+					<&tpdm_soccp_out_tn_ag>;
+				};
+			};
+
+			port@19 {
+				reg = <25>;
+				tn_ag_in_tpdm_qecp: endpoint {
+					remote-endpoint =
+					<&tpdm_qecp_out_tn_ag>;
+				};
+			};
+
+			port@1a {
+				reg = <26>;
+				tn_ag_in_tpdm_venus: endpoint {
+					remote-endpoint =
+					<&tpdm_venus_out_tn_ag>;
+				};
+			};
+
+			port@1b {
+				reg = <27>;
+				tn_ag_in_tpdm_eva: endpoint {
+					remote-endpoint =
+					<&tpdm_eva_out_tn_ag>;
+				};
+			};
+
+			port@1c {
+				reg = <28>;
+				tn_ag_in_funnel_mdss: endpoint {
+					remote-endpoint =
+					<&funnel_mdss_out_tn_ag>;
+				};
+			};
+
+			port@1d {
+				reg = <29>;
+				tn_ag_in_tpdm_gpu: endpoint {
+					remote-endpoint =
+					<&tpdm_gpu_out_tn_ag>;
+				};
+			};
+
+			port@1e {
+				reg = <30>;
+				tn_ag_in_funnel_ddr: endpoint {
+					remote-endpoint =
+					<&funnel_ddr_out_tn_ag>;
+				};
+			};
+
+			port@1f {
+				reg = <31>;
+				tn_ag_in_tpdm_spdm: endpoint {
+					remote-endpoint =
+					<&tpdm_spdm_out_tn_ag>;
+				};
+			};
+
+			port@20 {
+				reg = <32>;
+				tn_ag_in_funnel_apss: endpoint {
+					remote-endpoint =
+					<&funnel_apss_out_tn_ag>;
+				};
+			};
+
+
+			port@21 {
+				reg = <33>;
+				tn_ag_in_etf_uc0: endpoint {
+					remote-endpoint =
+					<&etf_uc0_out_tn_ag>;
+				};
+			};
+
+			port@22 {
+				reg = <34>;
+				tn_ag_in_gladiator: endpoint {
+					remote-endpoint =
+					<&gladiator_out_tn_ag>;
+				};
+			};
+		};
+
+		out-ports {
+			port {
+				tn_ag_out_tmc_etf: endpoint {
+					remote-endpoint =
+					<&tmc_etf_in_tn_ag>;
+				};
+			};
+		};
+	};
+
+	modem_diag: modem_diag {
+		compatible = "arm,coresight-dummy-source-qdcp";
+
+		device-name = "modem_diag";
+		qcom,qdcp-support;
+		qcom,qmi-id = <2>;
+		qcom,source-type = <8>;
+		atid = <50>;
+
+		out-ports {
+			port {
+				modem_diag_out_tmc_etf: endpoint {
+					remote-endpoint =
+					<&tmc_etf_in_modem_diag>;
+				};
+			};
+		};
+	};
+
+	gladiator {
+		compatible = "arm,coresight-dummy-source-qdcp";
+		device-name = "gladiator";
+		qcom,qdcp-support;
+		qcom,qmi-id = <0>;
+		qcom,source-type = <7>;
+		atid = <96>;
+
+		out-ports {
+			port {
+				gladiator_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_gladiator>;
+				};
+			};
+		};
+	};
+
+	tpdm_swao_prio_0: tpdm@11309000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11309000>;
+
+		device-name = "tpdm_swao_prio_0";
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		out-ports {
+			port {
+				tpdm_swao_prio_0_out_tpda_aoss: endpoint {
+					remote-endpoint =
+					<&tpda_aoss_in_tpdm_swao_prio_0>;
+				};
+			};
+		};
+	};
+
+	tpdm_swao_prio_1: tpdm@1130a000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x1130a000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_swao_prio_1";
+
+		out-ports {
+			port {
+				tpdm_swao_prio_1_out_tpda_aoss: endpoint {
+					remote-endpoint =
+					<&tpda_aoss_in_tpdm_swao_prio_1>;
+				};
+			};
+		};
+	};
+
+	tpdm_swao_prio_2: tpdm@1130b000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x1130b000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_swao_prio_2";
+
+		out-ports {
+			port {
+				tpdm_swao_prio_2_out_tpda_aoss: endpoint {
+					remote-endpoint =
+					<&tpda_aoss_in_tpdm_swao_prio_2>;
+				};
+			};
+		};
+	};
+
+	tpdm_swao_prio_3: tpdm@1130c000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x1130c000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_swao_prio_3";
+
+		out-ports {
+			port {
+				tpdm_swao_prio_3_out_tpda_aoss: endpoint {
+					remote-endpoint =
+					<&tpda_aoss_in_tpdm_swao_prio_3>;
+				};
+			};
+		};
+	};
+
+	tpdm_swao_prio_4: tpdm@11303000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11303000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_swao_prio_4";
+
+		out-ports {
+			port {
+				tpdm_swao_prio_4_out_tpda_aoss: endpoint {
+					remote-endpoint =
+					<&tpda_aoss_in_tpdm_swao_prio_4>;
+				};
+			};
+		};
+	};
+
+	tpdm_swao: tpdm@1130d000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x1130d000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_swao";
+		qcom,dsb-msrs-num = <32>;
+
+		out-ports {
+			port {
+				tpdm_swao_out_tpda_aoss: endpoint {
+					remote-endpoint =
+					<&tpda_aoss_in_tpdm_swao>;
+				};
+			};
+		};
+	};
+
+	tpda_aoss {
+		compatible = "qcom,coresight-static-tpda";
+		device-name = "tpda_aoss";
+
+		in-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				tpda_aoss_in_tpdm_swao_prio_0: endpoint {
+					remote-endpoint =
+					<&tpdm_swao_prio_0_out_tpda_aoss>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+				tpda_aoss_in_tpdm_swao_prio_1: endpoint {
+					remote-endpoint =
+					<&tpdm_swao_prio_1_out_tpda_aoss>;
+				};
+			};
+
+			port@2 {
+				reg = <2>;
+				tpda_aoss_in_tpdm_swao_prio_2: endpoint {
+					remote-endpoint =
+					<&tpdm_swao_prio_2_out_tpda_aoss>;
+				};
+			};
+
+			port@3 {
+				reg = <3>;
+				tpda_aoss_in_tpdm_swao_prio_3: endpoint {
+					remote-endpoint =
+					<&tpdm_swao_prio_3_out_tpda_aoss>;
+				};
+			};
+
+			port@4 {
+				reg = <4>;
+				tpda_aoss_in_tpdm_swao_prio_4: endpoint {
+					remote-endpoint =
+					<&tpdm_swao_prio_4_out_tpda_aoss>;
+				};
+			};
+
+			port@5 {
+				reg = <5>;
+				tpda_aoss_in_tpdm_swao: endpoint {
+					remote-endpoint =
+					<&tpdm_swao_out_tpda_aoss>;
+				};
+			};
+		};
+
+		out-ports {
+			port {
+				tpda_aoss_out_tmc_etf: endpoint {
+					remote-endpoint =
+					<&tmc_etf_in_tpda_aoss>;
+				};
+			};
+		};
+	};
+
+	stm: stm@10002000 {
+		compatible = "qcom,coresight-stm-qdcp";
+		reg = <0x0 0x16280000 0x0 0x180000>;
+		reg-names = "stm-stimulus-base";
+
+		qcom,trace-source-id = <0x0 0x10002000>;
+		atid = <16>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		out-ports {
+			port {
+				stm_out_tmc_etf: endpoint {
+					remote-endpoint =
+					<&tmc_etf_in_stm>;
+				};
+			};
+		};
+	};
+
+	modem_etm0 {
+		compatible = "qcom,coresight-remote-etm-qdcp";
+
+		device-name = "modem_etm0";
+		qcom,atid-num = <2>;
+		atid = <36 37>;
+		trace-name = "modem-etm0";
+		qcom,secure-component;
+		qcom,qmi-id = <2>;
+
+		out-ports {
+			port {
+				modem_etm0_out_funnel_remote_etm: endpoint {
+					remote-endpoint =
+						<&funnel_remote_etm_in_modem_etm0>;
+				};
+			};
+		};
+	};
+
+	modem2-etm0 {
+		compatible = "qcom,coresight-remote-etm-qdcp";
+
+		device-name = "modem2_etm0";
+		qcom,atid-num = <1>;
+		atid = <39>;
+		trace-name = "modem2-etm0";
+		qcom,qmi-id = <11>;
+
+		out-ports {
+			port {
+				modem2_etm0_out_funnel_remote_etm: endpoint {
+					remote-endpoint =
+						<&funnel_remote_etm_in_modem2_etm0>;
+				};
+			};
+		};
+	};
+
+	audio_etm0 {
+		compatible = "qcom,coresight-remote-etm-qdcp";
+
+		device-name = "audio_etm0";
+		qcom,atid-num = <2>;
+		trace-name = "audio-etm0";
+		atid = <40 41>;
+		qcom,qmi-id = <5>;
+
+		out-ports {
+			port {
+				audio_etm0_out_funnel_remote_etm: endpoint {
+					remote-endpoint =
+					<&funnel_remote_etm_in_audio_etm0>;
+				};
+			};
+		};
+	};
+
+	turing_etm0: turing-etm0 {
+		compatible = "qcom,coresight-remote-etm-qdcp";
+
+		device-name = "turing_etm0";
+
+		qcom,atid-num = <4>;
+		atid = <38 39 40 41>;
+		trace-name = "turing-etm0";
+		qcom,qmi-id = <13>;
+
+		out-ports {
+			port {
+				turing_etm0_out_funnel_remote_etm: endpoint {
+					remote-endpoint =
+						<&funnel_remote_etm_in_turing_etm0>;
+				};
+			};
+		};
+	};
+
+	funnel-remote-etm {
+		compatible = "arm,coresight-static-funnel";
+		device-name = "funnel_remote_etm";
+
+		in-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				funnel_remote_etm_in_modem_etm0: endpoint {
+					remote-endpoint =
+					<&modem_etm0_out_funnel_remote_etm>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+				funnel_remote_etm_in_modem2_etm0: endpoint {
+				remote-endpoint =
+					<&modem2_etm0_out_funnel_remote_etm>;
+				};
+			};
+
+			port@2 {
+				reg = <2>;
+				funnel_remote_etm_in_audio_etm0: endpoint {
+				remote-endpoint =
+					<&audio_etm0_out_funnel_remote_etm>;
+				};
+			};
+
+			port@3 {
+				reg = <3>;
+				funnel_remote_etm_in_turing_etm0: endpoint {
+				remote-endpoint =
+					<&turing_etm0_out_funnel_remote_etm>;
+				};
+			};
+		};
+
+		out-ports {
+			port {
+				funnel_remote_etm_out_tmc_etf: endpoint {
+				remote-endpoint = <&tmc_etf_in_funnel_remote_etm>;
+				};
+			};
+		};
+	};
+
+	tmc_etf: tmc@11305000 {
+		compatible = "qcom,coresight-tmc-qdcp";
+		qcom,tmc-id = <0x0 0x11305000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tmc_etf0";
+		in-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				tmc_etf_in_tpda_aoss: endpoint {
+					remote-endpoint =
+					<&tpda_aoss_out_tmc_etf>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+				tmc_etf_in_stm: endpoint {
+					remote-endpoint =
+					<&stm_out_tmc_etf>;
+				};
+			};
+
+			port@2 {
+				reg = <2>;
+				tmc_etf_in_modem_diag: endpoint {
+					remote-endpoint =
+					<&modem_diag_out_tmc_etf>;
+				};
+			};
+
+			port@3 {
+				reg = <3>;
+				tmc_etf_in_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_out_tmc_etf>;
+				};
+			};
+
+			port@4 {
+				reg = <4>;
+				tmc_etf_in_funnel_remote_etm: endpoint {
+					remote-endpoint =
+					<&funnel_remote_etm_out_tmc_etf>;
+				};
+			};
+		};
+
+		out-ports {
+			port {
+				tmc_etf_out_replicator_etr: endpoint {
+					remote-endpoint =
+					<&replicator_etr_in_tmc_etf>;
+				};
+			};
+		};
+	};
+
+	replicator_etr: replicator@1004e000 {
+		compatible = "arm,coresight-static-replicator";
+
+		device-name = "replicator_etr";
+
+
+		in-ports {
+			port {
+				replicator_etr_in_tmc_etf: endpoint {
+					remote-endpoint =
+					<&tmc_etf_out_replicator_etr>;
+				};
+			};
+		};
+
+		out-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				replicator_etr_out_tmc_etr: endpoint {
+					remote-endpoint =
+					<&tmc_etr_in_replicator_etr>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+				replicator_etr_out_tmc_etr1: endpoint {
+					remote-endpoint =
+					<&tmc_etr1_in_replicator_etr>;
+				};
+			};
+		};
+	};
+
+	tmc_etr: tmc@10048000 {
+		compatible = "qcom,coresight-tmc-qdcp";
+
+		device-name = "tmc_etr0";
+
+		qcom,tmc-id = <0x0 0x10048000>;
+		qcom,iommu-dma = "bypass";
+		iommus = <&apps_smmu 0x00e0 0x0>;
+		dma-coherent;
+		arm,scatter-gather;
+
+		qcom,sw-usb;
+		coresight-csr = <&csr>;
+		csr-atid-offset = <0xf8>;
+		csr-irqctrl-offset = <0x6c>;
+		byte-cntr-name = "byte-cntr";
+		byte-cntr-class-name = "coresight-tmc-etr-stream";
+		interrupts = <GIC_ESPI 802 IRQ_TYPE_EDGE_RISING>;
+		interrupt-names = "byte-cntr-irq";
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		in-ports {
+			port {
+				tmc_etr_in_replicator_etr: endpoint {
+					remote-endpoint =
+					<&replicator_etr_out_tmc_etr>;
+				};
+			};
+		};
+	};
+
+	tmc_etr1: tmc@1004f000 {
+		compatible = "qcom,coresight-tmc-qdcp";
+
+		device-name = "tmc_etr1";
+		qcom,tmc-id = <0x0 0x1004f000>;
+
+		iommus = <&apps_smmu 0x0100 0x0>;
+		memory-region = <&tmc_etr1_region>;
+		dma-coherent;
+		arm,scatter-gather;
+
+		coresight-csr = <&csr>;
+		csr-atid-offset = <0x108>;
+		csr-irqctrl-offset = <0x70>;
+		byte-cntr-name = "byte-cntr1";
+		byte-cntr-class-name = "coresight-tmc-etr1-stream";
+		interrupts = <GIC_ESPI 801 IRQ_TYPE_EDGE_RISING>;
+		interrupt-names = "byte-cntr-irq";
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		in-ports {
+			port {
+				tmc_etr1_in_replicator_etr: endpoint {
+					remote-endpoint =
+					<&replicator_etr_out_tmc_etr1>;
+				};
+			};
+		};
+
+		tmc_etr1_region: tmc_etr1_region {
+			iommu-addresses = <&tmc_etr1 0x1 0x0 0xfe 0x0>;
+		};
+	};
+
+	cti@10010000 {
+		compatible = "qcom,coresight-cti-qdcp";
+		qcom,cti-id = <0x0 0x10010000>;
+		device-name = "cti_qdss";
+
+		qcom,extended_cti;
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+	};
+
+	cti@11005000 {
+		compatible = "qcom,coresight-cti-qdcp";
+		qcom,cti-id = <0x0 0x11005000>;
+		device-name = "cti_mss";
+
+		qcom,extended_cti;
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+	};
+
+	cti@11035000 {
+		compatible = "qcom,coresight-cti-qdcp";
+		qcom,cti-id = <0x0 0x11035000>;
+		device-name = "cti_venus";
+
+		status = "disabled";
+		qcom,extended_cti;
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+	};
+
+	cti@11104000 {
+		compatible = "qcom,coresight-cti-qdcp";
+		qcom,cti-id = <0x0 0x11104000>;
+		device-name = "cti_a6x_tracenoc";
+
+		status = "disabled";
+		qcom,extended_cti;
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+	};
+
+	cti@11187000 {
+		compatible = "qcom,coresight-cti-qdcp";
+		qcom,cti-id = <0x0 0x11187000>;
+		device-name = "cti_turing";
+
+		qcom,extended_cti;
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+	};
+
+	cti@111c5000 {
+		compatible = "qcom,coresight-cti-qdcp";
+		qcom,cti-id = <0x0 0x111c5000>;
+		device-name = "cti_eva";
+
+		qcom,extended_cti;
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+	};
+
+	cti@11207000 {
+		compatible = "qcom,coresight-cti-qdcp";
+		qcom,cti-id = <0x0 0x11207000>;
+		device-name = "cti_titan";
+
+		status = "disabled";
+		qcom,extended_cti;
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+	};
+
+	cti@11300000 {
+		compatible = "qcom,coresight-cti-qdcp";
+		qcom,cti-id = <0x0 0x11300000>;
+		device-name = "cti_swao";
+
+		qcom,extended_cti;
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+	};
+
+	cti@11335000 {
+		compatible = "qcom,coresight-cti-qdcp";
+		qcom,cti-id = <0x0 0x11335000>;
+		device-name = "cti_ddr_lpi";
+
+		status = "disabled";
+		qcom,extended_cti;
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+	};
+
+	cti@113a5000 {
+		compatible = "qcom,coresight-cti-qdcp";
+		qcom,cti-id = <0x0 0x113a5000>;
+		device-name = "cti_rvcp";
+
+		qcom,extended_cti;
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+	};
+
+	cti@113c5000 {
+		compatible = "qcom,coresight-cti-qdcp";
+		qcom,cti-id = <0x0 0x113c5000>;
+		device-name = "cti_qecp";
+
+		qcom,extended_cti;
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+	};
+
+	cti@11466000 {
+		compatible = "qcom,coresight-cti-qdcp";
+		qcom,cti-id = <0x0 0x11466000>;
+		device-name = "cti_mdss";
+
+		qcom,extended_cti;
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+	};
+
+	cti@114c2000 {
+		compatible = "qcom,coresight-cti-qdcp";
+		qcom,cti-id = <0x0 0x114c2000>;
+		device-name = "cti_tmess_dragonlink_cti0";
+
+		status = "disabled";
+		qcom,extended_cti;
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+	};
+
+	cti@114c3000 {
+		compatible = "qcom,coresight-cti-qdcp";
+		qcom,cti-id = <0x0 0x114c3000>;
+		device-name = "cti_tmess_dragonlink_cti1";
+
+		status = "disabled";
+		qcom,extended_cti;
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+	};
+
+	cti@120c0000 {
+		compatible = "qcom,coresight-cti-qdcp";
+		qcom,cti-id = <0x0 0x120c0000>;
+		device-name = "cti_apss_crosstrigger";
+
+		qcom,extended_cti;
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+	};
+
+	cti@1218a000 {
+		compatible = "qcom,coresight-cti-qdcp";
+		qcom,cti-id = <0x0 0x1218a000>;
+		device-name = "cti_apss_dl";
+
+		qcom,extended_cti;
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+	};
+};
