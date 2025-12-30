@@ -331,6 +331,13 @@
 		};
 	};
 
+	wpss_pas: remoteproc-wpss@9e300000 {
+		compatible = "qcom,pebble-wpss-pas";
+		reg = <0x0 0x9e300000 0x0 0x10000>;
+
+		status = "disabled";
+	};
+
 };
 
 #include "pebble-pinctrl.dtsi"
