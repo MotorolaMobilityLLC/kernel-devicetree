@@ -6256,6 +6256,13 @@
 		compatible = "qcom,glink";
 	};
 
+	lpi_doorbell: lpi-dbl@8f0c000 {
+		compatible = "qcom,lpi-dbl";
+		reg = <0x0 0x08f0c000 0x0 0x4>;
+		interrupts = <GIC_ESPI 143 IRQ_TYPE_EDGE_RISING>;
+		status = "okay";
+	};
+
 	qcom,smp2p-adsp {
 		compatible = "qcom,smp2p";
 		qcom,smem = <443>, <429>;
