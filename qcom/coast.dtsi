@@ -616,4 +616,5 @@
 };
 
 #include "coast-pinctrl.dtsi"
+#include "coast-regulators.dtsi"
 #include "coast-reserved-memory.dtsi"
