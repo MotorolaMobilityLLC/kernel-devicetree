@@ -473,6 +473,34 @@
 		};
 	};
 
+	modem_pas: remoteproc-mss@04000000 {
+		compatible = "qcom,art-modem-pas";
+		reg = <0x0 0x4000000 0x0 0x10000>;
+
+		status = "disabled";
+	};
+
+	adsp_pas: remoteproc-adsp@07000000 {
+		compatible = "qcom,art-adsp-pas";
+		reg = <0x0 0x07000000 0x0 0x10000>;
+
+		status = "disabled";
+	};
+
+	cdsp_pas: remoteproc-cdsp@26300000 {
+		compatible = "qcom,art-cdsp-pas";
+		reg = <0x0 0x26300000 0x0 0x10000>;
+
+		status = "disabled";
+	};
+
+	soccp_pas: remoteproc-soccp@a0480000 {
+		compatible = "qcom,art-soccp-pas";
+		reg = <0x0 0xa0480000 0x0 0x10000>;
+
+		status = "disabled";
+	};
+
 	wpss_pas: remoteproc-wpss@9e300000 {
 		compatible = "qcom,pebble-wpss-pas";
 		reg = <0x0 0x9e300000 0x0 0x10000>;
