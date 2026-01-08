@@ -2434,6 +2434,24 @@
 		};
 	};
 
+	lpass_stm: lpass-stm {
+		compatible = "arm,coresight-dummy-source-qdcp";
+		device-name = "lpass_stm";
+		trace-name = "lpass-stm";
+		atid = <25>;
+		qcom,source-type = <0>;
+		qcom,qmi-id = <0x1135e000>;
+
+		out-ports {
+			port {
+				lpass_stm_out_tmc_etf: endpoint {
+					remote-endpoint =
+					<&tmc_etf_in_lpass_stm>;
+				};
+			};
+		};
+	};
+
 	tmc_etf: tmc@11305000 {
 		compatible = "qcom,coresight-tmc-qdcp";
 		qcom,tmc-id = <0x0 0x11305000>;
@@ -2483,6 +2501,14 @@
 				tmc_etf_in_funnel_remote_etm: endpoint {
 					remote-endpoint =
 					<&funnel_remote_etm_out_tmc_etf>;
+				};
+			};
+
+			port@5 {
+				reg = <5>;
+				tmc_etf_in_lpass_stm: endpoint {
+					remote-endpoint =
+					<&lpass_stm_out_tmc_etf>;
 				};
 			};
 		};
@@ -2611,6 +2637,10 @@
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
+
+		qcom,cti-gpio-trigout = <20>;
+		pinctrl-names = "cti-trigout-pctrl";
+		pinctrl-0 = <&trigout_a>;
 	};
 
 	cti@11005000 {
