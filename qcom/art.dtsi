@@ -7501,7 +7501,7 @@
 		compatible = "qcom,platform-mpam";
 		reg = <0x0 0x1d83a400 0x0 0x400>;
 		reg-names = "mon-base";
-		qcom,msc-id = <3>;
+		qcom,msc-id = <2>;
 		qcom,msc-name = "noc_bw";
 		qcom,gears = "low", "medium", "high", "veryhigh";
 		qcom,gear-id = <1>, <2>, <3>, <4>;
