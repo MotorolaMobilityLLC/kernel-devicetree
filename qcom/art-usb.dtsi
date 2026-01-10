@@ -89,6 +89,7 @@
 			maximum-speed = "super-speed-plus";
 			usb-role-switch;
 			xhci-skip-phy-init-quirk;
+			num-hc-interrupters = /bits/ 16 <3>;
 		};
 
 		ports {
@@ -191,6 +192,13 @@
 				};
 			};
 		};
+	};
+
+	usb_audio_qmi_dev {
+		compatible = "qcom,usb-audio-qmi-dev";
+		iommus = <&apps_smmu 0xc0b 0x0>;
+		qcom,usb-audio-stream-id = <0xb>;
+		qcom,usb-audio-intr-num = <2>;
 	};
 };
 
