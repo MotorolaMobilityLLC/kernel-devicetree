@@ -2070,8 +2070,8 @@
 };
 
 &pmih010x_haptics {
-	qcom,vmax-mv = <1850>;
-	qcom,lra-period-us = <7692>;
+	qcom,vmax-mv = <1300>;
+	qcom,lra-period-us = <5880>;
 };
 
 &battery_charger {
