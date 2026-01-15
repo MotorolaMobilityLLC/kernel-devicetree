@@ -1,0 +1,88 @@
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: http://devicetree.org/schemas/arm/msm/qcom,slc-perfmon.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
+
+title: Qualcomm Technologies, Inc. SLC PERFMON Module
+
+maintainers:
+  - Atharva Kulkarni <athakulk@qti.qualcomm.com>
+
+description: |+
+  Performance monitoring is a module present in LLCC which monitors
+  the traffic passing through system cache. SLC PERFMON is an interface
+  to pass the configuration parameters to SLC Performance Monitoring
+  feature implemented in CPUCP and collect SLC data traffic dumps
+  from SLC Performance Monitoring Tool. Configuration and collecting dumps
+  can be done using SYSFS nodes.
+
+  The device tree parameters for the slc-perfmon are:
+
+properties:
+  compatible:
+    enum:
+      - qcom,slc-perfmon
+
+  reg:
+    items:
+      - description: PERFMON base register region
+      - description: TRP 0 base register region
+      - description: TRP 1 base register region
+      - description: TRP 2 base register region
+      - description: TRP 3 base register region
+      - description: TRP OR broadcast base register region
+
+  reg-names:
+    items:
+      - const: perfmon_base
+      - const: trp_0_base
+      - const: trp_1_base
+      - const: trp_2_base
+      - const: trp_3_base
+      - const: trp_or_bcast_base
+
+  perfmon_offset:
+    $ref: /schemas/types.yaml#/definitions/uint32-array
+    description: |
+      Offset to access perfmon memory
+    minItems: 1
+    maxItems: 2
+
+  clocks:
+    maxItems: 1
+    description: |
+      QDSS clock for performance monitoring
+
+  clock-names:
+    items:
+      - const: qdss_clk
+
+  slc-scid-status-snapshot:
+    type: boolean
+    description: |
+      Snapshot-based SCID capacity dump
+
+required:
+  - compatible
+  - reg
+  - reg-names
+  - perfmon_offset
+
+additionalProperties: false
+
+examples:
+  - |
+    slc_perfmon {
+        compatible = "qcom,slc-perfmon";
+        reg = <0x0 0x1d83a800 0x0 0x400>, <0x0 0x01100000 0x0 0x50000>,
+              <0x0 0x01180000 0x0 0x50000>, <0x0 0x01200000 0x0 0x50000>,
+              <0x0 0x01280000 0x0 0x50000>, <0x0 0x1300000 0x0 0x50000> ;
+        reg-names = "perfmon_base", "trp_0_base", "trp_1_base",
+                    "trp_2_base", "trp_3_base", "trp_or_bcast_base";
+        perfmon_offset = <0x300>;
+        clocks = <&aoss_qmp QDSS_CLK>;
+        clock-names = "qdss_clk";
+        slc-scid-status-snapshot;
+    };
+...

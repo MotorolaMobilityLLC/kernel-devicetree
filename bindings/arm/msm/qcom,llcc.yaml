@@ -60,37 +60,6 @@ properties:
     description: Defines whether the sct descriptors are initialized the llcc driver
     type: boolean
 
-  child-node:
-    description: |
-      - Container of slc_perfmon node
-    type: object
-    properties:
-      compatible:
-        items:
-          - const: qcom,slc-perfmon
-
-      reg:
-        description: |
-          MPAM Memory base address and PERFMON regmaps
-        minItems: 1
-        maxItems: 6
-      reg-names:
-        minItems: 1
-        maxItems: 6
-      perfmon_offset:
-        description: |
-          Offset to access perfmon memory
-        minItems: 1
-        maxItems: 2
-      slc-scid-status-snapshot:
-        description:
-          Snapshot-based SCID capacity dump
-
-    required:
-      - compatible
-
-    additionalProperties: false
-
 required:
   - compatible
   - reg
@@ -166,7 +135,4 @@ examples:
           "llcc3_base", "llcc_broadcast_base";
       interrupts = <GIC_SPI 582 IRQ_TYPE_LEVEL_HIGH>;
 
-      llcc_perfmon {
-          compatible = "qcom,llcc-perfmon";
-      };
     };
