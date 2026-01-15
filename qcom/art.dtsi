@@ -22,6 +22,8 @@
 #include <dt-bindings/soc/qcom,rpmh-rsc.h>
 #include <dt-bindings/spmi/spmi.h>
 #include <dt-bindings/mailbox/qcom-ipcc-art.h>
+#include <dt-bindings/power/qcom-aoss-qmp.h>
+#include <dt-bindings/clock/qcom,aop-qmp.h>
 
 / {
 	model = "Qualcomm Technologies, Inc. Art";
@@ -6544,6 +6546,22 @@
 		cap-based-alloc-and-pwr-collapse;
 		qcom,sct-initialized;
 		ranges;
+	};
+
+	slc_perfmon: qcom,slc_perfmon {
+		compatible = "qcom,slc-perfmon";
+		/* Use mpam memory with the offset of 512B and size of 512B */
+		reg = <0x0 0x1d83a800 0x0 0x400>,
+			<0x0 0x31800000 0x0 0x60000>, <0x0 0x32800000 0x0 0x60000>,
+			<0x0 0x31C00000 0x0 0x60000>, <0x0 0x32C00000 0x0 0x60000>,
+			<0x0 0x34800000 0x0 0x60000>;
+		reg-names = "perfmon_base",
+			"trp_0_base", "trp_1_base", "trp_2_base", "trp_3_base",
+			"trp_or_bcast_base";
+		perfmon_offset = <0x300>;
+		clocks = <&aoss_qmp QDSS_CLK>;
+		clock-names = "qdss_clk";
+		slc-scid-status-snapshot;
 	};
 
 	gic-interrupt-router {
