@@ -40,7 +40,9 @@ ART_BOARDS += \
 		artl-mtp-fig-pro-overlay.dtbo \
 		artl-mtp-peach-st54l-overlay.dtbo \
 		artl-mtp-peach-qmp1000-overlay.dtbo \
-		arth-mtp-overlay.dtbo
+		arth-mtp-overlay.dtbo \
+		arth-cdp-overlay.dtbo \
+		arth-rcm-overlay.dtbo
 
 NOAPQ_ART_BOARDS += \
                art-rumi-overlay.dtbo
