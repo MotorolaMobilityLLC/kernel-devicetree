@@ -6047,6 +6047,8 @@
 // Disable msi interrupt in rumi
 //		msi-parent = <&gic_its 0x60>;
 
+		qcom,disable-ber-mon;
+
 		status = "disabled";
 
 		qos0 {
