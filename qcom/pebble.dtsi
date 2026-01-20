@@ -12,6 +12,8 @@
 #include <dt-bindings/clock/qcom,pebble-videocc.h>
 #include <dt-bindings/clock/qcom,rpmh.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/interconnect/qcom,icc.h>
+#include <dt-bindings/interconnect/qcom,pebble.h>
 #include <dt-bindings/soc/qcom,ipcc.h>
 #include <dt-bindings/mailbox/qcom-ipcc-art.h>
 / {
@@ -527,6 +529,124 @@
 		qcom,secure-eud-en;
 		qcom,eud-utmi-delay = /bits/ 16 <255>;
 		status = "disabled";
+	};
+
+	clk_virt: interconnect@0 {
+		compatible = "qcom,pebble-clk_virt";
+		qcom,stub;
+		qcom,skip-qos;
+		#interconnect-cells = <1>;
+	};
+
+	mc_virt: interconnect@1 {
+		compatible = "qcom,pebble-mc_virt";
+		qcom,stub;
+		qcom,skip-qos;
+		#interconnect-cells = <1>;
+	};
+
+	cnoc_main: interconnect@1500000 {
+		compatible = "qcom,pebble-cnoc_main";
+		reg = <0x0 0x01500000 0x0 0x20000>;
+		qcom,stub;
+		qcom,skip-qos;
+		#interconnect-cells = <1>;
+	};
+
+	system_noc: interconnect@1680000 {
+		compatible = "qcom,pebble-system_noc";
+		reg = <0x0 0x01680000 0x0 0x20080>;
+		qcom,stub;
+		qcom,skip-qos;
+		#interconnect-cells = <1>;
+	};
+
+	stdst_cfg: interconnect@313C0000 {
+		compatible = "qcom,pebble-stdst_cfg";
+		reg = <0x0 0x313c0000 0x0 0x9000>;
+		qcom,stub;
+		qcom,skip-qos;
+		#interconnect-cells = <1>;
+	};
+
+	stdst_main: interconnect@3000000 {
+		compatible = "qcom,pebble-stdst_main";
+		reg = <0x0 0x03000000 0x0 0xf9000>;
+		qcom,stub;
+		qcom,skip-qos;
+		#interconnect-cells = <1>;
+	};
+
+	pcie_noc: interconnect@16c0000 {
+		compatible = "qcom,pebble-pcie_anoc";
+		reg = <0x0 0x016c0000 0x0 0x12400>;
+		qcom,stub;
+		qcom,skip-qos;
+		#interconnect-cells = <1>;
+	};
+
+	aggre_noc: interconnect@f00000 {
+		compatible = "qcom,pebble-aggre_noc";
+		reg = <0x0 0x00f00000 0x0 0x56200>;
+		qcom,stub;
+		qcom,skip-qos;
+		#interconnect-cells = <1>;
+	};
+
+	mmss_noc: interconnect@1780000 {
+		compatible = "qcom,pebble-mmss_noc";
+		reg = <0x0 0x1780000 0x0 0x5f800>;
+		qcom,stub;
+		qcom,skip-qos;
+		#interconnect-cells = <1>;
+	};
+
+	gem_noc: interconnect@31100000 {
+		compatible = "qcom,pebble-gem_noc";
+		reg = <0x0 0x31100000 0x0 0x160200>;
+		qcom,stub;
+		qcom,skip-qos;
+		#interconnect-cells = <1>;
+	};
+
+	nsp_noc: interconnect@260c0000 {
+		compatible = "qcom,pebble-nsp_noc";
+		reg = <0x0 0x260c0000 0x0 0x21280>;
+		qcom,stub;
+		qcom,skip-qos;
+		#interconnect-cells = <1>;
+	};
+
+	lpass_ag_noc: interconnect@8f40000 {
+		compatible = "qcom,pebble-lpass_ag_noc";
+		reg = <0x0 0x08f40000 0x0 0xc080>;
+		qcom,stub;
+		qcom,skip-qos;
+		#interconnect-cells = <1>;
+	};
+
+	lpass_lpiaon_noc: interconnect@7c00000 {
+		compatible = "qcom,pebble-lpass_lpiaon_noc";
+		reg = <0x0 0x07c00000 0x0 0x19080>;
+		qcom,stub;
+		qcom,skip-qos;
+		#interconnect-cells = <1>;
+	};
+
+	lpass_lpicx_noc: interconnect@7c20000 {
+		compatible = "qcom,pebble-lpass_lpicx_noc";
+		reg = <0x0 0x07c20000 0x0 0x46080>;
+		qcom,stub;
+		qcom,skip-qos;
+		#interconnect-cells = <1>;
+	};
+
+	llclpi_noc: interconnect@7cd0000 {
+		compatible = "qcom,pebble-llclpi_noc";
+		reg = <0x0 0x07cd0000 0x0 0x17200>;
+		qcom,stub;
+		qcom,skip-qos;
+		#interconnect-cells = <1>;
 	};
 
 	qcom,mem-buf {
