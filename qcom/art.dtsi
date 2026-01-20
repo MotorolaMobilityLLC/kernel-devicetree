@@ -7497,6 +7497,7 @@
 	ddr_freq_table: ddr-freq-table {
 		ddr5 {
 			qcom,ddr-type = <8>;
+			qcom,bus-width = <4>;
 			qcom,freq-tbl =
 				<  547000 >,
 				< 1353000 >,
@@ -7513,6 +7514,7 @@
 
 		ddr6 {
 			qcom,ddr-type = <9>;
+			qcom,bus-width = <6>;
 			qcom,freq-tbl =
 				<  547000 >,
 				< 1353000 >,
@@ -7553,7 +7555,6 @@
 		qcom_ddr_dcvs_hw: ddr {
 			compatible = "qcom,dcvs-hw";
 			qcom,dcvs-hw-type = <0>;
-			qcom,bus-width = <4>;
 			qcom,freq-tbl = <&ddr_freq_table>;
 
 			ddr_dcvs_sp: sp {
