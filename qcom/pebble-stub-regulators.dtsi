@@ -1,0 +1,833 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
+
+&soc {
+		L1B:
+		L1B_E0:
+		pmh0101_l1: vreg-pmh0101-l1 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0101_l1";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1650000>;
+			regulator-max-microvolt = <2000000>;
+		};
+
+		L2B:
+		L2B_E0:
+		pmh0101_l2: vreg-pmh0101-l2 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0101_l2";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <2600000>;
+			regulator-max-microvolt = <3544000>;
+		};
+
+		L3B:
+		L3B_E0:
+		pmh0101_l3: vreg-pmh0101-l3 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0101_l3";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1170000>;
+			regulator-max-microvolt = <1370000>;
+		};
+
+		L4B:
+		L4B_E0:
+		pmh0101_l4: vreg-pmh0101-l4 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0101_l4";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1504000>;
+			regulator-max-microvolt = <3544000>;
+		};
+
+		L5B:
+		L5B_E0:
+		pmh0101_l5: vreg-pmh0101-l5 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0101_l5";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <2300000>;
+			regulator-max-microvolt = <3544000>;
+		};
+
+		L6B:
+		L6B_E0:
+		pmh0101_l6: vreg-pmh0101-l6 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0101_l6";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1504000>;
+			regulator-max-microvolt = <3300000>;
+		};
+
+		L7B:
+		L7B_E0:
+		pmh0101_l7: vreg-pmh0101-l7 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0101_l7";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1504000>;
+			regulator-max-microvolt = <3300000>;
+		};
+
+		L8B:
+		L8B_E0:
+		pmh0101_l8: vreg-pmh0101-l8 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0101_l8";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1504000>;
+			regulator-max-microvolt = <3544000>;
+		};
+
+		L9B:
+		L9B_E0:
+		pmh0101_l9: vreg-pmh0101-l9 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0101_l9";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <2400000>;
+			regulator-max-microvolt = <2700000>;
+		};
+
+		L10B:
+		L10B_E0:
+		pmh0101_l10: vreg-pmh0101-l10 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0101_l10";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1650000>;
+			regulator-max-microvolt = <2000000>;
+		};
+
+		L11B:
+		L11B_E0:
+		pmh0101_l11: vreg-pmh0101-l11 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0101_l11";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1100000>;
+			regulator-max-microvolt = <1950000>;
+		};
+
+		L12B:
+		L12B_E0:
+		pmh0101_l12: vreg-pmh0101-l12 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0101_l12";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1080000>;
+			regulator-max-microvolt = <2000000>;
+		};
+
+		L13B:
+		L13B_E0:
+		pmh0101_l13: vreg-pmh0101-l13 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0101_l13";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <2650000>;
+			regulator-max-microvolt = <3544000>;
+		};
+
+		L14B:
+		L14B_E0:
+		pmh0101_l14: vreg-pmh0101-l14 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0101_l14";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <2800000>;
+			regulator-max-microvolt = <3544000>;
+		};
+
+		L15B:
+		L15B_E0:
+		pmh0101_l15: vreg-pmh0101-l15 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0101_l15";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1620000>;
+			regulator-max-microvolt = <1980000>;
+		};
+
+		L16B:
+		L16B_E0:
+		pmh0101_l16: vreg-pmh0101-l16 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0101_l16";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1650000>;
+			regulator-max-microvolt = <3544000>;
+		};
+
+		L17B:
+		L17B_E0:
+		pmh0101_l17: vreg-pmh0101-l17 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0101_l17";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <2400000>;
+			regulator-max-microvolt = <2700000>;
+		};
+
+		L18B:
+		L18B_E0:
+		pmh0101_l18: vreg-pmh0101-l18 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0101_l18";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1080000>;
+			regulator-max-microvolt = <2000000>;
+		};
+
+		BOB1:
+		BOB1_E0:
+		B1B_E0:
+		pmh0101_b1b: vreg-pmh0101-b1b {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0101_bob1b";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <2500000>;
+			regulator-max-microvolt = <4500000>;
+		};
+
+		BOB2:
+		BOB2_E0:
+		B2B_E0:
+		pmh0101_b2b: vreg-pmh0101-b2b {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0101_bob2b";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <2500000>;
+			regulator-max-microvolt = <4500000>;
+		};
+
+		S3C:
+		S3C_E0:
+		pmh0104_s3: vreg-pmh0104-s3 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0104_s3";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <2156000>;
+			regulator-max-microvolt = <2700000>;
+		};
+
+		S4C:
+		S4C_E0:
+		pmh0104_s4: vreg-pmh0104-s4 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0104_s4_level";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1700000>;
+			regulator-max-microvolt = <2100000>;
+		};
+
+		VDD_NSP1_LEVEL:
+		S1D_LEVEL:
+		S1D_E0_LEVEL:
+		pmh0110d_s1_level: vreg-pmh0110d-s1-level {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110d_s1_level";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+			regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+		};
+
+		VDD_NSP2_LEVEL:
+		S4D_LEVEL:
+		S4D_E0_LEVEL:
+		pmh0110d_s4_level: vreg-pmh0110d-s4-level {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110d_s4_level";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+			regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+		};
+
+		S7D:
+		S7D_E0:
+		pmh0110d_s7: vreg-pmh0110d-s7 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110d_s7";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <713000>;
+			regulator-max-microvolt = <765000>;
+		};
+
+		S8D:
+		S8D_E0:
+		pmh0110d_s8: vreg-pmh0110d-s8 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110d_s8";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1010000>;
+			regulator-max-microvolt = <1120000>;
+		};
+
+		S9D:
+		S9D_E0:
+		pmh0110d_s9: vreg-pmh0110d-s9 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110d_s9";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <900000>;
+			regulator-max-microvolt = <2100000>;
+		};
+
+		VDD_GFX_LEVEL:
+		S1F_LEVEL:
+		S1F_E0_LEVEL:
+		pmh0110f_s1_level: vreg-pmh0110f-s1-level {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110f_s1_level";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+			regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+		};
+
+		VDD_CX_LEVEL:
+		S5F_LEVEL:
+		S5F_E0_LEVEL:
+		pmh0110f_s5_level: vreg-pmh0110f-s5-level {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110f_s5_level";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+			regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+		};
+
+		VDD_GFX_BX_LEVEL:
+		S7F_LEVEL:
+		S7F_E0_LEVEL:
+		pmh0110f_s7_level: vreg-pmh0110f-s7-level {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110f_s7_level";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+			regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+		};
+
+		VDD_LPI_CX_LEVEL:
+		S8F_LEVEL:
+		S8F_E0_LEVEL:
+		pmh0110f_s8_level: vreg-pmh0110f-s8-level {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110f_s8_level";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+			regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+		};
+
+		VDD_MODEM_LEVEL:
+		S9F_LEVEL:
+		S9F_E0_LEVEL:
+		pmh0110f_s9_level: vreg-pmh0110f-s9-level {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110f_s9_level";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt =<RPMH_REGULATOR_LEVEL_RETENTION>;
+			regulator-max-microvolt =<RPMH_REGULATOR_LEVEL_MAX>;
+		};
+
+		VDD_MXC_LEVEL:
+		S10F_LEVEL:
+		S10F_E0_LEVEL:
+		pmh0110f_s10_level: vreg-pmh0110f-s10-level {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110f_s10_level";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+			regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+		};
+
+		S7G:
+		S7G_E0:
+		pmh0110g_s7: vreg-pmh0110g-s7 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110g_s7";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <975000>;
+			regulator-max-microvolt = <2100000>;
+		};
+
+		S1I:
+		S1I_E0:
+		pmh0110i_s1: vreg-pmh0110i-s1 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110i_s1";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <300000>;
+			regulator-max-microvolt = <570000>;
+		};
+
+		VDD_A_EBI_LEVEL:
+		S2I_LEVEL:
+		S2I_E0_LEVEL:
+		pmh0110i_s2_level: vreg-pmh0110i-s2-level {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110i_s2_level";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+			regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+		};
+
+		VDD_MM_LEVEL:
+		S3I_LEVEL:
+		S3I_E0_LEVEL:
+		pmh0110i_s3_level: vreg-pmh0110i-s3-level {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110i_s3_level";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+			regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+		};
+
+		S4I:
+		S4I_E0:
+		pmh0110i_s4: vreg-pmh0110i-s4 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110i_s4";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <870000>;
+			regulator-max-microvolt = <970000>;
+		};
+
+		S5I:
+		S5I_E0:
+		pmh0110i_s5: vreg-pmh0110i-s5 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110i_s5";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <716000>;
+			regulator-max-microvolt = <1000000>;
+		};
+
+		S6I:
+		S6I_E0:
+		pmh0110i_s6: vreg-pmh0110i-s6 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110i_s6";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <716000>;
+			regulator-max-microvolt = <1000000>;
+		};
+
+		VDD_MXA_LEVEL:
+		S7I_LEVEL:
+		S7I_E0_LEVEL:
+		pmh0110i_s7_level: vreg-pmh0110i-s7-level {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110i_s7_level";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+			regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+		};
+
+		S8I:
+		S8I_E0:
+		pmh0110i_s8: vreg-pmh0110i-s8 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110i_s8";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <500000>;
+			regulator-max-microvolt = <1050000>;
+		};
+
+		VDD_GFX_MXC_LEVEL:
+		S9I_LEVEL:
+		S9I_E0_LEVEL:
+		pmh0110i_s9_level: vreg-pmh0110i-s9-level {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110i_s9_level";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+			regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+		};
+
+		S10I:
+		S10I_E0:
+		pmh0110i_s10: vreg-pmh0110i-s10 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110i_s10";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <900000>;
+			regulator-max-microvolt = <1300000>;
+		};
+
+		VDD_LPI_MX_LEVEL:
+		L1F_LEVEL:
+		L1F_E0_LEVEL:
+		pmh0110f_l1_level: vreg-pmh0110f-l1-level {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110f_l1";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <RPMH_REGULATOR_LEVEL_RETENTION>;
+			regulator-max-microvolt = <RPMH_REGULATOR_LEVEL_MAX>;
+		};
+
+		L2F:
+		L2F_E0:
+		pmh0110f_l2: vreg-pmh0110f-l2 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110f_l2";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <320000>;
+			regulator-max-microvolt = <2000000>;
+		};
+
+		L3F:
+		L3F_E0:
+		pmh0110f_l3: vreg-pmh0110f-l3 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110f_l3";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1000000>;
+			regulator-max-microvolt = <2000000>;
+		};
+
+		L4F:
+		L4F_E0:
+		pmh0110f_l4: vreg-pmh0110f-l4 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110f_l4";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1080000>;
+			regulator-max-microvolt = <1320000>;
+		};
+
+		L1D:
+		L1D_E0:
+		pmh0110d_l1: vreg-pmh0110d-l1 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110d_l1";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <830000>;
+			regulator-max-microvolt = <920000>;
+		};
+
+		L2D:
+		L2D_E0:
+		pmh0110d_l2: vreg-pmh0110d-l2 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110d_l2";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1600000>;
+			regulator-max-microvolt = <2000000>;
+		};
+
+		L3D:
+		L3D_E0:
+		pmh0110d_l3: vreg-pmh0110d-l3 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110d_l3";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <830000>;
+			regulator-max-microvolt = <950000>;
+		};
+
+		L4D:
+		L4D_E0:
+		pmh0110d_l4: vreg-pmh0110d-l4 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110d_l4";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <830000>;
+			regulator-max-microvolt = <950000>;
+		};
+
+		L1G:
+		L1G_E0:
+		pmh0110g_l1: vreg-pmh0110g-l1 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110g_l1";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1140000>;
+			regulator-max-microvolt = <1260000>;
+		};
+
+		L2G:
+		L2G_E0:
+		pmh0110g_l2: vreg-pmh0110g-l2 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110g_l2";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1140000>;
+			regulator-max-microvolt = <1260000>;
+		};
+
+		L3G:
+		L3G_E0:
+		pmh0110g_l3: vreg-pmh0110g-l3 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110g_l3";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1080000>;
+			regulator-max-microvolt = <1320000>;
+		};
+
+		L4G:
+		L4G_E0:
+		pmh0110g_l4: vreg-pmh0110g-l4 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110g_l4";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1080000>;
+			regulator-max-microvolt = <1980000>;
+		};
+
+		L1I:
+		L1I_E0:
+		pmh0110i_l1: vreg-pmh0110i-l1 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110i_l1";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <720000>;
+			regulator-max-microvolt = <950000>;
+		};
+
+		L2I:
+		L2I_E0:
+		pmh0110i_l2: vreg-pmh0110i-l2 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110i_l2";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <645000>;
+			regulator-max-microvolt = <1050000>;
+		};
+
+		L3I:
+		L3I_E0:
+		pmh0110i_l3: vreg-pmh0110i-l3 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110i_l3";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <825000>;
+			regulator-max-microvolt = <925000>;
+		};
+
+		L4I:
+		L4I_E0:
+		pmh0110i_l4: vreg-pmh0110i-l4 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmh0110i_l4";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <866000>;
+			regulator-max-microvolt = <958000>;
+		};
+
+		L1M:
+		L1M_E1:
+		pm8010m_l1: vreg-pm8010m-l1 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pm8010m_l1";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <900000>;
+			regulator-max-microvolt = <1100000>;
+		};
+
+		L2M:
+		L2M_E1:
+		pm8010m_l2: vreg-pm8010m-l2 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pm8010m_l2";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1000000>;
+			regulator-max-microvolt = <1200000>;
+		};
+
+		L3M:
+		L3M_E1:
+		pm8010m_l3: vreg-pm8010m-l3 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pm8010m_l3";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <2700000>;
+			regulator-max-microvolt = <2900000>;
+		};
+
+		L4M:
+		L4M_E1:
+		pm8010m_l4: vreg-pm8010m-l4 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pm8010m_l4";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1792000>;
+			regulator-max-microvolt = <3312000>;
+		};
+
+		L5M:
+		L5M_E1:
+		pm8010m_l5: vreg-pm8010m-l5 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pm8010m_l5";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <2700000>;
+			regulator-max-microvolt = <3000000>;
+		};
+
+		L6M:
+		L6M_E1:
+		pm8010m_l6: vreg-pm8010m-l6 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pm8010m_l6";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <2700000>;
+			regulator-max-microvolt = <2900000>;
+		};
+
+		L7M:
+		L7M_E1:
+		pm8010m_l7: vreg-pm8010m-l7 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pm8010m_l7";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <2100000>;
+			regulator-max-microvolt = <2300000>;
+		};
+
+		L1N:
+		L1N_E1:
+		pm8010n_l1: vreg-pm8010n-l1 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pm8010n_l1";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <720000>;
+			regulator-max-microvolt = <900000>;
+		};
+
+		L2N:
+		L2N_E1:
+		pm8010n_l2: vreg-pm8010n-l2 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pm8010n_l2";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1080000>;
+			regulator-max-microvolt = <1544000>;
+		};
+
+		L3N:
+		L3N_E1:
+		pm8010n_l3: vreg-pm8010n-l3 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pm8010n_l3";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1792000>;
+			regulator-max-microvolt = <1900000>;
+		};
+
+		L4N:
+		L4N_E1:
+		pm8010n_l4: vreg-pm8010n-l4 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pm8010n_l4";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1792000>;
+			regulator-max-microvolt = <3312000>;
+		};
+
+		L5N:
+		L5N_E1:
+		pm8010n_l5: vreg-pm8010n-l5 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pm8010n_l5";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <3200000>;
+			regulator-max-microvolt = <3544000>;
+		};
+
+		L6N:
+		L6N_E1:
+		pm8010n_l6: vreg-pm8010n-l6 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pm8010n_l6";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <2700000>;
+			regulator-max-microvolt = <2900000>;
+		};
+
+		L7N:
+		L7N_E1:
+		pm8010n_l7: vreg-pm8010n-l7 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pm8010n_l7";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <3130000>;
+			regulator-max-microvolt = <3470000>;
+		};
+
+		L1K:
+		L1K_E1:
+		pmr735d_l1: vreg-pmr735d-l1 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmr735d_l1";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <713000>;
+			regulator-max-microvolt = <765000>;
+		};
+
+		L2K:
+		L2K_E1:
+		pmr735d_l2: vreg-pmr735d-l2 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmr735d_l2";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <831000>;
+			regulator-max-microvolt = <892000>;
+		};
+
+		L3K:
+		L3K_E1:
+		pmr735d_l3: vreg-pmr735d-l3 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmr735d_l3";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1050000>;
+			regulator-max-microvolt = <2000000>;
+		};
+
+		L4K:
+		L4K_E1:
+		pmr735d_l4: vreg-pmr735d-l4 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmr735d_l4";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1080000>;
+			regulator-max-microvolt = <2000000>;
+		};
+
+		L5K:
+		L5K_E1:
+		pmr735d_l5: vreg-pmr735d-l5 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmr735d_l5";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <915000>;
+			regulator-max-microvolt = <970000>;
+		};
+
+		L6K:
+		L6K_E1:
+		pmr735d_l6: vreg-pmr735d-l6 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmr735d_l6";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <1050000>;
+			regulator-max-microvolt = <2000000>;
+		};
+
+		L7K:
+		L7K_E1:
+		pmr735d_l7: vreg-pmr735d-l7 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmr735d_l7";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <713000>;
+			regulator-max-microvolt = <765000>;
+		};
+};
