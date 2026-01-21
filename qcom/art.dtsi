@@ -6636,6 +6636,10 @@
 		read-only;
 		ranges;
 
+		ssip_config: ssip_config@148 {
+			reg = <0x148 0x4>;
+		};
+
 		gpu_speed_bin: gpu_speed_bin@142 {
 			reg = <0x142 0x2>;
 			bits = <3 9>;
