@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "pebble-cdp.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Pebble CDP + Fig + Pandeiro + UFS5.0";
+	compatible = "qcom,pebble-cdp", "qcom,cdp", "qcom,pebble";
+	qcom,msm-id = <735 0x10000>;
+	qcom,board-id = <0x20001 0x0>;
+};
