@@ -15,13 +15,13 @@ sa11-atl-1100mah {
     fcc_design = <1100>;
     ui_full = <95>;
     config_profile_info = [2d 00 00 00 00 00 00 00
-                ac be bc ca b8 af c5 9b
-                82 f7 d2 9c 84 68 55 48
-                3b 38 32 82 4a e1 f3 cd
-                d8 cd cc d2 d8 d8 d9 e6
-                e5 ce c5 b8 bc c2 c7 c9
-                ce 8b 88 e1 fd ff ff a4
-                20 7e 7b 10 00 81 2e 00
-                00 00 64 10 90 58 00 00
-                00 00 00 00 00 00 00 07];
+                ad be bf cc be b8 b5 7e
+                5e fc d6 9f 87 6b 58 4a
+                3e 3b 34 7f 82 e3 6c ec
+                c4 c1 c9 d2 e6 ea de dd
+                ec ee e7 d5 d2 d2 d6 d9
+                e6 d7 c9 e8 fe ff ff 9f
+                20 7e 7b 10 00 81 24 06
+                00 00 64 27 90 50 00 00
+                00 00 00 00 00 00 00 19];
 };
