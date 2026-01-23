@@ -3,7 +3,7 @@
  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
-#include "art.dtsi"
+#include "artl.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. Arth SoC";
