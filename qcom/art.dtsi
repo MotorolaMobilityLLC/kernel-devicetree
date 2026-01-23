@@ -7911,6 +7911,7 @@
 		reg = <0x0 0x1d83a400 0x0 0x400>;
 		reg-names = "mon-base";
 		qcom,cluster-num = <2>;
+		qcom,slc-size-kb = <8192>;
 		qcom,devfreq = <&msm_gpu>;
 	};
 };
