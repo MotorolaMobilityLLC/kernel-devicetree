@@ -157,8 +157,8 @@
 	compatible = "simple-bus";
 
 	tlmm: pinctrl@f000000 {
-		compatible = "qcom,art-tlmm";
-		reg = <0x0 0xf000000 0x0 0x202000>;
+		compatible = "qcom,pebble-tlmm";
+		reg = <0x0 0xf000000 0x0 0x1000000>;
 		interrupts = <GIC_ESPI 272 IRQ_TYPE_LEVEL_HIGH>;
 		gpio-controller;
 		#gpio-cells = <2>;
