@@ -222,6 +222,7 @@
 				reg = <1>;
 
 				ucsi_audio_mux: endpoint {
+					remote-endpoint = <&wcd_usbss_mux>;
 				};
 			};
 		};
