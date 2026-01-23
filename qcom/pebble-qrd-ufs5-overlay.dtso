@@ -10,7 +10,7 @@
 
 / {
 	model = "Qualcomm Technologies, Inc. Pebble QRD + UFS5.0";
-	compatible = "qcom,pebble-qrd", "qcom,qrd", "qcom,pebble";
-	qcom,msm-id = <735 0x10000>;
+	compatible = "qcom,pebble-qrd", "qcom,pebblep-qrd", "qcom,qrd", "qcom,pebble", "qcom,pebblep";
+	qcom,msm-id = <735 0x10000>, <741 0x10000>;
 	qcom,board-id = <0x2000b 0x0>;
 };

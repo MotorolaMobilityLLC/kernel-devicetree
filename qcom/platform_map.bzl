@@ -66,6 +66,10 @@ _platform_map = {
         "dtb_list": [
             # keep sorted
             {"name": "pebble.dtb"},
+            {
+                "name": "pebblep.dtb",
+                "apq": True,
+            },
         ],
         "dtbo_list": [
             # keep sorted

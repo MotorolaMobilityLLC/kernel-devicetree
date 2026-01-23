@@ -10,7 +10,7 @@
 
 / {
 	model = "Qualcomm Technologies, Inc. Pebble MTP + Rf(P) + pandeiro";
-	compatible = "qcom,pebble-mtp", "qcom,mtp", "qcom,pebble";
-	qcom,msm-id = <735 0x10000>;
+	compatible = "qcom,pebble-mtp", "qcom,pebblep-mtp", "qcom,mtp", "qcom,pebble", "qcom,pebblep";
+	qcom,msm-id = <735 0x10000>, <741 0x10000>;
 	qcom,board-id = <0x20008 0x0>;
 };
