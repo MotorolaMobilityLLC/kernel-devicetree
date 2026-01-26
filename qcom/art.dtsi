@@ -7575,6 +7575,8 @@
 		cpu {
 			qcom,client-id = <0x1>;
 			qcom,client-name = "cpu";
+			qcom,gears = "verylow", "low", "medium", "high", "veryhigh";
+			qcom,gear-id = <1>, <2>, <3>, <4>, <5>;
 		};
 
 		gpu {
