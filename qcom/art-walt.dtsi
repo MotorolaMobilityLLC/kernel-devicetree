@@ -5,15 +5,15 @@
 
 &soc {
 	walt {
-		#address-cells = <1>;
-		#size-cells = <1>;
+		#address-cells = <2>;
+		#size-cells = <2>;
 		ranges;
 
 		qcom,cycle-cntr {
 			compatible = "qcom,gclk";
-			reg = <0x19880718 0x8>,
-				<0x19880730 0x8>,
-				<0x19880700 0x8>;
+			reg = <0x0 0x19880718 0x0 0x8>,
+				<0x0 0x19880730 0x0 0x8>,
+				<0x0 0x19880700 0x0 0x8>;
 			reg-names = "freq-domain1",
 				"freq-domain2",
 				"freq-domain0";
