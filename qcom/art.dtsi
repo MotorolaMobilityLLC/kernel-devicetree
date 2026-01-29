@@ -7623,6 +7623,27 @@
 		};
 	};
 
+	qcom-mpam-msc {
+		compatible = "qcom,mpam-msc";
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+
+		qcom-slc-mpam@1d83a800 {
+			compatible = "qcom,slc-mpam";
+			reg = <0x1d83a800 0x800>;
+			reg-names = "mon-base";
+			qcom,msc-id = <2>;
+			qcom,msc-name = "slc";
+			qcom,dev-index = <0>;
+		};
+	};
+
+	qcom_slc_mpam: qcom,slc_mpam {
+		compatible = "qcom,mpam-slc";
+		qcom,msc-name = "slc";
+	};
+
 	qcom_pmu: qcom,pmu {
 		compatible = "qcom,pmu";
 		qcom,long-counter;
