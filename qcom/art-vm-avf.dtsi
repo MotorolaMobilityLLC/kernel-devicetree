@@ -147,6 +147,20 @@
 				peer-default;
 			};
 
+			gh-ssr-dbl {
+				vdevice-type = "doorbell";
+				generate = "/hypervisor/gh-ssr-dbl";
+				qcom,label = <0x10a>;
+				peer-default;
+			};
+
+			gh-ssr-dbl-source {
+				vdevice-type = "doorbell-source";
+				generate = "/hypervisor/gh-ssr-dbl-source";
+				qcom,label = <0x10a>;
+				peer-default;
+			};
+
 			test-large-dmabuf-tuivm {
 				vdevice-type = "message-queue-pair";
 				generate = "/hypervisor/test-large-dmabuf-tuivm-pair";
@@ -332,6 +346,7 @@
 			&qcom_dma_heaps
 			&sdei
 			&qcom_sdei
+			&gh_ssr_notifier
 			>;
 	};
 
@@ -466,6 +481,12 @@
 	qcom_test_dbl_tuivm: qcom,test-dbl-tuivm {
 		compatible = "qcom,gh-dbl";
 		qcom,label = <0x104>;
+	};
+
+	gh_ssr_notifier: gh_ssr_notifier {
+		compatible = "qcom,gh-ssr-notif";
+		qcom,ss-name = "cdsp";
+		gunyah-label = <0x10a>;
 	};
 
 	qcom_test_msgq_tuivm: qcom,test-msgq-tuivm {
