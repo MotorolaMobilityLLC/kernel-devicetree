@@ -18,4 +18,13 @@ pmg1110: pmg1110@9 {
 		interrupts = <0x9 0xa 0x0 IRQ_TYPE_EDGE_BOTH>;
 		#thermal-sensor-cells = <0>;
 	};
+
+	pmg1110_gpios: pinctrl@8800 {
+		compatible = "qcom,pmg1110-gpio";
+		reg = <0x8800>;
+		gpio-controller;
+		#gpio-cells = <2>;
+		interrupt-controller;
+		#interrupt-cells = <2>;
+	};
 };
