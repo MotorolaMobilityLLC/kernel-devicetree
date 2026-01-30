@@ -480,13 +480,15 @@ art_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += art-vm-base.dtb \
 				art-vm-cdp-overlay.dtbo \
 				art-vm-rumi-overlay.dtbo \
 				art-vm-omtp-overlay.dtbo \
+				arth-vm-mtp-overlay.dtbo \
 				art-oemvm-base.dtb \
 				art-oemvm-mtp-overlay.dtbo \
 				art-oemvm-qrd-overlay.dtbo \
 				art-oemvm-rcm-overlay.dtbo \
 				art-oemvm-cdp-overlay.dtbo \
 				art-oemvm-rumi-overlay.dtbo \
-				art-oemvm-omtp-overlay.dtbo
+				art-oemvm-omtp-overlay.dtbo \
+				arth-oemvm-mtp-overlay.dtbo
 dtb-y += $(art_tuivm-dtb-y)
 
 endif
