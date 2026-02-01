@@ -92,6 +92,7 @@ _platform_map = {
             {"name": "art-vm-rcm-overlay.dtbo"},
             {"name": "art-vm-rumi-overlay.dtbo"},
         ],
+        "binary_compatible_with": ["arth-tuivm"],
     },
     "art-oemvm": {
         "dtb_list": [
@@ -107,6 +108,19 @@ _platform_map = {
             {"name": "art-oemvm-qrd-overlay.dtbo"},
             {"name": "art-oemvm-rcm-overlay.dtbo"},
             {"name": "art-oemvm-rumi-overlay.dtbo"},
+        ],
+        "binary_compatible_with": ["arth-oemvm"],
+    },
+    "arth-tuivm": {
+        "dtbo_list": [
+            # keep sorted
+            {"name": "arth-vm-mtp-overlay.dtbo"},
+        ],
+    },
+    "arth-oemvm": {
+        "dtbo_list": [
+            # keep sorted
+            {"name": "arth-oemvm-mtp-overlay.dtbo"},
         ],
     },
     "autogvm": {
