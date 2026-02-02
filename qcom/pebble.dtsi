@@ -23,7 +23,9 @@
 	#size-cells = <2>;
 	memory { device_type = "memory"; reg = <0 0 0 0>; };
 
-	aliases { };
+	aliases {
+		serial0 = &uart7;
+	};
 
 	chosen: chosen {
 		bootargs = "nokaslr kpti=0 log_buf_len=256K swiotlb=0 loop.max_part=7 ";
@@ -243,6 +245,31 @@
 		method = "smc";
 	};
 
+	qupv3_id_1: geniqup@ac0000 {
+		compatible = "qcom,geni-se-qup";
+		reg = <0x0 0xac0000 0x0 0x2000>;
+		clocks = <&gcc GCC_QUPV3_WRAP_1_M_AXI_CLK>,
+			 <&gcc GCC_QUPV3_WRAP_1_S_AHB_CLK>;
+		clock-names = "m-ahb",
+			      "s-ahb";
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+		status = "disabled";
+
+		uart7: serial@a9c000 {
+			compatible = "qcom,geni-debug-uart";
+			reg = <0x0 0xa9c000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 899 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S7_CLK>;
+			clock-names = "se";
+			pinctrl-0 = <&qup_uart7_tx>, <&qup_uart7_rx>;
+			pinctrl-1 = <&qup_uart7_sleep>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+	};
+
 	intc: interrupt-controller@17000000 {
 		compatible = "arm,gic-v3";
 		#interrupt-cells = <3>;
@@ -350,6 +377,21 @@
 		#interrupt-cells = <2>;
 		interrupts = <GIC_ESPI 272 IRQ_TYPE_LEVEL_HIGH>;
 		/* TODO: Add qcom,gpios-reserved & wakeup-parent */
+
+		qup_uart7_tx: qup-uart7-tx-state {
+			pins = "gpio62";
+			function = "qup1_se7_l2";
+		};
+
+		qup_uart7_rx: qup-uart7-rx-state {
+			pins = "gpio63";
+			function = "qup1_se7_l3";
+		};
+
+		qup_uart7_sleep: qup-uart7-sleep-state {
+			pins = "gpio62", "gpio63";
+			function = "gpio";
+		};
 	};
 
 	wdog: qcom,wdt@17600000 {
