@@ -19,6 +19,7 @@
 
 	chosen: chosen {
 		bootargs = "nokaslr kpti=0 log_buf_len=256K swiotlb=0";
+		stdout-path = "serial0:115200n8";
 	};
 
 	cpus {
