@@ -235,6 +235,16 @@
 	};
 };
 
+&reserved_memory {
+	qmc_dma_mem: qmc_dma_region {
+		compatible = "shared-dma-pool";
+		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
+		reusable;
+		alignment = <0x0 0x400000>;
+		size = <0x0 0x1000000>;
+	};
+};
+
 &soc {
 	#address-cells = <2>;
 	#size-cells = <2>;
