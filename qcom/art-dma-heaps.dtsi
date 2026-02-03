@@ -27,5 +27,10 @@
 			qcom,max-align = <9>;
 			memory-region = <&non_secure_display_memory>;
 		};
+
+		qcom,sc-tcm-heap {
+			qcom,dma-heap-name = "qcom,sc-tcm";
+			qcom,dma-heap-type = <HEAP_TYPE_SC_TCM_CARVEOUT>;
+		};
 	};
 };
