@@ -12,5 +12,5 @@
 	model = "Qualcomm Technologies, Inc. Arth SoC + Pebble CDP";
 	compatible = "qcom,pebble-cdp", "qcom,arth-cdp", "qcom,cdp", "qcom,arth", "qcom,pebble";
 	qcom,msm-id = <760 0x10000>;
-	qcom,board-id = <0x10001 0x0>;
+	qcom,board-id = <0x50001 0x0>;
 };

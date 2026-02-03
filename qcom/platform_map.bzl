@@ -58,7 +58,6 @@ _platform_map = {
             # keep sorted
             {"name": "arth-mtp-overlay.dtbo"},
             {"name": "arth-cdp-overlay.dtbo"},
-            {"name": "arth-rcm-overlay.dtbo"},
         ],
     },
     "pebble": {
