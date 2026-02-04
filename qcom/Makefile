@@ -15,7 +15,7 @@ add-overlays = $(foreach o,$1,$(foreach b,$2,$(eval $(basename $b)-$(basename $o
 
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
 
-ART_BASE_DTB += art.dtb art-v2.dtb artl.dtb arth.dtb
+ART_BASE_DTB += art.dtb art-v2.dtb artl.dtb
 ART_APQ_BASE_DTB += artp.dtb artp-v2.dtb
 
 ART_BOARDS += \
@@ -39,15 +39,25 @@ ART_BOARDS += \
 		artl-mtp-fig-qmp1000-3.5mm-overlay.dtbo \
 		artl-mtp-fig-pro-overlay.dtbo \
 		artl-mtp-peach-st54l-overlay.dtbo \
-		artl-mtp-peach-qmp1000-overlay.dtbo \
-		arth-mtp-overlay.dtbo \
-		arth-cdp-overlay.dtbo
+		artl-mtp-peach-qmp1000-overlay.dtbo
 
 NOAPQ_ART_BOARDS += \
                art-rumi-overlay.dtbo
 art-dtb-$(CONFIG_ARCH_ART) += \
        $(call add-overlays, $(ART_BOARDS) $(NOAPQ_ART_BOARDS),$(ART_BASE_DTB))\
        $(call add-overlays, $(ART_BOARDS) $(APQ_ART_BOARDS),$(ART_APQ_BASE_DTB))
+
+ARTH_BASE_DTB += arth.dtb
+
+ARTH_BOARDS += \
+		arth-mtp-overlay.dtbo \
+		arth-cdp-overlay.dtbo
+
+art-dtb-$(CONFIG_ARCH_PEBBLE) += \
+	$(call add-overlays, $(ARTH_BOARDS),$(ARTH_BASE_DTB))
+art-overlays-dtb-$(CONFIG_ARCH_PEBBLE) += $(ARTH_BOARDS) $(ARTH_BASE_DTB)
+
+dtb-y += $(art-dtb-y) $(art-overlays-dtb-y)
 
 PEBBLE_BASE_DTB += pebble.dtb
 
