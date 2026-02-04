@@ -6,6 +6,7 @@
 /dts-v1/;
 
 #include "art.dtsi"
+#include "art-regulators.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. Art SoC";
