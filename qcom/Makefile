@@ -505,6 +505,21 @@ dtb-y += $(art_tuivm-dtb-y)
 endif
 endif
 
+ifeq ($(CONFIG_ARCH_PEBBLE), y)
+ifeq ($(CONFIG_ARCH_QTI_VM), y)
+art_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += pebble-vm-mtp-overlay.dtbo \
+				pebble-vm-qrd-overlay.dtbo \
+				pebble-vm-rcm-overlay.dtbo \
+				pebble-vm-cdp-overlay.dtbo \
+				pebble-oemvm-mtp-overlay.dtbo \
+				pebble-oemvm-qrd-overlay.dtbo \
+				pebble-oemvm-rcm-overlay.dtbo \
+				pebble-oemvm-cdp-overlay.dtbo
+dtb-y += $(art_tuivm-dtb-y)
+
+endif
+endif
+
 ifeq ($(CONFIG_ARCH_PINEAPPLE), y)
 ifeq ($(CONFIG_ARCH_QTI_VM), y)
 pineapple_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += pineapple-vm-rumi.dtb \
