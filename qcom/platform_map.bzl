@@ -236,7 +236,7 @@ _platform_map = {
             {"name": "canoep-hdk-overlay.dtbo"},
             {"name": "canoe-rumi-overlay.dtbo"},
         ],
-        "binary_compatible_with": ["alor", "alor-interposer", "chora"],
+        "binary_compatible_with": ["alor", "alor-interposer"],
     },
     "canoe-le": {
         "dtb_list": [
@@ -290,7 +290,7 @@ _platform_map = {
             {"name": "canoep-hdk-overlay.dtbo"},
             {"name": "canoe-rumi-overlay.dtbo"},
         ],
-        "binary_compatible_with": ["alor", "alor-interposer", "chora"],
+        "binary_compatible_with": ["alor", "alor-interposer"],
     },
     "alor": {
         "dtb_list": [
