@@ -391,6 +391,12 @@
 	bias-disable;
 };
 
+&pmih010x_eusb2_repeater {
+	qcom,tune-usb2-amplitude = /bits/ 8 <0x06>;	/* HS transmit amplitude */
+	qcom,tune-squelch = /bits/ 8 <0x06>;		/* HS Squelch Detector Threshold */
+	qcom,tune-usb2-preem = /bits/ 8 <0x0>;		/* USB2 pre-emphasis */
+};
+
 &usb2_phy {
 	status = "okay";
 
