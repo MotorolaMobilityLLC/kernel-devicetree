@@ -2533,6 +2533,28 @@
 		};
 	};
 
+	spmi0-err-debug@c426000 {
+		compatible = "qcom,spmi-pmic-err-debug";
+		reg = <0x0 0xc426000 0x0 0x4000>,
+		      <0x0 0xc425000 0x0 0x4c>;
+		reg-names = "cnfg", "geni";
+		interrupts-extended = <&pdc 23 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-names = "protocol_irq";
+		nvmem-cells = <&tz_dbg_en>;
+		nvmem-cell-names = "tz_dbg";
+	};
+
+	spmi1-err-debug@c437000 {
+		compatible = "qcom,spmi-pmic-err-debug";
+		reg = <0x0 0xc437000 0x0 0x4000>,
+		      <0x0 0xc436000 0x0 0x4c>;
+		reg-names = "cnfg", "geni";
+		interrupts-extended = <&pdc 0 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-names = "protocol_irq";
+		nvmem-cells = <&tz_dbg_en>;
+		nvmem-cell-names = "tz_dbg";
+	};
+
 	pmic-arb-debug@11314000 {
 		compatible = "qcom,spmi-pmic-arb-debug-v8";
 		reg = <0x0 0x11314000 0x0 0x64>,
@@ -6723,6 +6745,11 @@
 		gpu_speed_bin: gpu_speed_bin@142 {
 			reg = <0x142 0x2>;
 			bits = <3 9>;
+		};
+
+		tz_dbg_en: tz_dbg_en@781 {
+			reg = <0x781 0x1>;
+			bits = <2 1>;
 		};
 	};
 
