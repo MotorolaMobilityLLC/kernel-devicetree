@@ -47,6 +47,8 @@ _platform_map = {
             {"name": "artl-mtp-fig-pro-overlay.dtbo"},
             {"name": "artl-mtp-peach-st54l-overlay.dtbo"},
             {"name": "artl-mtp-peach-qmp1000-overlay.dtbo"},
+            {"name": "artl-rcm-fig-overlay.dtbo"},
+            {"name": "artl-rcm-peach-sn300u-overlay.dtbo"},
         ],
     },
     "arth": {

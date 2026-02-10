@@ -382,6 +382,9 @@ properties:
               - qcom,art-mtp
               - qcom,artl-mtp
               - qcom,mtp
+              - qcom,art-rcm
+              - qcom,artl-rcm
+              - qcom,rcm
           - const: qcom,pebble
           - const: qcom,artl
 

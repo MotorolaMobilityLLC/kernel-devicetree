@@ -39,7 +39,9 @@ ART_BOARDS += \
 		artl-mtp-fig-qmp1000-3.5mm-overlay.dtbo \
 		artl-mtp-fig-pro-overlay.dtbo \
 		artl-mtp-peach-st54l-overlay.dtbo \
-		artl-mtp-peach-qmp1000-overlay.dtbo
+		artl-mtp-peach-qmp1000-overlay.dtbo \
+		artl-rcm-fig-overlay.dtbo \
+		artl-rcm-peach-sn300u-overlay.dtbo
 
 NOAPQ_ART_BOARDS += \
                art-rumi-overlay.dtbo
