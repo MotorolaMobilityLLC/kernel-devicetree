@@ -5969,7 +5969,7 @@
 	ufshc_opp_table: ufshc-opp-table {
 		compatible = "operating-points-v2";
 
-		// LOW_SVS
+		// LOW_SVS initial support for HS-G2.
 		opp-100000000 {
 			opp-hz = /bits/ 64 <100000000>,
 				 /bits/ 64 <0>,
@@ -5980,9 +5980,10 @@
 				 /bits/ 64 <0>,
 				 /bits/ 64 <0>,
 				 /bits/ 64 <0>;
+			opp-level = <2>; /* HS-G2 */
 		};
 
-		// NOM/TURBO initial support for HSG6.
+		// NOM/TURBO initial support for HS-G6.
 		opp-450000000 {
 			opp-hz = /bits/ 64 <450000000>,
 				 /bits/ 64 <0>,
@@ -5993,6 +5994,7 @@
 				 /bits/ 64 <0>,
 				 /bits/ 64 <0>,
 				 /bits/ 64 <0>;
+			opp-level = <6>; /* HS-G6 */
 		};
 	};
 
