@@ -7674,11 +7674,13 @@
 		gpu {
 			qcom,client-id = <0x10>;
 			qcom,client-name = "gpu";
+			qcom,bw-limit-transport = "scmi";
 		};
 
 		nsp {
 			qcom,client-id = <0x100>;
 			qcom,client-name = "nsp";
+			qcom,bw-limit-transport = "rpmsg";
 		};
 	};
 
