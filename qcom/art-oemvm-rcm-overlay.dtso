@@ -9,6 +9,6 @@
 
 / {
 	model = "Qualcomm Technologies, Inc. Art OEMVM RCM";
-	compatible = "qcom,canoe-rcm", "qcom,canoe", "qcom,rcm";
+	compatible = "qcom,art-rcm", "qcom,art", "qcom,rcm";
 	qcom,board-id = <0x15 0>;
 };
