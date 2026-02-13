@@ -7386,6 +7386,14 @@
 			qcom,shared;
 			label = "modem";
 		};
+
+		qcom,adsp_0 {
+			compatible = "qcom,memshare-peripheral-s1";
+			qcom,peripheral-size = <0x1000>;
+			qcom,client-id = <0>;
+			label = "adsp";
+			iommus = <&apps_smmu 0x0c09 0x0>;
+		};
 	};
 
 	qcom,glinkpkt {
