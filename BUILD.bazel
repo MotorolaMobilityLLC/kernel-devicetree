@@ -1,22 +1,15 @@
-load("//build/kernel/kleaf:kernel.bzl", "kernel_dtstree")
+load("@rules_devicetree//devicetree:devicetree_library.bzl", "devicetree_library")
+load(":qcom/define_targets.bzl", "define_all_targets")
 
-kernel_dtstree(
-    name = "msm_dt",
-    srcs = glob(
-        [
-            "Makefile",
-            "qcom/Makefile",
-            "qcom/**/*.dtsi",
-            "qcom/**/*.dts",
-	    "qcom/**/*.dtso",
-            "bindings/**/*",
-        ],
-        exclude = [
-            "**/.*",
-            "**/.*/**",
-            "**/*.bazel",
-            "**/*.bzl",
-        ],
-    ) + ["//common:kernel_aarch64_sources"],
-    visibility = ["//visibility:public"],
+devicetree_library(
+    name = "all_kp_dtsi",
+    hdrs = glob(["qcom/**/*.dtsi"]),
+    includes = [
+        "qcom",
+    ],
+    deps = [
+        "//soc-repo:dt_includes",
+    ],
 )
+
+define_all_targets()
