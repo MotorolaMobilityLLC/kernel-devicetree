@@ -336,6 +336,8 @@
 		};
 
 		VDD_MXC_LEVEL:
+		VDD_CX_MXC_VOTER_LEVEL:
+		VDD_MM_MXC_VOTER_LEVEL:
 		S10F_LEVEL:
 		S10F_E0_LEVEL:
 		pmh0110f_s10_level: vreg-pmh0110f-s10-level {
@@ -404,8 +406,8 @@
 			compatible = "qcom,stub-regulator";
 			regulator-name = "pmh0110i_s5";
 			qcom,hpm-min-load = <10000>;
-			regulator-min-microvolt = <716000>;
-			regulator-max-microvolt = <1000000>;
+			regulator-min-microvolt = <504000>;
+			regulator-max-microvolt = <1088000>;
 		};
 
 		S6I:
@@ -414,11 +416,12 @@
 			compatible = "qcom,stub-regulator";
 			regulator-name = "pmh0110i_s6";
 			qcom,hpm-min-load = <10000>;
-			regulator-min-microvolt = <716000>;
-			regulator-max-microvolt = <1000000>;
+			regulator-min-microvolt = <504000>;
+			regulator-max-microvolt = <1028000>;
 		};
 
 		VDD_MXA_LEVEL:
+		VDD_MX_LEVEL:
 		S7I_LEVEL:
 		S7I_E0_LEVEL:
 		pmh0110i_s7_level: vreg-pmh0110i-s7-level {
@@ -435,11 +438,12 @@
 			compatible = "qcom,stub-regulator";
 			regulator-name = "pmh0110i_s8";
 			qcom,hpm-min-load = <10000>;
-			regulator-min-microvolt = <500000>;
-			regulator-max-microvolt = <1050000>;
+			regulator-min-microvolt = <672000>;
+			regulator-max-microvolt = <868000>;
 		};
 
 		VDD_GFX_MXC_LEVEL:
+		VDD_GFX_GFX_MXC_VOTER_LEVEL:
 		S9I_LEVEL:
 		S9I_E0_LEVEL:
 		pmh0110i_s9_level: vreg-pmh0110i-s9-level {
@@ -458,6 +462,18 @@
 			qcom,hpm-min-load = <10000>;
 			regulator-min-microvolt = <900000>;
 			regulator-max-microvolt = <1300000>;
+		};
+
+		S2J:
+		S1J:
+		S2J_E1:
+		S1J_E1:
+		pmg1110j_s1: vreg-pmg1110j-s1 {
+			compatible = "qcom,stub-regulator";
+			regulator-name = "pmg1110j_s1";
+			qcom,hpm-min-load = <10000>;
+			regulator-min-microvolt = <700000>;
+			regulator-max-microvolt = <1320000>;
 		};
 
 		VDD_LPI_MX_LEVEL:
