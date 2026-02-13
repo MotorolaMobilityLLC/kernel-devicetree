@@ -6594,13 +6594,13 @@
 	eud: qcom,msm-eud@fe0000 {
 		compatible = "qcom,msm-eud";
 		interrupt-names = "eud_irq";
+		interrupt-parent = <&pdc>;
 		interrupts = <11 IRQ_TYPE_LEVEL_HIGH>;
 		reg = <0x0 0xfe0000 0x0 0x2000>,
 				<0x0 0xfe2000 0x0 0x1000>;
 		reg-names = "eud_base", "eud_mode_mgr2";
 		qcom,secure-eud-en;
 		qcom,eud-utmi-delay = /bits/ 16 <255>;
-		status = "disabled";
 	};
 
 	qcom,msm-adsprpc-mem {
