@@ -74,7 +74,7 @@
 		vm-uri = "vmuid/trusted-ui";
 		vm-guid = "598085da-c516-5b25-a9c1-927a02819770";
 
-		vm-attrs = "context-dump", "crash-restart", "no-vpm-aggregation";
+		vm-attrs = "context-dump", "crash-restart", "no-vpm-aggregation", "sdei";
 		/* QUP4: GPII4 & GPII5 : region is 0x1a20000 and 0x1a24000 */
 		iomemory-ranges = <0x0 0x1a20000 0x0 0x1a20000 0x0 0x4000 0x0
 				0x0 0x1a24000 0x0 0x1a24000 0x0 0x4000 0x0
@@ -231,7 +231,14 @@
 				};
 			};
 
-
+			sdei-dbl {
+				vdevice-type = "doorbell";
+				generate = "/hypervisor/sdei-dbl";
+				push-compatible = "qcom,sdei-dbl";
+				peer-default;
+				qcom,label = <0x10F>;
+				sdei-event-number = <0x40000000>;
+			};
 
 		};
 	};
@@ -323,6 +330,8 @@
 			&qcom_gunyah_panic_notifier
 			&google_debug_kinfo
 			&qcom_dma_heaps
+			&sdei
+			&qcom_sdei
 			>;
 	};
 
@@ -634,6 +643,15 @@
 	google_debug_kinfo: google,debug-kinfo {
 		compatible = "google,debug-kinfo";
 		memory-region = <&kinfo_mem>;
+	};
+
+	sdei: sdei {
+		compatible = "arm,sdei-1.0";
+		method = "smc";
+	};
+
+	qcom_sdei: qcom,sdei {
+		compatible = "qcom,sdei";
 	};
 };
 
