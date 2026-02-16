@@ -599,6 +599,25 @@
 		};
 	};
 
+	sram@c30f000 {
+		compatible = "qcom,rpmh-stats-v4";
+		reg = <0x0 0x0c30f000 0x0 0x400>;
+		qcom,qmp = <&aoss_qmp>;
+		ss-name = "modem", "adsp", "adsp_island",
+			  "cdsp", "apss", "soccp", "dcp";
+	};
+
+	cpuss-sleep-stats {
+		compatible = "qcom,cpuss-sleep-stats-v6";
+		num-clusters = <2>;
+	};
+
+	sys-pm-vx@c302000 {
+		compatible = "qcom,sys-pm-violators", "qcom,sys-pm-pebble";
+		reg = <0x0 0xc302000 0x0 0x400>;
+		qcom,qmp = <&aoss_qmp>;
+	};
+
 	ipcc_mproc: qcom,ipcc@1106000 {
 		compatible = "qcom,ipcc";
 		reg = <0x0 0x1106000 0x0 0x1000>;
