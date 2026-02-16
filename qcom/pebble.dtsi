@@ -16,6 +16,8 @@
 #include <dt-bindings/interconnect/qcom,pebble.h>
 #include <dt-bindings/soc/qcom,ipcc.h>
 #include <dt-bindings/mailbox/qcom-ipcc-art.h>
+#include <dt-bindings/soc/qcom,rpmh-rsc.h>
+
 / {
 	model = "Qualcomm Technologies, Inc. Pebble";
 	compatible = "qcom,pebble";
@@ -480,6 +482,112 @@
 		};
 	};
 
+	apps_rsc: rsc@18900000 {
+		label = "apps_rsc";
+		compatible = "qcom,rpmh-rsc";
+		reg = <0x18900000 0x10000>,
+		      <0x18910000 0x10000>,
+		      <0x18920000 0x10000>;
+		reg-names = "drv-0", "drv-1", "drv-2";
+		qcom,drv-count = <3>;
+		interrupts = <GIC_SPI 3 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 4 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 5 IRQ_TYPE_LEVEL_HIGH>;
+		power-domains = <&CLUSTER_PD>;
+
+		apps_rsc_drv2: drv@2 {
+				qcom,drv-id = <2>;
+				qcom,tcs-offset = <0xd00>;
+				qcom,tcs-distance = <0x2a0>;
+
+			channel@0 {
+				qcom,tcs-config = <ACTIVE_TCS    3>,
+						  <SLEEP_TCS     2>,
+						  <WAKE_TCS      2>,
+						  <CONTROL_TCS   0>,
+						  <FAST_PATH_TCS 1>;
+			};
+		};
+	};
+
+	cam_rsc: rsc@0x9545000 {
+		label = "cam_rsc";
+		compatible = "qcom,rpmh-rsc";
+		reg = <0x9545000 0x1000>,
+		      <0x9546000 0x1000>,
+		      <0x9547000 0x1000>;
+		reg-names = "drv-0", "drv-1", "drv-2";
+		qcom,drv-count = <3>;
+		qcom,hw-channel;
+		interrupts = <GIC_SPI 4496 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 4497 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 4498 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&camcc CAM_CC_DRV_AHB_CLK>;
+
+		cam_rsc_drv0: drv@0 {
+			qcom,drv-id = <0>;
+			qcom,tcs-offset = <0x520>;
+			qcom,tcs-distance = <0x150>;
+			channel@0 {
+				 qcom,tcs-config = <ACTIVE_TCS    0>,
+						   <SLEEP_TCS     1>,
+						   <WAKE_TCS      1>,
+						   <CONTROL_TCS   0>,
+						   <FAST_PATH_TCS 0>;
+			};
+
+			channel@1 {
+				 qcom,tcs-config = <ACTIVE_TCS    0>,
+						   <SLEEP_TCS     1>,
+						   <WAKE_TCS      1>,
+						   <CONTROL_TCS   0>,
+						   <FAST_PATH_TCS 0>;
+			};
+		};
+
+		cam_rsc_drv1: drv@1 {
+			qcom,drv-id = <1>;
+			qcom,tcs-offset = <0x520>;
+			qcom,tcs-distance = <0x150>;
+			channel@0 {
+				 qcom,tcs-config = <ACTIVE_TCS    0>,
+						   <SLEEP_TCS     1>,
+						   <WAKE_TCS      1>,
+						   <CONTROL_TCS   0>,
+						   <FAST_PATH_TCS 0>;
+			};
+
+			channel@1 {
+				 qcom,tcs-config = <ACTIVE_TCS    0>,
+						   <SLEEP_TCS     1>,
+						   <WAKE_TCS      1>,
+						   <CONTROL_TCS   0>,
+						   <FAST_PATH_TCS 0>;
+			};
+		};
+
+		cam_rsc_drv2: drv@2 {
+			qcom,drv-id = <2>;
+			qcom,tcs-offset = <0x520>;
+			qcom,tcs-distance = <0x150>;
+			channel@0 {
+				 qcom,tcs-config = <ACTIVE_TCS    0>,
+						   <SLEEP_TCS     1>,
+						   <WAKE_TCS      1>,
+						   <CONTROL_TCS   0>,
+						   <FAST_PATH_TCS 0>;
+			};
+
+			channel@1 {
+				 qcom,tcs-config = <ACTIVE_TCS    0>,
+						   <SLEEP_TCS     1>,
+						   <WAKE_TCS      1>,
+						   <CONTROL_TCS   0>,
+						   <FAST_PATH_TCS 0>;
+			};
+		};
+	};
+
 	ipcc_mproc: qcom,ipcc@1106000 {
 		compatible = "qcom,ipcc";
 		reg = <0x0 0x1106000 0x0 0x1000>;
@@ -497,6 +605,7 @@
 		interrupt-controller;
 		#interrupt-cells = <2>;
 		interrupts = <GIC_ESPI 272 IRQ_TYPE_LEVEL_HIGH>;
+		wakeup-parent = <&pdc>;
 		/* TODO: Add qcom,gpios-reserved & wakeup-parent */
 
 		qup_uart7_tx: qup-uart7-tx-state {
@@ -566,6 +675,15 @@
 		compatible = "qcom,tcsr-mutex";
 		syscon = <&tcsr_mutex_block 0 0x1000>;
 		#hwlock-cells = <1>;
+	};
+
+	pdc: interrupt-controller@b220000 {
+		compatible = "qcom,pebble-pdc", "qcom,pdc";
+		reg = <0x0 0xb220000 0x0 0x10000>, <0x0 0x179600f0 0x0 0xf8>;
+		qcom,pdc-ranges = <6 20 1>, <7 23 1>;
+		#interrupt-cells = <2>;
+		interrupt-parent = <&intc>;
+		interrupt-controller;
 	};
 
 	tcsr: syscon@3a70000 {
