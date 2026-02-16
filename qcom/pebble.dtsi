@@ -11,6 +11,7 @@
 #include <dt-bindings/clock/qcom,art-tcsrcc.h>
 #include <dt-bindings/clock/qcom,pebble-videocc.h>
 #include <dt-bindings/clock/qcom,rpmh.h>
+#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/interconnect/qcom,icc.h>
 #include <dt-bindings/interconnect/qcom,pebble.h>
@@ -34,7 +35,7 @@
 	};
 
 	chosen: chosen {
-		bootargs = "android_arch_task_struct_size=512 loglevel=6 log_buf_len=512K earlycon cpufreq.default_governor=performance no-steal-acc sysctl.kernel.sched_pelt_multiplier=4 kpti=0 swiotlb=0 loop.max_part=7 fw_devlink.strict=1 rcupdate.rcu_expedited=1 rcu_nocbs=0-7 printk.console_no_auto_verbose=1 sysctl.kernel.panic_on_rcu_stall=1 ftrace_dump_on_oops irqaffinity=0-2 can.stats_timer=0 ";
+		bootargs = "android_arch_task_struct_size=512 loglevel=6 log_buf_len=512K earlycon cpufreq.default_governor=performance no-steal-acc sysctl.kernel.sched_pelt_multiplier=4 kpti=0 swiotlb=0 loop.max_part=7 fw_devlink.strict=1 rcupdate.rcu_expedited=1 rcu_nocbs=0-7 printk.console_no_auto_verbose=1 sysctl.kernel.panic_on_rcu_stall=1 ftrace_dump_on_oops irqaffinity=0-2 can.stats_timer=0 pcie_ports=compat";
 		stdout-path = "serial0:115200n8";
 	};
 
@@ -1546,3 +1547,4 @@
 #include "pebble-regulators.dtsi"
 #include "pebble-usb.dtsi"
 #include "ipcc-test-pebble.dtsi"
+#include "pebble-pcie.dtsi"
