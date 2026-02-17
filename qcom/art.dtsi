@@ -5797,13 +5797,16 @@
 		#interconnect-cells = <1>;
 		qcom,bcm-voter-names = "hlos",
 				       "pcie_crm_hw_0",
-				       "pcie_crm_hw_1";
-		qcom,bcm-voters = <&apps_bcm_voter>,
-				  <&pcie_crm_hw_0_bcm_voter>,
-				  <&pcie_crm_hw_1_bcm_voter>;
-		qcom,disabled-voters = "cam_ife_0",
+				       "pcie_crm_hw_1",
+				       "cam_ife_0",
 				       "cam_ife_1",
 				       "cam_ife_2";
+		qcom,bcm-voters = <&apps_bcm_voter>,
+				  <&pcie_crm_hw_0_bcm_voter>,
+				  <&pcie_crm_hw_1_bcm_voter>,
+				  <&cam_bcm_voter0>,
+				  <&cam_bcm_voter1>,
+				  <&cam_bcm_voter2>;
 	};
 
 	config_noc: stdst_cfg_noc:interconnect@3010000 {
@@ -5867,11 +5870,14 @@
 		compatible = "qcom,art-mmss_noc";
 		reg = <0x0 0x1780000 0x0 0x5F800>;
 		#interconnect-cells = <1>;
-		qcom,bcm-voter-names = "hlos";
-		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,disabled-voters = "cam_ife_0",
+		qcom,bcm-voter-names = "hlos",
+				       "cam_ife_0",
 				       "cam_ife_1",
 				       "cam_ife_2";
+		qcom,bcm-voters = <&apps_bcm_voter>,
+				  <&cam_bcm_voter0>,
+				  <&cam_bcm_voter1>,
+				  <&cam_bcm_voter2>;
 	};
 
 	gem_noc: interconnect@31100000 {
@@ -5880,13 +5886,16 @@
 		#interconnect-cells = <1>;
 		qcom,bcm-voter-names = "hlos",
 				       "pcie_crm_hw_0",
-				       "pcie_crm_hw_1";
-		qcom,bcm-voters = <&apps_bcm_voter>,
-				  <&pcie_crm_hw_0_bcm_voter>,
-				  <&pcie_crm_hw_1_bcm_voter>;
-		qcom,disabled-voters = "cam_ife_0",
+				       "pcie_crm_hw_1",
+				       "cam_ife_0",
 				       "cam_ife_1",
 				       "cam_ife_2";
+		qcom,bcm-voters = <&apps_bcm_voter>,
+				  <&pcie_crm_hw_0_bcm_voter>,
+				  <&pcie_crm_hw_1_bcm_voter>,
+				  <&cam_bcm_voter0>,
+				  <&cam_bcm_voter1>,
+				  <&cam_bcm_voter2>;
 	};
 
 	nsp_noc: interconnect@260c0000 {
@@ -6859,7 +6868,6 @@
 		interrupts = <GIC_ESPI 432 IRQ_TYPE_LEVEL_HIGH>,
 			     <GIC_ESPI 433 IRQ_TYPE_LEVEL_HIGH>,
 			     <GIC_ESPI 444 IRQ_TYPE_LEVEL_HIGH>;
-		clocks = <&camcc CAM_CC_DRV_AHB_CLK>;
 
 		cam_rsc_drv0: drv@0 {
 			qcom,drv-id = <0>;
