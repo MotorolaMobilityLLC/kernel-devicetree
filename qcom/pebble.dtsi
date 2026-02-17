@@ -4879,6 +4879,11 @@
 		qcom,sw-drv-ids = <0>;
 	};
 
+	pcie_pdc: pdc@b370000 {
+		compatible = "qcom,pebble-pcie-pdc", "qcom,pcie-pdc";
+		reg = <0x0 0xb370000 0x0 0x10000>;
+	};
+
 	cluster-device {
 		compatible = "qcom,lpm-cluster-dev";
 		power-domains = <&CLUSTER_PD>;
