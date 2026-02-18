@@ -6787,6 +6787,10 @@
 		memory-region = <&kinfo_mem>;
 	};
 
+	microdump_modem {
+		compatible = "qcom,microdump-modem";
+	};
+
 	mini_dump_mode {
 		compatible = "qcom,minidump";
 		status = "ok";
