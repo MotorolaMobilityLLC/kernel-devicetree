@@ -62,13 +62,37 @@ art-overlays-dtb-$(CONFIG_ARCH_PEBBLE) += $(ARTH_BOARDS) $(ARTH_BASE_DTB)
 dtb-y += $(art-dtb-y) $(art-overlays-dtb-y)
 
 PEBBLE_BASE_DTB += pebble.dtb
+PEBBLE_APQ_BASE_DTB += pebblep.dtb
 
 NOAPQ_PEBBLE_BOARDS += \
 		pebble-rumi-overlay.dtbo
 
+PEBBLE_BOARDS += \
+		pebble-cdp-fig-pandeiro-overlay.dtbo \
+		pebble-cdp-fig-pandeiro-ufs5-overlay.dtbo \
+		pebble-cdp-overlay.dtbo \
+		pebble-cdp-ufs5-overlay.dtbo \
+		pebble-cdp-wcn7750-overlay.dtbo \
+		pebble-mtp-fig-overlay.dtbo \
+		pebble-mtp-heap-estoril-overlay.dtbo \
+		pebble-mtp-overlay.dtbo \
+		pebble-mtp-rf-pandeiro-overlay.dtbo \
+		pebble-mtp-rf-pandeiro-st33j-overlay.dtbo \
+		pebble-mtp-rf-pandeiro-st33j-ufs5-overlay.dtbo \
+		pebble-mtp-rf-pandeiro-ufs5-overlay.dtbo \
+		pebble-qrd-overlay.dtbo \
+		pebble-qrd-ufs5-overlay.dtbo \
+		pebble-qrd-wcn7750-overlay.dtbo \
+		pebble-rcm-overlay.dtbo \
+		pebble-rcm-ufs5-overlay.dtbo \
+		pebble-rcm-ufs5-wcn7750-overlay.dtbo \
+		pebble-rcm-wcn7750-overlay.dtbo
+
+
 art-dtb-$(CONFIG_ARCH_PEBBLE) += \
-	$(call add-overlays, $(NOAPQ_PEBBLE_BOARDS),$(PEBBLE_BASE_DTB))
-art-overlays-dtb-$(CONFIG_ARCH_PEBBLE) += $(NOAPQ_PEBBLE_BOARDS) $(PEBBLE_BASE_DTB)
+	$(call add-overlays, $(PEBBLE_BOARDS) $(NOAPQ_PEBBLE_BOARDS),$(PEBBLE_BASE_DTB)) \
+	$(call add-overlays, $(PEBBLE_BOARDS) $(APQ_PEBBLE_BOARDS),$(PEBBLE_APQ_BASE_DTB))
+art-overlays-dtb-$(CONFIG_ARCH_PEBBLE) += $(PEBBLE_BOARDS) $(NOAPQ_PEBBLE_BOARDS) $(PEBBLE_BASE_DTB) $(PEBBLE_APQ_BASE_DTB)
 
 dtb-y += $(art-dtb-y) $(art-overlays-dtb-y)
 
