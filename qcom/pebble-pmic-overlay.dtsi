@@ -368,6 +368,18 @@
 	};
 };
 
+&pmh0110_i_gpios {
+	key_vol_up {
+		key_vol_up_default: key_vol_up_default {
+			pins = "gpio13";
+			function = "normal";
+			input-enable;
+			bias-pull-up;
+			power-source = <1>;
+		};
+	};
+};
+
 &soc {
 	reboot_reason {
 		compatible = "qcom,reboot-reason";
@@ -391,6 +403,21 @@
 		nvmem-cell-names = "ocp_log", "alarm_log";
 	};
 
+	gpio_keys {
+		compatible = "gpio-keys";
+		label = "gpio-keys";
+		pinctrl-names = "default";
+		pinctrl-0 = <&key_vol_up_default>;
+		vol_up {
+			label = "volume_up";
+			gpios = <&pmh0110_i_gpios 13 GPIO_ACTIVE_LOW>;
+			linux,input-type = <1>;
+			linux,code = <KEY_VOLUMEUP>;
+			gpio-key,wakeup;
+			debounce-interval = <15>;
+			linux,can-disable;
+		};
+	};
 };
 
 &led_controller {
