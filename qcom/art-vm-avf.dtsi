@@ -6,7 +6,6 @@
 #include <dt-bindings/clock/qcom,art-gcc.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/arm/msm/qti-smmu-proxy-dt-ids.h>
-#include <dt-bindings/dma/qcom-gpi.h>
 
 / {
 	#address-cells = <0x2>;
@@ -30,16 +29,6 @@
 		qcom,wdt@17600000 {
 			reg = <0x0 0x17600000 0x0 0x1000>;
 			android,pvmfw,target = <&wdog>;
-		};
-
-		dma-controller@1a00000 {
-			reg = <0x0 0x1a00000 0x0 0x60000>;
-			android,pvmfw,target = <&gpi_dma4>;
-		};
-
-		geniqup@1ac0000 {
-			reg = <0x0 0x1ac0000 0x0 0x2000>;
-			android,pvmfw,target = <&qupv3_id_4>;
 		};
 
 		pinctrl@f000000 {
@@ -70,9 +59,6 @@
 		vm-guid = "598085da-c516-5b25-a9c1-927a02819770";
 
 		vm-attrs = "context-dump", "crash-restart", "no-vpm-aggregation";
-		/* QUP4: GPII4 & GPII5 : region is 0x1a20000 and 0x1a24000 */
-		iomemory-ranges = <0x0 0x1a20000 0x0 0x1a20000 0x0 0x4000 0x0
-				0x0 0x1a24000 0x0 0x1a24000 0x0 0x4000 0x0>;
 
 		vmmio-ranges = <0x00 0x2e8 0x00 0x08		/* Serial[3] */
 				0x00 0x2f8 0x00 0x08		/* Serial[1] */
@@ -82,13 +68,6 @@
 				0x00 0x3000 0x00 0x1000		/* VMWDT */
 				0x00 0x2c000000 0x00 0x2000000	/* PCI BAR */
 				0x00 0x2e000000 0x00 0x1000000>;/* PCI CAM */
-
-		/* For LEVM por usecases are QUP4_SE0 and QUP4_SE1.
-		 * QUP4: SE0: GPII4 : IRQ_4668
-		 * QUP4: SE1: GPII5 : IRQ_4669
-		 */
-		gic-irq-ranges = <4668 4668
-				  4669 4669>;
 
 		segments {
 			ramdisk = <3>;
@@ -482,97 +461,6 @@
 	qrtr_gunyah: qrtr-gunyah {
 		compatible = "qcom,qrtr-gunyah";
 		gunyah-label = <0x103>;
-	};
-
-	gpi_dma4: dma-controller@1a00000 {
-		compatible = "qcom,sm6350-gpi-dma", "qcom,art-gpi-dma";
-		reg = <0x0 0x1a00000 0x0 0x60000>;
-		interrupts = <GIC_ESPI 568 IRQ_TYPE_LEVEL_HIGH>,
-			<GIC_ESPI 569 IRQ_TYPE_LEVEL_HIGH>,
-			<GIC_ESPI 570 IRQ_TYPE_LEVEL_HIGH>,
-			<GIC_ESPI 571 IRQ_TYPE_LEVEL_HIGH>,
-			<GIC_ESPI 572 IRQ_TYPE_LEVEL_HIGH>,
-			<GIC_ESPI 573 IRQ_TYPE_LEVEL_HIGH>,
-			<GIC_ESPI 574 IRQ_TYPE_LEVEL_HIGH>,
-			<GIC_ESPI 575 IRQ_TYPE_LEVEL_HIGH>,
-			<GIC_ESPI 576 IRQ_TYPE_LEVEL_HIGH>,
-			<GIC_ESPI 577 IRQ_TYPE_LEVEL_HIGH>,
-			<GIC_ESPI 578 IRQ_TYPE_LEVEL_HIGH>,
-			<GIC_ESPI 579 IRQ_TYPE_LEVEL_HIGH>;
-		dma-channels = <12>;
-		dma-channel-mask = <0x30>;
-		#dma-cells = <3>;
-		iommus = <&apps_smmu 0x138 0x0>;
-		dma-coherent;
-		status = "ok";
-	};
-
-	qupv3_id_4: geniqup@1ac0000 {
-		compatible = "qcom,geni-se-qup";
-		reg = <0x0 0x1ac0000 0x0 0x2000>;
-		clocks = <&gcc GCC_QUPV3_WRAP_4_M_AHB_CLK>,
-			 <&gcc GCC_QUPV3_WRAP_4_S_AHB_CLK>;
-		clock-names = "m-ahb",
-			      "s-ahb";
-		iommus = <&apps_smmu 0x138 0x0>;
-		#address-cells = <2>;
-		#size-cells = <2>;
-		ranges;
-		dma-coherent;
-		status = "ok";
-		required-subnodes = <&i2c19 &spi19 &i2c20 &spi20>;
-
-		i2c19: i2c@1a80000 {
-			compatible = "qcom,geni-i2c";
-			reg = <0x0 0x1a80000 0x0 0x4000>;
-			dmas = <&gpi_dma4 0 0 QCOM_GPI_I2C>,
-			       <&gpi_dma4 1 0 QCOM_GPI_I2C>;
-			dma-names = "tx",
-				    "rx";
-			#address-cells = <1>;
-			#size-cells = <0>;
-			qcom,le-vm;
-			status = "disabled";
-		};
-
-		spi19: spi@1a80000 {
-			compatible = "qcom,geni-spi";
-			reg = <0x0 0x1a80000 0x0 0x4000>;
-			dmas = <&gpi_dma4 0 0 QCOM_GPI_SPI>,
-			       <&gpi_dma4 1 0 QCOM_GPI_SPI>;
-			dma-names = "tx",
-				    "rx";
-			#address-cells = <1>;
-			#size-cells = <0>;
-			qcom,le-vm;
-			status = "disabled";
-		};
-
-		i2c20: i2c@1a84000 {
-			compatible = "qcom,geni-i2c";
-			reg = <0x0 0x1a84000 0x0 0x4000>;
-			dmas = <&gpi_dma4 0 1 QCOM_GPI_I2C>,
-			       <&gpi_dma4 1 1 QCOM_GPI_I2C>;
-			dma-names = "tx",
-				    "rx";
-			#address-cells = <1>;
-			#size-cells = <0>;
-			qcom,le-vm;
-			status = "disabled";
-		};
-
-		spi20: spi@1a84000 {
-			compatible = "qcom,geni-spi";
-			reg = <0x0 0x1a84000 0x0 0x4000>;
-			dmas = <&gpi_dma4 0 1 QCOM_GPI_SPI>,
-			       <&gpi_dma4 1 1 QCOM_GPI_SPI>;
-			dma-names = "tx",
-				    "rx";
-			#address-cells = <1>;
-			#size-cells = <0>;
-			qcom,le-vm;
-			status = "disabled";
-		};
 	};
 
 	qcom_gh_qtimer: qcom,gh-qtimer@1781b000 {
