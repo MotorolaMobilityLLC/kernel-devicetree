@@ -7089,8 +7089,8 @@
 	};
 
 	sys-pm-vx@c302000 {
-		compatible = "qcom,sys-pm-violators", "qcom,sys-pm-art";
-		reg = <0x0 0xc302000 0x0 0x400>;
+		compatible = "qcom,sys-pm-violators-v2", "qcom,sys-pm-art";
+		reg = <0x0 0xc302000 0x0 0x400>, <0x0 0xc305000 0x0 0x400>;
 		qcom,qmp = <&aoss_qmp>;
 	};
 
