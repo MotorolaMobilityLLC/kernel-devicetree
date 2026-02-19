@@ -65,7 +65,3 @@
 		label = "smb1396_1_die_temp";
 	};
 };
-
-&wcd_usbss {
-	status = "disabled";
-};

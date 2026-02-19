@@ -2011,6 +2011,7 @@
 	resets = <&gcc GCC_UFS_PHY_BCR>;
 	reset-names = "rst";
 
+	qcom,disable-lpm;
 	qcom,iommu-dma = "bypass";
 	status = "ok";
 };
@@ -2124,6 +2125,7 @@
 	periph-5c3-supply = <&L3F>;
 	periph-5c4-supply = <&L4F>;
 	periph-6a7-supply = <&S5G_LEVEL>;
+	periph-6ad-supply = <&S7G>;
 	periph-6b0-supply = <&S8G_LEVEL>;
 	periph-6c1-supply = <&L1G>;
 	periph-6c2-supply = <&L2G>;
@@ -2214,12 +2216,4 @@
 		synaptics,fw-switch-delay-ms = <100>;
 		synaptics,flash-access-delay-us = <20000 50 10>;
 	};
-};
-
-&wcd_usbss {
-	interrupt-parent = <&spmi0_bus>;
-	interrupts = <0x0 0xb6 0x1 IRQ_TYPE_EDGE_BOTH>;
-	interrupt-names = "usb_wcd";
-	nvmem-cells = <&usb_mode>;
-	nvmem-cell-names = "usb_mode";
 };

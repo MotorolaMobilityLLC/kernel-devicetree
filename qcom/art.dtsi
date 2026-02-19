@@ -3155,7 +3155,6 @@
 		qup_i3c4_data_clk: qup-i3c4-data-clk-state {
 			pins = "gpio36", "gpio37";
 			function = "ibi_i3c";
-			qcom,i2c_pull;
 		};
 
 		qup_i3c4_sleep: qup-i3c4-sleep-state {
@@ -3166,7 +3165,6 @@
 		qup_i3c7_data_clk: qup-i3c7-data-clk-state {
 			pins = "gpio60", "gpio61";
 			function = "ibi_i3c";
-			qcom,i2c_pull;
 		};
 
 		qup_i3c7_sleep: qup-i3c7-sleep-state {
@@ -3177,7 +3175,6 @@
 		qup_i3c8_data_clk: qup-i3c8-data-clk-state {
 			pins = "gpio0", "gpio1";
 			function = "ibi_i3c";
-			qcom,i2c_pull;
 		};
 
 		qup_i3c8_sleep: qup-i3c8-sleep-state {
@@ -3188,7 +3185,6 @@
 		qup_i3c9_data_clk: qup-i3c9-data-clk-state {
 			pins = "gpio4", "gpio5";
 			function = "ibi_i3c";
-			qcom,i2c_pull;
 		};
 
 		qup_i3c9_sleep: qup-i3c9-sleep-state {
@@ -3199,7 +3195,6 @@
 		qup_i3c14_data_clk: qup-i3c14-data-clk-state {
 			pins = "gpio8", "gpio9";
 			function = "ibi_i3c";
-			qcom,i2c_pull;
 		};
 
 		qup_i3c14_sleep: qup-i3c14-sleep-state {
@@ -3210,7 +3205,6 @@
 		qup_i3c15_data_clk: qup-i3c15-data-clk-state {
 			pins = "gpio12", "gpio13";
 			function = "ibi_i3c";
-			qcom,i2c_pull;
 		};
 
 		qup_i3c15_sleep: qup-i3c15-sleep-state {
@@ -3221,7 +3215,6 @@
 		qup_i3c18_data_clk: qup-i3c18-data-clk-state {
 			pins = "gpio24", "gpio25";
 			function = "ibi_i3c";
-			qcom,i2c_pull;
 		};
 
 		qup_i3c18_sleep: qup-i3c18-sleep-state {
@@ -3232,7 +3225,6 @@
 		qup_i3c19_data_clk: qup-i3c19-data-clk-state {
 			pins = "gpio48", "gpio49";
 			function = "ibi_i3c";
-			qcom,i2c_pull;
 		};
 
 		qup_i3c19_sleep: qup-i3c19-sleep-state {
@@ -3243,7 +3235,6 @@
 		qup_i3c20_data_clk: qup-i3c20-data-clk-state {
 			pins = "gpio28", "gpio29";
 			function = "ibi_i3c";
-			qcom,i2c_pull;
 		};
 
 		qup_i3c20_sleep: qup-i3c20-sleep-state {
@@ -3254,7 +3245,6 @@
 		qup_i3c21_data_clk: qup-i3c21-data-clk-state {
 			pins = "gpio32", "gpio33";
 			function = "ibi_i3c";
-			qcom,i2c_pull;
 		};
 
 		qup_i3c21_sleep: qup-i3c21-sleep-state {
@@ -5242,28 +5232,6 @@
 		};
 	};
 
-	tlmm-vm-mem-access {
-		compatible = "qcom,tlmm-vm-mem-access";
-		qcom,master;
-		tuivm {
-			qcom,label = <0x08>;
-			qcom,vmid = <45>;
-			tlmm-vm-gpio-list = <&tlmm 86 0 &tlmm 87 0 &tlmm 210 0 &tlmm 211 0 &tlmm 48 0
-					&tlmm 49 0 &tlmm 50 0 &tlmm 51 0 &tlmm 158 0 &tlmm 66 0
-					&tlmm 100 0 &tlmm 28 0 &tlmm 29 0 &tlmm 30 0 &tlmm 31 0
-					&tlmm 88 0>;
-		};
-	};
-
-	tlmm-vm-test {
-		compatible = "qcom,tlmm-vm-test";
-		qcom,master;
-		tlmm-vm-gpio-list = <&tlmm 86 0 &tlmm 87 0 &tlmm 210 0 &tlmm 211 0 &tlmm 48 0
-					&tlmm 49 0 &tlmm 50 0 &tlmm 51 0 &tlmm 158 0 &tlmm 66 0
-					&tlmm 100 0 &tlmm 28 0 &tlmm 29 0 &tlmm 30 0 &tlmm 31 0
-					&tlmm 88 0>;
-	};
-
 	intc: interrupt-controller@17000000 {
 		compatible = "arm,gic-v3";
 		#interrupt-cells = <3>;
@@ -5492,8 +5460,8 @@
 		reg = <0x0 0x1d40000 0x0 0x20000>,
 			<0x0 0x1d24000 0x0 0x22000>;
 		reg-names = "crypto-base","crypto-bam-base";
-		interrupts = <GIC_ESPI 336 IRQ_TYPE_LEVEL_HIGH>,
-			<GIC_ESPI 338 IRQ_TYPE_LEVEL_HIGH>;
+		interrupts = <GIC_SPI 272 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI 274 IRQ_TYPE_EDGE_RISING>;
 		interrupt-names = "bam-irq", "core-irq";
 		qcom,bam-pipe-pair = <2>;
 		qcom,offload-ops-support;
@@ -5975,7 +5943,7 @@
 		phy-names = "ufsphy";
 		#reset-cells = <1>;
 
-// Disable ice in during initial bring up. To be enabled by ssg team
+// Disable ice in rumi
 //		qcom,ice-use-hwkm;
 
 		qcom,prime-mask = <0xc0>;
@@ -5983,7 +5951,8 @@
 		qcom,cluster-mask = <0x3f 0xc0>;
 
 		/* affine cpu for each CQ starting from CQ:0 to CQ:max_cqs */
-		qcom,esi-affinity-mask = <4 5 3 4 5 3 7 7>;
+// Disable esi affinity in rumi
+//		qcom,esi-affinity-mask = <4 5 3 4 5 3 7 7>;
 
 		power-domains = <&gcc GCC_UFS_PHY_GDSC>;
 		lanes-per-direction = <2>;
@@ -6019,9 +5988,6 @@
 		/* set the dependency that smmu being probed before ufs */
 		depends-on-supply = <&apps_smmu>;
 
-		#address-cells = <2>;
-		#size-cells = <2>;
-
 		iommus = <&apps_smmu 0x60 0x0>;
 
 // The art-rumi.dtsi file configures to "bypass" mode for rumi.
@@ -6034,9 +6000,11 @@
 		qcom,bypass-pbl-rst-wa;
 		qcom,max-cpus = <8>;
 
-		qcom,enforce-high-irq-cpus;
+// Disable irq affinity in rumi
+//		qcom,enforce-high-irq-cpus;
 
-		msi-parent = <&gic_its 0x60>;
+// Disable msi interrupt in rumi
+//		msi-parent = <&gic_its 0x60>;
 
 		status = "disabled";
 
@@ -6627,10 +6595,6 @@
 		read-only;
 		ranges;
 
-		ssip_config: ssip_config@148 {
-			reg = <0x148 0x4>;
-		};
-
 		gpu_speed_bin: gpu_speed_bin@142 {
 			reg = <0x142 0x2>;
 			bits = <3 9>;
@@ -7210,27 +7174,6 @@
 			label = "modem";
 			qcom,dynamic-size-feature;
 			qcom,dynamic-size-max = <0x500000>;
-		};
-
-		qcom,client_qmc_dma {
-			compatible = "qcom,memshare-peripheral";
-			client_name = "qmc_dma";
-			qcom,peripheral-size = <0x1000000>;
-			qcom,client-id = <5>;
-			qcom,allocate-on-request;
-			qcom,shared;
-			memory-region = <&qmc_dma_mem>;
-			label = "modem";
-		};
-
-		qcom,client_qmc_cma {
-			compatible = "qcom,memshare-peripheral";
-			client_name = "qmc_cma";
-			qcom,peripheral-size = <0x400000>;
-			qcom,client-id = <6>;
-			qcom,allocate-on-request;
-			qcom,shared;
-			label = "modem";
 		};
 
 		qcom,client_ims_1 {
@@ -8188,14 +8131,6 @@
 		alignment = <0x0 0x400000>;
 	};
 
-	qmc_dma_mem: qmc_dma_region {
-		compatible = "shared-dma-pool";
-		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
-		reusable;
-		alignment = <0x0 0x400000>;
-		size = <0x0 0x1000000>;
-	};
-
 	/*
 	 * 6Mb for dma_atomic_pool_init()
 	 * 8Mb for kgsl snapshot
@@ -8237,7 +8172,6 @@
 #include "art-dma-heaps.dtsi"
 #include "art-regulators.dtsi"
 #include "msm-arm-smmu-art.dtsi"
-#include "art-coresight.dtsi"
 #include "art-debug.dtsi"
 #include "art-usb.dtsi"
 #include "art-pcie.dtsi"
@@ -8249,7 +8183,7 @@
 /delete-node/ &ipcc_self_ping_slpi;
 
 &i2c3 {
-	status = "okay";
+	status = "disabled";
 	wcd_usbss: wcd939x_i2c@e {
 		compatible = "qcom,wcd939x-i2c";
 		reg = <0xe>;
@@ -8258,13 +8192,3 @@
 };
 
 #include "art-thermal.dtsi"
-
-&wcd_usbss {
-	mode-switch;
-
-	port {
-		wcd_usbss_mux: endpoint {
-			remote-endpoint = <&ucsi_audio_mux>;
-		};
-	};
-};
