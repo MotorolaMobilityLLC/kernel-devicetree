@@ -3,7 +3,7 @@
  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
-#include <dt-bindings/clock/qcom,art-gcc.h>
+#include <dt-bindings/clock/qcom,gcc-canoe.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/arm/msm/qti-smmu-proxy-dt-ids.h>
 
@@ -332,7 +332,7 @@
 	};
 
 	tlmm: pinctrl@f000000 {
-		compatible = "qcom,art-vm-tlmm";
+		compatible = "qcom,canoe-vm-tlmm";
 		reg = <0x0 0x0f000000 0x0 0x0202000>;
 		interrupts-extended = <&vm_tlmm_irq 1 IRQ_TYPE_LEVEL_HIGH>;
 		gpio-controller;
@@ -340,15 +340,14 @@
 		interrupt-controller;
 		#interrupt-cells = <2>;
 		/* Valid pins */
-		gpios = /bits/ 16 <86 87 210 211 48 49 50 51 158 66 100 28 29 30 31 88>;
-
+		gpios = /bits/ 16 <86 87 97 98 48 49 50 51 158 66 100 8 9 10 11 88>;
 	};
 
 	tlmm_vm_mem_access: tlmm-vm-mem-access {
 		compatible = "qcom,tlmm-vm-mem-access";
-		tlmm-vm-gpio-list = <&tlmm 86 0 &tlmm 87 0 &tlmm 210 0 &tlmm 211 0 &tlmm 48 0
+		tlmm-vm-gpio-list = <&tlmm 86 0 &tlmm 87 0 &tlmm 97 0 &tlmm 98 0 &tlmm 48 0
 					&tlmm 49 0 &tlmm 50 0 &tlmm 51 0 &tlmm 158 0 &tlmm 66 0
-					&tlmm 100 0 &tlmm 28 0 &tlmm 29 0 &tlmm 30 0 &tlmm 31 0
+					&tlmm 100 0 &tlmm 8 0 &tlmm 9 0 &tlmm 10 0 &tlmm 11 0
 					&tlmm 88 0>;
 	};
 
@@ -357,9 +356,9 @@
 		pinctrl-names = "active", "sleep";
 		pinctrl-0 = <&qupv3_se1_7i2c_active>;
 		pinctrl-1 = <&qupv3_se1_7i2c_sleep>;
-		tlmm-vm-gpio-list = <&tlmm 86 0 &tlmm 87 0 &tlmm 210 0 &tlmm 211 0 &tlmm 48 0
+		tlmm-vm-gpio-list = <&tlmm 86 0 &tlmm 87 0 &tlmm 97 0 &tlmm 98 0 &tlmm 48 0
 					&tlmm 49 0 &tlmm 50 0 &tlmm 51 0 &tlmm 158 0 &tlmm 66 0
-					&tlmm 100 0 &tlmm 28 0 &tlmm 29 0 &tlmm 30 0 &tlmm 31 0
+					&tlmm 100 0 &tlmm 8 0 &tlmm 9 0 &tlmm 10 0 &tlmm 11 0
 					&tlmm 88 0>;
 	};
 
@@ -376,12 +375,12 @@
 		qupv3_se1_7i2c_pins: qupv3_se1_7i2c_pins {
 			qupv3_se1_7i2c_active: qupv3_se1_7i2c_active {
 				qupv3_se1_7i2c_active_mux: mux {
-					pins = "gpio28";
-					function = "qup4_se1_l0";
+					pins = "gpio8";
+					function = "qup3_se1_l0";
 				};
 
 				qupv3_se1_7i2c_active_config: config {
-					pins = "gpio28";
+					pins = "gpio8";
 					drive-strength = <2>;
 					bias-pull-up;
 				};
@@ -389,12 +388,12 @@
 
 			qupv3_se1_7i2c_sleep: qupv3_se1_7i2c_sleep {
 				qupv3_se1_7i2c_sleep_mux: mux {
-					pins = "gpio28";
+					pins = "gpio8";
 					function = "gpio";
 				};
 
 				qupv3_se1_7i2c_sleep_config: config {
-					pins = "gpio28";
+					pins = "gpio8";
 					drive-strength = <2>;
 				};
 			};
