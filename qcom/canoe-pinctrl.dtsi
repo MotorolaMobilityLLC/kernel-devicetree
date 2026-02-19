@@ -1230,6 +1230,31 @@
 		};
 	};
 
+	qup_i3c1_data_clk: qup-i3c1-data-clk-state {
+		pins = "gpio0", "gpio1";
+		function = "ibi_i3c";
+		drive-strength = <6>;
+		bias-pull-up;
+		qcom,apps;
+	};
+
+	qup_i3c2_data_clk: qup-i3c2-data-clk-state {
+		pins = "gpio4", "gpio5";
+		function = "ibi_i3c";
+		drive-strength = <6>;
+		bias-pull-up;
+		qcom,apps;
+	};
+
+	qup_i3c7_data_clk: qup-i3c7-data-clk-state {
+		pins = "gpio32", "gpio33";
+		function = "ibi_i3c";
+		drive-strength = <6>;
+		bias-pull-up;
+		qcom,apps;
+	};
+
+	/*
 	qupv3_se8_i3c_pins: qupv3_se8_i3c_pins {
 		qupv3_se8_i3c_sda_active: qupv3_se8_i3c_sda_active {
 			mux {
@@ -1300,6 +1325,7 @@
 			};
 		};
 	};
+	*/
 
 	qupv3_se8_spi_pins: qupv3_se8_spi_pins {
 		qupv3_se8_spi_miso_active: qupv3_se8_spi_miso_active {
