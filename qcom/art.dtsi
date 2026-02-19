@@ -5991,6 +5991,8 @@
 		bus-width = <4>;
 		max-sd-hs-hz = <37500000>;
 
+		sdhci-caps-mask = <0x3 0>;
+
 		interconnects = <&aggre2_noc MASTER_SDCC_2 &mc_virt SLAVE_EBI1>,
 			      <&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_SDCC_2>;
 		interconnect-names = "sdhc-ddr", "cpu-sdhc";
