@@ -3155,7 +3155,6 @@
 		qup_i3c4_data_clk: qup-i3c4-data-clk-state {
 			pins = "gpio36", "gpio37";
 			function = "ibi_i3c";
-			qcom,i2c_pull;
 		};
 
 		qup_i3c4_sleep: qup-i3c4-sleep-state {
@@ -3166,7 +3165,6 @@
 		qup_i3c7_data_clk: qup-i3c7-data-clk-state {
 			pins = "gpio60", "gpio61";
 			function = "ibi_i3c";
-			qcom,i2c_pull;
 		};
 
 		qup_i3c7_sleep: qup-i3c7-sleep-state {
@@ -3177,7 +3175,6 @@
 		qup_i3c8_data_clk: qup-i3c8-data-clk-state {
 			pins = "gpio0", "gpio1";
 			function = "ibi_i3c";
-			qcom,i2c_pull;
 		};
 
 		qup_i3c8_sleep: qup-i3c8-sleep-state {
@@ -3188,7 +3185,6 @@
 		qup_i3c9_data_clk: qup-i3c9-data-clk-state {
 			pins = "gpio4", "gpio5";
 			function = "ibi_i3c";
-			qcom,i2c_pull;
 		};
 
 		qup_i3c9_sleep: qup-i3c9-sleep-state {
@@ -3199,7 +3195,6 @@
 		qup_i3c14_data_clk: qup-i3c14-data-clk-state {
 			pins = "gpio8", "gpio9";
 			function = "ibi_i3c";
-			qcom,i2c_pull;
 		};
 
 		qup_i3c14_sleep: qup-i3c14-sleep-state {
@@ -3210,7 +3205,6 @@
 		qup_i3c15_data_clk: qup-i3c15-data-clk-state {
 			pins = "gpio12", "gpio13";
 			function = "ibi_i3c";
-			qcom,i2c_pull;
 		};
 
 		qup_i3c15_sleep: qup-i3c15-sleep-state {
@@ -3221,7 +3215,6 @@
 		qup_i3c18_data_clk: qup-i3c18-data-clk-state {
 			pins = "gpio24", "gpio25";
 			function = "ibi_i3c";
-			qcom,i2c_pull;
 		};
 
 		qup_i3c18_sleep: qup-i3c18-sleep-state {
@@ -3232,7 +3225,6 @@
 		qup_i3c19_data_clk: qup-i3c19-data-clk-state {
 			pins = "gpio48", "gpio49";
 			function = "ibi_i3c";
-			qcom,i2c_pull;
 		};
 
 		qup_i3c19_sleep: qup-i3c19-sleep-state {
@@ -3243,7 +3235,6 @@
 		qup_i3c20_data_clk: qup-i3c20-data-clk-state {
 			pins = "gpio28", "gpio29";
 			function = "ibi_i3c";
-			qcom,i2c_pull;
 		};
 
 		qup_i3c20_sleep: qup-i3c20-sleep-state {
@@ -3254,7 +3245,6 @@
 		qup_i3c21_data_clk: qup-i3c21-data-clk-state {
 			pins = "gpio32", "gpio33";
 			function = "ibi_i3c";
-			qcom,i2c_pull;
 		};
 
 		qup_i3c21_sleep: qup-i3c21-sleep-state {
