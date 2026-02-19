@@ -8254,13 +8254,3 @@
 };
 
 #include "art-thermal.dtsi"
-
-&wcd_usbss {
-	mode-switch;
-
-	port {
-		wcd_usbss_mux: endpoint {
-			remote-endpoint = <&ucsi_audio_mux>;
-		};
-	};
-};
