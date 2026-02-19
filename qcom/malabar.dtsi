@@ -282,6 +282,8 @@
 		#interrupt-cells = <2>;
 	};
 
+	msm_gpu: qcom,kgsl-3d0@5900000 { };
+
 	clocks {
 		xo_board: xo_board {
 			compatible = "fixed-clock";

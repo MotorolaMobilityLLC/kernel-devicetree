@@ -21,12 +21,12 @@ ART_APQ_BASE_DTB += artp.dtb artp-v2.dtb
 ART_BOARDS += \
 		art-atp-overlay.dtbo \
 		art-cdp-overlay.dtbo \
-		art-mtp-fig-st54l-overlay.dtbo \
 		art-mtp-fig-bt-st54l-overlay.dtbo \
+		art-mtp-fig-st54l-overlay.dtbo \
 		art-mtp-fig-qmp1000-3.5mm-overlay.dtbo \
+		art-mtp-fig-qmp1000-overlay.dtbo \
 		art-mtp-fig-pro-overlay.dtbo \
 		art-mtp-peach-st54l-overlay.dtbo \
-		art-mtp-peach-qmp1000-overlay.dtbo \
 		art-omtp-overlay.dtbo \
 		art-qrd-fig-qmp1000-overlay.dtbo \
 		art-qrd-fig-harmonium-overlay.dtbo \
@@ -40,7 +40,9 @@ ART_BOARDS += \
 		artl-mtp-fig-pro-overlay.dtbo \
 		artl-mtp-peach-st54l-overlay.dtbo \
 		artl-mtp-peach-qmp1000-overlay.dtbo \
-		arth-mtp-overlay.dtbo
+		arth-mtp-overlay.dtbo \
+		arth-cdp-overlay.dtbo \
+		arth-rcm-overlay.dtbo
 
 NOAPQ_ART_BOARDS += \
                art-rumi-overlay.dtbo
@@ -478,13 +480,15 @@ art_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += art-vm-base.dtb \
 				art-vm-cdp-overlay.dtbo \
 				art-vm-rumi-overlay.dtbo \
 				art-vm-omtp-overlay.dtbo \
+				arth-vm-mtp-overlay.dtbo \
 				art-oemvm-base.dtb \
 				art-oemvm-mtp-overlay.dtbo \
 				art-oemvm-qrd-overlay.dtbo \
 				art-oemvm-rcm-overlay.dtbo \
 				art-oemvm-cdp-overlay.dtbo \
 				art-oemvm-rumi-overlay.dtbo \
-				art-oemvm-omtp-overlay.dtbo
+				art-oemvm-omtp-overlay.dtbo \
+				arth-oemvm-mtp-overlay.dtbo
 dtb-y += $(art_tuivm-dtb-y)
 
 endif

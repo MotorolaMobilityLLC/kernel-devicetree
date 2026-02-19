@@ -20,8 +20,8 @@ _platform_map = {
             {"name": "art-mtp-fig-bt-st54l-overlay.dtbo"},
             {"name": "art-mtp-fig-pro-overlay.dtbo"},
             {"name": "art-mtp-fig-qmp1000-3.5mm-overlay.dtbo"},
+            {"name": "art-mtp-fig-qmp1000-overlay.dtbo"},
             {"name": "art-mtp-fig-st54l-overlay.dtbo"},
-            {"name": "art-mtp-peach-qmp1000-overlay.dtbo"},
             {"name": "art-mtp-peach-st54l-overlay.dtbo"},
             {"name": "art-omtp-overlay.dtbo"},
             {"name": "art-qrd-fig-harmonium-overlay.dtbo"},
@@ -57,6 +57,8 @@ _platform_map = {
         "dtbo_list": [
             # keep sorted
             {"name": "arth-mtp-overlay.dtbo"},
+            {"name": "arth-cdp-overlay.dtbo"},
+            {"name": "arth-rcm-overlay.dtbo"},
         ],
     },
     "pebble": {
@@ -77,6 +79,12 @@ _platform_map = {
         ],
         "dtbo_list": [
             # keep sorted
+            {"name": "art-oemvm-cdp-overlay.dtbo"},
+            {"name": "art-oemvm-mtp-overlay.dtbo"},
+            {"name": "art-oemvm-omtp-overlay.dtbo"},
+            {"name": "art-oemvm-qrd-overlay.dtbo"},
+            {"name": "art-oemvm-rcm-overlay.dtbo"},
+            {"name": "art-oemvm-rumi-overlay.dtbo"},
             {"name": "art-vm-cdp-overlay.dtbo"},
             {"name": "art-vm-mtp-overlay.dtbo"},
             {"name": "art-vm-omtp-overlay.dtbo"},
@@ -84,6 +92,7 @@ _platform_map = {
             {"name": "art-vm-rcm-overlay.dtbo"},
             {"name": "art-vm-rumi-overlay.dtbo"},
         ],
+        "binary_compatible_with": ["arth-tuivm"],
     },
     "art-oemvm": {
         "dtb_list": [
@@ -99,6 +108,19 @@ _platform_map = {
             {"name": "art-oemvm-qrd-overlay.dtbo"},
             {"name": "art-oemvm-rcm-overlay.dtbo"},
             {"name": "art-oemvm-rumi-overlay.dtbo"},
+        ],
+        "binary_compatible_with": ["arth-oemvm"],
+    },
+    "arth-tuivm": {
+        "dtbo_list": [
+            # keep sorted
+            {"name": "arth-vm-mtp-overlay.dtbo"},
+        ],
+    },
+    "arth-oemvm": {
+        "dtbo_list": [
+            # keep sorted
+            {"name": "arth-oemvm-mtp-overlay.dtbo"},
         ],
     },
     "autogvm": {

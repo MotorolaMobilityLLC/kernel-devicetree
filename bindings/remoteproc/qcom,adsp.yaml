@@ -90,6 +90,11 @@ properties:
       - qcom,alor-cdsp-pas
       - qcom,alor-modem-pas
       - qcom,alor-soccp-pas
+      - qcom,pebble-modem-pas
+      - qcom,pebble-adsp-pas
+      - qcom,pebble-cdsp-pas
+      - qcom,pebble-soccp-pas
+      - qcom,pebble-wpss-pas
       - qcom,x1e80100-adsp-pas
       - qcom,x1e80100-cdsp-pas
 

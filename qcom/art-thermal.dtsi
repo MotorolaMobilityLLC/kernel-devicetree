@@ -97,6 +97,12 @@
 	qcom,cpu-pause {
 		compatible = "qcom,thermal-pause";
 
+		cpu0_pause: cpu0-pause {
+			qcom,cpus = <&CPU0>;
+			qcom,cdev-alias = "thermal-pause-2";
+			#cooling-cells = <2>;
+		};
+
 		cpu1_pause: cpu1-pause {
 			qcom,cpus = <&CPU1>;
 			qcom,cdev-alias = "thermal-pause-2";
@@ -201,6 +207,12 @@
 
 	qcom,cpu-hotplug {
 		compatible = "qcom,cpu-hotplug";
+
+		cpu0_hotplug: cpu0-hotplug {
+			qcom,cpu = <&CPU0>;
+			qcom,cdev-alias = "cpu-hotplug0";
+			#cooling-cells = <2>;
+		};
 
 		cpu1_hotplug: cpu1-hotplug {
 			qcom,cpu = <&CPU1>;
@@ -2218,14 +2230,17 @@
 			lte_cdev0 {
 				trip = <&mdmss0_config0>;
 				cooling-device = <&modem_lte_dsc 8 8>,
-					<&modem_nr_scg_dsc 100 100>,
-					<&modem_nr_dsc 10 10>;
+					<&modem_fr1_scg_dsc 100 100>,
+					<&modem_fr2_scg_dsc 100 100>,
+					<&modem_fr1_mcg_dsc 10 10>,
+					<&modem_fr2_mcg_dsc 10 10>;
 			};
 
 			lte_cdev2 {
 				trip = <&mdmss0_config1>;
 				cooling-device = <&modem_lte_dsc 255 255>,
-					<&modem_nr_dsc 255 255>;
+					<&modem_fr1_mcg_dsc 255 255>,
+					<&modem_fr2_mcg_dsc 255 255>;
 			};
 		};
 	};
@@ -2263,14 +2278,17 @@
 			lte_cdev0 {
 				trip = <&mdmss1_config0>;
 				cooling-device = <&modem_lte_dsc 8 8>,
-					<&modem_nr_scg_dsc 100 100>,
-					<&modem_nr_dsc 10 10>;
+					<&modem_fr1_scg_dsc 100 100>,
+					<&modem_fr2_scg_dsc 100 100>,
+					<&modem_fr1_mcg_dsc 10 10>,
+					<&modem_fr2_mcg_dsc 10 10>;
 			};
 
 			lte_cdev2 {
 				trip = <&mdmss1_config1>;
 				cooling-device = <&modem_lte_dsc 255 255>,
-					<&modem_nr_dsc 255 255>;
+					<&modem_fr1_mcg_dsc 255 255>,
+					<&modem_fr2_mcg_dsc 255 255>;
 			};
 		};
 	};
@@ -2308,14 +2326,17 @@
 			lte_cdev0 {
 				trip = <&mdmss2_config0>;
 				cooling-device = <&modem_lte_dsc 8 8>,
-					<&modem_nr_scg_dsc 100 100>,
-					<&modem_nr_dsc 10 10>;
+					<&modem_fr1_scg_dsc 100 100>,
+					<&modem_fr2_scg_dsc 100 100>,
+					<&modem_fr1_mcg_dsc 10 10>,
+					<&modem_fr2_mcg_dsc 10 10>;
 			};
 
 			lte_cdev2 {
 				trip = <&mdmss2_config1>;
 				cooling-device = <&modem_lte_dsc 255 255>,
-					<&modem_nr_dsc 255 255>;
+					<&modem_fr1_mcg_dsc 255 255>,
+					<&modem_fr2_mcg_dsc 255 255>;
 			};
 		};
 	};
@@ -2353,14 +2374,17 @@
 			lte_cdev0 {
 				trip = <&mdmss3_config0>;
 				cooling-device = <&modem_lte_dsc 8 8>,
-					<&modem_nr_scg_dsc 100 100>,
-					<&modem_nr_dsc 10 10>;
+					<&modem_fr1_scg_dsc 100 100>,
+					<&modem_fr2_scg_dsc 100 100>,
+					<&modem_fr1_mcg_dsc 10 10>,
+					<&modem_fr2_mcg_dsc 10 10>;
 			};
 
 			lte_cdev2 {
 				trip = <&mdmss3_config1>;
 				cooling-device = <&modem_lte_dsc 255 255>,
-					<&modem_nr_dsc 255 255>;
+					<&modem_fr1_mcg_dsc 255 255>,
+					<&modem_fr2_mcg_dsc 255 255>;
 			};
 		};
 	};
