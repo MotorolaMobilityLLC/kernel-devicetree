@@ -5,24 +5,25 @@
 &soc {
 };
 
-&spi19  {
+&qupv3_se19_spi  {
 	status = "ok";
-	qcom,touch-active = "synaptics,tcm-spi";
+	qcom,touch-active = "st,fts";
+	required-subnodes = <&st_fts_0>;
 
-	synaptics_tcm@0 {
-		compatible = "synaptics,tcm-spi";
+	st_fts_0: st_fts@0 {
+		compatible = "st,fts";
 		reg = <0x0>;
 		spi-max-frequency = <1000000>;
-		synaptics,irq-gpio = <&tlmm 158 0x2008>;
-		synaptics,irq-flag = <0x2008>;
-		synaptics,reset-gpio = <&tlmm 66 0x00>;
+		st,irq-gpio = <&tlmm 158 0x2008>;
+		st,irq-flags = <8>;
+		st,reset-gpio = <&tlmm 66 0x00>;
 
-		synaptics,touch-type = "primary";
-		synaptics,qts_en;
+		st,touch-type = "primary";
+		st,qts_en;
 		qts,trusted-touch-mode = "vm_mode";
 		qts,touch-environment = "pvm";
 		qts,trusted-touch-type = "primary";
-		qts,trusted-touch-spi-irq = <408>;
+		qts,trusted-touch-spi-irq = <647>;
 		qts,trusted-touch-io-bases = <0x1a80000>;
 		qts,trusted-touch-io-sizes = <0x1000>;
 		qts,trusted-touch-vm-gpio-list = <&tlmm 48 0 &tlmm 49 0 &tlmm 50 0
