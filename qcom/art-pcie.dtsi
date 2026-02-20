@@ -515,8 +515,8 @@
 
 		qcom,pcie-clkreq-offset = <0x2c70>;
 		qcom,pcie-clkreq-pin = <221>;
-		qcom,pcie-sm-branch-offset = <0x1000>;
-		qcom,pcie-sm-start-offset = <0x1090>;
+		qcom,pcie-sm-branch-offset = <0x4000>;
+		qcom,pcie-sm-start-offset = <0x4090>;
 
 		qcom,pcie-sm-seq = <0x1c018081>, <0x70074002>, <0x29852946>,
 				<0x50028000>, <0x29467003>, <0x28002985>,
@@ -528,20 +528,20 @@
 		qcom,pcie-sm-branch-seq = <0x4>, <0x24>, <0x2c>, <0x34>, <0x0>,
 				<0x3a>, <0x40>;
 
-		qcom,pcie-sm-debug = <0x1040>,	/* PCIE_SMs_SEQ_OVERRIDE_PWR_CTRL_VAL */
-				<0x1048>,	/* PCIE_SMs_SEQ_OVERRIDE_PWR_CTRL_MASK */
-				<0x1050>,	/* PCIE_SMs_SEQ_OVERRIDE_WAIT_EVENT_VAL */
-				<0x1058>,	/* PCIE_SMs_SEQ_OVERRIDE_WAIT_EVENT_MASK */
-				<0x1060>,	/* PCIE_SMs_SEQ_OVERRIDE_BR_EVENT_VAL */
-				<0x1068>,	/* PCIE_SMs_SEQ_OVERRIDE_BR_EVENT_MASK */
-				<0x1070>,	/* PCIE_SMs_SEQ_PWR_CTRL_STATUS */
-				<0x1078>,	/* PCIE_SMs_SEQ_WAIT_EVENT_STATUS */
-				<0x1080>,	/* PCIE_SMs_SEQ_BR_EVENT_STATUS */
-				<0x1088>,	/* PCIE_SMs_SEQ_PC_VAL */
-				<0x1090>,	/* PCIE_SMs_SEQ_START */
-				<0x1094>,	/* PCIE_SMs_CLKREQ_GATE */
-				<0x1098>,	/* PCIE_SMs_CLKREQ_UNGATE */
-				<0x109c>;	/* PCIE_SMs_CLKREQ_GATE_REQ_STATUS */
+		qcom,pcie-sm-debug = <0x4040>,	/* PCIE_SMs_SEQ_OVERRIDE_PWR_CTRL_VAL */
+				<0x4048>,	/* PCIE_SMs_SEQ_OVERRIDE_PWR_CTRL_MASK */
+				<0x4050>,	/* PCIE_SMs_SEQ_OVERRIDE_WAIT_EVENT_VAL */
+				<0x4058>,	/* PCIE_SMs_SEQ_OVERRIDE_WAIT_EVENT_MASK */
+				<0x4060>,	/* PCIE_SMs_SEQ_OVERRIDE_BR_EVENT_VAL */
+				<0x4068>,	/* PCIE_SMs_SEQ_OVERRIDE_BR_EVENT_MASK */
+				<0x4070>,	/* PCIE_SMs_SEQ_PWR_CTRL_STATUS */
+				<0x4078>,	/* PCIE_SMs_SEQ_WAIT_EVENT_STATUS */
+				<0x4080>,	/* PCIE_SMs_SEQ_BR_EVENT_STATUS */
+				<0x4088>,	/* PCIE_SMs_SEQ_PC_VAL */
+				<0x4090>,	/* PCIE_SMs_SEQ_START */
+				<0x4094>,	/* PCIE_SMs_CLKREQ_GATE */
+				<0x4098>,	/* PCIE_SMs_CLKREQ_UNGATE */
+				<0x409c>;	/* PCIE_SMs_CLKREQ_GATE_REQ_STATUS */
 
 		pcie1_rp: pcie1_rp {
 			reg = <0 0 0 0 0>;
