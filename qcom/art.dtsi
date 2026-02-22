@@ -457,7 +457,7 @@
 		};
 
 		uart0: serial@a80000 {
-			compatible = "qcom,geni-uart";
+			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0xa80000 0x0 0x4000>;
 			interrupts = <GIC_ESPI 892 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP1_S0_CLK>;
@@ -525,7 +525,7 @@
 		};
 
 		uart1: serial@a84000 {
-			compatible = "qcom,geni-uart";
+			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0xa84000 0x0 0x4000>;
 			interrupts = <GIC_ESPI 893 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP1_S1_CLK>;
@@ -593,7 +593,7 @@
 		};
 
 		uart2: serial@a88000 {
-			compatible = "qcom,geni-uart";
+			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0xa88000 0x0 0x4000>;
 			interrupts = <GIC_ESPI 894 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP1_S2_CLK>;
@@ -662,7 +662,7 @@
 		};
 
 		uart3: serial@a8c000 {
-			compatible = "qcom,geni-uart";
+			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0xa8c000 0x0 0x4000>;
 			interrupts = <GIC_ESPI 895 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP1_S3_CLK>;
@@ -730,7 +730,7 @@
 		};
 
 		uart4: serial@a90000 {
-			compatible = "qcom,geni-uart";
+			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0xa90000 0x0 0x4000>;
 			interrupts = <GIC_ESPI 896 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP1_S4_CLK>;
@@ -831,7 +831,7 @@
 		};
 
 		uart5: serial@a94000 {
-			compatible = "qcom,geni-uart";
+			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0xa94000 0x0 0x4000>;
 			interrupts = <GIC_ESPI 897 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP1_S5_CLK>;
@@ -899,7 +899,7 @@
 		};
 
 		uart6: serial@a98000 {
-			compatible = "qcom,geni-uart";
+			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0xa98000 0x0 0x4000>;
 			interrupts = <GIC_ESPI 898 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP1_S6_CLK>;
@@ -1109,7 +1109,7 @@
 		};
 
 		uart8: serial@880000 {
-			compatible = "qcom,geni-uart";
+			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0x880000 0x0 0x4000>;
 			interrupts = <GIC_ESPI 417 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP2_S0_CLK>;
@@ -1241,7 +1241,7 @@
 		};
 
 		uart9: serial@884000 {
-			compatible = "qcom,geni-uart";
+			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0x884000 0x0 0x4000>;
 			interrupts = <GIC_ESPI 418 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP2_S1_CLK>;
@@ -1309,7 +1309,7 @@
 		};
 
 		uart10: serial@888000 {
-			compatible = "qcom,geni-uart";
+			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0x888000 0x0 0x4000>;
 			interrupts = <GIC_ESPI 419 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP2_S2_CLK>;
@@ -1377,7 +1377,7 @@
 		};
 
 		uart11: serial@88c000 {
-			compatible = "qcom,geni-uart";
+			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0x88c000 0x0 0x4000>;
 			interrupts = <GIC_ESPI 420 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP2_S3_CLK>;
@@ -1568,7 +1568,7 @@
 		};
 
 		uart14: serial@1984000 {
-			compatible = "qcom,geni-uart";
+			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0x1984000 0x0 0x4000>;
 			interrupts = <GIC_ESPI 647 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP3_S1_CLK>;
@@ -1668,7 +1668,7 @@
 		};
 
 		uart15: serial@1988000 {
-			compatible = "qcom,geni-uart";
+			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0x1988000 0x0 0x4000>;
 			interrupts = <GIC_ESPI 648 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP3_S2_CLK>;
@@ -1768,7 +1768,7 @@
 		};
 
 		uart16: serial@198c000 {
-			compatible = "qcom,geni-uart";
+			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0x198c000 0x0 0x4000>;
 			interrupts = <GIC_ESPI 649 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP3_S3_CLK>;
@@ -1837,7 +1837,7 @@
 		};
 
 		uart17: serial@1990000 {
-			compatible = "qcom,geni-uart";
+			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0x1990000 0x0 0x4000>;
 			interrupts = <GIC_ESPI 650 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP3_S4_CLK>;
@@ -1906,7 +1906,7 @@
 		};
 
 		uart18: serial@1994000 {
-			compatible = "qcom,geni-uart";
+			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0x1994000 0x0 0x4000>;
 			interrupts = <GIC_ESPI 651 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP3_S5_CLK>;
@@ -2045,7 +2045,7 @@
 		};
 
 		uart19: serial@1a80000 {
-			compatible = "qcom,geni-uart";
+			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0x1a80000 0x0 0x4000>;
 			interrupts = <GIC_ESPI 920 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP4_S0_CLK>;
@@ -2145,7 +2145,7 @@
 		};
 
 		uart20: serial@1a84000 {
-			compatible = "qcom,geni-uart";
+			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0x1a84000 0x0 0x4000>;
 			interrupts = <GIC_ESPI 921 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP4_S1_CLK>;
@@ -2245,7 +2245,7 @@
 		};
 
 		uart21: serial@1a88000 {
-			compatible = "qcom,geni-uart";
+			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0x1a88000 0x0 0x4000>;
 			interrupts = <GIC_ESPI 922 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP4_S2_CLK>;
