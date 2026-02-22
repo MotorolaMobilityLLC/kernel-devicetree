@@ -2545,6 +2545,7 @@
 		interrupt-names = "protocol_irq";
 		nvmem-cells = <&tz_dbg_en>;
 		nvmem-cell-names = "tz_dbg";
+		status = "disabled";
 	};
 
 	spmi1-err-debug@c437000 {
@@ -2556,6 +2557,7 @@
 		interrupt-names = "protocol_irq";
 		nvmem-cells = <&tz_dbg_en>;
 		nvmem-cell-names = "tz_dbg";
+		status = "disabled";
 	};
 
 	pmic-arb-debug@11314000 {
