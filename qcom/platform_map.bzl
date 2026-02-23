@@ -116,7 +116,7 @@ _platform_map = {
             {"name": "art-vm-rcm-overlay.dtbo"},
             {"name": "art-vm-rumi-overlay.dtbo"},
         ],
-        "binary_compatible_with": ["arth-tuivm"],
+        "binary_compatible_with": ["arth-tuivm", "pebble-tuivm"],
     },
     "art-oemvm": {
         "dtb_list": [
@@ -133,11 +133,12 @@ _platform_map = {
             {"name": "art-oemvm-rcm-overlay.dtbo"},
             {"name": "art-oemvm-rumi-overlay.dtbo"},
         ],
-        "binary_compatible_with": ["arth-oemvm"],
+        "binary_compatible_with": ["arth-oemvm", "pebble-oemvm"],
     },
     "arth-tuivm": {
         "dtbo_list": [
             # keep sorted
+            {"name": "arth-oemvm-mtp-overlay.dtbo"},
             {"name": "arth-vm-mtp-overlay.dtbo"},
         ],
     },
@@ -145,6 +146,28 @@ _platform_map = {
         "dtbo_list": [
             # keep sorted
             {"name": "arth-oemvm-mtp-overlay.dtbo"},
+        ],
+    },
+    "pebble-tuivm": {
+        "dtbo_list": [
+            # keep sorted
+            {"name": "pebble-oemvm-cdp-overlay.dtbo"},
+            {"name": "pebble-oemvm-mtp-overlay.dtbo"},
+            {"name": "pebble-oemvm-qrd-overlay.dtbo"},
+            {"name": "pebble-oemvm-rcm-overlay.dtbo"},
+            {"name": "pebble-vm-cdp-overlay.dtbo"},
+            {"name": "pebble-vm-mtp-overlay.dtbo"},
+            {"name": "pebble-vm-qrd-overlay.dtbo"},
+            {"name": "pebble-vm-rcm-overlay.dtbo"},
+        ],
+    },
+    "pebble-oemvm": {
+        "dtbo_list": [
+            # keep sorted
+            {"name": "pebble-oemvm-cdp-overlay.dtbo"},
+            {"name": "pebble-oemvm-mtp-overlay.dtbo"},
+            {"name": "pebble-oemvm-qrd-overlay.dtbo"},
+            {"name": "pebble-oemvm-rcm-overlay.dtbo"},
         ],
     },
     "autogvm": {
