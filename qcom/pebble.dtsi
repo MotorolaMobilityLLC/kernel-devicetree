@@ -7200,6 +7200,7 @@
 
 #include "pebble-pinctrl.dtsi"
 #include "pebble-thermal.dtsi"
+#include "pebble-coresight.dtsi"
 #include "pebble-debug.dtsi"
 #include "pebble-regulators.dtsi"
 #include "pebble-usb.dtsi"
