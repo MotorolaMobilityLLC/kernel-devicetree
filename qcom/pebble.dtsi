@@ -891,4 +891,5 @@
 
 #include "pebble-pinctrl.dtsi"
 #include "pebble-stub-regulators.dtsi"
+#include "pebble-debug.dtsi"
 #include "pebble-usb.dtsi"
