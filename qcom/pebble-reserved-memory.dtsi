@@ -244,9 +244,9 @@
 		reg = <0x0 0xa1400000 0x0 0x4600000>;
 	};
 
-	wlan_msa_mem: wlan_msa_region@c3c00000 {
+	wlan_msa_mem: wlan_msa_region@c3100000 {
 		no-map;
-		reg = <0x0 0xc3c00000 0x0 0xc00000>;
+		reg = <0x0 0xc3100000 0x0 0xc00000>;
 	};
 
 	hypervisor_extended_heap_mem: hypervisor_extended_heap_region@c3dd0000 {
