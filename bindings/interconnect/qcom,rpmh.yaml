@@ -292,6 +292,21 @@ properties:
       - qcom,x1e80100-usb-center-anoc
       - qcom,x1e80100-usb-north-anoc
       - qcom,x1e80100-usb-south-anoc
+      - qcom,pebble-aggre_noc
+      - qcom,pebble-clk_virt
+      - qcom,pebble-cnoc_main
+      - qcom,pebble-gem_noc
+      - qcom,pebble-lpass_ag_noc
+      - qcom,pebble-lpass_llclpi_noc
+      - qcom,pebble-lpass_lpiaon_noc
+      - qcom,pebble-lpass_lpicx_noc
+      - qcom,pebble-mc_virt
+      - qcom,pebble-mmss_noc
+      - qcom,pebble-nsp_noc
+      - qcom,pebble-pcie_anoc
+      - qcom,pebble-stdst_cfg
+      - qcom,pebble-stdst_main
+      - qcom,pebble-system_noc
 
   '#interconnect-cells': true
 
