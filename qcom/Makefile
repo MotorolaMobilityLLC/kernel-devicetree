@@ -41,7 +41,20 @@ ART_BOARDS += \
 		artl-mtp-peach-st54l-overlay.dtbo \
 		artl-mtp-peach-qmp1000-overlay.dtbo \
 		artl-rcm-fig-overlay.dtbo \
-		artl-rcm-peach-sn300u-overlay.dtbo
+		artl-rcm-peach-sn300u-overlay.dtbo \
+		art-atp-lp6-overlay.dtbo  \
+		art-cdp-lp6-overlay.dtbo  \
+		art-mtp-fig-bt-st54l-lp6-overlay.dtbo  \
+		art-mtp-fig-pro-lp6-overlay.dtbo  \
+		art-mtp-fig-qmp1000-3.5mm-lp6-overlay.dtbo  \
+		art-mtp-fig-qmp1000-lp6-overlay.dtbo  \
+		art-mtp-fig-st54l-lp6-overlay.dtbo  \
+		art-mtp-peach-st54l-lp6-overlay.dtbo  \
+		art-omtp-lp6-overlay.dtbo  \
+		art-qrd-fig-harmonium-lp6-overlay.dtbo  \
+		art-qrd-fig-qmp1000-lp6-overlay.dtbo  \
+		art-rcm-fig-lp6-overlay.dtbo  \
+		art-rcm-peach-sn300u-lp6-overlay.dtbo
 
 NOAPQ_ART_BOARDS += \
                art-rumi-overlay.dtbo
