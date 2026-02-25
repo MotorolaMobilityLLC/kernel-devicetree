@@ -448,5 +448,6 @@
 	};
 };
 
+#include "msm-arm-smmu-pebble-vm-avf.dtsi"
 #include "pebble-vm-dma-heaps-avf.dtsi"
 #include "pebble-vm-rm-info-avf.dtsi"
