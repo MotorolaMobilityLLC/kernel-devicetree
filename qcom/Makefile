@@ -30,6 +30,7 @@ ART_BOARDS += \
 		art-omtp-overlay.dtbo \
 		art-qrd-fig-qmp1000-overlay.dtbo \
 		art-qrd-fig-harmonium-overlay.dtbo \
+		art-qrd-fig-harmonium-165hz-overlay.dtbo \
 		art-rcm-fig-overlay.dtbo \
 		art-rcm-peach-sn300u-overlay.dtbo \
 		artl-qrd-fig-qmp1000-overlay.dtbo \
