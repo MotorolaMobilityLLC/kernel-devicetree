@@ -778,3 +778,4 @@
 #include "pebble-pinctrl.dtsi"
 #include "pebble-stub-regulators.dtsi"
 #include "pebble-usb.dtsi"
+#include "ipcc-test-pebble.dtsi"
