@@ -80,7 +80,6 @@ _platform_map = {
             {"name": "pebble-cdp-ufs5-overlay.dtbo"},
             {"name": "pebble-cdp-wcn7750-overlay.dtbo"},
             {"name": "pebble-mtp-fig-overlay.dtbo"},
-            {"name": "pebble-mtp-heap-estoril-overlay.dtbo"},
             {"name": "pebble-mtp-overlay.dtbo"},
             {"name": "pebble-mtp-rf-pandeiro-overlay.dtbo"},
             {"name": "pebble-mtp-rf-pandeiro-st33j-overlay.dtbo"},
