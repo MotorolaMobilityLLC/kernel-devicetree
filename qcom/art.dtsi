@@ -7071,7 +7071,7 @@
 		reg = <0x0 0x0c30f000 0x0 0x400>;
 		qcom,qmp = <&aoss_qmp>;
 		ss-name = "modem", "adsp", "adsp_island",
-			  "cdsp", "apss", "soccp", "dcp";
+			  "cdsp", "apss", "soccp", "dcp", "qecp";
 	};
 
 	cpuss-sleep-stats {
