@@ -31,11 +31,14 @@
 };
 
 &pmd802x_amoled {
-	status = "okay";
+	status = "disabled";
 };
 
 &pmd802x_amoled_ecm {
-	status = "okay";
+	interrupts = <0x0 0xaa 0x1 IRQ_TYPE_EDGE_RISING>,
+		     <0x0 0xab 0x1 IRQ_TYPE_EDGE_RISING>,
+		     <0x0 0xac 0x1 IRQ_TYPE_EDGE_RISING>;
+	status = "disabled";
 };
 
 &pmk8850_gpios {
@@ -58,6 +61,12 @@
 };
 
 &pmh0101_gpios {
+	pa_therm2_default: pa-therm2-default-state {
+		pins = "gpio3";
+		function = "normal";
+		bias-high-impedance;
+	};
+
 	cam_sensor_1p8_rst0_active: cam-sensor-1p8-rst0-active-state {
 		pins = "gpio4";
 		function = "normal";
@@ -186,6 +195,9 @@
 
 
 &pmk8850_vadc {
+	pinctrl-0 = <&pa_therm2_default>;
+	pinctrl-names = "default";
+
 	/* PMK8850 ADC Channels */
 	pmk8850_offset_ref {
 		reg = <PMK8850_ADC5_GEN4_OFFSET_REF(0, PMK8850_SID)>;

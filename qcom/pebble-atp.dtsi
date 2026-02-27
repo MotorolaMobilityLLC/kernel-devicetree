@@ -3,6 +3,9 @@
  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
+#include "pebble-pmic-overlay.dtsi"
+#include "pebble-pmih010x.dtsi"
+
 &qupv3_id_1 {
 	status = "okay";
 };

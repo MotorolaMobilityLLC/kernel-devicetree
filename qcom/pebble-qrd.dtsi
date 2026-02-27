@@ -4,6 +4,7 @@
  */
 
 #include "pebble-pmic-overlay.dtsi"
+#include "pebble-pmih010x-smb1500.dtsi"
 
 &qupv3_id_1 {
 	status = "okay";
@@ -2040,4 +2041,16 @@
 	qcom,vddp-ref-clk-max-microamp = <1061>;
 
 	status = "ok";
+};
+
+&pmic_glink_debug {
+	i2c@106 {
+		/delete-node/ qcom,smb1500@69;
+	};
+};
+
+&pmic_glink_adc {
+	/delete-node/ smb1500_2_iin;
+	/delete-node/ smb1500_2_ichg;
+	/delete-node/ smb1500_2_die_temp;
 };
