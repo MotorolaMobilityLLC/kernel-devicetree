@@ -68,6 +68,7 @@
 			power-domains = <&CPU_PD1>;
 			power-domain-names = "psci";
 			next-level-cache = <&L2_0>;
+			#cooling-cells = <2>;
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <100>;
 		};
@@ -81,6 +82,7 @@
 			power-domains = <&CPU_PD2>;
 			power-domain-names = "psci";
 			next-level-cache = <&L2_0>;
+			#cooling-cells = <2>;
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <100>;
 		};
@@ -94,6 +96,7 @@
 			power-domains = <&CPU_PD3>;
 			power-domain-names = "psci";
 			next-level-cache = <&L2_0>;
+			#cooling-cells = <2>;
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <110>;
 		};
@@ -107,6 +110,7 @@
 			power-domains = <&CPU_PD4>;
 			power-domain-names = "psci";
 			next-level-cache = <&L2_0>;
+			#cooling-cells = <2>;
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <110>;
 		};
@@ -120,6 +124,7 @@
 			power-domains = <&CPU_PD5>;
 			power-domain-names = "psci";
 			next-level-cache = <&L2_0>;
+			#cooling-cells = <2>;
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <110>;
 		};
@@ -133,6 +138,7 @@
 			power-domains = <&CPU_PD6>;
 			power-domain-names = "psci";
 			next-level-cache = <&L2_0>;
+			#cooling-cells = <2>;
 			capacity-dmips-mhz = <1382>;
 			dynamic-power-coefficient = <243>;
 		};
@@ -146,6 +152,7 @@
 			power-domains = <&CPU_PD7>;
 			power-domain-names = "psci";
 			next-level-cache = <&L2_0>;
+			#cooling-cells = <2>;
 			capacity-dmips-mhz = <1382>;
 			dynamic-power-coefficient = <243>;
 		};
@@ -1539,9 +1546,12 @@
 		tlmm-vm-gpio-list = <&tlmm 28 0>;
 	};
 
+	thermal_zones: thermal-zones {
+	};
 };
 
 #include "pebble-pinctrl.dtsi"
+#include "pebble-thermal.dtsi"
 #include "pebble-debug.dtsi"
 #include "pebble-regulators.dtsi"
 #include "pebble-usb.dtsi"
