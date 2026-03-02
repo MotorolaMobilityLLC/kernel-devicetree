@@ -23,6 +23,22 @@
 		reg = <0x0 0x81200000 0x0 0x100000>;
 	};
 
+	qseecom_mem: qseecom_region {
+		compatible = "shared-dma-pool";
+		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
+		reusable;
+		alignment = <0x0 0x400000>;
+		size = <0x0 0x1400000>;
+	};
+
+	qseecom_ta_mem: qseecom_ta_region {
+		compatible = "shared-dma-pool";
+		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
+		reusable;
+		alignment = <0x0 0x400000>;
+		size = <0x0 0x1400000>;
+	};
+
 	pdp_mem: pdp_region@81300000 {
 		no-map;
 		reg = <0x0 0x81300000 0x0 0x100000>;
@@ -192,6 +208,14 @@
 	cdsp_mem: cdsp_region@9b900000 {
 		no-map;
 		reg = <0x0 0x9b900000 0x0 0x1900000>;
+	};
+
+	non_secure_display_memory: non_secure_display_region {
+		compatible = "shared-dma-pool";
+		reusable;
+		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
+		size = <0x0 0xc800000>;
+		alignment = <0x0 0x400000>;
 	};
 
 	q6_cdsp_dtb_mem: q6_cdsp_dtb_region@9d200000 {
