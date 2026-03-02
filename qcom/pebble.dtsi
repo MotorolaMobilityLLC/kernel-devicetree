@@ -513,6 +513,15 @@
 		};
 	};
 
+	qfprom: qfprom@221c8000 {
+		compatible = "qcom,pebble-qfprom", "qcom,qfprom";
+		reg = <0x0 0x221c8000 0x0 0x1000>;
+		#address-cells = <1>;
+		#size-cells = <1>;
+		read-only;
+		ranges;
+	};
+
 	modem_pas: remoteproc-mss@04000000 {
 		compatible = "qcom,art-modem-pas";
 		reg = <0x0 0x4000000 0x0 0x10000>;
