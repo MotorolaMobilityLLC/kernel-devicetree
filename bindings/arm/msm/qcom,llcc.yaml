@@ -41,6 +41,7 @@ properties:
       - qcom,art-llcc
       - qcom,yupik-llcc
       - qcom,parrot-llcc
+      - qcom,pebble-llcc
       - qcom,vienna-llcc
       - qcom,sdmshrike-llcc
       - qcom,alor-llcc
