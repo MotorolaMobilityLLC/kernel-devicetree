@@ -7352,6 +7352,10 @@
 
 		memory-region = <&soccp_mem &soccp_dtb_mem>;
 
+		interconnects = <&nsp_noc MASTER_CDSP_PROC &mc_virt SLAVE_EBI1>,
+				<&aggre2_noc MASTER_CRYPTO &mc_virt SLAVE_EBI1>;
+		interconnect-names = "rproc_ddr", "crypto_ddr";
+
 		/* Inputs from SOCCP */
 		interrupts-extended = <&intc GIC_ESPI 231 IRQ_TYPE_EDGE_RISING>,
 					<&soccp_smp2p_in 0 0>,
