@@ -539,7 +539,6 @@
 		reg-names = "wdt-base";
 		interrupts = <GIC_SPI 0 IRQ_TYPE_LEVEL_HIGH>,
 			     <GIC_SPI 1 IRQ_TYPE_LEVEL_HIGH>;
-		status = "disabled";
 	};
 
 	cache_cont: cache-controller@31800000 {
@@ -564,7 +563,6 @@
 		qcom,gic-class1-cpus = <&CPU3 &CPU4 &CPU5 &CPU6 &CPU7>;
 		qcom,gic-cpulist = <&CPU0 &CPU1 &CPU2 &CPU3 &CPU4 &CPU5 &CPU6 &CPU7>;
 		qcom,gic-runtime-cpu-class-en;
-		status = "disabled";
 	};
 
 	tcsr_mutex_block: syscon@3ad3000 {
@@ -664,7 +662,6 @@
 		reg-names = "eud_base", "eud_mode_mgr2";
 		qcom,secure-eud-en;
 		qcom,eud-utmi-delay = /bits/ 16 <255>;
-		status = "disabled";
 	};
 
 	clk_virt: interconnect@0 {
