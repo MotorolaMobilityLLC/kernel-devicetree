@@ -354,16 +354,6 @@ _platform_map = {
             {"name": "alor-interposer-qrd-st54l-pandeiro-overlay.dtbo"},
         ],
     },
-    "chora": {
-        "dtb_list": [
-            # keep sorted
-            {"name": "chora.dtb"},
-        ],
-        "dtbo_list": [
-            # keep sorted
-            {"name": "chora-rumi-overlay.dtbo"},
-        ],
-    },
     "malabar": {
         "dtb_list": [
             {"name": "malabar.dtb"},
