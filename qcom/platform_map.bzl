@@ -73,14 +73,14 @@ _platform_map = {
         ],
         "dtbo_list": [
             # keep sorted
-            {"name": "pebble-rumi-overlay.dtbo"},
+            {"name": "pebble-atp-overlay.dtbo"},
+            {"name": "pebble-atp-ufs5-overlay.dtbo"},
             {"name": "pebble-cdp-fig-pandeiro-overlay.dtbo"},
             {"name": "pebble-cdp-fig-pandeiro-ufs5-overlay.dtbo"},
             {"name": "pebble-cdp-overlay.dtbo"},
             {"name": "pebble-cdp-ufs5-overlay.dtbo"},
             {"name": "pebble-cdp-wcn7750-overlay.dtbo"},
             {"name": "pebble-mtp-fig-overlay.dtbo"},
-            {"name": "pebble-mtp-heap-estoril-overlay.dtbo"},
             {"name": "pebble-mtp-overlay.dtbo"},
             {"name": "pebble-mtp-rf-pandeiro-overlay.dtbo"},
             {"name": "pebble-mtp-rf-pandeiro-st33j-overlay.dtbo"},
@@ -93,6 +93,7 @@ _platform_map = {
             {"name": "pebble-rcm-ufs5-overlay.dtbo"},
             {"name": "pebble-rcm-ufs5-wcn7750-overlay.dtbo"},
             {"name": "pebble-rcm-wcn7750-overlay.dtbo"},
+            {"name": "pebble-rumi-overlay.dtbo"},
         ],
     },
     "art-tuivm": {

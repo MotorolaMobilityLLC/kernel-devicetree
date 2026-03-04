@@ -68,13 +68,14 @@ NOAPQ_PEBBLE_BOARDS += \
 		pebble-rumi-overlay.dtbo
 
 PEBBLE_BOARDS += \
+		pebble-atp-overlay.dtbo \
+		pebble-atp-ufs5-overlay.dtbo \
 		pebble-cdp-fig-pandeiro-overlay.dtbo \
 		pebble-cdp-fig-pandeiro-ufs5-overlay.dtbo \
 		pebble-cdp-overlay.dtbo \
 		pebble-cdp-ufs5-overlay.dtbo \
 		pebble-cdp-wcn7750-overlay.dtbo \
 		pebble-mtp-fig-overlay.dtbo \
-		pebble-mtp-heap-estoril-overlay.dtbo \
 		pebble-mtp-overlay.dtbo \
 		pebble-mtp-rf-pandeiro-overlay.dtbo \
 		pebble-mtp-rf-pandeiro-st33j-overlay.dtbo \

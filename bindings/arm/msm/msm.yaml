@@ -420,8 +420,8 @@ properties:
         items:
           oneOf:
             - enum:
-                - qcom,pebble-rumi
-                - qcom,rumi
+                - qcom,pebble-atp
+                - qcom,atp
                 - qcom,pebble-mtp
                 - qcom,mtp
                 - qcom,pebble-cdp
@@ -430,12 +430,16 @@ properties:
                 - qcom,qrd
                 - qcom,pebble-rcm
                 - qcom,rcm
+                - qcom,pebble-rumi
+                - qcom,rumi
             - const: qcom,pebble
 
       - description: Qualcomm Technologies, Inc. PEBBLEP
         items:
           oneOf:
             - enum:
+                - qcom,pebblep-atp
+                - qcom,atp
                 - qcom,pebblep-mtp
                 - qcom,mtp
                 - qcom,pebblep-cdp
