@@ -31,7 +31,7 @@
 	};
 
 	chosen: chosen {
-		bootargs = "nokaslr kpti=0 log_buf_len=256K swiotlb=0 loop.max_part=7 ";
+		bootargs = "nokaslr kpti=0 log_buf_len=256K swiotlb=0 loop.max_part=7 android_arch_task_struct_size=512 no-steal-acc sysctl.kernel.sched_pelt_multiplier=4 ";
 		stdout-path = "serial0:115200n8";
 	};
 
