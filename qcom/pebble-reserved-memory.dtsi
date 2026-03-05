@@ -139,6 +139,11 @@
 		reg = <0x0 0x82b00000 0x0 0x360000>;
 	};
 
+	mpss_crashdump_overlay_mem: mpss_crashdump_overlay_region@82f00000 {
+		no-map;
+		reg = <0x0 0x82f00000 0x0 0xf00000>;
+	};
+
 	oem_pd_mem: oem_pd_region@84a00000 {
 		no-map;
 		reg = <0x0 0x84a00000 0x0 0xc00000>;
@@ -244,9 +249,9 @@
 		reg = <0x0 0xa1400000 0x0 0x4600000>;
 	};
 
-	wlan_msa_mem: wlan_msa_region@c3c00000 {
+	wlan_msa_mem: wlan_msa_region@c3100000 {
 		no-map;
-		reg = <0x0 0xc3c00000 0x0 0xc00000>;
+		reg = <0x0 0xc3100000 0x0 0xc00000>;
 	};
 
 	hypervisor_extended_heap_mem: hypervisor_extended_heap_region@c3dd0000 {
