@@ -1386,4 +1386,15 @@
 			qcom,init-voltage = <3130000>;
 		};
 	};
+
+	rpmh-regulator-vrm-wcal {
+		compatible = "qcom,rpmh-pbs-regulator";
+		qcom,resource-name = "vrm.wcal";
+
+		WCAL_PBS:
+		pmk8850_wcal_pbs: regulator-pmk8850-wcal-pbs {
+			regulator-name = "pmk8850_wcal_pbs";
+			qcom,set = <RPMH_REGULATOR_SET_ALL>;
+		};
+	};
 };
