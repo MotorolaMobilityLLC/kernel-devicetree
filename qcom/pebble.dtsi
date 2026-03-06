@@ -621,7 +621,7 @@
 		#interrupt-cells = <2>;
 		interrupts = <GIC_ESPI 272 IRQ_TYPE_LEVEL_HIGH>;
 		wakeup-parent = <&pdc>;
-		/* TODO: Add qcom,gpios-reserved & wakeup-parent */
+		qcom,gpios-reserved = <36 37 38 39 119 120 144 145>;
 
 		qup_uart7_tx: qup-uart7-tx-state {
 			pins = "gpio62";
