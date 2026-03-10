@@ -536,6 +536,8 @@ art_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += pebble-vm-mtp-overlay.dtbo \
 				pebble-vm-qrd-overlay.dtbo \
 				pebble-vm-rcm-overlay.dtbo \
 				pebble-vm-cdp-overlay.dtbo \
+				pebble-vm-atp-overlay.dtbo \
+				pebble-oemvm-atp-overlay.dtbo \
 				pebble-oemvm-mtp-overlay.dtbo \
 				pebble-oemvm-qrd-overlay.dtbo \
 				pebble-oemvm-rcm-overlay.dtbo \
