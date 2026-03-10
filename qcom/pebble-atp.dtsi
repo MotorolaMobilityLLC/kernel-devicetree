@@ -2005,3 +2005,39 @@
 	bias-disable;
 };
 
+&ufsphy_mem {
+	compatible = "qcom,ufs-phy-qmp-v5-art";
+
+	/* VDDA_UFS_CORE */
+	vdda-phy-supply = <&L4I_E0>;
+	vdda-phy-max-microamp = <398570>;
+	/*
+	 * Platforms supporting Gear 5 && Rate B require a different
+	 * voltage supply. Check the Power Grid document.
+	 */
+	vdda-phy-min-microvolt = <912000>;
+
+	/* VDDA_UFS_0_1P2 */
+	vdda-pll-supply = <&L3G_E0>;
+	vdda-pll-max-microamp = <27510>;
+
+	/* Qref power supply, Refer Qref diagram */
+	vdda-qref-supply = <&L3I_E0>;
+	vdda-qref-max-microamp = <5970>;
+
+	status = "ok";
+};
+
+&ufshc_mem {
+	vcc-supply = <&L17B_E0>;
+	vcc-max-microamp = <1200000>;
+
+	vccq-supply = <&L1G_E0>;
+	vccq-max-microamp = <1200000>;
+
+	/* UFS Rst pin is always on. It is shared with VDD_PX14 */
+	qcom,vddp-ref-clk-supply = <&L3F_E0>;
+	qcom,vddp-ref-clk-max-microamp = <1061>;
+
+	status = "ok";
+};
