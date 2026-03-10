@@ -6030,6 +6030,13 @@
 		};
 	};
 
+	qcom,rmtfs_sharedmem@0 {
+		compatible = "qcom,sharedmem-uio";
+		reg = <0x0 0x0 0x0 0x680000>;
+		reg-names = "rmtfs";
+		qcom,client-id = <0x00000001>;
+	};
+
 	gunyah-cma-mem {
 		compatible = "gunyah-cma-vm-mem";
 		memory-region = <&trust_ui_vm_mem &oem_vm_mem>;
