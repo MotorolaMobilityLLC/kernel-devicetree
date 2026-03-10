@@ -8286,6 +8286,16 @@
 		reg = <0x0 0x82460000 0x0 0x18000>;
 	};
 
+	softsku_mem: softsku_region@82478000 {
+		no-map;
+		reg = <0x0 0x82478000 0x0 0xc000>;
+	};
+
+	pdpaop_bus_dcvs_log_mem: pdpaop_bus_dcvs_log_region@82484000 {
+		no-map;
+		reg = <0x0 0x82484000 0x0 0x4000>;
+	};
+
 	pvm_fw_mem: pvm_fw_region@824a0000 {
 		no-map;
 		reg = <0x0 0x824a0000 0x0 0x100000>;
@@ -8418,14 +8428,14 @@
 		reg = <0x0 0xd7800000 0x0 0x1c0000>;
 	};
 
-	global_sync_mem: global_sync_region@d79c0000 {
+	global_sync_mem: global_sync_region@d7a00000 {
 		no-map;
-		reg = <0x0 0xd79c0000 0x0 0x200000>;
+		reg = <0x0 0xd7a00000 0x0 0x200000>;
 	};
 
-	fastrpc_ipcmem_mem: fastrpc_ipcmem_region@d7bc0000 {
+	fastrpc_ipcmem_mem: fastrpc_ipcmem_region@d7c00000 {
 		no-map;
-		reg = <0x0 0xd7bc0000 0x0 0x100000>;
+		reg = <0x0 0xd7c00000 0x0 0x100000>;
 	};
 
 	hyp_ac_config_mem: hyp_ac_config_region@d8000000 {
@@ -8458,14 +8468,6 @@
 		reg = <0x0 0xd81e0000 0x0 0x620000>;
 	};
 
-	/* TA at 0xD8800000 is dynamically removed from the RAM
-	 * partition tables before boot occurs.
-	 */
-	tzvmapps_shared_mem: tzvmapps_shared_region@dfda0000 {
-		no-map;
-		reg = <0x0 0xdfda0000 0x0 0xfec0000>;
-	};
-
 	/* vm_kernel_memoem_configurable_mem was split into trust_ui_vm_mem & oem_vm_mem below */
 	trust_ui_vm_mem: trust_ui_vm_region@f0000000 {
 		compatible = "shared-dma-pool";
@@ -8487,8 +8489,9 @@
 	};
 
 	qdss_apps_mem: qdss_apps_region@fd000000 {
-		no-map;
+		compatible = "shared-dma-pool";
 		reg = <0x0 0xfd000000 0x0 0x2000000>;
+		reusable;
 	};
 
 	vm_comm_mem: vm_comm_mem_region {
