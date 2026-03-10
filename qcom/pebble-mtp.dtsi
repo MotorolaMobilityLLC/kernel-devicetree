@@ -20,3 +20,11 @@
 	drive-strength = <2>;
 	bias-disable;
 };
+
+&usb2_phy {
+	status = "okay";
+};
+
+&usb3_phy {
+	status = "okay";
+};
