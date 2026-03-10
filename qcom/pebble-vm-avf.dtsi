@@ -286,6 +286,7 @@
 			&virtio_mem_device
 			&qcom_gunyah_panic_notifier
 			&google_debug_kinfo
+			&qcom_dma_heaps
 			>;
 	};
 
@@ -447,4 +448,5 @@
 	};
 };
 
+#include "pebble-vm-dma-heaps-avf.dtsi"
 #include "pebble-vm-rm-info-avf.dtsi"
