@@ -6729,7 +6729,7 @@
 		reg-names = "llcc0_base", "llcc1_base", "llcc2_base",
 			"llcc3_base", "llcc_broadcast_or_base",
 			"llcc_broadcast_and_base", "slc_mem_base";
-		interrupts = <GIC_ESPI 644 IRQ_TYPE_LEVEL_HIGH>;
+		interrupts = <GIC_ESPI 330 IRQ_TYPE_LEVEL_HIGH>;
 		memory-region = <&llcc_tcm_mem>;
 		cap-based-alloc-and-pwr-collapse;
 		qcom,sct-initialized;
