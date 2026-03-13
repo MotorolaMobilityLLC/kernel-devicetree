@@ -152,10 +152,12 @@ _platform_map = {
     "pebble-tuivm": {
         "dtbo_list": [
             # keep sorted
+            {"name": "pebble-oemvm-atp-overlay.dtbo"},
             {"name": "pebble-oemvm-cdp-overlay.dtbo"},
             {"name": "pebble-oemvm-mtp-overlay.dtbo"},
             {"name": "pebble-oemvm-qrd-overlay.dtbo"},
             {"name": "pebble-oemvm-rcm-overlay.dtbo"},
+            {"name": "pebble-vm-atp-overlay.dtbo"},
             {"name": "pebble-vm-cdp-overlay.dtbo"},
             {"name": "pebble-vm-mtp-overlay.dtbo"},
             {"name": "pebble-vm-qrd-overlay.dtbo"},
@@ -165,6 +167,7 @@ _platform_map = {
     "pebble-oemvm": {
         "dtbo_list": [
             # keep sorted
+            {"name": "pebble-oemvm-atp-overlay.dtbo"},
             {"name": "pebble-oemvm-cdp-overlay.dtbo"},
             {"name": "pebble-oemvm-mtp-overlay.dtbo"},
             {"name": "pebble-oemvm-qrd-overlay.dtbo"},
