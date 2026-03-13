@@ -6827,6 +6827,11 @@
 			compatible = "qcom,msm-imem-gpu-dump-skip";
 			reg = <0xb0c 0x4>;
 		};
+
+		reset_trigger_id@be4 {
+			compatible = "qcom,msm-imem-reset-trigger-id";
+			reg = <0xbe4 0x4>;
+		};
 	};
 
 	cpu_pmu: cpu-pmu {
