@@ -636,6 +636,7 @@
 	virtio_mem_device: virtio_mem_device {
 		compatible = "qcom,virtio-mem";
 		depends-on-supply = <&mem_buf_msgq>;
+		qcom,qvm-zone-balance;
 		/* Must be memory_block_size_bytes() aligned */
 		qcom,max-size = <0x0 0x18000000>;
 		qcom,ipa-range = <0x0 0x0 0xf 0xffffffff>;
