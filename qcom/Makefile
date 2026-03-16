@@ -53,7 +53,8 @@ ARTH_BASE_DTB += arth.dtb
 
 ARTH_BOARDS += \
 		arth-mtp-overlay.dtbo \
-		arth-cdp-overlay.dtbo
+		arth-cdp-overlay.dtbo \
+		arth-qrd-heap-overlay.dtbo
 
 art-dtb-$(CONFIG_ARCH_PEBBLE) += \
 	$(call add-overlays, $(ARTH_BOARDS),$(ARTH_BASE_DTB))
