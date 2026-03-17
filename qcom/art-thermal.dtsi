@@ -1801,14 +1801,14 @@
 			};
 
 			thermal-hal-config {
-				temperature = <103000>;
+				temperature = <105000>;
 				hysteresis = <5000>;
 				type = "passive";
 			};
 
 			gpu_0_0_tj_cfg: tj_cfg {
-				temperature = <103000>;
-				hysteresis = <5000>;
+				temperature = <105000>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 
@@ -1838,14 +1838,14 @@
 			};
 
 			thermal-hal-config {
-				temperature = <103000>;
+				temperature = <105000>;
 				hysteresis = <5000>;
 				type = "passive";
 			};
 
 			gpu_0_1_tj_cfg: tj_cfg {
-				temperature = <103000>;
-				hysteresis = <5000>;
+				temperature = <105000>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 
@@ -1875,14 +1875,14 @@
 			};
 
 			thermal-hal-config {
-				temperature = <103000>;
+				temperature = <105000>;
 				hysteresis = <5000>;
 				type = "passive";
 			};
 
 			gpu_0_2_tj_cfg: tj_cfg {
-				temperature = <103000>;
-				hysteresis = <5000>;
+				temperature = <105000>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 
@@ -1912,14 +1912,14 @@
 			};
 
 			thermal-hal-config {
-				temperature = <103000>;
+				temperature = <105000>;
 				hysteresis = <5000>;
 				type = "passive";
 			};
 
 			gpu_1_0_tj_cfg: tj_cfg {
-				temperature = <103000>;
-				hysteresis = <5000>;
+				temperature = <105000>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 
@@ -1949,14 +1949,14 @@
 			};
 
 			thermal-hal-config {
-				temperature = <103000>;
+				temperature = <105000>;
 				hysteresis = <5000>;
 				type = "passive";
 			};
 
 			gpu_1_1_tj_cfg: tj_cfg {
-				temperature = <103000>;
-				hysteresis = <5000>;
+				temperature = <105000>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 
@@ -1986,14 +1986,14 @@
 			};
 
 			thermal-hal-config {
-				temperature = <103000>;
+				temperature = <105000>;
 				hysteresis = <5000>;
 				type = "passive";
 			};
 
 			gpu_1_2_tj_cfg: tj_cfg {
-				temperature = <103000>;
-				hysteresis = <5000>;
+				temperature = <105000>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 
@@ -2023,14 +2023,14 @@
 			};
 
 			thermal-hal-config {
-				temperature = <103000>;
+				temperature = <105000>;
 				hysteresis = <5000>;
 				type = "passive";
 			};
 
 			gpu_2_0_tj_cfg: tj_cfg {
-				temperature = <103000>;
-				hysteresis = <5000>;
+				temperature = <105000>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 
@@ -2060,14 +2060,14 @@
 			};
 
 			thermal-hal-config {
-				temperature = <103000>;
+				temperature = <105000>;
 				hysteresis = <5000>;
 				type = "passive";
 			};
 
 			gpu_2_1_tj_cfg: tj_cfg {
-				temperature = <103000>;
-				hysteresis = <5000>;
+				temperature = <105000>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 
@@ -2097,14 +2097,14 @@
 			};
 
 			thermal-hal-config {
-				temperature = <103000>;
+				temperature = <105000>;
 				hysteresis = <5000>;
 				type = "passive";
 			};
 
 			gpu_2_2_tj_cfg: tj_cfg {
-				temperature = <103000>;
-				hysteresis = <5000>;
+				temperature = <105000>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 
@@ -2134,14 +2134,14 @@
 			};
 
 			thermal-hal-config {
-				temperature = <103000>;
+				temperature = <105000>;
 				hysteresis = <5000>;
 				type = "passive";
 			};
 
 			gpuss_0_tj_cfg: tj_cfg {
-				temperature = <103000>;
-				hysteresis = <5000>;
+				temperature = <105000>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 
@@ -2171,14 +2171,14 @@
 			};
 
 			thermal-hal-config {
-				temperature = <103000>;
+				temperature = <105000>;
 				hysteresis = <5000>;
 				type = "passive";
 			};
 
 			gpuss_1_tj_cfg: tj_cfg {
-				temperature = <103000>;
-				hysteresis = <5000>;
+				temperature = <105000>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 
