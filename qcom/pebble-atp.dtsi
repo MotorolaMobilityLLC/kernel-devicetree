@@ -5,6 +5,7 @@
 
 #include "pebble-pmic-overlay.dtsi"
 #include "pebble-pmih010x.dtsi"
+#include <dt-bindings/gpio/gpio.h>
 
 &qupv3_id_1 {
 	status = "okay";
@@ -2052,5 +2053,47 @@
 };
 
 &usb3_phy {
+	status = "okay";
+};
+
+&pmh0104_c_gpios {
+	sd_card_eldo_en: sd-card-eldo-en {
+		pins = "gpio5";
+		function = "normal";
+		qcom,drive-strength = <2>;
+		input-disable;
+		output-low;
+		power-source = <0>; /* 1.8 V */
+	};
+};
+
+&soc {
+	sdcard_vdd_3p0: sdcard-vdd-3p0 {
+		compatible = "qti-regulator-fixed";
+		pinctrl-0 = <&sd_card_eldo_en>;
+		pinctrl-names = "default";
+		regulator-name = "sdc-vdd";
+		regulator-min-microvolt = <3000000>;
+		regulator-max-microvolt = <3000000>;
+		gpio = <&pmh0104_c_gpios 5 GPIO_ACTIVE_HIGH>;
+		regulator-enable-ramp-delay = <1500>;
+		enable-active-high;
+		vin-supply = <&BOB1>;
+	};
+};
+
+&sdhc_2 {
+	cd-gpios = <&tlmm 55 GPIO_ACTIVE_LOW>;
+
+	vmmc-supply =  <&sdcard_vdd_3p0>;
+	vqmmc-supply = <&pmh0101_l16>;
+
+	no-sdio;
+	no-mmc;
+
+	pinctrl-0 = <&sdc2_default>;
+	pinctrl-1 = <&sdc2_sleep>;
+	pinctrl-names = "default", "sleep";
+
 	status = "okay";
 };
