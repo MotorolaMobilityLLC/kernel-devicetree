@@ -27,6 +27,7 @@ description: |
     dt-bindings/clock/qcom,videocc-art.h
     dt-bindings/clock/qcom,chora-videocc.h
     dt-bindings/clock/qcom,x1p42100-videocc.h
+    dt-bindings/clock/qcom,pebble-videocc.h
 
 properties:
   compatible:
@@ -50,6 +51,7 @@ properties:
       - qcom,chora-videocc
       - qcom,x1p42100-videocc
       - qcom,whale-videocc
+      - qcom,pebble-videocc
 
   clocks:
     items:

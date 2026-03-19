@@ -15,11 +15,13 @@ description: |
 
   See also:
   - dt-bindings/clock/qcom,gcc-art.h
+  - dt-bindings/clock/qcom,pebble-gcc.h
 
 properties:
   compatible:
     enum:
       - qcom,art-gcc
+      - qcom,pebble-gcc
 
   clocks:
     items:
