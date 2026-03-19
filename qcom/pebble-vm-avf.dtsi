@@ -3,6 +3,7 @@
  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
+#include <dt-bindings/clock/qcom,pebble-gcc.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 
 / {
