@@ -239,9 +239,9 @@
 		reg = <0x0 0xa1400000 0x0 0x4600000>;
 	};
 
-	wlan_msa_mem: wlan_msa_region@c3100000 {
+	wlan_msa_mem: wlan_msa_region@b8600000 {
 		no-map;
-		reg = <0x0 0xc3100000 0x0 0xc00000>;
+		reg = <0x0 0xb8600000 0x0 0xc00000>;
 	};
 
 	dsm_partition_1_mem: dsm_partition_1_region@bd500000 {
