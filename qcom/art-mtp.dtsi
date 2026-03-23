@@ -108,25 +108,6 @@
 	status = "ok";
 };
 
-&sdhc_2 {
-	vmmc-supply = <&sdcard_vdd_3p0>;
-	vqmmc-supply = <&pmh0101_l16>;
-
-	no-sdio;
-	no-mmc;
-
-	pinctrl-names = "default", "sleep";
-	pinctrl-0 = <&sdc2_on>;
-	pinctrl-1 = <&sdc2_off>;
-
-	cd-gpios = <&tlmm 55 GPIO_ACTIVE_LOW>;
-
-	resets = <&gcc GCC_SDCC2_BCR>;
-	reset-names = "core_reset";
-
-	status = "ok";
-};
-
 &hub_i2c0_data {
 	drive-strength = <2>;
 	bias-pull-up;
