@@ -5,7 +5,8 @@
 /dts-v1/;
 /plugin/;
 
-#include "art-oemvm-avf.dtsi"
+#include "art-vm-avf.dtsi"
+#include "art-vm-omtp-avf.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. Art OEMVM OMTP";
