@@ -1598,8 +1598,10 @@
 		compatible = "qcom,coresight-tpdm-qdcp";
 		qcom,trace-source-id = <0x0 0x12180000>;
 
-		clocks = <&aoss_qmp>;
-		clock-names = "apb_pclk";
+		clocks = <&aoss_qmp>,
+			<&cpucp_scmi_clk 0>;
+		clock-names = "apb_pclk",
+				"atclk";
 
 		device-name = "tpdm_llm_lmh";
 		qcom,cmb-msrs-num = <12>;
@@ -1618,8 +1620,10 @@
 		compatible = "qcom,coresight-tpdm-qdcp";
 		qcom,trace-source-id = <0x0 0x12183000>;
 
-		clocks = <&aoss_qmp>;
-		clock-names = "apb_pclk";
+		clocks = <&aoss_qmp>,
+			<&cpucp_scmi_clk 0>;
+		clock-names = "apb_pclk",
+				"atclk";
 
 		device-name = "tpdm_ext_cmb";
 		qcom,cmb-msrs-num = <7>;
@@ -1638,8 +1642,10 @@
 		compatible = "qcom,coresight-tpdm-qdcp";
 		qcom,trace-source-id = <0x0 0x12185000>;
 
-		clocks = <&aoss_qmp>;
-		clock-names = "apb_pclk";
+		clocks = <&aoss_qmp>,
+			<&cpucp_scmi_clk 0>;
+		clock-names = "apb_pclk",
+				"atclk";
 
 		device-name = "tpdm_ext_dsb";
 		qcom,dsb-msrs-num = <32>;
@@ -1709,6 +1715,440 @@
 		};
 	};
 
+	ete0 {
+		compatible = "arm,embedded-trace-extension";
+		cpu = <&CPU0>;
+
+		qcom,skip-power-up;
+		qcom,qdcp-support;
+
+		out-ports {
+			port {
+				ete0_out_replicator_ncc_etr0: endpoint {
+				remote-endpoint = <&replicator_ncc_etr0_in_ete0>;
+				};
+			};
+		};
+	};
+
+	ete1 {
+		compatible = "arm,embedded-trace-extension";
+		cpu = <&CPU1>;
+
+		qcom,skip-power-up;
+		qcom,qdcp-support;
+
+		out-ports {
+			port {
+				ete1_out_replicator_ncc_etr1: endpoint {
+				remote-endpoint = <&replicator_ncc_etr1_in_ete1>;
+				};
+			};
+		};
+	};
+
+	ete2 {
+		compatible = "arm,embedded-trace-extension";
+		cpu = <&CPU2>;
+
+		qcom,skip-power-up;
+		qcom,qdcp-support;
+
+		out-ports {
+			port {
+				ete2_out_replicator_ncc_etr2: endpoint {
+				remote-endpoint = <&replicator_ncc_etr2_in_ete2>;
+				};
+			};
+		};
+	};
+
+	ete3 {
+		compatible = "arm,embedded-trace-extension";
+		cpu = <&CPU3>;
+
+		qcom,skip-power-up;
+		qcom,qdcp-support;
+
+		out-ports {
+			port {
+				ete3_out_replicator_ncc_etr3: endpoint {
+				remote-endpoint = <&replicator_ncc_etr3_in_ete3>;
+				};
+			};
+		};
+	};
+
+	ete4 {
+		compatible = "arm,embedded-trace-extension";
+		cpu = <&CPU4>;
+
+		qcom,skip-power-up;
+		qcom,qdcp-support;
+
+		out-ports {
+			port {
+				ete4_out_replicator_ncc_etr4: endpoint {
+				remote-endpoint = <&replicator_ncc_etr4_in_ete4>;
+				};
+			};
+		};
+	};
+
+	ete5 {
+		compatible = "arm,embedded-trace-extension";
+		cpu = <&CPU5>;
+
+		qcom,skip-power-up;
+		qcom,qdcp-support;
+
+		out-ports {
+			port {
+				ete5_out_replicator_ncc_etr5: endpoint {
+				remote-endpoint = <&replicator_ncc_etr5_in_ete5>;
+				};
+			};
+		};
+	};
+
+	ete6 {
+		compatible = "arm,embedded-trace-extension";
+		cpu = <&CPU6>;
+
+		qcom,skip-power-up;
+		qcom,qdcp-support;
+
+		out-ports {
+			port {
+				ete6_out_replicator_ncc_etr6: endpoint {
+				remote-endpoint = <&replicator_ncc_etr6_in_ete6>;
+				};
+			};
+		};
+	};
+
+	ete7 {
+		compatible = "arm,embedded-trace-extension";
+		cpu = <&CPU7>;
+
+		qcom,skip-power-up;
+		qcom,qdcp-support;
+
+		out-ports {
+			port {
+				ete7_out_replicator_ncc_etr7: endpoint {
+				remote-endpoint = <&replicator_ncc_etr7_in_ete7>;
+				};
+			};
+		};
+	};
+
+	replicator_ncc_etr0 {
+		compatible = "arm,coresight-static-replicator";
+
+		device-name = "replicator_ncc_etr0";
+
+		in-ports {
+			port {
+				replicator_ncc_etr0_in_ete0: endpoint {
+					remote-endpoint =
+					<&ete0_out_replicator_ncc_etr0>;
+				};
+			};
+		};
+
+		out-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				replicator_ncc_etr0_out_funnel_llc: endpoint {
+					remote-endpoint =
+					<&funnel_llc_in_replicator_ncc_etr0>;
+				};
+			};
+		};
+	};
+
+	replicator_ncc_etr1 {
+		compatible = "arm,coresight-static-replicator";
+
+		device-name = "replicator_ncc_etr1";
+
+		in-ports {
+			port {
+				replicator_ncc_etr1_in_ete1: endpoint {
+					remote-endpoint =
+					<&ete1_out_replicator_ncc_etr1>;
+				};
+			};
+		};
+
+		out-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				replicator_ncc_etr1_out_funnel_llc: endpoint {
+					remote-endpoint =
+					<&funnel_llc_in_replicator_ncc_etr1>;
+				};
+			};
+		};
+	};
+
+	replicator_ncc_etr2 {
+		compatible = "arm,coresight-static-replicator";
+
+		device-name = "replicator_ncc_etr2";
+
+		in-ports {
+			port {
+				replicator_ncc_etr2_in_ete2: endpoint {
+					remote-endpoint =
+					<&ete2_out_replicator_ncc_etr2>;
+				};
+			};
+		};
+
+		out-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				replicator_ncc_etr2_out_funnel_llc: endpoint {
+					remote-endpoint =
+					<&funnel_llc_in_replicator_ncc_etr2>;
+				};
+			};
+		};
+	};
+
+	replicator_ncc_etr3 {
+		compatible = "arm,coresight-static-replicator";
+
+		device-name = "replicator_ncc_etr3";
+
+		in-ports {
+			port {
+				replicator_ncc_etr3_in_ete3: endpoint {
+					remote-endpoint =
+					<&ete3_out_replicator_ncc_etr3>;
+				};
+			};
+		};
+
+		out-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				replicator_ncc_etr3_out_funnel_llc: endpoint {
+					remote-endpoint =
+					<&funnel_llc_in_replicator_ncc_etr3>;
+				};
+			};
+		};
+	};
+
+	replicator_ncc_etr4 {
+		compatible = "arm,coresight-static-replicator";
+
+		device-name = "replicator_ncc_etr4";
+
+		in-ports {
+			port {
+				replicator_ncc_etr4_in_ete4: endpoint {
+					remote-endpoint =
+					<&ete4_out_replicator_ncc_etr4>;
+				};
+			};
+		};
+
+		out-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				replicator_ncc_etr4_out_funnel_llc: endpoint {
+					remote-endpoint =
+					<&funnel_llc_in_replicator_ncc_etr4>;
+				};
+			};
+		};
+	};
+
+	replicator_ncc_etr5 {
+		compatible = "arm,coresight-static-replicator";
+
+		device-name = "replicator_ncc_etr5";
+
+		in-ports {
+			port {
+				replicator_ncc_etr5_in_ete5: endpoint {
+					remote-endpoint =
+					<&ete5_out_replicator_ncc_etr5>;
+				};
+			};
+		};
+
+		out-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				replicator_ncc_etr5_out_funnel_llc: endpoint {
+					remote-endpoint =
+					<&funnel_llc_in_replicator_ncc_etr5>;
+				};
+			};
+		};
+	};
+
+	replicator_ncc_etr6 {
+		compatible = "arm,coresight-static-replicator";
+
+		device-name = "replicator_ncc_etr6";
+
+		in-ports {
+			port {
+				replicator_ncc_etr6_in_ete6: endpoint {
+					remote-endpoint =
+					<&ete6_out_replicator_ncc_etr6>;
+				};
+			};
+		};
+
+		out-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				replicator_ncc_etr6_out_funnel_llc: endpoint {
+					remote-endpoint =
+					<&funnel_llc_in_replicator_ncc_etr6>;
+				};
+			};
+		};
+	};
+
+	replicator_ncc_etr7 {
+		compatible = "arm,coresight-static-replicator";
+
+		device-name = "replicator_ncc_etr7";
+
+		in-ports {
+			port {
+				replicator_ncc_etr7_in_ete7: endpoint {
+					remote-endpoint =
+					<&ete7_out_replicator_ncc_etr7>;
+				};
+			};
+		};
+
+		out-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				replicator_ncc_etr7_out_funnel_llc: endpoint {
+					remote-endpoint =
+					<&funnel_llc_in_replicator_ncc_etr7>;
+				};
+			};
+		};
+	};
+
+	funnel-llc {
+		compatible = "arm,coresight-static-funnel";
+		device-name = "funnel_llc";
+
+		out-ports {
+			port {
+				funnel_llc_out_funnel_gblaon: endpoint {
+				remote-endpoint = <&funnel_gblaon_in_funnel_llc>;
+				};
+			};
+		};
+
+		in-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				funnel_llc_in_replicator_ncc_etr0: endpoint {
+					remote-endpoint =
+					<&replicator_ncc_etr0_out_funnel_llc>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+				funnel_llc_in_replicator_ncc_etr1: endpoint {
+					remote-endpoint =
+					<&replicator_ncc_etr1_out_funnel_llc>;
+				};
+			};
+
+			port@2 {
+				reg = <2>;
+				funnel_llc_in_replicator_ncc_etr2: endpoint {
+					remote-endpoint =
+					<&replicator_ncc_etr2_out_funnel_llc>;
+				};
+			};
+
+			port@3 {
+				reg = <3>;
+				funnel_llc_in_replicator_ncc_etr3: endpoint {
+					remote-endpoint =
+					<&replicator_ncc_etr3_out_funnel_llc>;
+				};
+			};
+
+			port@4 {
+				reg = <4>;
+				funnel_llc_in_replicator_ncc_etr4: endpoint {
+					remote-endpoint =
+					<&replicator_ncc_etr4_out_funnel_llc>;
+				};
+			};
+
+			port@5 {
+				reg = <5>;
+				funnel_llc_in_replicator_ncc_etr5: endpoint {
+					remote-endpoint =
+					<&replicator_ncc_etr5_out_funnel_llc>;
+				};
+			};
+
+			port@6 {
+				reg = <6>;
+				funnel_llc_in_replicator_ncc_etr6: endpoint {
+					remote-endpoint =
+					<&replicator_ncc_etr6_out_funnel_llc>;
+				};
+			};
+
+			port@7 {
+				reg = <7>;
+				funnel_llc_in_replicator_ncc_etr7: endpoint {
+					remote-endpoint =
+					<&replicator_ncc_etr7_out_funnel_llc>;
+				};
+			};
+		};
+	};
+
 	funnel-gblaonstage2 {
 		compatible = "arm,coresight-static-funnel";
 		device-name = "funnel_gblaonstatge";
@@ -1732,6 +2172,14 @@
 					<&uetm_out_funnel_gblano>;
 				};
 			};
+
+			port@1 {
+				reg = <1>;
+				funnel_gblaon_in_funnel_llc: endpoint {
+					remote-endpoint =
+					<&funnel_llc_out_funnel_gblaon>;
+				};
+			};
 		};
 	};
 
@@ -1743,12 +2191,17 @@
 
 		device-name = "tmc_etf_ncc0";
 
+		qcom,iommu-dma = "bypass";
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 		power-domains = <&CLUSTER_PD>;
 
 		in-ports {
-			port {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
 				etf_ncc0_in_funnel_gblaon: endpoint {
 					remote-endpoint =
 					<&funnel_gblaon_out_etf_ncc0>;
@@ -2784,6 +3237,7 @@
 		qcom,cti-id = <0x0 0x120c0000>;
 		device-name = "cti_apss_crosstrigger";
 
+		status = "disabled";
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -2794,6 +3248,7 @@
 		qcom,cti-id = <0x0 0x1218a000>;
 		device-name = "cti_apss_dl";
 
+		status = "disabled";
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";

@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+/dts-v1/;
+/plugin/;
+
+#include "pebble-oemvm-avf.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Pebble OEMVM MTP";
+	compatible = "qcom,pebble-mtp", "qcom,pebble", "qcom,mtp";
+	qcom,board-id = <8 0>;
+};

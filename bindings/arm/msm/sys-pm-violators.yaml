@@ -31,6 +31,7 @@ properties:
       - qcom,sys-pm-alor
       - qcom,sys-pm-tuna
       - qcom,sys-pm-art
+      - qcom,sys-pm-pebble
       - qcom,sys-pm-x1e80100
 
   reg:
@@ -60,6 +61,7 @@ allOf:
               - qcom,sys-pm-pineapple
               - qcom,sys-pm-parrot
               - qcom,sys-pm-ravelin
+              - qcom,sys-pm-pebble
     then:
       properties:
         reg:

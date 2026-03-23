@@ -375,27 +375,38 @@ properties:
                 It uses ART HW (SoC derived + Board) & PEBBLE SW.
                 Add "qcom,pebble" for SW compatibility.
         items:
-          - enum:
-              - qcom,art-qrd
-              - qcom,artl-qrd
-              - qcom,qrd
-              - qcom,art-mtp
-              - qcom,artl-mtp
-              - qcom,mtp
-          - const: qcom,pebble
-          - const: qcom,artl
+          oneOf:
+            - enum:
+                - qcom,art-qrd
+                - qcom,artl-qrd
+                - qcom,qrd
+                - qcom,art-mtp
+                - qcom,artl-mtp
+                - qcom,mtp
+                - qcom,art-rcm
+                - qcom,artl-rcm
+                - qcom,rcm
+            - const: qcom,pebble
+            - const: qcom,artl
 
       - description: |
                 Qualcomm Technologies, Inc. ARTH
                 It uses ART SoC derived + PEBBLE Board & PEBBLE SW.
                 Add "qcom,pebble" for SW compatibility.
         items:
-          - enum:
-              - qcom,pebble-mtp
-              - qcom,arth-mtp
-              - qcom,mtp
-          - const: qcom,pebble
-          - const: qcom,arth
+          oneOf:
+            - enum:
+                - qcom,pebble-mtp
+                - qcom,arth-mtp
+                - qcom,mtp
+                - qcom,pebble-cdp
+                - qcom,arth-cdp
+                - qcom,cdp
+                - qcom,pebble-rcm
+                - qcom,arth-rcm
+                - qcom,rcm
+            - const: qcom,pebble
+            - const: qcom,arth
 
       - description: Qualcomm Technologies, Inc. COAST
         items:
@@ -407,10 +418,37 @@ properties:
 
       - description: Qualcomm Technologies, Inc. PEBBLE
         items:
-          - enum:
-              - qcom,pebble
-              - qcom,pebble-rumi
-              - qcom,rumi
+          oneOf:
+            - enum:
+                - qcom,pebble-atp
+                - qcom,atp
+                - qcom,pebble-mtp
+                - qcom,mtp
+                - qcom,pebble-cdp
+                - qcom,cdp
+                - qcom,pebble-qrd
+                - qcom,qrd
+                - qcom,pebble-rcm
+                - qcom,rcm
+                - qcom,pebble-rumi
+                - qcom,rumi
+            - const: qcom,pebble
+
+      - description: Qualcomm Technologies, Inc. PEBBLEP
+        items:
+          oneOf:
+            - enum:
+                - qcom,pebblep-atp
+                - qcom,atp
+                - qcom,pebblep-mtp
+                - qcom,mtp
+                - qcom,pebblep-cdp
+                - qcom,cdp
+                - qcom,pebblep-qrd
+                - qcom,qrd
+                - qcom,pebblep-rcm
+                - qcom,rcm
+            - const: qcom,pebblep
 
       - description: Qualcomm Technologies, Inc. YUPIK
         items:
