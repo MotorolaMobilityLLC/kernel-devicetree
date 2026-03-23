@@ -37,6 +37,13 @@
 	};
 };
 
+&pmiv010x_eusb2_repeater {
+	compatible = "qcom,pmiv010x-eusb2-repeater";
+	#phy-cells = <0>;
+	vdd18-supply = <&L15B>;
+	vdd3-supply = <&L5B>;
+};
+
 &battery_charger {
 	qcom,thermal-mitigation-step = <500000>;
 	#cooling-cells = <2>;

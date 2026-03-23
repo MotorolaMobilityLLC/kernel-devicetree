@@ -2054,3 +2054,13 @@
 	/delete-node/ smb1500_2_ichg;
 	/delete-node/ smb1500_2_die_temp;
 };
+
+&usb2_phy {
+	status = "okay";
+
+	phys = <&pmih010x_eusb2_repeater>;
+};
+
+&usb3_phy {
+	status = "okay";
+};

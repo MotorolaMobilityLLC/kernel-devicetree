@@ -2010,6 +2010,8 @@
 
 &usb2_phy {
 	status = "okay";
+
+	phys = <&pmiv010x_eusb2_repeater>;
 };
 
 &usb3_phy {
