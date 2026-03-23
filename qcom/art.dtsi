@@ -8161,14 +8161,6 @@
 		qcom,target-dev = <&qcom_ddr_dcvs_hw>;
 	};
 
-	cnss_audio_iommu_group0: cnss_audio_iommu_group0 {
-		qcom,iommu-msi-size = <0x1000>;
-		qcom,iommu-geometry = <0x0 0x18000000 0x0 0x98010000>;
-		qcom,iommu-dma = "fastmap";
-		qcom,iommu-pagetable = "coherent";
-		qcom,iommu-faults = "stall-disable", "HUPCF", "non-fatal";
-	};
-
 	qcom,cache-allocation {
 		compatible = "qcom,cache-allocation-art";
 		reg = <0x0 0x1d83a400 0x0 0x400>;
