@@ -125,11 +125,13 @@
 };
 
 &sdhc_2 {
-	vmmc-supply = <&L9B>;
-	vqmmc-supply = <&L8B>;
+	vdd-supply = <&L9B>;
+	qcom,vdd-voltage-level = <2950000 2960000>;
+	qcom,vdd-current-level = <33 977000>;
 
-	no-sdio;
-	no-mmc;
+	vdd-io-supply = <&L8B>;
+	qcom,vdd-io-voltage-level = <1800000 2960000>;
+	qcom,vdd-io-current-level = <0 22000>;
 
 	pinctrl-names = "default", "sleep";
 	pinctrl-0 = <&sdc2_on>;
@@ -139,6 +141,15 @@
 
 	resets = <&gcc GCC_SDCC2_BCR>;
 	reset-names = "core_reset";
+
+	/*
+	 * By default, the Canoe reference platforms use Level Shifter
+	 * devices with its feedback clock signal connects to the MSM.
+	 * Without the external feedback clock, the HS50 mode works at
+	 * reduced frequency at 37.5MHz.
+	 */
+	qcom,uses_level_shifter;
+	qcom,external-fb-clk;
 
 	status = "ok";
 };
