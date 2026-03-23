@@ -427,6 +427,8 @@
 		status = "disabled";
 	};
 
+	msm_gpu: qcom,kgsl-3d0@3d00000 {};
+
 	qupv3_id_1: geniqup@ac0000 {
 		compatible = "qcom,geni-se-qup";
 		reg = <0x0 0xac0000 0x0 0x2000>;
