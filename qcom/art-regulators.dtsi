@@ -1096,6 +1096,7 @@
 		qcom,supported-modes = <RPMH_REGULATOR_MODE_LPM
 					RPMH_REGULATOR_MODE_AUTO>;
 		qcom,mode-threshold-currents = <0 30000>;
+		qcom,send-defaults;
 
 		L1I: L1I_E0: pmh0110_i_l1: regulator-pmh0110-i-l1 {
 			regulator-name = "pmh0110_i_l1";
@@ -1104,6 +1105,7 @@
 			regulator-max-microvolt = <920000>;
 			qcom,init-voltage = <880000>;
 			qcom,init-mode = <RPMH_REGULATOR_MODE_AUTO>;
+			qcom,init-enable = <0>;
 		};
 	};
 
