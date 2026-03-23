@@ -7205,3 +7205,4 @@
 #include "pebble-usb.dtsi"
 #include "ipcc-test-pebble.dtsi"
 #include "pebble-pcie.dtsi"
+#include "msm-rdbg.dtsi"
