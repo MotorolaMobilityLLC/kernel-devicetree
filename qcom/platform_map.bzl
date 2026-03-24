@@ -1,59 +1,18 @@
 load("@bazel_skylib//lib:sets.bzl", "sets")
+load("//soc-repo:moto_product.bzl", "mmi_product_name")
 
 _platform_map = {
     "art": {
         "dtb_list": [
             # keep sorted
-            {"name": "art.dtb"},
-            {
-                "name": "artp.dtb",
-                "apq": True,
-            },
-            {
-                "name": "artp-v2.dtb",
-                "apq": True,
-            },
-            {"name": "art-v2.dtb"},
+            {"name": "art-wukong-base.dtb", "product": "wukong"},
+            {"name": "art-v2-wukong-base.dtb", "product": "wukong"},
         ],
         "dtbo_list": [
             # keep sorted
-            {"name": "art-atp-overlay.dtbo"},
-            {"name": "art-atp-firewheel-overlay.dtbo"},
-            {"name": "art-cdp-overlay.dtbo"},
-            {"name": "art-cdp-peach-overlay.dtbo"},
-            {"name": "art-cdp-firewheel-overlay.dtbo"},
-            {"name": "art-mtp-fig-bt-st54l-overlay.dtbo"},
-            {"name": "art-mtp-fig-pro-overlay.dtbo"},
-            {"name": "art-mtp-fig-qmp1000-3.5mm-overlay.dtbo"},
-            {"name": "art-mtp-fig-qmp1000-overlay.dtbo"},
-            {"name": "art-mtp-fig-st54l-overlay.dtbo"},
-            {"name": "art-mtp-peach-st54l-overlay.dtbo"},
-            {"name": "art-omtp-overlay.dtbo"},
-            {"name": "art-qrd-fig-harmonium-overlay.dtbo"},
-            {"name": "art-qrd-fig-harmonium-165hz-overlay.dtbo"},
-            {"name": "art-qrd-fig-harmonium-185hz-overlay.dtbo"},
-            {"name": "art-qrd-fig-qmp1000-overlay.dtbo"},
-            {"name": "art-qrd-fig-qmp1000-firewheel-overlay.dtbo"},
-            {"name": "art-rcm-fig-overlay.dtbo"},
-            {"name": "art-rcm-fig-firewheel-overlay.dtbo"},
-            {"name": "art-rcm-peach-sn300u-overlay.dtbo"},
-            {"name": "art-rumi-overlay.dtbo"},
-            {"name": "art-atp-lp6-overlay.dtbo"},
-            {"name": "art-cdp-lp6-overlay.dtbo"},
-            {"name": "art-mtp-fig-bt-st54l-lp6-overlay.dtbo"},
-            {"name": "art-mtp-fig-pro-lp6-overlay.dtbo"},
-            {"name": "art-mtp-fig-qmp1000-3.5mm-lp6-overlay.dtbo"},
-            {"name": "art-mtp-fig-qmp1000-lp6-overlay.dtbo"},
-            {"name": "art-mtp-fig-st54l-lp6-overlay.dtbo"},
-            {"name": "art-mtp-peach-st54l-lp6-overlay.dtbo"},
-            {"name": "art-omtp-lp6-overlay.dtbo"},
-            {"name": "art-qrd-fig-harmonium-lp6-overlay.dtbo"},
-            {"name": "art-qrd-fig-qmp1000-lp6-overlay.dtbo"},
-            {"name": "art-rcm-fig-lp6-overlay.dtbo"},
-            {"name": "art-rcm-peach-sn300u-lp6-overlay.dtbo"},
-            {"name": "artp-hdk-fig-qmp1000-overlay.dtbo"},
+            {"name": "art-wukong-evb-overlay.dtbo", "product": "wukong"},
         ],
-        "binary_compatible_with": ["pebble", "artl", "arth", "coast"],
+        #"binary_compatible_with": ["pebble", "artl", "arth", "coast"],
     },
     "artl": {
         "dtb_list": [
@@ -1257,11 +1216,18 @@ def _get_dtb_lists(target, dt_overlay_supported):
         "dtb_list": [],
         "dtbo_list": [],
     }
-
+    product = mmi_product_name
     for dtb_node in [target] + _platform_map[target].get("binary_compatible_with", []):
-        ret["dtb_list"].extend(_platform_map[dtb_node].get("dtb_list", []))
+        for dtb in _platform_map[dtb_node].get("dtb_list", []):
+            if (dtb.get("product","default") == product) or (dtb.get("product","default") == "default") :
+                # print("target:{} product:{} append dtb_list name {}".format(target, product, dtb.get("name")))
+                ret["dtb_list"].append({"name": "{}".format(dtb.get("name"))})
+
         if dt_overlay_supported:
-            ret["dtbo_list"].extend(_platform_map[dtb_node].get("dtbo_list", []))
+            for dtbo in _platform_map[dtb_node].get("dtbo_list", []):
+                if (dtbo.get("product","default") == product) or (dtbo.get("product","default") == "default") :
+                    # print("target:{} product:{} append dtbo_list name {}".format(target, product, dtbo.get("name")))
+                    ret["dtbo_list"].append({"name": "{}".format(dtbo.get("name"))})
         else:
             # Translate the dtbo list into dtbs we can append to main dtb_list
             for dtb in _platform_map[dtb_node].get("dtb_list", []):

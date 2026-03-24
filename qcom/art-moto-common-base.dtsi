@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+
+#include "art.dtsi"
+#include "art-regulators.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Art SoC";
+	compatible = "qcom,art";
+	qcom,board-id = <0 0>;
+/*
+ * Moto common base dtb nodes definition
+ */
+	channel-id-map = "";
+	chosen: chosen { };
+	aliases: aliases { };
+	reserved_memory: reserved-memory { };
+	utags: utags { };
+	hw: hw { };
+};

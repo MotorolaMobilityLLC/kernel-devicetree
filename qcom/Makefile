@@ -15,6 +15,18 @@ add-overlays = $(foreach o,$1,$(foreach b,$2,$(eval $(basename $b)-$(basename $o
 
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
 
+ifeq ($(CONFIG_MMI_DEVICE_DTBS),y)
+
+ifeq ($(CONFIG_WUKONG_DTB),y)
+ART_BASE_DTB += art-wukong-base.dtb art-v2-wukong-base.dtb
+ART_BOARDS += art-wukong-evb-overlay.dtbo
+endif
+
+art-dtb-$(CONFIG_ARCH_ART) += \
+	$(call add-overlays, $(ART_BOARDS), $(ART_BASE_DTB))
+
+else
+
 ART_BASE_DTB += art.dtb art-v2.dtb artl.dtb
 ART_APQ_BASE_DTB += artp.dtb artp-v2.dtb
 
@@ -129,6 +141,7 @@ art-dtb-$(CONFIG_ARCH_PEBBLE) += \
 	$(call add-overlays, $(PEBBLE_BOARDS) $(NOAPQ_PEBBLE_BOARDS),$(PEBBLE_BASE_DTB)) \
 	$(call add-overlays, $(PEBBLE_BOARDS) $(APQ_PEBBLE_BOARDS),$(PEBBLE_APQ_BASE_DTB))
 art-overlays-dtb-$(CONFIG_ARCH_PEBBLE) += $(PEBBLE_BOARDS) $(NOAPQ_PEBBLE_BOARDS) $(PEBBLE_BASE_DTB) $(PEBBLE_APQ_BASE_DTB)
+endif  # end of CONFIG_MMI_DEVICE_DTBS
 
 COAST_BASE_DTB += coast.dtb
 COAST_APQ_BASE_DTB += coastp.dtb
