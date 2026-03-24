@@ -83,6 +83,7 @@ PEBBLE_BOARDS += \
 		pebble-mtp-rf-pandeiro-st33j-overlay.dtbo \
 		pebble-mtp-rf-pandeiro-st33j-ufs5-overlay.dtbo \
 		pebble-mtp-rf-pandeiro-ufs5-overlay.dtbo \
+		pebble-mtp-rf-wcd9395-qmp1000-overlay.dtbo \
 		pebble-qrd-overlay.dtbo \
 		pebble-qrd-ufs5-overlay.dtbo \
 		pebble-qrd-wcn7750-overlay.dtbo \
