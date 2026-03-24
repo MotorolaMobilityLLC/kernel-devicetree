@@ -2701,6 +2701,12 @@
 						  <FAST_PATH_TCS 1>;
 			};
 
+			dcvs_fp: qcom,dcvs-fp {
+				compatible = "qcom,dcvs-fp";
+				qcom,ddr-bcm-name = "MC4";
+				qcom,llcc-bcm-name = "SH4";
+			};
+
 			apps_bcm_voter: bcm_voter {
 				compatible = "qcom,bcm-voter";
 			};
@@ -2783,6 +2789,439 @@
 						   <FAST_PATH_TCS 0>;
 			};
 		};
+	};
+
+	cpucp_sram: cpucp-sram@0x1d838000 {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		compatible = "mmio-sram";
+		reg = <0x0 0x1d838000 0x0 0x400>;
+		ranges = <0 0x0 0x1d838000 0x400>;
+
+		cpucp_tx: scmi-shmem@0 {
+			compatible = "arm,scmi-shmem";
+			reg = <0x0 0x200>;
+		};
+
+		cpucp_rx: scmi-shmem@1 {
+			compatible = "arm,scmi-shmem";
+			reg = <0x200 0x200>;
+		};
+	};
+
+	pdp_sram: pdp-sram@81f08000 {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		compatible = "mmio-sram";
+		reg = <0x0 0x81f08000 0x0 0x200>;
+		ranges = <0 0x0 0x81f08000 0x200>;
+
+		pdp_rx: scmi-shmem@0 {
+			compatible = "arm,scmi-shmem";
+			reg = <0x0 0x80>;
+		};
+
+		pdp_tx: scmi-shmem@80 {
+			compatible = "arm,scmi-shmem";
+			reg = <0x80 0x80>;
+		};
+	};
+
+	cpucp: qcom,cpucp@0x18830000 {
+		compatible = "qcom,cpucp-v2";
+		reg =	<0x0 0x18830000 0x0 0x300>,
+			<0x0 0x17620000 0x0 0x4C08>;
+		reg-names = "tx", "rx";
+		#mbox-cells = <1>;
+		interrupts = <GIC_SPI 28 IRQ_TYPE_LEVEL_HIGH>;
+	};
+
+	pdp: qcom,pdp0@0x19990000 {
+		compatible = "qcom,cpucp-v2";
+		reg =	<0x0 0x19990000 0x0 0x300>,
+			<0x0 0x17610000 0x0 0x4C08>;
+		reg-names = "tx", "rx";
+		#mbox-cells = <1>;
+		interrupts = <GIC_SPI 34 IRQ_TYPE_LEVEL_HIGH>;
+		qcom,rx-chans = <0x7>;
+	};
+
+	cpucp_scmi: qcom,cpucp-scmi {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		compatible = "arm,scmi";
+		mboxes = <&cpucp 0>, <&cpucp 2>;
+		mbox-names = "tx", "rx";
+		shmem = <&cpucp_tx>, <&cpucp_rx>;
+
+		cpucp_scmi_qcom: protocol@80 {
+			reg = <0x80>;
+			#clock-cells = <1>;
+		};
+	};
+
+	pdp_scmi: qcom,pdp-scmi {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		compatible = "arm,scmi";
+		mboxes = <&pdp 0>, <&pdp 1>;
+		mbox-names = "tx", "rx";
+		shmem = <&pdp_tx>, <&pdp_rx>;
+
+	};
+
+	cpucp_log: qcom,cpucp_log@0x81210000 {
+		compatible = "qcom,cpucp-log";
+		reg =	<0x0 0x81210000 0x0 0x10000>,
+			<0x0 0x81220000 0x0 0x10000>;
+		mboxes = <&cpucp 1>;
+		qcom,log-type = <0>;
+	};
+
+	pdp_log: qcom,pdp_log@0x81f4a000 {
+		compatible = "qcom,pdp-log";
+		reg =	<0x0 0x81f4a000 0x0 0x10000>;
+		mboxes = <&pdp 2>;
+		qcom,log-type = <1>;
+	};
+
+	qcom_pmu: qcom,pmu {
+		compatible = "qcom,pmu";
+		qcom,long-counter;
+		qcom,pmu-events-tbl =
+			< 0x0008 0xFF 0x02 0x02 >,
+			< 0x0011 0xFF 0x01 0x00 >,
+			< 0x0017 0xFF 0xFF 0x05 >;
+	};
+
+	ddr_freq_table: ddr-freq-table {
+		ddr5 {
+			qcom,ddr-type = <8>;
+			qcom,bus-width = <4>;
+			qcom,freq-tbl =
+				<  547000 >,
+				< 1353000 >,
+				< 1555000 >,
+				< 1708000 >,
+				< 2092000 >,
+				< 2736000 >,
+				< 3187000 >,
+				< 3686000 >,
+				< 4224000 >,
+				< 4780000 >,
+				< 5333000 >;
+		};
+
+		ddr6 {
+			qcom,ddr-type = <9>;
+			qcom,bus-width = <6>;
+			qcom,freq-tbl =
+				<  547000 >,
+				< 1353000 >,
+				< 1555000 >,
+				< 1708000 >,
+				< 2092000 >,
+				< 2736000 >,
+				< 3187000 >,
+				< 3686000 >,
+				< 4224000 >,
+				< 4761000 >,
+				< 5333000 >;
+		};
+	};
+
+	llcc_freq_table: llcc-freq-table {
+		qcom,freq-tbl =
+			<  282000 >,
+			<  350000 >,
+			<  533000 >,
+			<  600000 >,
+			<  806000 >,
+			<  933000 >,
+			< 1066000 >,
+			< 1211000 >,
+			< 1350000 >;
+	};
+
+	ddrqos_freq_table: ddrqos-freq-table {
+		qcom,freq-tbl =
+			< 0 >,
+			< 1 >;
+	};
+
+	qcom_dcvs: qcom,dcvs {
+		compatible = "qcom,dcvs";
+
+		qcom_ddr_dcvs_hw: ddr {
+			compatible = "qcom,dcvs-hw";
+			qcom,dcvs-hw-type = <0>;
+			qcom,freq-tbl = <&ddr_freq_table>;
+
+			ddr_dcvs_sp: sp {
+				compatible = "qcom,dcvs-path";
+				qcom,dcvs-path-type = <0>;
+				interconnects = <&mc_virt MASTER_LLCC
+						 &mc_virt SLAVE_EBI1>;
+			};
+
+			ddr_dcvs_fp: fp {
+				compatible = "qcom,dcvs-path";
+				qcom,dcvs-path-type = <1>;
+				qcom,fp-voter = <&dcvs_fp>;
+			};
+		};
+
+		qcom_llcc_dcvs_hw: llcc {
+			compatible = "qcom,dcvs-hw";
+			qcom,dcvs-hw-type = <1>;
+			qcom,bus-width = <32>;
+			qcom,freq-tbl = <&llcc_freq_table>;
+
+			llcc_dcvs_sp: sp {
+				compatible = "qcom,dcvs-path";
+				qcom,dcvs-path-type = <0>;
+				interconnects = <&gem_noc MASTER_APPSS_PROC
+						 &gem_noc SLAVE_LLCC>;
+			};
+
+			llcc_dcvs_fp: fp {
+				compatible = "qcom,dcvs-path";
+				qcom,dcvs-path-type = <1>;
+				qcom,fp-voter = <&dcvs_fp>;
+			};
+		};
+
+		qcom_ddrqos_dcvs_hw: ddrqos {
+			compatible = "qcom,dcvs-hw";
+			qcom,dcvs-hw-type = <3>;
+			qcom,bus-width = <1>;
+			qcom,freq-tbl = <&ddrqos_freq_table>;
+
+			ddrqos_dcvs_sp: sp {
+				compatible = "qcom,dcvs-path";
+				qcom,dcvs-path-type = <0>;
+				interconnects = <&mc_virt MASTER_LLCC
+						 &mc_virt SLAVE_EBI1>;
+			};
+		};
+	};
+
+	qcom_memlat: qcom,memlat {
+		compatible = "qcom,memlat";
+
+		ddr {
+			compatible = "qcom,memlat-grp";
+			qcom,target-dev = <&qcom_ddr_dcvs_hw>;
+			qcom,sampling-path = <&ddr_dcvs_fp>;
+			qcom,miss-ev = <0x17>;
+
+			gold {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU0 &CPU1 &CPU2 &CPU3 &CPU4 &CPU5>;
+				qcom,cpucp-enabled;
+				ddr5-tbl {
+					qcom,ddr-type = <8>;
+					qcom,cpufreq-memfreq-tbl =
+						<  768000  547000 >,
+						<  960000 1353000 >,
+						< 1248000 1555000 >,
+						< 1536000 2092000 >,
+						< 2592000 3187000 >,
+						< 3475200 3686000 >;
+				};
+
+				ddr6-tbl {
+					qcom,ddr-type = <9>;
+					qcom,cpufreq-memfreq-tbl =
+						<  384000  547000 >,
+						< 1248000 1555000 >,
+						< 1536000 2736000 >,
+						< 3475200 3187000 >;
+				};
+			};
+
+			prime {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU6 &CPU7>;
+				qcom,cpucp-enabled;
+				ddr5-tbl {
+					qcom,ddr-type = <8>;
+					qcom,cpufreq-memfreq-tbl =
+						<  672000  547000 >,
+						<  864000 1353000 >,
+						< 1344000 2092000 >,
+						< 2112000 3187000 >,
+						< 2860800 3686000 >,
+						< 3552000 4224000 >,
+						< 4012800 4761000 >,
+						< 4435200 5333000 >;
+				};
+
+				ddr6-tbl {
+					qcom,ddr-type = <9>;
+					qcom,cpufreq-memfreq-tbl =
+						<  384000  547000 >,
+						<  864000 1555000 >,
+						< 1344000 2736000 >,
+						< 2860800 3187000 >,
+						< 3552000 4224000 >,
+						< 4012800 4780000 >,
+						< 4435200 5333000 >;
+				};
+			};
+
+			gold-compute {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU0 &CPU1 &CPU2 &CPU3 &CPU4 &CPU5 &CPU6 &CPU7>;
+				qcom,cpucp-enabled;
+				qcom,compute-mon;
+				ddr5-tbl {
+					qcom,ddr-type = <8>;
+					qcom,cpufreq-memfreq-tbl =
+						< 2016000  547000 >,
+						< 4435200 2092000 >;
+				};
+
+				ddr6-tbl {
+					qcom,ddr-type = <9>;
+					qcom,cpufreq-memfreq-tbl =
+						< 2016000  547000 >,
+						< 4435200 2736000 >;
+				};
+			};
+
+			prime-latfloor {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU6 &CPU7>;
+				qcom,cpucp-enabled;
+				qcom,cpufreq-memfreq-tbl =
+					< 2860800  547000 >,
+					< 4435200 4224000 >;
+			};
+		};
+
+		llcc {
+			compatible = "qcom,memlat-grp";
+			qcom,target-dev = <&qcom_llcc_dcvs_hw>;
+			qcom,sampling-path = <&llcc_dcvs_fp>;
+			qcom,miss-ev = <0x17>;
+
+			gold {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU0 &CPU1 &CPU2 &CPU3 &CPU4 &CPU5>;
+				qcom,cpucp-enabled;
+				ddr5-tbl {
+					qcom,ddr-type = <8>;
+					qcom,cpufreq-memfreq-tbl =
+						<  768000  282000 >,
+						<  960000  350000 >,
+						< 1536000  533000 >,
+						< 2592000  806000 >,
+						< 3475200  933000 >;
+				};
+
+				ddr6-tbl {
+					qcom,ddr-type = <9>;
+					qcom,cpufreq-memfreq-tbl =
+						<  768000  282000 >,
+						<  960000  350000 >,
+						< 1536000  533000 >,
+						< 2016000  600000 >,
+						< 2592000  806000 >,
+						< 3475200  933000 >;
+				};
+			};
+
+			prime {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU6 &CPU7>;
+				qcom,cpucp-enabled;
+				qcom,cpufreq-memfreq-tbl =
+					<  672000  282000 >,
+					<  864000  350000 >,
+					< 1344000  533000 >,
+					< 2112000  806000 >,
+					< 2860800  933000 >,
+					< 3552000 1066000 >,
+					< 4012800 1211000 >,
+					< 4435200 1350000 >;
+			};
+
+			gold-compute {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU0 &CPU1 &CPU2 &CPU3 &CPU4 &CPU5 &CPU6 &CPU7>;
+				qcom,cpucp-enabled;
+				qcom,compute-mon;
+				qcom,cpufreq-memfreq-tbl =
+					< 2016000  282000 >,
+					< 4435200  533000 >;
+			};
+		};
+
+		ddrqos {
+			compatible = "qcom,memlat-grp";
+			qcom,target-dev = <&qcom_ddrqos_dcvs_hw>;
+			qcom,sampling-path = <&ddrqos_dcvs_sp>;
+			qcom,miss-ev = <0x17>;
+
+			ddrqos_gold_lat: gold {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU0 &CPU1 &CPU2 &CPU3 &CPU4 &CPU5 &CPU6 &CPU7>;
+				qcom,cpucp-enabled;
+				qcom,cpufreq-memfreq-tbl =
+					< 2016000 0 >,
+					< 4435200 1 >;
+			};
+
+			ddrqos_prime_lat: prime {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU6 &CPU7>;
+				qcom,cpucp-enabled;
+				qcom,cpufreq-memfreq-tbl =
+					< 1536000 0 >,
+					< 4435200 1 >;
+			};
+
+			ddrqos_prime_latfloor: prime-latfloor {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU6 &CPU7>;
+				qcom,cpucp-enabled;
+				qcom,cpufreq-memfreq-tbl =
+					< 2112000 0 >,
+					< 4435200 1 >;
+			};
+
+			ddrqos_prime_compute: prime-compute {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU6 &CPU7>;
+				qcom,cpucp-enabled;
+				qcom,compute-mon;
+				qcom,cpufreq-memfreq-tbl =
+						< 3552000 0 >,
+						< 4435200 1 >;
+			};
+		};
+	};
+
+	bwmon_llcc: qcom,bwmon-llcc@310B7400 {
+		compatible = "qcom,bwmon4";
+		reg = <0x0 0x310B7500 0x0 0x300>, <0x0 0x310B7400 0x0 0x200>;
+		reg-names = "base", "global_base";
+		interrupts = <GIC_ESPI 645 IRQ_TYPE_LEVEL_HIGH>;
+		qcom,mport = <0>;
+		qcom,hw-timer-hz = <19200000>;
+		qcom,count-unit = <0x10000>;
+		qcom,target-dev = <&qcom_llcc_dcvs_hw>;
+	};
+
+	bwmon_ddr: qcom,bwmon-ddr@31081000 {
+		compatible = "qcom,bwmon5";
+		reg = <0x0 0x31081000 0x0 0x1000>;
+		reg-names = "base";
+		interrupts = <GIC_ESPI 145 IRQ_TYPE_LEVEL_HIGH>;
+		qcom,hw-timer-hz = <19200000>;
+		qcom,count-unit = <0x10000>;
+		qcom,target-dev = <&qcom_ddr_dcvs_hw>;
 	};
 
 	sram@c30f000 {
