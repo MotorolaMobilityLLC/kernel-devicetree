@@ -5308,7 +5308,6 @@
 	};
 
 	cam_crm: crm@9548000 {
-		status = "disabled";
 		label = "cam_crm";
 		compatible = "qcom,cam-crm-v4";
 		reg = <0x0 0x9548000 0x0 0x1e00>, <0x0 0x9549e00 0x0 0x400>,
