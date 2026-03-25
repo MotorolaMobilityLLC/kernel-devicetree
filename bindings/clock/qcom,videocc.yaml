@@ -52,6 +52,7 @@ properties:
       - qcom,x1p42100-videocc
       - qcom,whale-videocc
       - qcom,pebble-videocc
+      - qcom,art-videocc-v2
 
   clocks:
     items:
