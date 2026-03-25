@@ -92,3 +92,9 @@
 		maximum-speed = "high-speed";
 	};
 };
+
+&rpmhcc {
+	compatible = "fixed-clock";
+	clock-output-names = "rpmh_clocks";
+	clock-frequency = <19200000>;
+};
