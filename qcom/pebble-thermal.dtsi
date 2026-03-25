@@ -5,6 +5,10 @@
 
 #include <dt-bindings/thermal/thermal_qti.h>
 
+&msm_gpu {
+	#cooling-cells = <2>;
+};
+
 &soc {
 	tsens0: tsens0@0C22B000 {
 		compatible = "qcom,tsens-v2";
@@ -81,6 +85,13 @@
 					 <GIC_SPI 529 IRQ_TYPE_LEVEL_HIGH>;
 		interrupt-names = "uplow","critical";
 		#thermal-sensor-cells = <1>;
+	};
+
+	qcom,power-telemetry-spel-device@ef3e000 {
+		compatible = "qcom,power-telemetry-spel";
+		reg = <0x0 0xef3e000 0x0 0x1000>,
+		      <0x0 0xef3d000 0x0 0x1000>,
+		      <0x0 0xef3b000 0x0 0x1000>;
 	};
 
 	qcom,cpu-pause {
@@ -248,6 +259,11 @@
 
 	thermal_ddr_freq_table: thermal-ddr-freq-table {
 		qcom,freq-tbl = < 3187200 >;
+	};
+
+	qcom,devfreq-cdev {
+		compatible = "qcom,devfreq-cdev";
+		qcom,devfreq = <&msm_gpu>;
 	};
 
 	qcom,lmh-stats@0 {
@@ -1821,6 +1837,13 @@
 				type = "hot";
 			};
 		};
+
+		cooling-maps {
+			gpu_0_1_cdev {
+				trip = <&gpu_0_1_tj_cfg>;
+				cooling-device = <&msm_gpu 0 THERMAL_NO_LIMIT>;
+			};
+		};
 	};
 
 	gpu-0-2 {
@@ -1850,6 +1873,13 @@
 				temperature = <125000>;
 				hysteresis = <0>;
 				type = "hot";
+			};
+		};
+
+		cooling-maps {
+			gpu_0_2_cdev {
+				trip = <&gpu_0_2_tj_cfg>;
+				cooling-device = <&msm_gpu 0 THERMAL_NO_LIMIT>;
 			};
 		};
 	};
@@ -1883,6 +1913,13 @@
 				type = "hot";
 			};
 		};
+
+		cooling-maps {
+			gpu_1_0_cdev {
+				trip = <&gpu_1_0_tj_cfg>;
+				cooling-device = <&msm_gpu 0 THERMAL_NO_LIMIT>;
+			};
+		};
 	};
 
 	gpu-1-1 {
@@ -1912,6 +1949,13 @@
 				temperature = <125000>;
 				hysteresis = <0>;
 				type = "hot";
+			};
+		};
+
+		cooling-maps {
+			gpu_1_1_cdev {
+				trip = <&gpu_1_1_tj_cfg>;
+				cooling-device = <&msm_gpu 0 THERMAL_NO_LIMIT>;
 			};
 		};
 	};
@@ -1945,6 +1989,13 @@
 				type = "hot";
 			};
 		};
+
+		cooling-maps {
+			gpu_1_2_cdev {
+				trip = <&gpu_1_2_tj_cfg>;
+				cooling-device = <&msm_gpu 0 THERMAL_NO_LIMIT>;
+			};
+		};
 	};
 
 	gpu-2-0 {
@@ -1974,6 +2025,13 @@
 				temperature = <125000>;
 				hysteresis = <0>;
 				type = "hot";
+			};
+		};
+
+		cooling-maps {
+			gpu_2_0_cdev {
+				trip = <&gpu_2_0_tj_cfg>;
+				cooling-device = <&msm_gpu 0 THERMAL_NO_LIMIT>;
 			};
 		};
 	};
@@ -2007,6 +2065,13 @@
 				type = "hot";
 			};
 		};
+
+		cooling-maps {
+			gpu_2_1_cdev {
+				trip = <&gpu_2_1_tj_cfg>;
+				cooling-device = <&msm_gpu 0 THERMAL_NO_LIMIT>;
+			};
+		};
 	};
 
 	gpu-2-2 {
@@ -2038,9 +2103,17 @@
 				type = "hot";
 			};
 		};
+
+		cooling-maps {
+			gpu_2_2_cdev {
+				trip = <&gpu_2_2_tj_cfg>;
+				cooling-device = <&msm_gpu 0 THERMAL_NO_LIMIT>;
+			};
+		};
 	};
 
 	gpuss-0 {
+		polling-delay-passive = <4>;
 		thermal-sensors = <&tsens5 9>;
 
 		trips {
@@ -2056,7 +2129,7 @@
 				type = "passive";
 			};
 
-			gpu0_tj_cfg: tj_cfg {
+			gpuss_0_tj_cfg: tj_cfg {
 				temperature = <95000>;
 				hysteresis = <5000>;
 				type = "passive";
@@ -2068,9 +2141,17 @@
 				type = "hot";
 			};
 		};
+
+		cooling-maps {
+			gpuss_0_cdev {
+				trip = <&gpuss_0_tj_cfg>;
+				cooling-device = <&msm_gpu 0 THERMAL_NO_LIMIT>;
+			};
+		};
 	};
 
 	gpuss-1 {
+		polling-delay-passive = <4>;
 		thermal-sensors = <&tsens5 10>;
 
 		trips {
@@ -2086,7 +2167,7 @@
 				type = "passive";
 			};
 
-			gpu1_tj_cfg: tj_cfg {
+			gpuss_1_tj_cfg: tj_cfg {
 				temperature = <95000>;
 				hysteresis = <5000>;
 				type = "passive";
@@ -2096,6 +2177,13 @@
 				temperature = <115000>;
 				hysteresis = <5000>;
 				type = "hot";
+			};
+		};
+
+		cooling-maps {
+			gpuss_1_cdev {
+				trip = <&gpuss_1_tj_cfg>;
+				cooling-device = <&msm_gpu 0 THERMAL_NO_LIMIT>;
 			};
 		};
 	};
