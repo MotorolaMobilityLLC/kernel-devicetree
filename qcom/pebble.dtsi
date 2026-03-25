@@ -35,7 +35,7 @@
 	#size-cells = <2>;
 	memory { device_type = "memory"; reg = <0 0 0 0>; };
 
-	aliases {
+	aliases: aliases {
 		serial0 = &uart7;
 		hsuart0 = &uart18;
 		spi2 = &spi2;
