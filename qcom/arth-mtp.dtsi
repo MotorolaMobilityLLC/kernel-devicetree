@@ -52,12 +52,18 @@
 
 &usb2_phy {
 	status = "okay";
+	vdd-supply = <&L1I>;
+	qcom,vdd-voltage-level = <0 880000 880000>;
+	vdda12-supply = <&L3G>;
+	vdd_refgen-supply = <&L3I>;
 
 	phys = <&pmih010x_eusb2_repeater>;
 };
 
 &usb3_phy {
 	status = "okay";
+	vdda-phy-supply = <&L3G>;
+	vdda-pll-supply = <&L1I>;
 };
 
 &usb0 {
