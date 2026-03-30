@@ -7163,7 +7163,6 @@
 		power-domains = <&CLUSTER_PD>;
 		qcom,pred-prem-cnt = <2>;
 		qcom,sample-invalid-time = <40000000>;
-		qcom,use-cluster-bias-timer;
 	};
 
 	sram@c30f000 {
