@@ -427,9 +427,9 @@
 		pmh0104_c_s3: regulator-pmh0104-c-s3 {
 			regulator-name = "pmh0104_c_s3";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
-			regulator-min-microvolt = <2156000>;
-			regulator-max-microvolt = <2700000>;
-			qcom,init-voltage = <2156000>;
+			regulator-min-microvolt = <700000>;
+			regulator-max-microvolt = <2100000>;
+			qcom,init-voltage = <700000>;
 		};
 	};
 
