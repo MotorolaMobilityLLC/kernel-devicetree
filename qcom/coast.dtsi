@@ -446,6 +446,15 @@
 		memory-region = <&kinfo_mem>;	/* TODO: Add the mem in reserved_memory */
 	};
 
+	qfprom: qfprom@221c8000 {
+		compatible = "qcom,coast-qfprom", "qcom,qfprom";
+		reg = <0x0 0x221c8000 0x0 0x1000>;
+		#address-cells = <1>;
+		#size-cells = <1>;
+		read-only;
+		ranges;
+	};
+
 	qcom,msm-imem@14680000 {
 		compatible = "qcom,msm-imem";
 		reg = <0x0 0x14680000 0x0 0x20000>;
