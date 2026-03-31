@@ -9,7 +9,7 @@
 #include "arth-mtp.dtsi"
 
 / {
-	model = "Qualcomm Technologies, Inc. Arth SoC + Pebble MTP";
+	model = "Qualcomm Technologies, Inc. Arth SoC + Pebble MTP + RF(A) + Fig + WCD9395(PDM mics)";
 	compatible = "qcom,pebble-mtp", "qcom,arth-mtp", "qcom,mtp", "qcom,arth", "qcom,pebble";
 	qcom,msm-id = <760 0x10000>;
 	qcom,board-id = <0x40008 0x0>;
