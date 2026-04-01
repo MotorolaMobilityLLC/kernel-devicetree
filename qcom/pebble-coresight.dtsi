@@ -1766,6 +1766,136 @@
 		};
 	};
 
+	tpdm_wpss_dsb: tpdm@11080000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11080000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_wpss_dsb";
+		qcom,dsb-msrs-num = <16>;
+
+		out-ports {
+			port {
+				tpdm_wpss_dsb_out_tpda_wpss: endpoint {
+					remote-endpoint =
+					<&tpda_wpss_in_tpdm_wpss_dsb>;
+				};
+			};
+		};
+	};
+
+	tpdm_wpss_cmb: tpdm@11081000 {
+		compatible = "qcom,coresight-tpdm-qdcp";
+		qcom,trace-source-id = <0x0 0x11081000>;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		device-name = "tpdm_wpss_cmb";
+		qcom,cmb-msrs-num = <12>;
+
+		out-ports {
+			port {
+				tpdm_wpss_cmb_out_tpda_wpss: endpoint {
+					remote-endpoint =
+					<&tpda_wpss_in_tpdm_wpss_cmb>;
+				};
+			};
+		};
+	};
+
+	tpda_wpss {
+		compatible = "qcom,coresight-static-tpda";
+
+		device-name = "tpda_wpss";
+
+		in-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				tpda_wpss_in_tpdm_wpss_dsb: endpoint {
+					remote-endpoint =
+					<&tpdm_wpss_dsb_out_tpda_wpss>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+				tpda_wpss_in_tpdm_wpss_cmb: endpoint {
+					remote-endpoint =
+					<&tpdm_wpss_cmb_out_tpda_wpss>;
+				};
+			};
+		};
+
+		out-ports {
+			port {
+				tpda_turing_out_funnel_wpss: endpoint {
+					remote-endpoint =
+					<&funnel_wpss_in_tpda_turing>;
+				};
+			};
+		};
+	};
+
+	wpss_etm0 {
+		compatible = "qcom,coresight-remote-etm-qdcp";
+
+		device-name = "wpss_etm0";
+		qcom,atid-num = <1>;
+		atid = <44>;
+		trace-name = "wpss-etm0";
+		qcom,qmi-id = <3>;
+
+		out-ports {
+			port {
+				wpss_etm0_out_funnel_wpss: endpoint {
+					remote-endpoint =
+						<&funnel_wpss_in_wpss_etm0>;
+				};
+			};
+		};
+	};
+
+	funnel_wpss {
+		compatible = "arm,coresight-static-funnel";
+		device-name = "funnel_wpss";
+
+		in-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				funnel_wpss_in_tpda_turing: endpoint {
+					remote-endpoint =
+					<&tpda_turing_out_funnel_wpss>;
+				};
+			};
+
+			port@1 {
+				reg = <1>;
+				funnel_wpss_in_wpss_etm0: endpoint {
+					remote-endpoint =
+					<&wpss_etm0_out_funnel_wpss>;
+				};
+			};
+		};
+
+		out-ports {
+			port {
+				funnel_wpss_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_funnel_wpss>;
+				};
+			};
+		};
+	};
+
 	tn_ag {
 		compatible = "qcom,coresight-static-trace-noc";
 
@@ -2053,6 +2183,14 @@
 				tn_ag_in_gladiator: endpoint {
 					remote-endpoint =
 					<&gladiator_out_tn_ag>;
+				};
+			};
+
+			port@23 {
+				reg = <35>;
+				tn_ag_in_funnel_wpss: endpoint {
+					remote-endpoint =
+					<&funnel_wpss_out_tn_ag>;
 				};
 			};
 		};
