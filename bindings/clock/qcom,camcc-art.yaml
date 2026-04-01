@@ -21,6 +21,7 @@ properties:
     enum:
       - qcom,art-camcc
       - qcom,pebble-camcc
+      - qcom,art-camcc-v2
 
   clocks:
     items:
