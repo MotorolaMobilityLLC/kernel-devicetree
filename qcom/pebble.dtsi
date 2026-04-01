@@ -7377,3 +7377,12 @@
 #include "ipcc-test-pebble.dtsi"
 #include "pebble-pcie.dtsi"
 #include "msm-rdbg.dtsi"
+
+&i2c3 {
+	status = "okay";
+	wcd_usbss: wcd939x_i2c@e {
+		compatible = "qcom,wcd939x-i2c";
+		reg = <0xe>;
+		vdd-usb-cp-supply = <&L15B>;
+	};
+};
