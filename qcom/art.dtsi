@@ -7088,7 +7088,7 @@
 	};
 
 	cpuss-sleep-stats {
-		compatible = "qcom,cpuss-sleep-stats-v6";
+		compatible = "qcom,cpuss-sleep-stats-v6", "qcom,cpuss-sleep-stats-art";
 		num-clusters = <1>;
 	};
 
