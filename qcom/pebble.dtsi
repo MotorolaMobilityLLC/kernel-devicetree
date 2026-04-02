@@ -68,6 +68,7 @@
 			next-level-cache = <&L2_0>;
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <100>;
+			clocks = <&pdp_scmi_perf 1>;
 			L2_0: l2-cache {
 				compatible = "cache";
 				cache-level = <2>;
@@ -86,6 +87,7 @@
 			#cooling-cells = <2>;
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <100>;
+			clocks = <&pdp_scmi_perf 1>;
 		};
 
 		CPU2: cpu@700 {
@@ -100,6 +102,7 @@
 			#cooling-cells = <2>;
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <100>;
+			clocks = <&pdp_scmi_perf 1>;
 		};
 
 		CPU3: cpu@200 {
@@ -114,6 +117,7 @@
 			#cooling-cells = <2>;
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <110>;
+			clocks = <&pdp_scmi_perf 2>;
 		};
 
 		CPU4: cpu@400 {
@@ -128,6 +132,7 @@
 			#cooling-cells = <2>;
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <110>;
+			clocks = <&pdp_scmi_perf 2>;
 		};
 
 		CPU5: cpu@600 {
@@ -142,6 +147,7 @@
 			#cooling-cells = <2>;
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <110>;
+			clocks = <&pdp_scmi_perf 2>;
 		};
 
 		CPU6: cpu@0 {
@@ -156,6 +162,7 @@
 			#cooling-cells = <2>;
 			capacity-dmips-mhz = <1382>;
 			dynamic-power-coefficient = <243>;
+			clocks = <&pdp_scmi_perf 0>;
 		};
 
 		CPU7: cpu@100 {
@@ -170,6 +177,7 @@
 			#cooling-cells = <2>;
 			capacity-dmips-mhz = <1382>;
 			dynamic-power-coefficient = <243>;
+			clocks = <&pdp_scmi_perf 0>;
 		};
 
 		cpu-map {
@@ -2882,6 +2890,11 @@
 		mbox-names = "tx", "rx";
 		shmem = <&cpucp_tx>, <&cpucp_rx>;
 
+		cpucp_scmi_clk: protocol@14 {
+			reg = <0x14>;
+			#clock-cells = <1>;
+		};
+
 		cpucp_scmi_qcom: protocol@80 {
 			reg = <0x80>;
 			#clock-cells = <1>;
@@ -2896,6 +2909,10 @@
 		mbox-names = "tx", "rx";
 		shmem = <&pdp_tx>, <&pdp_rx>;
 
+		pdp_scmi_perf: protocol@13 {
+			reg = <0x13>;
+			#power-domain-cells = <1>;
+		};
 	};
 
 	cpucp_log: qcom,cpucp_log@0x81210000 {
