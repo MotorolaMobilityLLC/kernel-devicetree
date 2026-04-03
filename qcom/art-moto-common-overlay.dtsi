@@ -23,3 +23,9 @@
 	mmi,dir-name = "hw";
 	mmi,main-utags = "/dev/block/bootdevice/by-name/hw";
 };
+
+&soc {
+	mmi_suspend_dbg {
+		compatible = "mmi,suspend_dbg";
+	};
+};
