@@ -18,3 +18,81 @@
 #include "art-moto-common-overlay.dtsi"
 #include "art-wukong-touchscreen-thp-overlay.dtsi"
 #include "art-wukong-haptics-overlay.dtsi"
+
+&pmh0110_d_gpios {
+	redriver_en_1p2_active: redriver_en_1p2_active {
+		pins = "gpio11";
+		function = "paired";
+		input-disable;
+		output-enable;
+		power-source = <1>; /* 1.2 V */
+	};
+
+	redriver_en_1p8_active: redriver_en_1p8_active {
+		pins = "gpio12";
+		function = "paired";
+		input-enable;
+		output-disable;
+		power-source = <0>; /* 1.8 V */
+	};
+};
+
+&tlmm {
+	redriver_enable: redriver_enable {
+		mux {
+			pins = "gpio95";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio95";
+			drive-strength = <2>;
+			bias-disable; /* NO PULL */
+			output-high;
+		};
+	};
+	redriver_disable: redriver_disable {
+		mux {
+			pins = "gpio95";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio95";
+			drive-strength = <2>;
+			output-low;
+		};
+	};
+};
+
+&wcd_usbss {
+	status = "disabled";
+};
+
+&i2c5 {
+	status = "ok";
+	#include "art-wukong-usb-redriver.dtsi"
+};
+
+&usb2_phy {
+	status = "okay";
+
+	phys = <&pmih010x_eusb2_repeater>;
+};
+
+&usb0 {
+	usb-role-switch;
+	pinctrl-names = "default";
+	pinctrl-0 = <&usb3phy_portselect_gpio>;
+	gpios = <&tlmm 60 0>;
+
+	ssusb_redriver = <&redriver_mmi>;
+
+	/delete-node/ qcom,wcd_usbss;
+
+	dwc3@a600000 {
+		maximum-speed = "super-speed-plus";
+		snps,usb2-gadget-lpm-disable;
+		snps,usb2-lpm-disable;
+	};
+};
