@@ -6411,7 +6411,6 @@
 		compatible = "qcom,pebble-clk_virt";
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
 	};
 
@@ -6419,7 +6418,6 @@
 		compatible = "qcom,pebble-mc_virt";
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
 	};
 
@@ -6428,7 +6426,6 @@
 		reg = <0x0 0x01500000 0x0 0x20000>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
 	};
 
@@ -6437,7 +6434,6 @@
 		reg = <0x0 0x01680000 0x0 0x20080>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
 	};
 
@@ -6446,7 +6442,6 @@
 		reg = <0x0 0x313c0000 0x0 0x9000>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
 	};
 
@@ -6455,7 +6450,6 @@
 		reg = <0x0 0x03000000 0x0 0xf9000>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
 	};
 
@@ -6464,8 +6458,9 @@
 		reg = <0x0 0x016c0000 0x0 0x12400>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
+		clocks = <&gcc GCC_AGGRE_NOC_PCIE_AXI_CLK>,
+			 <&gcc GCC_CFG_NOC_PCIE_ANOC_AHB_CLK>;
 	};
 
 	aggre_noc: interconnect@f00000 {
@@ -6473,8 +6468,10 @@
 		reg = <0x0 0x00f00000 0x0 0x56200>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
+		clocks = <&gcc GCC_AGGRE_UFS_PHY_AXI_CLK>,
+			 <&gcc GCC_CFG_NOC_USB3_PRIM_AXI_CLK>,
+			 <&rpmhcc RPMH_IPA_CLK>;
 	};
 
 	mmss_noc: interconnect@1780000 {
@@ -6482,7 +6479,6 @@
 		reg = <0x0 0x1780000 0x0 0x5f800>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
 	};
 
@@ -6491,7 +6487,6 @@
 		reg = <0x0 0x31100000 0x0 0x160200>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
 	};
 
@@ -6500,7 +6495,6 @@
 		reg = <0x0 0x260c0000 0x0 0x21280>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
 	};
 
@@ -6509,7 +6503,6 @@
 		reg = <0x0 0x08f40000 0x0 0xc080>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
 	};
 
@@ -6518,7 +6511,6 @@
 		reg = <0x0 0x07c00000 0x0 0x19080>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
 	};
 
@@ -6527,7 +6519,6 @@
 		reg = <0x0 0x07c20000 0x0 0x46080>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
 	};
 
@@ -6536,7 +6527,6 @@
 		reg = <0x0 0x07cd0000 0x0 0x17200>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
 	};
 
