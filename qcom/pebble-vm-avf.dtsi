@@ -51,6 +51,11 @@
 			reg = <0x0 0x1781b000 0x0 0x1000>;
 			android,pvmfw,target = <&qcom_gh_qtimer>;
 		};
+
+		qcom,ipcc@1107000 {
+			reg = <0x0 0x1107000 0x0 0x1000>;
+			android,pvmfw,target =<&ipcc_mproc_ns1>;
+		};
 	};
 
 	qcom,vm-config {
@@ -71,7 +76,6 @@
 
 		vm-attrs = "context-dump", "crash-restart", "no-vpm-aggregation";
 
-
 		/* vmmio is nominated dynamically */
 		vmmio-ranges;
 
@@ -83,14 +87,16 @@
 
 		/* QUP4: GPII4 & GPII5 : region is 0x1a20000 and 0x1a24000 */
 		iomemory-ranges = <0x0 0x1a20000 0x0 0x1a20000 0x0 0x4000 0x0
-				   0x0 0x1a24000 0x0 0x1a24000 0x0 0x4000 0x0>;
+				   0x0 0x1a24000 0x0 0x1a24000 0x0 0x4000 0x0
+				   0x0 0x1107000 0x0 0x1107000 0x0 0x1000 0x0>;
 
 		/* For LEVM por usecases are QUP4_SE0 and QUP4_SE1.
 		 * QUP4: SE0: GPII4 : IRQ_4668
 		 * QUP4: SE1: GPII5 : IRQ_4669
 		 */
 		gic-irq-ranges = <4668 4668
-				  4669 4669>;
+				  4669 4669
+				  4407 4407>;
 
 		segments {
 			ramdisk = <3>;
@@ -526,6 +532,15 @@
 			qcom,le-vm;
 			status = "disabled";
 		};
+	};
+
+	ipcc_mproc_ns1: qcom,ipcc@1107000 {
+		compatible = "qcom,ipcc";
+		reg = <0x0 0x1107000 0x0 0x1000>;
+		interrupts = <GIC_ESPI 311 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-controller;
+		#interrupt-cells = <3>;
+		#mbox-cells = <2>;
 	};
 
 	qcom_gh_qtimer: qcom,gh-qtimer@1781b000 {
