@@ -6,7 +6,7 @@
 /dts-v1/;
 
 #include "arth.dtsi"
-#include "pebble-regulators.dtsi"
+#include "pebble-stub-regulators.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. Arth SoC";
