@@ -67,7 +67,7 @@
 			cpu-idle-states = <&MEDIUM_LP_OFF_C4>;
 			power-domains = <&CPU_PD0>;
 			power-domain-names = "psci";
-			capacity-dmips-mhz = <1022>;
+			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <100>;
 			#cooling-cells = <2>;
 			clocks = <&pdp_scmi_perf 1>;
@@ -87,7 +87,7 @@
 			cpu-idle-states = <&MEDIUM_LP_OFF_C4>;
 			power-domains = <&CPU_PD1>;
 			power-domain-names = "psci";
-			capacity-dmips-mhz = <1022>;
+			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <100>;
 			#cooling-cells = <2>;
 			clocks = <&pdp_scmi_perf 1>;
@@ -102,7 +102,7 @@
 			cpu-idle-states = <&MEDIUM_LP_OFF_C4>;
 			power-domains = <&CPU_PD2>;
 			power-domain-names = "psci";
-			capacity-dmips-mhz = <1022>;
+			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <100>;
 			#cooling-cells = <2>;
 			clocks = <&pdp_scmi_perf 1>;
