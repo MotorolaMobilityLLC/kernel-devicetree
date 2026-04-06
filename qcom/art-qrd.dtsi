@@ -2237,18 +2237,6 @@
 		synaptics,command-retry-us = <5000 10000>;
 		synaptics,fw-switch-delay-ms = <100>;
 		synaptics,flash-access-delay-us = <20000 50 10>;
-
-		synaptics,touch-type = "primary";
-		synaptics,qts_en;
-		qts,trusted-touch-mode = "vm_mode";
-		qts,touch-environment = "pvm";
-		qts,trusted-touch-type = "primary";
-		qts,trusted-touch-spi-irq = <408>;
-		qts,trusted-touch-io-bases = <0x1a80000>;
-		qts,trusted-touch-io-sizes = <0x1000>;
-		qts,trusted-touch-vm-gpio-list = <&tlmm 48 0 &tlmm 49 0 &tlmm 50 0
-						&tlmm 51 0 &tlmm 66 0 &tlmm 158 0x2008>;
-
 	};
 };
 
