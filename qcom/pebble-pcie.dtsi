@@ -267,6 +267,7 @@
 					0x0444 0x03 0x0>;
 
 		qcom,drv-name = "lpass";
+		status = "disabled";
 
 		pcie0_rp: pcie0_rp {
 			reg = <0 0 0 0 0>;
