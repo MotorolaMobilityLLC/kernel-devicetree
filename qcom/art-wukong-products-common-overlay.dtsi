@@ -1,4 +1,4 @@
-/* Copyright (c) 2021, The Linux Foundation. All rights reserved.
+/* Copyright (c) 2026, The Linux Foundation. All rights reserved.
  *
  * This program is free software; you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 2 and
@@ -18,6 +18,7 @@
 #include "art-moto-common-overlay.dtsi"
 #include "art-wukong-touchscreen-thp-overlay.dtsi"
 #include "art-wukong-haptics-overlay.dtsi"
+#include "art-wukong-charger-overlay.dtsi"
 
 &pmh0110_d_gpios {
 	redriver_en_1p2_active: redriver_en_1p2_active {
