@@ -3,6 +3,8 @@
  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+
 / {
 	host {
 		buffer@81000c000 {
@@ -18,6 +20,11 @@
 		buffer@810016000 {
 			reg = <0x08 0x10016000 0x00 0x1000>;
 			android,pvmfw,target = <&ddump_buff>;
+		};
+
+		apps-smmu {
+			reg = <0x08 0x200000 0x0 0x100000>;
+			android,pvmfw,target = <&apps_smmu>;
 		};
 	};
 };
@@ -96,3 +103,22 @@
 				&minidump
 				&qcom_gunyah_vm>;
 };
+
+&apps_smmu {
+	#global-interrupts = <0x00>;
+	interrupts =	<GIC_ESPI 488 IRQ_TYPE_LEVEL_HIGH>,	//app_tcu_cxt_irpt_86
+			<GIC_ESPI 489 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 754 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 755 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 756 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 757 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 758 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 759 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 760 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 761 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 474 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 552 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 553 IRQ_TYPE_LEVEL_HIGH>;	//app_tcu_cxt_irpt_98 (#13 CBs from sid sheet)
+	reg = <0x08 0x200000 0x0 0x100000>;
+};
+

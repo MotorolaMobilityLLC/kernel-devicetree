@@ -67,7 +67,7 @@
 			cpu-idle-states = <&MEDIUM_LP_OFF_C4>;
 			power-domains = <&CPU_PD0>;
 			power-domain-names = "psci";
-			capacity-dmips-mhz = <1024>;
+			capacity-dmips-mhz = <1022>;
 			dynamic-power-coefficient = <100>;
 			#cooling-cells = <2>;
 			clocks = <&pdp_scmi_perf 1>;
@@ -87,7 +87,7 @@
 			cpu-idle-states = <&MEDIUM_LP_OFF_C4>;
 			power-domains = <&CPU_PD1>;
 			power-domain-names = "psci";
-			capacity-dmips-mhz = <1024>;
+			capacity-dmips-mhz = <1022>;
 			dynamic-power-coefficient = <100>;
 			#cooling-cells = <2>;
 			clocks = <&pdp_scmi_perf 1>;
@@ -102,7 +102,7 @@
 			cpu-idle-states = <&MEDIUM_LP_OFF_C4>;
 			power-domains = <&CPU_PD2>;
 			power-domain-names = "psci";
-			capacity-dmips-mhz = <1024>;
+			capacity-dmips-mhz = <1022>;
 			dynamic-power-coefficient = <100>;
 			#cooling-cells = <2>;
 			clocks = <&pdp_scmi_perf 1>;
@@ -5940,6 +5940,7 @@
 			 <&apps_smmu 0x1C28 0x13>,
 			 <&apps_smmu 0x1C2C 0x13>;
 		qcom,iommu-dma = "bypass";
+		qcom,qpace-llc;
 		dma-coherent;
 		interconnects = <&gem_noc MASTER_QPACE &mc_virt SLAVE_EBI1>;
 		interrupts = <GIC_ESPI 72 IRQ_TYPE_LEVEL_HIGH>,
@@ -6826,6 +6827,11 @@
 		sys_dbg@af8 {
 			compatible = "qcom,msm-imem-gpu-dump-skip";
 			reg = <0xb0c 0x4>;
+		};
+
+		reset_trigger_id@be4 {
+			compatible = "qcom,msm-imem-reset-trigger-id";
+			reg = <0xbe4 0x4>;
 		};
 	};
 
@@ -8153,14 +8159,6 @@
 		qcom,hw-timer-hz = <19200000>;
 		qcom,count-unit = <0x10000>;
 		qcom,target-dev = <&qcom_ddr_dcvs_hw>;
-	};
-
-	cnss_audio_iommu_group0: cnss_audio_iommu_group0 {
-		qcom,iommu-msi-size = <0x1000>;
-		qcom,iommu-geometry = <0x0 0x18000000 0x0 0x98010000>;
-		qcom,iommu-dma = "fastmap";
-		qcom,iommu-pagetable = "coherent";
-		qcom,iommu-faults = "stall-disable", "HUPCF", "non-fatal";
 	};
 
 	qcom,cache-allocation {

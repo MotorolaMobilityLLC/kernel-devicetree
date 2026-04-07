@@ -16,6 +16,7 @@
 		#size-cells = <2>;
 		ranges;
 
+		power-domains = <&gcc GCC_USB30_PRIM_GDSC>;
 		clocks = <&gcc GCC_USB30_PRIM_MASTER_CLK>,
 			<&gcc GCC_CFG_NOC_USB3_PRIM_AXI_CLK>,
 			<&gcc GCC_AGGRE_STARDUSTNOC_USB3_PRIM_AXI_CLK>,

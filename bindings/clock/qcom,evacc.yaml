@@ -23,6 +23,8 @@ properties:
       - qcom,canoe-evacc
       - qcom,alor-evacc
       - qcom,art-evacc
+      - qcom,pebble-evacc
+      - qcom,art-evacc-v2
 
   clocks:
     items:

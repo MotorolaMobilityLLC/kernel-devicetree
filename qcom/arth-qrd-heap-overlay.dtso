@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "arth-qrd-heap.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Arth SoC + Pebble QRD";
+	compatible = "qcom,pebble-qrd", "qcom,arth-qrd", "qcom,qrd", "qcom,arth", "qcom,pebble";
+	qcom,msm-id = <760 0x10000>;
+	qcom,board-id = <0x2000B 0x0>;
+};

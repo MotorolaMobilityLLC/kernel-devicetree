@@ -20,6 +20,7 @@ description: |
   - dt-bindings/clock/qcom,tcsrcc-canoe.h
   - dt-bindings/clock/qcom,tcsrcc-art.h
   - dt-bindings/clock/qcom,tcsrcc-chora.h
+  - dt-bindings/clock/qcom,art-tcsrcc.h
 
 properties:
   compatible:

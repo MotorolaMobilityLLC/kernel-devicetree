@@ -11,13 +11,19 @@
 #include <dt-bindings/clock/qcom,art-tcsrcc.h>
 #include <dt-bindings/clock/qcom,pebble-videocc.h>
 #include <dt-bindings/clock/qcom,rpmh.h>
+#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
+#include <dt-bindings/dma/qcom-gpi.h>
+#include <dt-bindings/gpio/gpio.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/interconnect/qcom,icc.h>
 #include <dt-bindings/interconnect/qcom,pebble.h>
+#include <dt-bindings/regulator/qcom,rpmh-regulator-levels.h>
 #include <dt-bindings/soc/qcom,ipcc.h>
 #include <dt-bindings/mailbox/qcom-ipcc-art.h>
 #include <dt-bindings/soc/qcom,rpmh-rsc.h>
 #include <dt-bindings/spmi/spmi.h>
+#include <dt-bindings/mailbox/qcom-ipcc-pebble.h>
+
 
 / {
 	model = "Qualcomm Technologies, Inc. Pebble";
@@ -29,12 +35,21 @@
 	#size-cells = <2>;
 	memory { device_type = "memory"; reg = <0 0 0 0>; };
 
-	aliases {
+	aliases: aliases {
 		serial0 = &uart7;
+		hsuart0 = &uart18;
+		spi2 = &spi2;
+		spi4 = &spi4;
+		i2c3 = &i2c3;
+		i2c5 = &i2c5;
+		i2c9 = &i2c9;
+		i2c21 = &i2c21;
+		ufshc1 = &ufshc_mem; /* Embedded UFS Slot */
+		mmc1 = &sdhc_2; /* SDC2 SD card slot */
 	};
 
 	chosen: chosen {
-		bootargs = "android_arch_task_struct_size=512 loglevel=6 log_buf_len=512K earlycon cpufreq.default_governor=performance no-steal-acc sysctl.kernel.sched_pelt_multiplier=4 kpti=0 swiotlb=0 loop.max_part=7 fw_devlink.strict=1 rcupdate.rcu_expedited=1 rcu_nocbs=0-7 printk.console_no_auto_verbose=1 sysctl.kernel.panic_on_rcu_stall=1 ftrace_dump_on_oops irqaffinity=0-2 can.stats_timer=0 ";
+		bootargs = "android_arch_task_struct_size=512 loglevel=6 log_buf_len=512K earlycon cpufreq.default_governor=performance no-steal-acc sysctl.kernel.sched_pelt_multiplier=4 kpti=0 swiotlb=0 loop.max_part=7 fw_devlink.strict=1 rcupdate.rcu_expedited=1 rcu_nocbs=0-7 printk.console_no_auto_verbose=1 sysctl.kernel.panic_on_rcu_stall=1 ftrace_dump_on_oops irqaffinity=0-2 can.stats_timer=0 pcie_ports=compat kasan=off cgroup_disable=pressure cgroup.memory=nokmem,nosocket disable_dma32=on page_poison=on ";
 		stdout-path = "serial0:115200n8";
 	};
 
@@ -53,6 +68,7 @@
 			next-level-cache = <&L2_0>;
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <100>;
+			clocks = <&pdp_scmi_perf 1>;
 			L2_0: l2-cache {
 				compatible = "cache";
 				cache-level = <2>;
@@ -68,8 +84,10 @@
 			power-domains = <&CPU_PD1>;
 			power-domain-names = "psci";
 			next-level-cache = <&L2_0>;
+			#cooling-cells = <2>;
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <100>;
+			clocks = <&pdp_scmi_perf 1>;
 		};
 
 		CPU2: cpu@700 {
@@ -81,8 +99,10 @@
 			power-domains = <&CPU_PD2>;
 			power-domain-names = "psci";
 			next-level-cache = <&L2_0>;
+			#cooling-cells = <2>;
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <100>;
+			clocks = <&pdp_scmi_perf 1>;
 		};
 
 		CPU3: cpu@200 {
@@ -94,8 +114,10 @@
 			power-domains = <&CPU_PD3>;
 			power-domain-names = "psci";
 			next-level-cache = <&L2_0>;
+			#cooling-cells = <2>;
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <110>;
+			clocks = <&pdp_scmi_perf 2>;
 		};
 
 		CPU4: cpu@400 {
@@ -107,8 +129,10 @@
 			power-domains = <&CPU_PD4>;
 			power-domain-names = "psci";
 			next-level-cache = <&L2_0>;
+			#cooling-cells = <2>;
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <110>;
+			clocks = <&pdp_scmi_perf 2>;
 		};
 
 		CPU5: cpu@600 {
@@ -120,8 +144,10 @@
 			power-domains = <&CPU_PD5>;
 			power-domain-names = "psci";
 			next-level-cache = <&L2_0>;
+			#cooling-cells = <2>;
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <110>;
+			clocks = <&pdp_scmi_perf 2>;
 		};
 
 		CPU6: cpu@0 {
@@ -133,8 +159,10 @@
 			power-domains = <&CPU_PD6>;
 			power-domain-names = "psci";
 			next-level-cache = <&L2_0>;
+			#cooling-cells = <2>;
 			capacity-dmips-mhz = <1382>;
 			dynamic-power-coefficient = <243>;
+			clocks = <&pdp_scmi_perf 0>;
 		};
 
 		CPU7: cpu@100 {
@@ -146,8 +174,10 @@
 			power-domains = <&CPU_PD7>;
 			power-domain-names = "psci";
 			next-level-cache = <&L2_0>;
+			#cooling-cells = <2>;
 			capacity-dmips-mhz = <1382>;
 			dynamic-power-coefficient = <243>;
+			clocks = <&pdp_scmi_perf 0>;
 		};
 
 		cpu-map {
@@ -311,6 +341,22 @@
 		size = <0x0 0x2400000>;
 		linux,cma-default;
 	};
+
+	adsp_mem_heap: adsp_heap_region {
+		compatible = "shared-dma-pool";
+		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
+		reusable;
+		alignment = <0x0 0x400000>;
+		size = <0x0 0xC00000>;
+	};
+
+	cdsp_secure_heap_cma: secure_cdsp_region { /* Secure DSP */
+		compatible = "shared-dma-pool";
+		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
+		reusable;
+		alignment = <0x0 0x400000>;
+		size = <0x0 0x4800000>;
+	};
 };
 
 &reserved_memory {
@@ -379,6 +425,41 @@
 		};
 	};
 
+	cpucp_fast: qcom,cpucp_fast {
+		compatible = "qcom,cpucp_fast";
+		mboxes = <&cpucp 7>;
+		qcom,policy-cpus = < 6 >;
+	};
+
+	gpi_dma1: dma-controller@a00000 {
+		compatible = "qcom,sm6350-gpi-dma", "qcom,art-gpi-dma";
+		reg = <0x0 0xa00000 0x0 0x60000>;
+		interrupts = <GIC_ESPI 900 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 901 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 902 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 903 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 904 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 905 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 906 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 907 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 908 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 909 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 910 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 911 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 944 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 945 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 946 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 947 IRQ_TYPE_LEVEL_HIGH>;
+		dma-channels = <16>;
+		dma-channel-mask = <0x7f>;
+		#dma-cells = <3>;
+		iommus = <&apps_smmu 0xb6 0x0>;
+		dma-coherent;
+		status = "disabled";
+	};
+
+	msm_gpu: qcom,kgsl-3d0@3d00000 {};
+
 	qupv3_id_1: geniqup@ac0000 {
 		compatible = "qcom,geni-se-qup";
 		reg = <0x0 0xac0000 0x0 0x2000>;
@@ -386,10 +467,572 @@
 			 <&gcc GCC_QUPV3_WRAP_1_S_AHB_CLK>;
 		clock-names = "m-ahb",
 			      "s-ahb";
+		iommus = <&apps_smmu 0xa3 0x0>;
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
+		qcom,iommu-dma = "fastmap";
+		dma-coherent;
 		status = "disabled";
+
+		i2c0: i2c@a80000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0xa80000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 892 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S0_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma1 0 0 QCOM_GPI_I2C>,
+			       <&gpi_dma1 1 0 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c0_data>, <&qup_i2c0_clk>;
+			pinctrl-1 = <&qup_i2c0_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		spi0: spi@a80000 {
+			compatible = "qcom,geni-spi";
+			reg = <0x0 0xa80000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 892 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S0_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			dmas = <&gpi_dma1 0 0 QCOM_GPI_SPI>,
+			       <&gpi_dma1 1 0 QCOM_GPI_SPI>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_spi0_miso>, <&qup_spi0_mosi>,
+				    <&qup_spi0_clk>, <&qup_spi0_cs>;
+			pinctrl-1 = <&qup_spi0_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		uart0: serial@a80000 {
+			compatible = "qcom,geni-uart-hs";
+			reg = <0x0 0xa80000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 892 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S0_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&qup_uart0_cts>, <&qup_uart0_rts>,
+				    <&qup_uart0_tx>, <&qup_uart0_rx>;
+			pinctrl-1 = <&qup_uart0_sleep_cts>, <&qup_uart0_sleep_rts>,
+				    <&qup_uart0_sleep_tx>, <&qup_uart0_sleep_rx>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+
+		i2c1: i2c@a84000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0xa84000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 893 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S1_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma1 0 1 QCOM_GPI_I2C>,
+			       <&gpi_dma1 1 1 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c1_data>, <&qup_i2c1_clk>;
+			pinctrl-1 = <&qup_i2c1_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		spi1: spi@a84000 {
+			compatible = "qcom,geni-spi";
+			reg = <0x0 0xa84000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 893 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S1_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			dmas = <&gpi_dma1 0 1 QCOM_GPI_SPI>,
+			       <&gpi_dma1 1 1 QCOM_GPI_SPI>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_spi1_miso>, <&qup_spi1_mosi>,
+				    <&qup_spi1_clk>, <&qup_spi1_cs>;
+			pinctrl-1 = <&qup_spi1_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		uart1: serial@a84000 {
+			compatible = "qcom,geni-uart-hs";
+			reg = <0x0 0xa84000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 893 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S1_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&qup_uart1_cts>, <&qup_uart1_rts>,
+				    <&qup_uart1_tx>, <&qup_uart1_rx>;
+			pinctrl-1 = <&qup_uart1_sleep_cts>, <&qup_uart1_sleep_rts>,
+				    <&qup_uart1_sleep_tx>, <&qup_uart1_sleep_rx>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+
+		i2c2: i2c@a88000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0xa88000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 894 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S2_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma1 0 2 QCOM_GPI_I2C>,
+			       <&gpi_dma1 1 2 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c2_data>, <&qup_i2c2_clk>;
+			pinctrl-1 = <&qup_i2c2_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		spi2: spi@a88000 {
+			compatible = "qcom,geni-spi";
+			reg = <0x0 0xa88000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 894 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S2_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			dmas = <&gpi_dma1 0 2 QCOM_GPI_SPI>,
+			       <&gpi_dma1 1 2 QCOM_GPI_SPI>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_spi2_miso>, <&qup_spi2_mosi>,
+				    <&qup_spi2_clk>, <&qup_spi2_cs>;
+			pinctrl-1 = <&qup_spi2_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		uart2: serial@a88000 {
+			compatible = "qcom,geni-uart-hs";
+			reg = <0x0 0xa88000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 894 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S2_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&qup_uart2_cts>, <&qup_uart2_rts>,
+				    <&qup_uart2_tx>, <&qup_uart2_rx>;
+			pinctrl-1 = <&qup_uart2_sleep_cts>, <&qup_uart2_sleep_rts>,
+				    <&qup_uart2_sleep_tx>, <&qup_uart2_sleep_rx>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+
+		i2c3: i2c@a8c000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0xa8c000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 895 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S3_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma1 0 3 QCOM_GPI_I2C>,
+			       <&gpi_dma1 1 3 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c3_data>, <&qup_i2c3_clk>;
+			pinctrl-1 = <&qup_i2c3_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			qcom,shared;
+			status = "disabled";
+		};
+
+		spi3: spi@a8c000 {
+			compatible = "qcom,geni-spi";
+			reg = <0x0 0xa8c000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 895 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S3_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			dmas = <&gpi_dma1 0 3 QCOM_GPI_SPI>,
+			       <&gpi_dma1 1 3 QCOM_GPI_SPI>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_spi3_miso>, <&qup_spi3_mosi>,
+				    <&qup_spi3_clk>, <&qup_spi3_cs>;
+			pinctrl-1 = <&qup_spi3_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		uart3: serial@a8c000 {
+			compatible = "qcom,geni-uart-hs";
+			reg = <0x0 0xa8c000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 895 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S3_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&qup_uart3_cts>, <&qup_uart3_rts>,
+				    <&qup_uart3_tx>, <&qup_uart3_rx>;
+			pinctrl-1 = <&qup_uart3_sleep_cts>, <&qup_uart3_sleep_rts>,
+				    <&qup_uart3_sleep_tx>, <&qup_uart3_sleep_rx>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+
+		i2c4: i2c@a90000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0xa90000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 896 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S4_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma1 0 4 QCOM_GPI_I2C>,
+			       <&gpi_dma1 1 4 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c4_data>, <&qup_i2c4_clk>;
+			pinctrl-1 = <&qup_i2c4_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		spi4: spi@a90000 {
+			compatible = "qcom,geni-spi";
+			reg = <0x0 0xa90000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 896 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S4_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			dmas = <&gpi_dma1 0 4 QCOM_GPI_SPI>,
+			       <&gpi_dma1 1 4 QCOM_GPI_SPI>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_spi4_miso>, <&qup_spi4_mosi>,
+				    <&qup_spi4_clk>, <&qup_spi4_cs>;
+			pinctrl-1 = <&qup_spi4_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		uart4: serial@a90000 {
+			compatible = "qcom,geni-uart-hs";
+			reg = <0x0 0xa90000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 896 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S4_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&qup_uart4_cts>, <&qup_uart4_rts>,
+				    <&qup_uart4_tx>, <&qup_uart4_rx>;
+			pinctrl-1 = <&qup_uart4_sleep_cts>, <&qup_uart4_sleep_rts>,
+				    <&qup_uart4_sleep_tx>, <&qup_uart4_sleep_rx>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+
+		i3c4: i3c@a90000 {
+			compatible = "qcom,geni-i3c";
+			reg = <0x0 0xa90000 0x0 0x4000>,
+			      <0x0 0xec90000 0x0 0x10000>;
+			interrupts-extended = <&intc GIC_ESPI 896 IRQ_TYPE_LEVEL_HIGH>,
+					      <&pdc 61 IRQ_TYPE_LEVEL_HIGH>,
+					      <&pdc 30 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S4_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			qcom,ibi-ctrl-id = <1>;
+			i2c-scl-hz = <400000>;
+			dfs-index = <0>;
+			i3c-scl-hz = <12500000>;
+			dmas = <&gpi_dma1 0 4 4>,
+			       <&gpi_dma1 1 4 4>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i3c4_data_clk>;
+			pinctrl-1 = <&qup_i3c4_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <3>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		i2c5: i2c@a94000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0xa94000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 897 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S5_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma1 0 5 QCOM_GPI_I2C>,
+			       <&gpi_dma1 1 5 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c5_data>, <&qup_i2c5_clk>;
+			pinctrl-1 = <&qup_i2c5_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			qcom,shared;
+			status = "disabled";
+		};
+
+		spi5: spi@a94000 {
+			compatible = "qcom,geni-spi";
+			reg = <0x0 0xa94000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 897 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S5_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			dmas = <&gpi_dma1 0 5 QCOM_GPI_SPI>,
+			       <&gpi_dma1 1 5 QCOM_GPI_SPI>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_spi5_miso>, <&qup_spi5_mosi>,
+				    <&qup_spi5_clk>, <&qup_spi5_cs>;
+			pinctrl-1 = <&qup_spi5_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		uart5: serial@a94000 {
+			compatible = "qcom,geni-uart-hs";
+			reg = <0x0 0xa94000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 897 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S5_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&qup_uart5_cts>, <&qup_uart5_rts>,
+				    <&qup_uart5_tx>, <&qup_uart5_rx>;
+			pinctrl-1 = <&qup_uart5_sleep_cts>, <&qup_uart5_sleep_rts>,
+				    <&qup_uart5_sleep_tx>, <&qup_uart5_sleep_rx>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+
+		i2c6: i2c@a98000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0xa98000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 898 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S6_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma1 0 6 QCOM_GPI_I2C>,
+			       <&gpi_dma1 1 6 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c6_data>, <&qup_i2c6_clk>;
+			pinctrl-1 = <&qup_i2c6_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		spi6: spi@a98000 {
+			compatible = "qcom,geni-spi";
+			reg = <0x0 0xa98000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 898 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S6_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			dmas = <&gpi_dma1 0 6 QCOM_GPI_SPI>,
+			       <&gpi_dma1 1 6 QCOM_GPI_SPI>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_spi6_miso>, <&qup_spi6_mosi>,
+				    <&qup_spi6_clk>, <&qup_spi6_cs>;
+			pinctrl-1 = <&qup_spi6_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		uart6: serial@a98000 {
+			compatible = "qcom,geni-uart-hs";
+			reg = <0x0 0xa98000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 898 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S6_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&qup_uart6_cts>, <&qup_uart6_rts>,
+				    <&qup_uart6_tx>, <&qup_uart6_rx>;
+			pinctrl-1 = <&qup_uart6_sleep_cts>, <&qup_uart6_sleep_rts>,
+				    <&qup_uart6_sleep_tx>, <&qup_uart6_sleep_rx>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+
+		i2c7: i2c@a9c000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0xa9c000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 899 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S7_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma1 0 7 QCOM_GPI_I2C>,
+			       <&gpi_dma1 1 7 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c7_data>, <&qup_i2c7_clk>;
+			pinctrl-1 = <&qup_i2c7_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		spi7: spi@a9c000 {
+			compatible = "qcom,geni-spi";
+			reg = <0x0 0xa9c000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 899 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S7_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			dmas = <&gpi_dma1 0 7 QCOM_GPI_SPI>,
+			       <&gpi_dma1 1 7 QCOM_GPI_SPI>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_spi7_miso>, <&qup_spi7_mosi>,
+				    <&qup_spi7_clk>, <&qup_spi7_cs>;
+			pinctrl-1 = <&qup_spi7_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
 
 		uart7: serial@a9c000 {
 			compatible = "qcom,geni-debug-uart";
@@ -397,9 +1040,1579 @@
 			interrupts = <GIC_ESPI 899 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP1_S7_CLK>;
 			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			interconnect-names = "qup-core",
+					     "qup-config";
 			pinctrl-0 = <&qup_uart7_tx>, <&qup_uart7_rx>;
 			pinctrl-1 = <&qup_uart7_sleep>;
 			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+
+		i3c7: i3c@a9c000 {
+			compatible = "qcom,geni-i3c";
+			reg = <0x0 0xa9c000 0x0 0x4000>,
+			      <0x0 0xeca0000 0x0 0x10000>;
+			interrupts-extended = <&intc GIC_ESPI 899 IRQ_TYPE_LEVEL_HIGH>,
+					      <&pdc 62 IRQ_TYPE_LEVEL_HIGH>,
+					      <&pdc 32 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP1_S7_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			qcom,ibi-ctrl-id = <2>;
+			i2c-scl-hz = <400000>;
+			dfs-index = <0>;
+			i3c-scl-hz = <12500000>;
+			dmas = <&gpi_dma1 0 7 4>,
+			       <&gpi_dma1 1 7 4>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i3c7_data_clk>;
+			pinctrl-1 = <&qup_i3c7_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <3>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+	};
+
+	gpi_dma2: dma-controller@800000 {
+		compatible = "qcom,sm6350-gpi-dma", "qcom,art-gpi-dma";
+		reg = <0x0 0x800000 0x0 0x60000>;
+		interrupts = <GIC_ESPI 343 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 344 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 345 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 346 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 347 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 912 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 913 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 914 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 915 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 916 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 917 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 918 IRQ_TYPE_LEVEL_HIGH>;
+		dma-channels = <12>;
+		dma-channel-mask = <0x1f>;
+		#dma-cells = <3>;
+		iommus = <&apps_smmu 0x36 0x0>;
+		dma-coherent;
+		status = "disabled";
+	};
+
+	qupv3_id_2: geniqup@8c0000 {
+		compatible = "qcom,geni-se-qup";
+		reg = <0x0 0x8c0000 0x0 0x2000>;
+		clocks = <&gcc GCC_QUPV3_WRAP_2_M_AHB_CLK>,
+			 <&gcc GCC_QUPV3_WRAP_2_S_AHB_CLK>;
+		clock-names = "m-ahb",
+			      "s-ahb";
+		iommus = <&apps_smmu 0x23 0x0>;
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+		qcom,iommu-dma = "fastmap";
+		dma-coherent;
+		status = "disabled";
+
+		i2c8: i2c@880000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0x880000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 417 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP2_S0_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>,
+			<&aggre_noc MASTER_QUP_2 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma2 0 0 QCOM_GPI_I2C>,
+			       <&gpi_dma2 1 0 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c8_data>, <&qup_i2c8_clk>;
+			pinctrl-1 = <&qup_i2c8_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		spi8: spi@880000 {
+			compatible = "qcom,geni-spi";
+			reg = <0x0 0x880000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 417 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP2_S0_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			dmas = <&gpi_dma2 0 0 QCOM_GPI_SPI>,
+			       <&gpi_dma2 1 0 QCOM_GPI_SPI>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_spi8_miso>, <&qup_spi8_mosi>,
+				    <&qup_spi8_clk>, <&qup_spi8_cs>;
+			pinctrl-1 = <&qup_spi8_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		uart8: serial@880000 {
+			compatible = "qcom,geni-uart-hs";
+			reg = <0x0 0x880000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 417 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP2_S0_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&qup_uart8_cts>, <&qup_uart8_rts>,
+				    <&qup_uart8_tx>, <&qup_uart8_rx>;
+			pinctrl-1 = <&qup_uart8_sleep_cts>, <&qup_uart8_sleep_rts>,
+				    <&qup_uart8_sleep_tx>, <&qup_uart8_sleep_rx>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+
+		i3c8: i3c@880000 {
+			compatible = "qcom,geni-i3c";
+			reg = <0x0 0x880000 0x0 0x4000>,
+			      <0x0 0xecb0000 0x0 0x10000>;
+			interrupts-extended = <&intc GIC_ESPI 417 IRQ_TYPE_LEVEL_HIGH>,
+					      <&pdc 63 IRQ_TYPE_LEVEL_HIGH>,
+					      <&pdc 34 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP2_S0_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>,
+			<&aggre_noc MASTER_QUP_2 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			qcom,ibi-ctrl-id = <3>;
+			i2c-scl-hz = <400000>;
+			dfs-index = <0>;
+			i3c-scl-hz = <12500000>;
+			dmas = <&gpi_dma2 0 0 4>,
+			       <&gpi_dma2 1 0 4>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i3c8_data_clk>;
+			pinctrl-1 = <&qup_i3c8_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <3>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		i2c9: i2c@884000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0x884000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 418 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP2_S1_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>,
+			<&aggre_noc MASTER_QUP_2 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma2 0 1 QCOM_GPI_I2C>,
+			       <&gpi_dma2 1 1 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c9_data>, <&qup_i2c9_clk>;
+			pinctrl-1 = <&qup_i2c9_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		spi9: spi@884000 {
+			compatible = "qcom,geni-spi";
+			reg = <0x0 0x884000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 418 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP2_S1_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			dmas = <&gpi_dma2 0 1 QCOM_GPI_SPI>,
+			       <&gpi_dma2 1 1 QCOM_GPI_SPI>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_spi9_miso>, <&qup_spi9_mosi>,
+				    <&qup_spi9_clk>, <&qup_spi9_cs>;
+			pinctrl-1 = <&qup_spi9_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		i3c9: i3c@884000 {
+			compatible = "qcom,geni-i3c";
+			reg = <0x0 0x884000 0x0 0x4000>,
+			      <0x0 0xecc0000 0x0 0x10000>;
+			interrupts-extended = <&intc GIC_ESPI 418 IRQ_TYPE_LEVEL_HIGH>,
+					      <&pdc 64 IRQ_TYPE_LEVEL_HIGH>,
+					      <&pdc 36 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP2_S1_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>,
+			<&aggre_noc MASTER_QUP_2 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			qcom,ibi-ctrl-id = <4>;
+			i2c-scl-hz = <400000>;
+			dfs-index = <0>;
+			i3c-scl-hz = <12500000>;
+			dmas = <&gpi_dma2 0 1 4>,
+			       <&gpi_dma2 1 1 4>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i3c9_data_clk>;
+			pinctrl-1 = <&qup_i3c9_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <3>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		uart9: serial@884000 {
+			compatible = "qcom,geni-uart-hs";
+			reg = <0x0 0x884000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 418 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP2_S1_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&qup_uart9_cts>, <&qup_uart9_rts>,
+				    <&qup_uart9_tx>, <&qup_uart9_rx>;
+			pinctrl-1 = <&qup_uart9_sleep_cts>, <&qup_uart9_sleep_rts>,
+				    <&qup_uart9_sleep_tx>, <&qup_uart9_sleep_rx>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+
+		i2c10: i2c@888000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0x888000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 419 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP2_S2_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>,
+			<&aggre_noc MASTER_QUP_2 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma2 0 2 QCOM_GPI_I2C>,
+			       <&gpi_dma2 1 2 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c10_data>, <&qup_i2c10_clk>;
+			pinctrl-1 = <&qup_i2c10_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		spi10: spi@888000 {
+			compatible = "qcom,geni-spi";
+			reg = <0x0 0x888000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 419 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP2_S2_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			dmas = <&gpi_dma2 0 2 QCOM_GPI_SPI>,
+			       <&gpi_dma2 1 2 QCOM_GPI_SPI>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_spi10_miso>, <&qup_spi10_mosi>,
+				    <&qup_spi10_clk>, <&qup_spi10_cs>;
+			pinctrl-1 = <&qup_spi10_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		uart10: serial@888000 {
+			compatible = "qcom,geni-uart-hs";
+			reg = <0x0 0x888000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 419 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP2_S2_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&qup_uart10_cts>, <&qup_uart10_rts>,
+				    <&qup_uart10_tx>, <&qup_uart10_rx>;
+			pinctrl-1 = <&qup_uart10_sleep_cts>, <&qup_uart10_sleep_rts>,
+				    <&qup_uart10_sleep_tx>, <&qup_uart10_sleep_rx>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+
+		i2c11: i2c@88c000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0x88c000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 420 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP2_S3_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>,
+			<&aggre_noc MASTER_QUP_2 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma2 0 3 QCOM_GPI_I2C>,
+			       <&gpi_dma2 1 3 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c11_data>, <&qup_i2c11_clk>;
+			pinctrl-1 = <&qup_i2c11_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		spi11: spi@88c000 {
+			compatible = "qcom,geni-spi";
+			reg = <0x0 0x88c000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 420 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP2_S3_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			dmas = <&gpi_dma2 0 3 QCOM_GPI_SPI>,
+			       <&gpi_dma2 1 3 QCOM_GPI_SPI>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_spi11_miso>, <&qup_spi11_mosi>,
+				    <&qup_spi11_clk>, <&qup_spi11_cs>;
+			pinctrl-1 = <&qup_spi11_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		uart11: serial@88c000 {
+			compatible = "qcom,geni-uart-hs";
+			reg = <0x0 0x88c000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 420 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP2_S3_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&qup_uart11_cts>, <&qup_uart11_rts>,
+				    <&qup_uart11_tx>, <&qup_uart11_rx>;
+			pinctrl-1 = <&qup_uart11_sleep_cts>, <&qup_uart11_sleep_rts>,
+				    <&qup_uart11_sleep_tx>, <&qup_uart11_sleep_rx>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+
+		i2c12: i2c@890000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0x890000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 421 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP2_S4_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>,
+			<&aggre_noc MASTER_QUP_2 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma2 0 4 QCOM_GPI_I2C>,
+			       <&gpi_dma2 1 4 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c12_data>, <&qup_i2c12_clk>;
+			pinctrl-1 = <&qup_i2c12_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		uart12: serial@890000 {
+			compatible = "qcom,geni-debug-uart";
+			reg = <0x0 0x890000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 421 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP2_S4_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&qup_uart12_tx>, <&qup_uart12_rx>;
+			pinctrl-1 = <&qup_uart12_sleep>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+	};
+
+	gpi_dma3: dma-controller@1900000 {
+		compatible = "qcom,sm6350-gpi-dma", "qcom,art-gpi-dma";
+		reg = <0x0 0x1900000 0x0 0x60000>;
+		interrupts = <GIC_ESPI 652 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 653 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 654 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 655 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 656 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 657 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 658 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 659 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 660 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 661 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 662 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 663 IRQ_TYPE_LEVEL_HIGH>;
+		dma-channels = <12>;
+		dma-channel-mask = <0x1f>;
+		#dma-cells = <3>;
+		iommus = <&apps_smmu 0xd6 0x0>;
+		dma-coherent;
+		status = "disabled";
+	};
+
+	qupv3_id_3: geniqup@19c0000 {
+		compatible = "qcom,geni-se-qup";
+		reg = <0x0 0x19c0000 0x0 0x2000>;
+		clocks = <&gcc GCC_QUPV3_WRAP_3_M_AHB_CLK>,
+			 <&gcc GCC_QUPV3_WRAP_3_S_AHB_CLK>;
+		clock-names = "m-ahb",
+			      "s-ahb";
+		iommus = <&apps_smmu 0xc3 0x0>;
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+		qcom,iommu-dma = "fastmap";
+		dma-coherent;
+		status = "disabled";
+
+		i2c13: i2c@1980000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0x1980000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 437 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP3_S0_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
+			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma3 0 0 QCOM_GPI_I2C>,
+			       <&gpi_dma3 1 0 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c13_data>, <&qup_i2c13_clk>;
+			pinctrl-1 = <&qup_i2c13_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		spi13: spi@1980000 {
+			compatible = "qcom,geni-spi";
+			reg = <0x0 0x1980000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 437 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP3_S0_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			dmas = <&gpi_dma3 0 0 QCOM_GPI_SPI>,
+			       <&gpi_dma3 1 0 QCOM_GPI_SPI>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_spi13_miso>, <&qup_spi13_mosi>,
+				    <&qup_spi13_clk>, <&qup_spi13_cs>;
+			pinctrl-1 = <&qup_spi13_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		uart13: serial@1980000 {
+			compatible = "qcom,geni-uart-hs";
+			reg = <0x0 0x1980000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 437 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP3_S0_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&qup_uart13_cts>, <&qup_uart13_rts>,
+				    <&qup_uart13_tx>, <&qup_uart13_rx>;
+			pinctrl-1 = <&qup_uart13_sleep_cts>, <&qup_uart13_sleep_rts>,
+				    <&qup_uart13_sleep_tx>, <&qup_uart13_sleep_rx>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+
+		i3c13: i3c@1980000 {
+			compatible = "qcom,geni-i3c";
+			reg = <0x0 0x1980000 0x0 0x4000>,
+			      <0x0 0xece0000 0x0 0x10000>;
+			interrupts-extended = <&intc GIC_ESPI 437 IRQ_TYPE_LEVEL_HIGH>,
+					      <&pdc 66 IRQ_TYPE_LEVEL_HIGH>,
+					      <&pdc 49 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP3_S0_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
+			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			qcom,ibi-ctrl-id = <12>;
+			i2c-scl-hz = <400000>;
+			dfs-index = <0>;
+			i3c-scl-hz = <12500000>;
+			dmas = <&gpi_dma3 0 0 4>,
+			       <&gpi_dma3 1 0 4>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i3c13_data_clk>;
+			pinctrl-1 = <&qup_i3c13_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <3>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		i2c14: i2c@1984000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0x1984000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 647 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP3_S1_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
+			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma3 0 1 QCOM_GPI_I2C>,
+			       <&gpi_dma3 1 1 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c14_data>, <&qup_i2c14_clk>;
+			pinctrl-1 = <&qup_i2c14_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		spi14: spi@1984000 {
+			compatible = "qcom,geni-spi";
+			reg = <0x0 0x1984000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 647 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP3_S1_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			dmas = <&gpi_dma3 0 1 QCOM_GPI_SPI>,
+			       <&gpi_dma3 1 1 QCOM_GPI_SPI>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_spi14_miso>, <&qup_spi14_mosi>,
+				    <&qup_spi14_clk>, <&qup_spi14_cs>;
+			pinctrl-1 = <&qup_spi14_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		uart14: serial@1984000 {
+			compatible = "qcom,geni-uart-hs";
+			reg = <0x0 0x1984000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 647 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP3_S1_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&qup_uart14_cts>, <&qup_uart14_rts>,
+				    <&qup_uart14_tx>, <&qup_uart14_rx>;
+			pinctrl-1 = <&qup_uart14_sleep_cts>, <&qup_uart14_sleep_rts>,
+				    <&qup_uart14_sleep_tx>, <&qup_uart14_sleep_rx>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+
+		i3c14: i3c@1984000 {
+			compatible = "qcom,geni-i3c";
+			reg = <0x0 0x1984000 0x0 0x4000>,
+			      <0x0 0xecf0000 0x0 0x10000>;
+			interrupts-extended = <&intc GIC_ESPI 647 IRQ_TYPE_LEVEL_HIGH>,
+					      <&pdc 72 IRQ_TYPE_LEVEL_HIGH>,
+					      <&pdc 70 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP3_S1_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
+			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			qcom,ibi-ctrl-id = <5>;
+			i2c-scl-hz = <400000>;
+			dfs-index = <0>;
+			i3c-scl-hz = <12500000>;
+			dmas = <&gpi_dma3 0 1 4>,
+			       <&gpi_dma3 1 1 4>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i3c14_data_clk>;
+			pinctrl-1 = <&qup_i3c14_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <3>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		i2c15: i2c@1988000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0x1988000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 648 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP3_S2_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
+			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma3 0 2 QCOM_GPI_I2C>,
+			       <&gpi_dma3 1 2 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c15_data>, <&qup_i2c15_clk>;
+			pinctrl-1 = <&qup_i2c15_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		spi15: spi@1988000 {
+			compatible = "qcom,geni-spi";
+			reg = <0x0 0x1988000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 648 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP3_S2_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			dmas = <&gpi_dma3 0 2 QCOM_GPI_SPI>,
+			       <&gpi_dma3 1 2 QCOM_GPI_SPI>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_spi15_miso>, <&qup_spi15_mosi>,
+				    <&qup_spi15_clk>, <&qup_spi15_cs>;
+			pinctrl-1 = <&qup_spi15_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		uart15: serial@1988000 {
+			compatible = "qcom,geni-uart-hs";
+			reg = <0x0 0x1988000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 648 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP3_S2_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&qup_uart15_cts>, <&qup_uart15_rts>,
+				    <&qup_uart15_tx>, <&qup_uart15_rx>;
+			pinctrl-1 = <&qup_uart15_sleep_cts>, <&qup_uart15_sleep_rts>,
+				    <&qup_uart15_sleep_tx>, <&qup_uart15_sleep_rx>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+
+		i3c15: i3c@1988000 {
+			compatible = "qcom,geni-i3c";
+			reg = <0x0 0x1988000 0x0 0x4000>,
+			      <0x0 0xed00000 0x0 0x10000>;
+			interrupts-extended = <&intc GIC_ESPI 648 IRQ_TYPE_LEVEL_HIGH>,
+					      <&pdc 75 IRQ_TYPE_LEVEL_HIGH>,
+					      <&pdc 73 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP3_S2_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
+			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			qcom,ibi-ctrl-id = <6>;
+			i2c-scl-hz = <400000>;
+			dfs-index = <0>;
+			i3c-scl-hz = <12500000>;
+			dmas = <&gpi_dma3 0 2 4>,
+			       <&gpi_dma3 1 2 4>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i3c15_data_clk>;
+			pinctrl-1 = <&qup_i3c15_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <3>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		i2c16: i2c@198c000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0x198c000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 649 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP3_S3_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
+			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma3 0 3 QCOM_GPI_I2C>,
+			       <&gpi_dma3 1 3 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c16_data>, <&qup_i2c16_clk>;
+			pinctrl-1 = <&qup_i2c16_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		spi16: spi@198c000 {
+			compatible = "qcom,geni-spi";
+			reg = <0x0 0x198c000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 649 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP3_S3_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			dmas = <&gpi_dma3 0 3 QCOM_GPI_SPI>,
+			       <&gpi_dma3 1 3 QCOM_GPI_SPI>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_spi16_miso>, <&qup_spi16_mosi>,
+				    <&qup_spi16_clk>, <&qup_spi16_cs>;
+			pinctrl-1 = <&qup_spi16_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		uart16: serial@198c000 {
+			compatible = "qcom,geni-uart-hs";
+			reg = <0x0 0x198c000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 649 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP3_S3_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&qup_uart16_cts>, <&qup_uart16_rts>,
+				    <&qup_uart16_tx>, <&qup_uart16_rx>;
+			pinctrl-1 = <&qup_uart16_sleep_cts>, <&qup_uart16_sleep_rts>,
+				    <&qup_uart16_sleep_tx>, <&qup_uart16_sleep_rx>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+
+		i2c17: i2c@1990000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0x1990000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 650 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP3_S4_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
+			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma3 0 4 QCOM_GPI_I2C>,
+			       <&gpi_dma3 1 4 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c17_data>, <&qup_i2c17_clk>;
+			pinctrl-1 = <&qup_i2c17_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		spi17: spi@1990000 {
+			compatible = "qcom,geni-spi";
+			reg = <0x0 0x1990000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 650 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP3_S4_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			dmas = <&gpi_dma3 0 4 QCOM_GPI_SPI>,
+			       <&gpi_dma3 1 4 QCOM_GPI_SPI>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_spi17_miso>, <&qup_spi17_mosi>,
+				    <&qup_spi17_clk>, <&qup_spi17_cs>;
+			pinctrl-1 = <&qup_spi17_sleep>, <&qup_spi17_cs_sleep>,
+				    <&qup_spi17_miso_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		uart17: serial@1990000 {
+			compatible = "qcom,geni-uart-hs";
+			reg = <0x0 0x1990000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 650 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP3_S4_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&qup_uart17_cts>, <&qup_uart17_rts>,
+				    <&qup_uart17_tx>, <&qup_uart17_rx>;
+			pinctrl-1 = <&qup_uart17_sleep_cts>, <&qup_uart17_sleep_rts>,
+				    <&qup_uart17_sleep_tx>, <&qup_uart17_sleep_rx>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+
+		i2c18: i2c@1994000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0x1994000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 651 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP3_S5_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
+			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma3 0 5 QCOM_GPI_I2C>,
+			       <&gpi_dma3 1 5 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c18_data>, <&qup_i2c18_clk>;
+			pinctrl-1 = <&qup_i2c18_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		spi18: spi@1994000 {
+			compatible = "qcom,geni-spi";
+			reg = <0x0 0x1994000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 651 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP3_S5_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			dmas = <&gpi_dma3 0 5 QCOM_GPI_SPI>,
+			       <&gpi_dma3 1 5 QCOM_GPI_SPI>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_spi18_miso>, <&qup_spi18_mosi>,
+				    <&qup_spi18_clk>, <&qup_spi18_cs>;
+			pinctrl-1 = <&qup_spi18_sleep>, <&qup_spi18_cs_sleep>,
+				    <&qup_spi18_miso_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		uart18: serial@1994000 {
+			compatible = "qcom,geni-uart-hs";
+			reg = <0x0 0x1994000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 651 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP3_S5_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&qup_uart18_cts>, <&qup_uart18_rts>,
+				    <&qup_uart18_tx>, <&qup_uart18_rx>;
+			pinctrl-1 = <&qup_uart18_sleep_cts>, <&qup_uart18_sleep_rts>,
+				    <&qup_uart18_sleep_tx>, <&qup_uart18_sleep_rx>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+
+		i3c18: i3c@1994000 {
+			compatible = "qcom,geni-i3c";
+			reg = <0x0 0x1994000 0x0 0x4000>,
+			      <0x0 0xed10000 0x0 0x10000>;
+			interrupts-extended = <&intc GIC_ESPI 651 IRQ_TYPE_LEVEL_HIGH>,
+					      <&pdc 78 IRQ_TYPE_LEVEL_HIGH>,
+					      <&pdc 76 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP3_S5_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
+			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			qcom,ibi-ctrl-id = <7>;
+			i2c-scl-hz = <400000>;
+			dfs-index = <0>;
+			i3c-scl-hz = <12500000>;
+			dmas = <&gpi_dma3 0 5 4>,
+			       <&gpi_dma3 1 5 4>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i3c18_data_clk>;
+			pinctrl-1 = <&qup_i3c18_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <3>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+	};
+
+	gpi_dma4: dma-controller@1a00000 {
+		compatible = "qcom,sm6350-gpi-dma", "qcom,art-gpi-dma";
+		reg = <0x0 0x1a00000 0x0 0x60000>;
+		interrupts = <GIC_ESPI 568 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 569 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 570 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 571 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 572 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 573 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 574 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 575 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 576 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 577 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 578 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_ESPI 579 IRQ_TYPE_LEVEL_HIGH>;
+		dma-channels = <12>;
+		dma-channel-mask = <0x1f>;
+		#dma-cells = <3>;
+		iommus = <&apps_smmu 0x136 0x0>;
+		dma-coherent;
+		status = "disabled";
+	};
+
+	qupv3_id_4: geniqup@1ac0000 {
+		compatible = "qcom,geni-se-qup";
+		reg = <0x0 0x1ac0000 0x0 0x2000>;
+		clocks = <&gcc GCC_QUPV3_WRAP_4_M_AHB_CLK>,
+			 <&gcc GCC_QUPV3_WRAP_4_S_AHB_CLK>;
+		clock-names = "m-ahb",
+			      "s-ahb";
+		iommus = <&apps_smmu 0x123 0x0>;
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+		qcom,iommu-dma = "fastmap";
+		dma-coherent;
+		status = "disabled";
+
+		i2c19: i2c@1a80000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0x1a80000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 920 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP4_S0_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>,
+			<&aggre_noc MASTER_QUP_4 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma4 0 0 QCOM_GPI_I2C>,
+			       <&gpi_dma4 1 0 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c19_data>, <&qup_i2c19_clk>;
+			pinctrl-1 = <&qup_i2c19_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		spi19: spi@1a80000 {
+			compatible = "qcom,geni-spi";
+			reg = <0x0 0x1a80000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 920 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP4_S0_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			dmas = <&gpi_dma4 0 0 QCOM_GPI_SPI>,
+			       <&gpi_dma4 1 0 QCOM_GPI_SPI>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_spi19_miso>, <&qup_spi19_mosi>,
+				    <&qup_spi19_clk>, <&qup_spi19_cs>;
+			pinctrl-1 = <&qup_spi19_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		uart19: serial@1a80000 {
+			compatible = "qcom,geni-uart-hs";
+			reg = <0x0 0x1a80000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 920 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP4_S0_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&qup_uart19_cts>, <&qup_uart19_rts>,
+				    <&qup_uart19_tx>, <&qup_uart19_rx>;
+			pinctrl-1 = <&qup_uart19_sleep_cts>, <&qup_uart19_sleep_rts>,
+				    <&qup_uart19_sleep_tx>, <&qup_uart19_sleep_rx>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+
+		i3c19: i3c@1a80000 {
+			compatible = "qcom,geni-i3c";
+			reg = <0x0 0x1a80000 0x0 0x4000>,
+			      <0x0 0xed20000 0x0 0x10000>;
+			interrupts-extended = <&intc GIC_ESPI 920 IRQ_TYPE_LEVEL_HIGH>,
+					      <&pdc 88 IRQ_TYPE_LEVEL_HIGH>,
+					      <&pdc 86 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP4_S0_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>,
+			<&aggre_noc MASTER_QUP_4 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			qcom,ibi-ctrl-id = <8>;
+			i2c-scl-hz = <400000>;
+			dfs-index = <0>;
+			i3c-scl-hz = <12500000>;
+			dmas = <&gpi_dma4 0 0 4>,
+			       <&gpi_dma4 1 0 4>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i3c19_data_clk>;
+			pinctrl-1 = <&qup_i3c19_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <3>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		i2c20: i2c@1a84000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0x1a84000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 921 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP4_S1_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>,
+			<&aggre_noc MASTER_QUP_4 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma4 0 1 QCOM_GPI_I2C>,
+			       <&gpi_dma4 1 1 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c20_data>, <&qup_i2c20_clk>;
+			pinctrl-1 = <&qup_i2c20_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		spi20: spi@1a84000 {
+			compatible = "qcom,geni-spi";
+			reg = <0x0 0x1a84000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 921 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP4_S1_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			dmas = <&gpi_dma4 0 1 QCOM_GPI_SPI>,
+			       <&gpi_dma4 1 1 QCOM_GPI_SPI>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_spi20_miso>, <&qup_spi20_mosi>,
+				    <&qup_spi20_clk>, <&qup_spi20_cs>;
+			pinctrl-1 = <&qup_spi20_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		uart20: serial@1a84000 {
+			compatible = "qcom,geni-uart-hs";
+			reg = <0x0 0x1a84000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 921 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP4_S1_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&qup_uart20_cts>, <&qup_uart20_rts>,
+				    <&qup_uart20_tx>, <&qup_uart20_rx>;
+			pinctrl-1 = <&qup_uart20_sleep_cts>, <&qup_uart20_sleep_rts>,
+				    <&qup_uart20_sleep_tx>, <&qup_uart20_sleep_rx>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+
+		i3c20: i3c@1a84000 {
+			compatible = "qcom,geni-i3c";
+			reg = <0x0 0x1a84000 0x0 0x4000>,
+			      <0x0 0xed30000 0x0 0x10000>;
+			interrupts-extended = <&intc GIC_ESPI 921 IRQ_TYPE_LEVEL_HIGH>,
+					      <&pdc 91 IRQ_TYPE_LEVEL_HIGH>,
+					      <&pdc 89 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP4_S1_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>,
+			<&aggre_noc MASTER_QUP_4 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			qcom,ibi-ctrl-id = <9>;
+			i2c-scl-hz = <400000>;
+			dfs-index = <0>;
+			i3c-scl-hz = <12500000>;
+			dmas = <&gpi_dma4 0 1 4>,
+			       <&gpi_dma4 1 1 4>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i3c20_data_clk>;
+			pinctrl-1 = <&qup_i3c20_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <3>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		i2c21: i2c@1a88000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0x1a88000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 922 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP4_S2_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>,
+			<&aggre_noc MASTER_QUP_4 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma4 0 2 QCOM_GPI_I2C>,
+			       <&gpi_dma4 1 2 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c21_data>, <&qup_i2c21_clk>;
+			pinctrl-1 = <&qup_i2c21_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		spi21: spi@1a88000 {
+			compatible = "qcom,geni-spi";
+			reg = <0x0 0x1a88000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 922 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP4_S2_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			dmas = <&gpi_dma4 0 2 QCOM_GPI_SPI>,
+			       <&gpi_dma4 1 2 QCOM_GPI_SPI>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_spi21_miso>, <&qup_spi21_mosi>,
+				    <&qup_spi21_clk>, <&qup_spi21_cs>;
+			pinctrl-1 = <&qup_spi21_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		uart21: serial@1a88000 {
+			compatible = "qcom,geni-uart-hs";
+			reg = <0x0 0x1a88000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 922 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP4_S2_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&qup_uart21_cts>, <&qup_uart21_rts>,
+				    <&qup_uart21_tx>, <&qup_uart21_rx>;
+			pinctrl-1 = <&qup_uart21_sleep_cts>, <&qup_uart21_sleep_rts>,
+				    <&qup_uart21_sleep_tx>, <&qup_uart21_sleep_rx>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+
+		i3c21: i3c@1a88000 {
+			compatible = "qcom,geni-i3c";
+			reg = <0x0 0x1a88000 0x0 0x4000>,
+			      <0x0 0xed40000 0x0 0x10000>;
+			interrupts-extended = <&intc GIC_ESPI 922 IRQ_TYPE_LEVEL_HIGH>,
+					      <&pdc 102 IRQ_TYPE_LEVEL_HIGH>,
+					      <&pdc 100 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP4_S2_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>,
+			<&aggre_noc MASTER_QUP_4 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			qcom,ibi-ctrl-id = <10>;
+			i2c-scl-hz = <400000>;
+			dfs-index = <0>;
+			i3c-scl-hz = <12500000>;
+			dmas = <&gpi_dma4 0 2 4>,
+			       <&gpi_dma4 1 2 4>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i3c21_data_clk>;
+			pinctrl-1 = <&qup_i3c21_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <3>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		i2c22: i2c@1a8c000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0x1a8c000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 923 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP4_S3_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>,
+			<&aggre_noc MASTER_QUP_4 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma4 0 3 QCOM_GPI_I2C>,
+			       <&gpi_dma4 1 3 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c22_data>, <&qup_i2c22_clk>;
+			pinctrl-1 = <&qup_i2c22_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		uart22: serial@1a8c000 {
+			compatible = "qcom,geni-debug-uart";
+			reg = <0x0 0x1a8c000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 923 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP4_S3_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&qup_uart22_tx>, <&qup_uart22_rx>;
+			pinctrl-1 = <&qup_uart22_sleep>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+
+		i2c23: i2c@1a90000 {
+			compatible = "qcom,geni-i2c";
+			reg = <0x0 0x1a90000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 924 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP4_S4_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>,
+			<&aggre_noc MASTER_QUP_4 &mc_virt SLAVE_EBI1>;
+			interconnect-names = "qup-core",
+					     "qup-config",
+					     "qup-memory";
+			dmas = <&gpi_dma4 0 4 QCOM_GPI_I2C>,
+			       <&gpi_dma4 1 4 QCOM_GPI_I2C>;
+			dma-names = "tx",
+				    "rx";
+			pinctrl-0 = <&qup_i2c23_data>, <&qup_i2c23_clk>;
+			pinctrl-1 = <&qup_i2c23_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		uart23: serial@1a90000 {
+			compatible = "qcom,geni-debug-uart";
+			reg = <0x0 0x1a90000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 924 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_WRAP4_S4_CLK>;
+			clock-names = "se";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&qup_uart23_tx>, <&qup_uart23_rx>;
+			pinctrl-1 = <&qup_uart23_sleep>;
+			pinctrl-names = "default", "sleep";
+			status = "disabled";
+		};
+	};
+
+	i2c_master_hub: geniqup@9c0000 {
+		compatible = "qcom,geni-se-i2c-master-hub";
+		reg = <0x0 0x9c0000 0x0 0x2000>;
+		clocks = <&gcc GCC_QUPV3_I2C_S_AHB_CLK>;
+		clock-names = "s-ahb";
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+		status = "disabled";
+
+		i2c_hub_0: i2c@980000 {
+			compatible = "qcom,geni-i2c-master-hub";
+			reg = <0x0 0x980000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 528 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_I2C_S0_CLK>,
+				 <&gcc GCC_QUPV3_I2C_CORE_CLK>;
+			clock-names = "se",
+				      "core";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_I2C>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&hub_i2c0_data>, <&hub_i2c0_clk>;
+			pinctrl-1 = <&hub_i2c0_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		i2c_hub_1: i2c@984000 {
+			compatible = "qcom,geni-i2c-master-hub";
+			reg = <0x0 0x984000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 529 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_I2C_S1_CLK>,
+				 <&gcc GCC_QUPV3_I2C_CORE_CLK>;
+			clock-names = "se",
+				      "core";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_I2C>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&hub_i2c1_data>, <&hub_i2c1_clk>;
+			pinctrl-1 = <&hub_i2c1_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		i2c_hub_2: i2c@988000 {
+			compatible = "qcom,geni-i2c-master-hub";
+			reg = <0x0 0x988000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 530 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_I2C_S2_CLK>,
+				 <&gcc GCC_QUPV3_I2C_CORE_CLK>;
+			clock-names = "se",
+				      "core";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_I2C>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&hub_i2c2_data>, <&hub_i2c2_clk>;
+			pinctrl-1 = <&hub_i2c2_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		i2c_hub_3: i2c@98c000 {
+			compatible = "qcom,geni-i2c-master-hub";
+			reg = <0x0 0x98c000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 531 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_I2C_S3_CLK>,
+				 <&gcc GCC_QUPV3_I2C_CORE_CLK>;
+			clock-names = "se",
+				      "core";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_I2C>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&hub_i2c3_data>, <&hub_i2c3_clk>;
+			pinctrl-1 = <&hub_i2c3_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "disabled";
+		};
+
+		i2c_hub_4: i2c@990000 {
+			compatible = "qcom,geni-i2c-master-hub";
+			reg = <0x0 0x990000 0x0 0x4000>;
+			interrupts = <GIC_ESPI 532 IRQ_TYPE_LEVEL_HIGH>;
+			clocks = <&gcc GCC_QUPV3_I2C_S4_CLK>,
+				 <&gcc GCC_QUPV3_I2C_CORE_CLK>;
+			clock-names = "se",
+				      "core";
+			interconnects =
+			<&clk_virt MASTER_QUP_CORE_0 &clk_virt SLAVE_QUP_CORE_0>,
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_I2C>;
+			interconnect-names = "qup-core",
+					     "qup-config";
+			pinctrl-0 = <&hub_i2c4_data>, <&hub_i2c4_clk>;
+			pinctrl-1 = <&hub_i2c4_sleep>;
+			pinctrl-names = "default", "sleep";
+			#address-cells = <1>;
+			#size-cells = <0>;
 			status = "disabled";
 		};
 	};
@@ -519,8 +2732,19 @@
 						  <FAST_PATH_TCS 1>;
 			};
 
+			dcvs_fp: qcom,dcvs-fp {
+				compatible = "qcom,dcvs-fp";
+				qcom,ddr-bcm-name = "MC4";
+				qcom,llcc-bcm-name = "SH4";
+			};
+
 			apps_bcm_voter: bcm_voter {
 				compatible = "qcom,bcm-voter";
+			};
+
+			rpmhcc: clock-controller {
+				compatible = "qcom,art-rpmh-clk";
+				#clock-cells = <1>;
 			};
 		};
 	};
@@ -603,6 +2827,467 @@
 		};
 	};
 
+	cpucp_sram: cpucp-sram@0x1d838000 {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		compatible = "mmio-sram";
+		reg = <0x0 0x1d838000 0x0 0x400>;
+		ranges = <0 0x0 0x1d838000 0x400>;
+
+		cpucp_tx: scmi-shmem@0 {
+			compatible = "arm,scmi-shmem";
+			reg = <0x0 0x200>;
+		};
+
+		cpucp_rx: scmi-shmem@1 {
+			compatible = "arm,scmi-shmem";
+			reg = <0x200 0x200>;
+		};
+	};
+
+	pdp_sram: pdp-sram@81f08000 {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		compatible = "mmio-sram";
+		reg = <0x0 0x81f08000 0x0 0x200>;
+		ranges = <0 0x0 0x81f08000 0x200>;
+
+		pdp_rx: scmi-shmem@0 {
+			compatible = "arm,scmi-shmem";
+			reg = <0x0 0x80>;
+		};
+
+		pdp_tx: scmi-shmem@80 {
+			compatible = "arm,scmi-shmem";
+			reg = <0x80 0x80>;
+		};
+	};
+
+	cpucp: qcom,cpucp@0x18830000 {
+		compatible = "qcom,cpucp-v2";
+		reg =	<0x0 0x18830000 0x0 0x300>,
+			<0x0 0x17620000 0x0 0x4C08>;
+		reg-names = "tx", "rx";
+		#mbox-cells = <1>;
+		interrupts = <GIC_SPI 28 IRQ_TYPE_LEVEL_HIGH>;
+	};
+
+	pdp: qcom,pdp0@0x19990000 {
+		compatible = "qcom,cpucp-v2";
+		reg =	<0x0 0x19990000 0x0 0x300>,
+			<0x0 0x17610000 0x0 0x4C08>;
+		reg-names = "tx", "rx";
+		#mbox-cells = <1>;
+		interrupts = <GIC_SPI 34 IRQ_TYPE_LEVEL_HIGH>;
+		qcom,rx-chans = <0x7>;
+	};
+
+	cpucp_scmi: qcom,cpucp-scmi {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		compatible = "arm,scmi";
+		mboxes = <&cpucp 0>, <&cpucp 2>;
+		mbox-names = "tx", "rx";
+		shmem = <&cpucp_tx>, <&cpucp_rx>;
+
+		cpucp_scmi_clk: protocol@14 {
+			reg = <0x14>;
+			#clock-cells = <1>;
+		};
+
+		cpucp_scmi_qcom: protocol@80 {
+			reg = <0x80>;
+			#clock-cells = <1>;
+		};
+	};
+
+	pdp_scmi: qcom,pdp-scmi {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		compatible = "arm,scmi";
+		mboxes = <&pdp 0>, <&pdp 1>;
+		mbox-names = "tx", "rx";
+		shmem = <&pdp_tx>, <&pdp_rx>;
+
+		pdp_scmi_perf: protocol@13 {
+			reg = <0x13>;
+			#power-domain-cells = <1>;
+		};
+	};
+
+	cpucp_log: qcom,cpucp_log@0x81210000 {
+		compatible = "qcom,cpucp-log";
+		reg =	<0x0 0x81210000 0x0 0x10000>,
+			<0x0 0x81220000 0x0 0x10000>;
+		mboxes = <&cpucp 1>;
+		qcom,log-type = <0>;
+	};
+
+	pdp_log: qcom,pdp_log@0x81f4a000 {
+		compatible = "qcom,pdp-log";
+		reg =	<0x0 0x81f4a000 0x0 0x10000>;
+		mboxes = <&pdp 2>;
+		qcom,log-type = <1>;
+	};
+
+	qcom_pmu: qcom,pmu {
+		compatible = "qcom,pmu";
+		qcom,long-counter;
+		qcom,pmu-events-tbl =
+			< 0x0008 0xFF 0x02 0x02 >,
+			< 0x0011 0xFF 0x01 0x00 >,
+			< 0x0017 0xFF 0xFF 0x05 >;
+	};
+
+	ddr_freq_table: ddr-freq-table {
+		ddr5 {
+			qcom,ddr-type = <8>;
+			qcom,bus-width = <4>;
+			qcom,freq-tbl =
+				<  547000 >,
+				< 1353000 >,
+				< 1555000 >,
+				< 1708000 >,
+				< 2092000 >,
+				< 2736000 >,
+				< 3187000 >,
+				< 3686000 >,
+				< 4224000 >,
+				< 4780000 >,
+				< 5333000 >;
+		};
+
+		ddr6 {
+			qcom,ddr-type = <9>;
+			qcom,bus-width = <6>;
+			qcom,freq-tbl =
+				<  547000 >,
+				< 1353000 >,
+				< 1555000 >,
+				< 1708000 >,
+				< 2092000 >,
+				< 2736000 >,
+				< 3187000 >,
+				< 3686000 >,
+				< 4224000 >,
+				< 4761000 >,
+				< 5333000 >;
+		};
+	};
+
+	llcc_freq_table: llcc-freq-table {
+		qcom,freq-tbl =
+			<  282000 >,
+			<  350000 >,
+			<  533000 >,
+			<  600000 >,
+			<  806000 >,
+			<  933000 >,
+			< 1066000 >,
+			< 1211000 >,
+			< 1350000 >;
+	};
+
+	ddrqos_freq_table: ddrqos-freq-table {
+		qcom,freq-tbl =
+			< 0 >,
+			< 1 >;
+	};
+
+	qcom_dcvs: qcom,dcvs {
+		compatible = "qcom,dcvs";
+
+		qcom_ddr_dcvs_hw: ddr {
+			compatible = "qcom,dcvs-hw";
+			qcom,dcvs-hw-type = <0>;
+			qcom,freq-tbl = <&ddr_freq_table>;
+
+			ddr_dcvs_sp: sp {
+				compatible = "qcom,dcvs-path";
+				qcom,dcvs-path-type = <0>;
+				interconnects = <&mc_virt MASTER_LLCC
+						 &mc_virt SLAVE_EBI1>;
+			};
+
+			ddr_dcvs_fp: fp {
+				compatible = "qcom,dcvs-path";
+				qcom,dcvs-path-type = <1>;
+				qcom,fp-voter = <&dcvs_fp>;
+			};
+		};
+
+		qcom_llcc_dcvs_hw: llcc {
+			compatible = "qcom,dcvs-hw";
+			qcom,dcvs-hw-type = <1>;
+			qcom,bus-width = <32>;
+			qcom,freq-tbl = <&llcc_freq_table>;
+
+			llcc_dcvs_sp: sp {
+				compatible = "qcom,dcvs-path";
+				qcom,dcvs-path-type = <0>;
+				interconnects = <&gem_noc MASTER_APPSS_PROC
+						 &gem_noc SLAVE_LLCC>;
+			};
+
+			llcc_dcvs_fp: fp {
+				compatible = "qcom,dcvs-path";
+				qcom,dcvs-path-type = <1>;
+				qcom,fp-voter = <&dcvs_fp>;
+			};
+		};
+
+		qcom_ddrqos_dcvs_hw: ddrqos {
+			compatible = "qcom,dcvs-hw";
+			qcom,dcvs-hw-type = <3>;
+			qcom,bus-width = <1>;
+			qcom,freq-tbl = <&ddrqos_freq_table>;
+
+			ddrqos_dcvs_sp: sp {
+				compatible = "qcom,dcvs-path";
+				qcom,dcvs-path-type = <0>;
+				interconnects = <&mc_virt MASTER_LLCC
+						 &mc_virt SLAVE_EBI1>;
+			};
+		};
+	};
+
+	qcom_memlat: qcom,memlat {
+		compatible = "qcom,memlat";
+
+		ddr {
+			compatible = "qcom,memlat-grp";
+			qcom,target-dev = <&qcom_ddr_dcvs_hw>;
+			qcom,sampling-path = <&ddr_dcvs_fp>;
+			qcom,miss-ev = <0x17>;
+
+			gold {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU0 &CPU1 &CPU2 &CPU3 &CPU4 &CPU5>;
+				qcom,cpucp-enabled;
+				ddr5-tbl {
+					qcom,ddr-type = <8>;
+					qcom,cpufreq-memfreq-tbl =
+						<  768000  547000 >,
+						<  960000 1353000 >,
+						< 1248000 1555000 >,
+						< 1536000 2092000 >,
+						< 2592000 3187000 >,
+						< 3475200 3686000 >;
+				};
+
+				ddr6-tbl {
+					qcom,ddr-type = <9>;
+					qcom,cpufreq-memfreq-tbl =
+						<  384000  547000 >,
+						< 1248000 1555000 >,
+						< 1536000 2736000 >,
+						< 3475200 3187000 >;
+				};
+			};
+
+			prime {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU6 &CPU7>;
+				qcom,cpucp-enabled;
+				ddr5-tbl {
+					qcom,ddr-type = <8>;
+					qcom,cpufreq-memfreq-tbl =
+						<  672000  547000 >,
+						<  864000 1353000 >,
+						< 1344000 2092000 >,
+						< 2112000 3187000 >,
+						< 2860800 3686000 >,
+						< 3552000 4224000 >,
+						< 4012800 4761000 >,
+						< 4435200 5333000 >;
+				};
+
+				ddr6-tbl {
+					qcom,ddr-type = <9>;
+					qcom,cpufreq-memfreq-tbl =
+						<  384000  547000 >,
+						<  864000 1555000 >,
+						< 1344000 2736000 >,
+						< 2860800 3187000 >,
+						< 3552000 4224000 >,
+						< 4012800 4780000 >,
+						< 4435200 5333000 >;
+				};
+			};
+
+			gold-compute {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU0 &CPU1 &CPU2 &CPU3 &CPU4 &CPU5 &CPU6 &CPU7>;
+				qcom,cpucp-enabled;
+				qcom,compute-mon;
+				ddr5-tbl {
+					qcom,ddr-type = <8>;
+					qcom,cpufreq-memfreq-tbl =
+						< 2016000  547000 >,
+						< 4435200 2092000 >;
+				};
+
+				ddr6-tbl {
+					qcom,ddr-type = <9>;
+					qcom,cpufreq-memfreq-tbl =
+						< 2016000  547000 >,
+						< 4435200 2736000 >;
+				};
+			};
+
+			prime-latfloor {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU6 &CPU7>;
+				qcom,cpucp-enabled;
+				qcom,cpufreq-memfreq-tbl =
+					< 2860800  547000 >,
+					< 4435200 4224000 >;
+			};
+		};
+
+		llcc {
+			compatible = "qcom,memlat-grp";
+			qcom,target-dev = <&qcom_llcc_dcvs_hw>;
+			qcom,sampling-path = <&llcc_dcvs_fp>;
+			qcom,miss-ev = <0x17>;
+
+			gold {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU0 &CPU1 &CPU2 &CPU3 &CPU4 &CPU5>;
+				qcom,cpucp-enabled;
+				ddr5-tbl {
+					qcom,ddr-type = <8>;
+					qcom,cpufreq-memfreq-tbl =
+						<  768000  282000 >,
+						<  960000  350000 >,
+						< 1536000  533000 >,
+						< 2592000  806000 >,
+						< 3475200  933000 >;
+				};
+
+				ddr6-tbl {
+					qcom,ddr-type = <9>;
+					qcom,cpufreq-memfreq-tbl =
+						<  768000  282000 >,
+						<  960000  350000 >,
+						< 1536000  533000 >,
+						< 2016000  600000 >,
+						< 2592000  806000 >,
+						< 3475200  933000 >;
+				};
+			};
+
+			prime {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU6 &CPU7>;
+				qcom,cpucp-enabled;
+				qcom,cpufreq-memfreq-tbl =
+					<  672000  282000 >,
+					<  864000  350000 >,
+					< 1344000  533000 >,
+					< 2112000  806000 >,
+					< 2860800  933000 >,
+					< 3552000 1066000 >,
+					< 4012800 1211000 >,
+					< 4435200 1350000 >;
+			};
+
+			gold-compute {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU0 &CPU1 &CPU2 &CPU3 &CPU4 &CPU5 &CPU6 &CPU7>;
+				qcom,cpucp-enabled;
+				qcom,compute-mon;
+				qcom,cpufreq-memfreq-tbl =
+					< 2016000  282000 >,
+					< 4435200  533000 >;
+			};
+		};
+
+		ddrqos {
+			compatible = "qcom,memlat-grp";
+			qcom,target-dev = <&qcom_ddrqos_dcvs_hw>;
+			qcom,sampling-path = <&ddrqos_dcvs_sp>;
+			qcom,miss-ev = <0x17>;
+
+			ddrqos_gold_lat: gold {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU0 &CPU1 &CPU2 &CPU3 &CPU4 &CPU5 &CPU6 &CPU7>;
+				qcom,cpucp-enabled;
+				qcom,cpufreq-memfreq-tbl =
+					< 2016000 0 >,
+					< 4435200 1 >;
+			};
+
+			ddrqos_prime_lat: prime {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU6 &CPU7>;
+				qcom,cpucp-enabled;
+				qcom,cpufreq-memfreq-tbl =
+					< 1536000 0 >,
+					< 4435200 1 >;
+			};
+
+			ddrqos_prime_latfloor: prime-latfloor {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU6 &CPU7>;
+				qcom,cpucp-enabled;
+				qcom,cpufreq-memfreq-tbl =
+					< 2112000 0 >,
+					< 4435200 1 >;
+			};
+
+			ddrqos_prime_compute: prime-compute {
+				compatible = "qcom,memlat-mon";
+				qcom,cpulist = <&CPU6 &CPU7>;
+				qcom,cpucp-enabled;
+				qcom,compute-mon;
+				qcom,cpufreq-memfreq-tbl =
+						< 3552000 0 >,
+						< 4435200 1 >;
+			};
+		};
+	};
+
+	bwmon_llcc: qcom,bwmon-llcc@310B7400 {
+		compatible = "qcom,bwmon4";
+		reg = <0x0 0x310B7500 0x0 0x300>, <0x0 0x310B7400 0x0 0x200>;
+		reg-names = "base", "global_base";
+		interrupts = <GIC_ESPI 645 IRQ_TYPE_LEVEL_HIGH>;
+		qcom,mport = <0>;
+		qcom,hw-timer-hz = <19200000>;
+		qcom,count-unit = <0x10000>;
+		qcom,target-dev = <&qcom_llcc_dcvs_hw>;
+	};
+
+	bwmon_ddr: qcom,bwmon-ddr@31081000 {
+		compatible = "qcom,bwmon5";
+		reg = <0x0 0x31081000 0x0 0x1000>;
+		reg-names = "base";
+		interrupts = <GIC_ESPI 145 IRQ_TYPE_LEVEL_HIGH>;
+		qcom,hw-timer-hz = <19200000>;
+		qcom,count-unit = <0x10000>;
+		qcom,target-dev = <&qcom_ddr_dcvs_hw>;
+	};
+
+	sram@c30f000 {
+		compatible = "qcom,rpmh-stats-v4";
+		reg = <0x0 0x0c30f000 0x0 0x400>;
+		qcom,qmp = <&aoss_qmp>;
+		ss-name = "modem", "adsp", "adsp_island",
+			  "cdsp", "apss", "soccp", "dcp";
+	};
+
+	cpuss-sleep-stats {
+		compatible = "qcom,cpuss-sleep-stats-v6";
+		num-clusters = <2>;
+	};
+
+	sys-pm-vx@c302000 {
+		compatible = "qcom,sys-pm-violators", "qcom,sys-pm-pebble";
+		reg = <0x0 0xc302000 0x0 0x400>;
+		qcom,qmp = <&aoss_qmp>;
+	};
+
 	ipcc_mproc: qcom,ipcc@1106000 {
 		compatible = "qcom,ipcc";
 		reg = <0x0 0x1106000 0x0 0x1000>;
@@ -621,7 +3306,1458 @@
 		#interrupt-cells = <2>;
 		interrupts = <GIC_ESPI 272 IRQ_TYPE_LEVEL_HIGH>;
 		wakeup-parent = <&pdc>;
-		/* TODO: Add qcom,gpios-reserved & wakeup-parent */
+		qcom,gpios-reserved = <36 37 38 39 119 120 144 145>;
+
+		hub_i2c0_data: hub-i2c0-data-state {
+			pins = "gpio66";
+			function = "i2chub0_se0_l0";
+		};
+
+		hub_i2c0_clk: hub-i2c0-clk-state {
+			pins = "gpio67";
+			function = "i2chub0_se0_l1";
+		};
+
+		hub_i2c0_sleep: hub-i2c0-sleep-state {
+			pins = "gpio66", "gpio67";
+			function = "gpio";
+		};
+
+		hub_i2c1_data: hub-i2c1-data-state {
+			pins = "gpio78";
+			function = "i2chub0_se1_l0";
+		};
+
+		hub_i2c1_clk: hub-i2c1-clk-state {
+			pins = "gpio79";
+			function = "i2chub0_se1_l1";
+		};
+
+		hub_i2c1_sleep: hub-i2c1-sleep-state {
+			pins = "gpio78", "gpio79";
+			function = "gpio";
+		};
+
+		hub_i2c2_data: hub-i2c2-data-state {
+			pins = "gpio68";
+			function = "i2chub0_se2_l0";
+		};
+
+		hub_i2c2_clk: hub-i2c2-clk-state {
+			pins = "gpio69";
+			function = "i2chub0_se2_l1";
+		};
+
+		hub_i2c2_sleep: hub-i2c2-sleep-state {
+			pins = "gpio68", "gpio69";
+			function = "gpio";
+		};
+
+		hub_i2c3_data: hub-i2c3-data-state {
+			pins = "gpio70";
+			function = "i2chub0_se3_l0";
+		};
+
+		hub_i2c3_clk: hub-i2c3-clk-state {
+			pins = "gpio71";
+			function = "i2chub0_se3_l1";
+		};
+
+		hub_i2c3_sleep: hub-i2c3-sleep-state {
+			pins = "gpio70", "gpio71";
+			function = "gpio";
+		};
+
+		hub_i2c4_data: hub-i2c4-data-state {
+			pins = "gpio72";
+			function = "i2chub0_se4_l0";
+		};
+
+		hub_i2c4_clk: hub-i2c4-clk-state {
+			pins = "gpio73";
+			function = "i2chub0_se4_l1";
+		};
+
+		hub_i2c4_sleep: hub-i2c4-sleep-state {
+			pins = "gpio72", "gpio73";
+			function = "gpio";
+		};
+
+		qup_i2c0_data: qup-i2c0-data-state {
+			pins = "gpio222";
+			function = "qup1_se0_l0";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c0_clk: qup-i2c0-clk-state {
+			pins = "gpio223";
+			function = "qup1_se0_l1";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c0_sleep: qup-i2c0-sleep-state {
+			pins = "gpio222", "gpio223";
+			function = "gpio";
+		};
+
+		qup_i2c1_data: qup-i2c1-data-state {
+			pins = "gpio74";
+			function = "qup1_se1_l0";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c1_clk: qup-i2c1-clk-state {
+			pins = "gpio75";
+			function = "qup1_se1_l1";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c1_sleep: qup-i2c1-sleep-state {
+			pins = "gpio74", "gpio75";
+			function = "gpio";
+		};
+
+		qup_i2c2_data: qup-i2c2-data-state {
+			pins = "gpio40";
+			function = "qup1_se2_l0";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c2_clk: qup-i2c2-clk-state {
+			pins = "gpio41";
+			function = "qup1_se2_l1";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c2_sleep: qup-i2c2-sleep-state {
+			pins = "gpio40", "gpio41";
+			function = "gpio";
+		};
+
+		qup_i2c3_data: qup-i2c3-data-state {
+			pins = "gpio44";
+			function = "qup1_se3_l0";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c3_clk: qup-i2c3-clk-state {
+			pins = "gpio45";
+			function = "qup1_se3_l1";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c3_sleep: qup-i2c3-sleep-state {
+			pins = "gpio44", "gpio45";
+			function = "gpio";
+		};
+
+		qup_i2c4_data: qup-i2c4-data-state {
+			pins = "gpio36";
+			function = "qup1_se4_l0";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c4_clk: qup-i2c4-clk-state {
+			pins = "gpio37";
+			function = "qup1_se4_l1";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c4_sleep: qup-i2c4-sleep-state {
+			pins = "gpio36", "gpio37";
+			function = "gpio";
+		};
+
+		qup_i2c5_data: qup-i2c5-data-state {
+			pins = "gpio52";
+			function = "qup1_se5_l0";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c5_clk: qup-i2c5-clk-state {
+			pins = "gpio53";
+			function = "qup1_se5_l1";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c5_sleep: qup-i2c5-sleep-state {
+			pins = "gpio52", "gpio53";
+			function = "gpio";
+		};
+
+		qup_i2c6_data: qup-i2c6-data-state {
+			pins = "gpio56";
+			function = "qup1_se6_l0";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c6_clk: qup-i2c6-clk-state {
+			pins = "gpio57";
+			function = "qup1_se6_l1";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c6_sleep: qup-i2c6-sleep-state {
+			pins = "gpio56", "gpio57";
+			function = "gpio";
+		};
+
+		qup_i2c7_data: qup-i2c7-data-state {
+			pins = "gpio60";
+			function = "qup1_se7_l0";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c7_clk: qup-i2c7-clk-state {
+			pins = "gpio61";
+			function = "qup1_se7_l1";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c7_sleep: qup-i2c7-sleep-state {
+			pins = "gpio60", "gpio61";
+			function = "gpio";
+		};
+
+		qup_i2c8_data: qup-i2c8-data-state {
+			pins = "gpio0";
+			function = "qup2_se0_l0";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c8_clk: qup-i2c8-clk-state {
+			pins = "gpio1";
+			function = "qup2_se0_l1";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c8_sleep: qup-i2c8-sleep-state {
+			pins = "gpio0", "gpio1";
+			function = "gpio";
+		};
+
+		qup_i2c9_data: qup-i2c9-data-state {
+			pins = "gpio4";
+			function = "qup2_se1_l0";
+			qcom,i2c_pull;
+			qcom,apps;
+		};
+
+		qup_i2c9_clk: qup-i2c9-clk-state {
+			pins = "gpio5";
+			function = "qup2_se1_l1";
+			qcom,i2c_pull;
+			qcom,apps;
+		};
+
+		qup_i2c9_sleep: qup-i2c9-sleep-state {
+			pins = "gpio4", "gpio5";
+			function = "gpio";
+			qcom,remote;
+		};
+
+		qup_i2c10_data: qup-i2c10-data-state {
+			pins = "gpio117";
+			function = "qup2_se2_l0";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c10_clk: qup-i2c10-clk-state {
+			pins = "gpio118";
+			function = "qup2_se2_l1";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c10_sleep: qup-i2c10-sleep-state {
+			pins = "gpio117", "gpio118";
+			function = "gpio";
+		};
+
+		qup_i2c11_data: qup-i2c11-data-state {
+			pins = "gpio122";
+			function = "qup2_se3_l0";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c11_clk: qup-i2c11-clk-state {
+			pins = "gpio123";
+			function = "qup2_se3_l1";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c11_sleep: qup-i2c11-sleep-state {
+			pins = "gpio122", "gpio123";
+			function = "gpio";
+		};
+
+		qup_i2c12_data: qup-i2c12-data-state {
+			pins = "gpio208";
+			function = "qup2_se4_l0";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c12_clk: qup-i2c12-clk-state {
+			pins = "gpio209";
+			function = "qup2_se4_l1";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c12_sleep: qup-i2c12-sleep-state {
+			pins = "gpio208", "gpio209";
+			function = "gpio";
+		};
+
+		qup_i2c13_data: qup-i2c13-data-state {
+			pins = "gpio64";
+			function = "qup3_se0_l0";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c13_clk: qup-i2c13-clk-state {
+			pins = "gpio65";
+			function = "qup3_se0_l1";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c13_sleep: qup-i2c13-sleep-state {
+			pins = "gpio64", "gpio65";
+			function = "gpio";
+		};
+
+		qup_i2c14_data: qup-i2c14-data-state {
+			pins = "gpio8";
+			function = "qup3_se1_l0";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c14_clk: qup-i2c14-clk-state {
+			pins = "gpio9";
+			function = "qup3_se1_l1";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c14_sleep: qup-i2c14-sleep-state {
+			pins = "gpio8", "gpio9";
+			function = "gpio";
+		};
+
+		qup_i2c15_data: qup-i2c15-data-state {
+			pins = "gpio12";
+			function = "qup3_se2_l0";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c15_clk: qup-i2c15-clk-state {
+			pins = "gpio13";
+			function = "qup3_se2_l1";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c15_sleep: qup-i2c15-sleep-state {
+			pins = "gpio12", "gpio13";
+			function = "gpio";
+		};
+
+		qup_i2c16_data: qup-i2c16-data-state {
+			pins = "gpio16";
+			function = "qup3_se3_l0";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c16_clk: qup-i2c16-clk-state {
+			pins = "gpio17";
+			function = "qup3_se3_l1";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c16_sleep: qup-i2c16-sleep-state {
+			pins = "gpio16", "gpio17";
+			function = "gpio";
+		};
+
+		qup_i2c17_data: qup-i2c17-data-state {
+			pins = "gpio20";
+			function = "qup3_se4_l0";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c17_clk: qup-i2c17-clk-state {
+			pins = "gpio21";
+			function = "qup3_se4_l1";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c17_sleep: qup-i2c17-sleep-state {
+			pins = "gpio20", "gpio21";
+			function = "gpio";
+		};
+
+		qup_i2c18_data: qup-i2c18-data-state {
+			pins = "gpio24";
+			function = "qup3_se5_l0";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c18_clk: qup-i2c18-clk-state {
+			pins = "gpio25";
+			function = "qup3_se5_l1";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c18_sleep: qup-i2c18-sleep-state {
+			pins = "gpio24", "gpio25";
+			function = "gpio";
+		};
+
+		qup_i2c19_data: qup-i2c19-data-state {
+			pins = "gpio48";
+			function = "qup4_se0_l0";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c19_clk: qup-i2c19-clk-state {
+			pins = "gpio49";
+			function = "qup4_se0_l1";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c19_sleep: qup-i2c19-sleep-state {
+			pins = "gpio48", "gpio49";
+			function = "gpio";
+		};
+
+		qup_i2c20_data: qup-i2c20-data-state {
+			pins = "gpio28";
+			function = "qup4_se1_l0";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c20_clk: qup-i2c20-clk-state {
+			pins = "gpio29";
+			function = "qup4_se1_l1";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c20_sleep: qup-i2c20-sleep-state {
+			pins = "gpio28", "gpio29";
+			function = "gpio";
+		};
+
+		qup_i2c21_data: qup-i2c21-data-state {
+			pins = "gpio32";
+			function = "qup4_se2_l0";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c21_clk: qup-i2c21-clk-state {
+			pins = "gpio33";
+			function = "qup4_se2_l1";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c21_sleep: qup-i2c21-sleep-state {
+			pins = "gpio32", "gpio33";
+			function = "gpio";
+		};
+
+		qup_i2c22_data: qup-i2c22-data-state {
+			pins = "gpio121";
+			function = "qup4_se3_l0";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c22_clk: qup-i2c22-clk-state {
+			pins = "gpio84";
+			function = "qup4_se3_l1";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c22_sleep: qup-i2c22-sleep-state {
+			pins = "gpio121", "gpio84";
+			function = "gpio";
+		};
+
+		qup_i2c23_data: qup-i2c23-data-state {
+			pins = "gpio161";
+			function = "qup4_se4_l0";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c23_clk: qup-i2c23-clk-state {
+			pins = "gpio162";
+			function = "qup4_se4_l1";
+			qcom,i2c_pull;
+		};
+
+		qup_i2c23_sleep: qup-i2c23-sleep-state {
+			pins = "gpio161", "gpio162";
+			function = "gpio";
+		};
+
+		qup_i3c4_data_clk: qup-i3c4-data-clk-state {
+			pins = "gpio36", "gpio37";
+			function = "ibi_i3c";
+			qcom,i2c_pull;
+		};
+
+		qup_i3c4_sleep: qup-i3c4-sleep-state {
+			pins = "gpio36", "gpio37";
+			function = "ibi_i3c";
+		};
+
+		qup_i3c7_data_clk: qup-i3c7-data-clk-state {
+			pins = "gpio60", "gpio61";
+			function = "ibi_i3c";
+			qcom,i2c_pull;
+		};
+
+		qup_i3c7_sleep: qup-i3c7-sleep-state {
+			pins = "gpio60", "gpio61";
+			function = "ibi_i3c";
+		};
+
+		qup_i3c8_data_clk: qup-i3c8-data-clk-state {
+			pins = "gpio0", "gpio1";
+			function = "ibi_i3c";
+			qcom,i2c_pull;
+		};
+
+		qup_i3c8_sleep: qup-i3c8-sleep-state {
+			pins = "gpio0", "gpio1";
+			function = "ibi_i3c";
+		};
+
+		qup_i3c9_data_clk: qup-i3c9-data-clk-state {
+			pins = "gpio4", "gpio5";
+			function = "ibi_i3c";
+			qcom,i2c_pull;
+		};
+
+		qup_i3c9_sleep: qup-i3c9-sleep-state {
+			pins = "gpio4", "gpio5";
+			function = "ibi_i3c";
+		};
+
+		qup_i3c13_data_clk: qup-i3c13-data-clk-state {
+			pins = "gpio64", "gpio65";
+			function = "ibi_i3c";
+			qcom,i2c_pull;
+		};
+
+		qup_i3c13_sleep: qup-i3c13-sleep-state {
+			pins = "gpio64", "gpio65";
+			function = "ibi_i3c";
+		};
+
+		qup_i3c14_data_clk: qup-i3c14-data-clk-state {
+			pins = "gpio8", "gpio9";
+			function = "ibi_i3c";
+			qcom,i2c_pull;
+		};
+
+		qup_i3c14_sleep: qup-i3c14-sleep-state {
+			pins = "gpio8", "gpio9";
+			function = "ibi_i3c";
+		};
+
+		qup_i3c15_data_clk: qup-i3c15-data-clk-state {
+			pins = "gpio12", "gpio13";
+			function = "ibi_i3c";
+			qcom,i2c_pull;
+		};
+
+		qup_i3c15_sleep: qup-i3c15-sleep-state {
+			pins = "gpio12", "gpio13";
+			function = "ibi_i3c";
+		};
+
+		qup_i3c18_data_clk: qup-i3c18-data-clk-state {
+			pins = "gpio24", "gpio25";
+			function = "ibi_i3c";
+			qcom,i2c_pull;
+		};
+
+		qup_i3c18_sleep: qup-i3c18-sleep-state {
+			pins = "gpio24", "gpio25";
+			function = "ibi_i3c";
+		};
+
+		qup_i3c19_data_clk: qup-i3c19-data-clk-state {
+			pins = "gpio48", "gpio49";
+			function = "ibi_i3c";
+			qcom,i2c_pull;
+		};
+
+		qup_i3c19_sleep: qup-i3c19-sleep-state {
+			pins = "gpio48", "gpio49";
+			function = "ibi_i3c";
+		};
+
+		qup_i3c20_data_clk: qup-i3c20-data-clk-state {
+			pins = "gpio28", "gpio29";
+			function = "ibi_i3c";
+			qcom,i2c_pull;
+		};
+
+		qup_i3c20_sleep: qup-i3c20-sleep-state {
+			pins = "gpio28", "gpio29";
+			function = "ibi_i3c";
+		};
+
+		qup_i3c21_data_clk: qup-i3c21-data-clk-state {
+			pins = "gpio32", "gpio33";
+			function = "ibi_i3c";
+			qcom,i2c_pull;
+		};
+
+		qup_i3c21_sleep: qup-i3c21-sleep-state {
+			pins = "gpio32", "gpio33";
+			function = "ibi_i3c";
+		};
+
+		qup_spi0_miso: qup_spi0-miso-state {
+			pins = "gpio222";
+			function = "qup1_se0_l0";
+		};
+
+		qup_spi0_mosi: qup_spi0-mosi-state {
+			pins = "gpio223";
+			function = "qup1_se0_l1";
+		};
+
+		qup_spi0_clk: qup_spi0-clk-state {
+			pins = "gpio224";
+			function = "qup1_se0_l2";
+		};
+
+		qup_spi0_cs: qup_spi0-cs-state {
+			pins = "gpio225";
+			function = "qup1_se0_l3";
+		};
+
+		qup_spi0_sleep: qup_spi0-sleep-state {
+			pins = "gpio222", "gpio223",
+			       "gpio224", "gpio225";
+			function = "gpio";
+		};
+
+		qup_spi1_miso: qup_spi1-miso-state {
+			pins = "gpio74";
+			function = "qup1_se1_l0";
+		};
+
+		qup_spi1_mosi: qup_spi1-mosi-state {
+			pins = "gpio75";
+			function = "qup1_se1_l1";
+		};
+
+		qup_spi1_clk: qup_spi1-clk-state {
+			pins = "gpio76";
+			function = "qup1_se1_l2";
+		};
+
+		qup_spi1_cs: qup_spi1-cs-state {
+			pins = "gpio77";
+			function = "qup1_se1_l3";
+		};
+
+		qup_spi1_sleep: qup_spi1-sleep-state {
+			pins = "gpio74", "gpio75",
+			       "gpio76", "gpio77";
+			function = "gpio";
+		};
+
+		qup_spi2_miso: qup_spi2-miso-state {
+			pins = "gpio40";
+			function = "qup1_se2_l0";
+		};
+
+		qup_spi2_mosi: qup_spi2-mosi-state {
+			pins = "gpio41";
+			function = "qup1_se2_l1";
+		};
+
+		qup_spi2_clk: qup_spi2-clk-state {
+			pins = "gpio42";
+			function = "qup1_se2_l2";
+		};
+
+		qup_spi2_cs: qup_spi2-cs-state {
+			pins = "gpio43";
+			function = "qup1_se2_l3";
+		};
+
+		qup_spi2_sleep: qup_spi2-sleep-state {
+			pins = "gpio40", "gpio41",
+			       "gpio42", "gpio43";
+			function = "gpio";
+		};
+
+		qup_spi3_miso: qup_spi3-miso-state {
+			pins = "gpio44";
+			function = "qup1_se3_l0";
+		};
+
+		qup_spi3_mosi: qup_spi3-mosi-state {
+			pins = "gpio45";
+			function = "qup1_se3_l1";
+		};
+
+		qup_spi3_clk: qup_spi3-clk-state {
+			pins = "gpio46";
+			function = "qup1_se3_l2";
+		};
+
+		qup_spi3_cs: qup_spi3-cs-state {
+			pins = "gpio47";
+			function = "qup1_se3_l3";
+		};
+
+		qup_spi3_sleep: qup_spi3-sleep-state {
+			pins = "gpio44", "gpio45",
+			       "gpio46", "gpio47";
+			function = "gpio";
+		};
+
+		qup_spi4_miso: qup_spi4-miso-state {
+			pins = "gpio36";
+			function = "qup1_se4_l0";
+		};
+
+		qup_spi4_mosi: qup_spi4-mosi-state {
+			pins = "gpio37";
+			function = "qup1_se4_l1";
+		};
+
+		qup_spi4_clk: qup_spi4-clk-state {
+			pins = "gpio38";
+			function = "qup1_se4_l2";
+		};
+
+		qup_spi4_cs: qup_spi4-cs-state {
+			pins = "gpio39";
+			function = "qup1_se4_l3";
+		};
+
+		qup_spi4_sleep: qup_spi4-sleep-state {
+			pins = "gpio36", "gpio37",
+			       "gpio38", "gpio39";
+			function = "gpio";
+		};
+
+		qup_spi5_miso: qup_spi5-miso-state {
+			pins = "gpio52";
+			function = "qup1_se5_l0";
+		};
+
+		qup_spi5_mosi: qup_spi5-mosi-state {
+			pins = "gpio53";
+			function = "qup1_se5_l1";
+		};
+
+		qup_spi5_clk: qup_spi5-clk-state {
+			pins = "gpio54";
+			function = "qup1_se5_l2";
+		};
+
+		qup_spi5_cs: qup_spi5-cs-state {
+			pins = "gpio55";
+			function = "qup1_se5_l3";
+		};
+
+		qup_spi5_sleep: qup_spi5-sleep-state {
+			pins = "gpio52", "gpio53",
+			       "gpio54", "gpio55";
+			function = "gpio";
+		};
+
+		qup_spi6_miso: qup_spi6-miso-state {
+			pins = "gpio56";
+			function = "qup1_se6_l0";
+		};
+
+		qup_spi6_mosi: qup_spi6-mosi-state {
+			pins = "gpio57";
+			function = "qup1_se6_l1";
+		};
+
+		qup_spi6_clk: qup_spi6-clk-state {
+			pins = "gpio58";
+			function = "qup1_se6_l2";
+		};
+
+		qup_spi6_cs: qup_spi6-cs-state {
+			pins = "gpio59";
+			function = "qup1_se6_l3";
+		};
+
+		qup_spi6_sleep: qup_spi6-sleep-state {
+			pins = "gpio56", "gpio57",
+			       "gpio58", "gpio59";
+			function = "gpio";
+		};
+
+		qup_spi7_miso: qup_spi7-miso-state {
+			pins = "gpio60";
+			function = "qup1_se7_l0";
+		};
+
+		qup_spi7_mosi: qup_spi7-mosi-state {
+			pins = "gpio61";
+			function = "qup1_se7_l1";
+		};
+
+		qup_spi7_clk: qup_spi7-clk-state {
+			pins = "gpio62";
+			function = "qup1_se7_l2";
+		};
+
+		qup_spi7_cs: qup_spi7-cs-state {
+			pins = "gpio63";
+			function = "qup1_se7_l3";
+		};
+
+		qup_spi7_sleep: qup_spi7-sleep-state {
+			pins = "gpio60", "gpio61",
+			       "gpio62", "gpio63";
+			function = "gpio";
+		};
+
+		qup_spi8_miso: qup_spi8-miso-state {
+			pins = "gpio0";
+			function = "qup2_se0_l0";
+		};
+
+		qup_spi8_mosi: qup_spi8-mosi-state {
+			pins = "gpio1";
+			function = "qup2_se0_l1";
+		};
+
+		qup_spi8_clk: qup_spi8-clk-state {
+			pins = "gpio2";
+			function = "qup2_se0_l2";
+		};
+
+		qup_spi8_cs: qup_spi8-cs-state {
+			pins = "gpio3";
+			function = "qup2_se0_l3";
+		};
+
+		qup_spi8_sleep: qup_spi8-sleep-state {
+			pins = "gpio0", "gpio1",
+			       "gpio2", "gpio3";
+			function = "gpio";
+		};
+
+		qup_spi9_miso: qup_spi9-miso-state {
+			pins = "gpio4";
+			function = "qup2_se1_l0";
+		};
+
+		qup_spi9_mosi: qup_spi9-mosi-state {
+			pins = "gpio5";
+			function = "qup2_se1_l1";
+		};
+
+		qup_spi9_clk: qup_spi9-clk-state {
+			pins = "gpio6";
+			function = "qup2_se1_l2";
+		};
+
+		qup_spi9_cs: qup_spi9-cs-state {
+			pins = "gpio7";
+			function = "qup2_se1_l3";
+		};
+
+		qup_spi9_sleep: qup_spi9-sleep-state {
+			pins = "gpio4", "gpio5",
+			       "gpio6", "gpio7";
+			function = "gpio";
+		};
+
+		qup_spi10_miso: qup_spi10-miso-state {
+			pins = "gpio117";
+			function = "qup2_se2_l0";
+		};
+
+		qup_spi10_mosi: qup_spi10-mosi-state {
+			pins = "gpio118";
+			function = "qup2_se2_l1";
+		};
+
+		qup_spi10_clk: qup_spi10-clk-state {
+			pins = "gpio119";
+			function = "qup2_se2_l2";
+		};
+
+		qup_spi10_cs: qup_spi10-cs-state {
+			pins = "gpio120";
+			function = "qup2_se2_l3";
+		};
+
+		qup_spi10_sleep: qup_spi10-sleep-state {
+			pins = "gpio117", "gpio118",
+			       "gpio119", "gpio120";
+			function = "gpio";
+		};
+
+		qup_spi11_miso: qup_spi11-miso-state {
+			pins = "gpio122";
+			function = "qup2_se3_l0";
+		};
+
+		qup_spi11_mosi: qup_spi11-mosi-state {
+			pins = "gpio123";
+			function = "qup2_se3_l1";
+		};
+
+		qup_spi11_clk: qup_spi11-clk-state {
+			pins = "gpio124";
+			function = "qup2_se3_l2";
+		};
+
+		qup_spi11_cs: qup_spi11-cs-state {
+			pins = "gpio125";
+			function = "qup2_se3_l3_mira";
+		};
+
+		qup_spi11_sleep: qup_spi11-sleep-state {
+			pins = "gpio122", "gpio123",
+			       "gpio124", "gpio125";
+			function = "gpio";
+		};
+
+		qup_spi13_miso: qup_spi13-miso-state {
+			pins = "gpio64";
+			function = "qup3_se0_l0";
+		};
+
+		qup_spi13_mosi: qup_spi13-mosi-state {
+			pins = "gpio65";
+			function = "qup3_se0_l1";
+		};
+
+		qup_spi13_clk: qup_spi13-clk-state {
+			pins = "gpio66";
+			function = "qup3_se0_l2";
+		};
+
+		qup_spi13_cs: qup_spi13-cs-state {
+			pins = "gpio67";
+			function = "qup3_se0_l3";
+		};
+
+		qup_spi13_sleep: qup_spi13-sleep-state {
+			pins = "gpio64", "gpio65",
+			       "gpio66", "gpio67";
+			function = "gpio";
+		};
+
+		qup_spi14_miso: qup_spi14-miso-state {
+			pins = "gpio8";
+			function = "qup3_se1_l0";
+		};
+
+		qup_spi14_mosi: qup_spi14-mosi-state {
+			pins = "gpio9";
+			function = "qup3_se1_l1";
+		};
+
+		qup_spi14_clk: qup_spi14-clk-state {
+			pins = "gpio10";
+			function = "qup3_se1_l2";
+		};
+
+		qup_spi14_cs: qup_spi14-cs-state {
+			pins = "gpio11";
+			function = "qup3_se1_l3";
+		};
+
+		qup_spi14_sleep: qup_spi14-sleep-state {
+			pins = "gpio8", "gpio9",
+			       "gpio10", "gpio11";
+			function = "gpio";
+		};
+
+		qup_spi15_miso: qup_spi15-miso-state {
+			pins = "gpio12";
+			function = "qup3_se2_l0";
+		};
+
+		qup_spi15_mosi: qup_spi15-mosi-state {
+			pins = "gpio13";
+			function = "qup3_se2_l1";
+		};
+
+		qup_spi15_clk: qup_spi15-clk-state {
+			pins = "gpio14";
+			function = "qup3_se2_l2";
+		};
+
+		qup_spi15_cs: qup_spi15-cs-state {
+			pins = "gpio15";
+			function = "qup3_se2_l3";
+		};
+
+		qup_spi15_sleep: qup_spi15-sleep-state {
+			pins = "gpio12", "gpio13",
+			       "gpio14", "gpio15";
+			function = "gpio";
+		};
+
+		qup_spi16_miso: qup_spi16-miso-state {
+			pins = "gpio16";
+			function = "qup3_se3_l0";
+		};
+
+		qup_spi16_mosi: qup_spi16-mosi-state {
+			pins = "gpio17";
+			function = "qup3_se3_l1";
+		};
+
+		qup_spi16_clk: qup_spi16-clk-state {
+			pins = "gpio18";
+			function = "qup3_se3_l2";
+		};
+
+		qup_spi16_cs: qup_spi16-cs-state {
+			pins = "gpio19";
+			function = "qup3_se3_l3";
+		};
+
+		qup_spi16_sleep: qup_spi16-sleep-state {
+			pins = "gpio16", "gpio17",
+			       "gpio18", "gpio19";
+			function = "gpio";
+		};
+
+		qup_spi17_miso: qup_spi17-miso-state {
+			pins = "gpio20";
+			function = "qup3_se4_l0";
+		};
+
+		qup_spi17_mosi: qup_spi17-mosi-state {
+			pins = "gpio21";
+			function = "qup3_se4_l1";
+		};
+
+		qup_spi17_clk: qup_spi17-clk-state {
+			pins = "gpio22";
+			function = "qup3_se4_l2";
+		};
+
+		qup_spi17_cs: qup_spi17-cs-state {
+			pins = "gpio23";
+			function = "qup3_se4_l3";
+		};
+
+		qup_spi17_cs_sleep: qup_spi17-cs-sleep-state {
+			pins = "gpio23";
+			function = "gpio";
+		};
+
+		qup_spi17_miso_sleep: qup_spi17-miso-sleep-state {
+			pins = "gpio20";
+			function = "gpio";
+		};
+
+		qup_spi17_sleep: qup_spi17-sleep-state {
+			pins = "gpio21", "gpio22";
+			function = "gpio";
+		};
+
+		qup_spi18_miso: qup_spi18-miso-state {
+			pins = "gpio24";
+			function = "qup3_se5_l0";
+		};
+
+		qup_spi18_mosi: qup_spi18-mosi-state {
+			pins = "gpio25";
+			function = "qup3_se5_l1";
+		};
+
+		qup_spi18_clk: qup_spi18-clk-state {
+			pins = "gpio26";
+			function = "qup3_se5_l2";
+		};
+
+		qup_spi18_cs: qup_spi18-cs-state {
+			pins = "gpio27";
+			function = "qup3_se5_l3";
+		};
+
+		qup_spi18_cs_sleep: qup_spi18-cs-sleep-state {
+			pins = "gpio27";
+			function = "gpio";
+		};
+
+		qup_spi18_miso_sleep: qup_spi18-miso-sleep-state {
+			pins = "gpio24";
+			function = "gpio";
+		};
+
+		qup_spi18_sleep: qup_spi18-sleep-state {
+			pins = "gpio25", "gpio26";
+			function = "gpio";
+		};
+
+		qup_spi19_miso: qup_spi19-miso-state {
+			pins = "gpio48";
+			function = "qup4_se0_l0";
+		};
+
+		qup_spi19_mosi: qup_spi19-mosi-state {
+			pins = "gpio49";
+			function = "qup4_se0_l1";
+		};
+
+		qup_spi19_clk: qup_spi19-clk-state {
+			pins = "gpio50";
+			function = "qup4_se0_l2";
+		};
+
+		qup_spi19_cs: qup_spi19-cs-state {
+			pins = "gpio51";
+			function = "qup4_se0_l3";
+		};
+
+		qup_spi19_sleep: qup_spi19-sleep-state {
+			pins = "gpio48", "gpio49",
+			       "gpio50", "gpio51";
+			function = "gpio";
+		};
+
+		qup_spi20_miso: qup_spi20-miso-state {
+			pins = "gpio28";
+			function = "qup4_se1_l0";
+		};
+
+		qup_spi20_mosi: qup_spi20-mosi-state {
+			pins = "gpio29";
+			function = "qup4_se1_l1";
+		};
+
+		qup_spi20_clk: qup_spi20-clk-state {
+			pins = "gpio30";
+			function = "qup4_se1_l2";
+		};
+
+		qup_spi20_cs: qup_spi20-cs-state {
+			pins = "gpio31";
+			function = "qup4_se1_l3";
+		};
+
+		qup_spi20_sleep: qup_spi20-sleep-state {
+			pins = "gpio28", "gpio29",
+			       "gpio30", "gpio31";
+			function = "gpio";
+		};
+
+		qup_spi21_miso: qup_spi21-miso-state {
+			pins = "gpio32";
+			function = "qup4_se2_l0";
+		};
+
+		qup_spi21_mosi: qup_spi21-mosi-state {
+			pins = "gpio33";
+			function = "qup4_se2_l1";
+		};
+
+		qup_spi21_clk: qup_spi21-clk-state {
+			pins = "gpio34";
+			function = "qup4_se2_l2";
+		};
+
+		qup_spi21_cs: qup_spi21-cs-state {
+			pins = "gpio35";
+			function = "qup4_se2_l3";
+		};
+
+		qup_spi21_sleep: qup_spi21-sleep-state {
+			pins = "gpio32", "gpio33",
+			       "gpio34", "gpio35";
+			function = "gpio";
+		};
+
+		qup_uart0_cts: qup-uart0-cts-state {
+			pins = "gpio222";
+			function = "qup1_se0_l0";
+		};
+
+		qup_uart0_rts: qup-uart0-rts-state {
+			pins = "gpio223";
+			function = "qup1_se0_l1";
+		};
+
+		qup_uart0_tx: qup-uart0-tx-state {
+			pins = "gpio224";
+			function = "qup1_se0_l2";
+		};
+
+		qup_uart0_rx: qup-uart0-rx-state {
+			pins = "gpio225";
+			function = "qup1_se0_l3";
+		};
+
+		qup_uart0_sleep_cts: qup-uart0-sleep-cts-state {
+			pins = "gpio222";
+			function = "gpio";
+		};
+
+		qup_uart0_sleep_rts: qup-uart0-sleep-rts-state {
+			pins = "gpio223";
+			function = "gpio";
+		};
+
+		qup_uart0_sleep_tx: qup-uart0-sleep-tx-state {
+			pins = "gpio224";
+			function = "gpio";
+		};
+
+		qup_uart0_sleep_rx: qup-uart0-sleep-rx-state {
+			pins = "gpio225";
+			function = "gpio";
+		};
+
+		qup_uart1_cts: qup-uart1-cts-state {
+			pins = "gpio74";
+			function = "qup1_se1_l0";
+		};
+
+		qup_uart1_rts: qup-uart1-rts-state {
+			pins = "gpio75";
+			function = "qup1_se1_l1";
+		};
+
+		qup_uart1_tx: qup-uart1-tx-state {
+			pins = "gpio76";
+			function = "qup1_se1_l2";
+		};
+
+		qup_uart1_rx: qup-uart1-rx-state {
+			pins = "gpio77";
+			function = "qup1_se1_l3";
+		};
+
+		qup_uart1_sleep_cts: qup-uart1-sleep-cts-state {
+			pins = "gpio74";
+			function = "gpio";
+		};
+
+		qup_uart1_sleep_rts: qup-uart1-sleep-rts-state {
+			pins = "gpio75";
+			function = "gpio";
+		};
+
+		qup_uart1_sleep_tx: qup-uart1-sleep-tx-state {
+			pins = "gpio76";
+			function = "gpio";
+		};
+
+		qup_uart1_sleep_rx: qup-uart1-sleep-rx-state {
+			pins = "gpio77";
+			function = "gpio";
+		};
+
+		qup_uart2_cts: qup-uart2-cts-state {
+			pins = "gpio40";
+			function = "qup1_se2_l0";
+		};
+
+		qup_uart2_rts: qup-uart2-rts-state {
+			pins = "gpio41";
+			function = "qup1_se2_l1";
+		};
+
+		qup_uart2_tx: qup-uart2-tx-state {
+			pins = "gpio42";
+			function = "qup1_se2_l2";
+		};
+
+		qup_uart2_rx: qup-uart2-rx-state {
+			pins = "gpio43";
+			function = "qup1_se2_l3";
+		};
+
+		qup_uart2_sleep_cts: qup-uart2-sleep-cts-state {
+			pins = "gpio40";
+			function = "gpio";
+		};
+
+		qup_uart2_sleep_rts: qup-uart2-sleep-rts-state {
+			pins = "gpio41";
+			function = "gpio";
+		};
+
+		qup_uart2_sleep_tx: qup-uart2-sleep-tx-state {
+			pins = "gpio42";
+			function = "gpio";
+		};
+
+		qup_uart2_sleep_rx: qup-uart2-sleep-rx-state {
+			pins = "gpio43";
+			function = "gpio";
+		};
+
+		qup_uart3_cts: qup-uart3-cts-state {
+			pins = "gpio44";
+			function = "qup1_se3_l0";
+		};
+
+		qup_uart3_rts: qup-uart3-rts-state {
+			pins = "gpio45";
+			function = "qup1_se3_l1";
+		};
+
+		qup_uart3_tx: qup-uart3-tx-state {
+			pins = "gpio46";
+			function = "qup1_se3_l2";
+		};
+
+		qup_uart3_rx: qup-uart3-rx-state {
+			pins = "gpio47";
+			function = "qup1_se3_l3";
+		};
+
+		qup_uart3_sleep_cts: qup-uart3-sleep-cts-state {
+			pins = "gpio44";
+			function = "gpio";
+		};
+
+		qup_uart3_sleep_rts: qup-uart3-sleep-rts-state {
+			pins = "gpio45";
+			function = "gpio";
+		};
+
+		qup_uart3_sleep_tx: qup-uart3-sleep-tx-state {
+			pins = "gpio46";
+			function = "gpio";
+		};
+
+		qup_uart3_sleep_rx: qup-uart3-sleep-rx-state {
+			pins = "gpio47";
+			function = "gpio";
+		};
+
+		qup_uart4_cts: qup-uart4-cts-state {
+			pins = "gpio36";
+			function = "qup1_se4_l0";
+		};
+
+		qup_uart4_rts: qup-uart4-rts-state {
+			pins = "gpio37";
+			function = "qup1_se4_l1";
+		};
+
+		qup_uart4_tx: qup-uart4-tx-state {
+			pins = "gpio38";
+			function = "qup1_se4_l2";
+		};
+
+		qup_uart4_rx: qup-uart4-rx-state {
+			pins = "gpio39";
+			function = "qup1_se4_l3";
+		};
+
+		qup_uart4_sleep_cts: qup-uart4-sleep-cts-state {
+			pins = "gpio36";
+			function = "gpio";
+		};
+
+		qup_uart4_sleep_rts: qup-uart4-sleep-rts-state {
+			pins = "gpio37";
+			function = "gpio";
+		};
+
+		qup_uart4_sleep_tx: qup-uart4-sleep-tx-state {
+			pins = "gpio38";
+			function = "gpio";
+		};
+
+		qup_uart4_sleep_rx: qup-uart4-sleep-rx-state {
+			pins = "gpio39";
+			function = "gpio";
+		};
+
+		qup_uart5_cts: qup-uart5-cts-state {
+			pins = "gpio52";
+			function = "qup1_se5_l0";
+		};
+
+		qup_uart5_rts: qup-uart5-rts-state {
+			pins = "gpio53";
+			function = "qup1_se5_l1";
+		};
+
+		qup_uart5_tx: qup-uart5-tx-state {
+			pins = "gpio54";
+			function = "qup1_se5_l2";
+		};
+
+		qup_uart5_rx: qup-uart5-rx-state {
+			pins = "gpio55";
+			function = "qup1_se5_l3";
+		};
+
+		qup_uart5_sleep_cts: qup-uart5-sleep-cts-state {
+			pins = "gpio52";
+			function = "gpio";
+		};
+
+		qup_uart5_sleep_rts: qup-uart5-sleep-rts-state {
+			pins = "gpio53";
+			function = "gpio";
+		};
+
+		qup_uart5_sleep_tx: qup-uart5-sleep-tx-state {
+			pins = "gpio54";
+			function = "gpio";
+		};
+
+		qup_uart5_sleep_rx: qup-uart5-sleep-rx-state {
+			pins = "gpio55";
+			function = "gpio";
+		};
+
+		qup_uart6_cts: qup-uart6-cts-state {
+			pins = "gpio56";
+			function = "qup1_se6_l0";
+		};
+
+		qup_uart6_rts: qup-uart6-rts-state {
+			pins = "gpio57";
+			function = "qup1_se6_l1";
+		};
+
+		qup_uart6_tx: qup-uart6-tx-state {
+			pins = "gpio58";
+			function = "qup1_se6_l2";
+		};
+
+		qup_uart6_rx: qup-uart6-rx-state {
+			pins = "gpio59";
+			function = "qup1_se6_l3";
+		};
+
+		qup_uart6_sleep_cts: qup-uart6-sleep-cts-state {
+			pins = "gpio56";
+			function = "gpio";
+		};
+
+		qup_uart6_sleep_rts: qup-uart6-sleep-rts-state {
+			pins = "gpio57";
+			function = "gpio";
+		};
+
+		qup_uart6_sleep_tx: qup-uart6-sleep-tx-state {
+			pins = "gpio58";
+			function = "gpio";
+		};
+
+		qup_uart6_sleep_rx: qup-uart6-sleep-rx-state {
+			pins = "gpio59";
+			function = "gpio";
+		};
 
 		qup_uart7_tx: qup-uart7-tx-state {
 			pins = "gpio62";
@@ -637,6 +4773,1103 @@
 			pins = "gpio62", "gpio63";
 			function = "gpio";
 		};
+
+		qup_uart8_cts: qup-uart8-cts-state {
+			pins = "gpio0";
+			function = "qup2_se0_l0";
+		};
+
+		qup_uart8_rts: qup-uart8-rts-state {
+			pins = "gpio1";
+			function = "qup2_se0_l1";
+		};
+
+		qup_uart8_tx: qup-uart8-tx-state {
+			pins = "gpio2";
+			function = "qup2_se0_l2";
+		};
+
+		qup_uart8_rx: qup-uart8-rx-state {
+			pins = "gpio3";
+			function = "qup2_se0_l3";
+		};
+
+		qup_uart8_sleep_cts: qup-uart8-sleep-cts-state {
+			pins = "gpio0";
+			function = "gpio";
+		};
+
+		qup_uart8_sleep_rts: qup-uart8-sleep-rts-state {
+			pins = "gpio1";
+			function = "gpio";
+		};
+
+		qup_uart8_sleep_tx: qup-uart8-sleep-tx-state {
+			pins = "gpio2";
+			function = "gpio";
+		};
+
+		qup_uart8_sleep_rx: qup-uart8-sleep-rx-state {
+			pins = "gpio3";
+			function = "gpio";
+		};
+
+		qup_uart9_cts: qup-uart9-cts-state {
+			pins = "gpio4";
+			function = "qup2_se1_l0";
+		};
+
+		qup_uart9_rts: qup-uart9-rts-state {
+			pins = "gpio5";
+			function = "qup2_se1_l1";
+		};
+
+		qup_uart9_tx: qup-uart9-tx-state {
+			pins = "gpio6";
+			function = "qup2_se1_l2";
+		};
+
+		qup_uart9_rx: qup-uart9-rx-state {
+			pins = "gpio7";
+			function = "qup2_se1_l3";
+		};
+
+		qup_uart9_sleep_cts: qup-uart9-sleep-cts-state {
+			pins = "gpio4";
+			function = "gpio";
+		};
+
+		qup_uart9_sleep_rts: qup-uart9-sleep-rts-state {
+			pins = "gpio5";
+			function = "gpio";
+		};
+
+		qup_uart9_sleep_tx: qup-uart9-sleep-tx-state {
+			pins = "gpio6";
+			function = "gpio";
+		};
+
+		qup_uart9_sleep_rx: qup-uart9-sleep-rx-state {
+			pins = "gpio7";
+			function = "gpio";
+		};
+
+		qup_uart10_cts: qup-uart10-cts-state {
+			pins = "gpio117";
+			function = "qup2_se2_l0";
+		};
+
+		qup_uart10_rts: qup-uart10-rts-state {
+			pins = "gpio118";
+			function = "qup2_se2_l1";
+		};
+
+		qup_uart10_tx: qup-uart10-tx-state {
+			pins = "gpio119";
+			function = "qup2_se2_l2";
+		};
+
+		qup_uart10_rx: qup-uart10-rx-state {
+			pins = "gpio120";
+			function = "qup2_se2_l3";
+		};
+
+		qup_uart10_sleep_cts: qup-uart10-sleep-cts-state {
+			pins = "gpio117";
+			function = "gpio";
+		};
+
+		qup_uart10_sleep_rts: qup-uart10-sleep-rts-state {
+			pins = "gpio118";
+			function = "gpio";
+		};
+
+		qup_uart10_sleep_tx: qup-uart10-sleep-tx-state {
+			pins = "gpio119";
+			function = "gpio";
+		};
+
+		qup_uart10_sleep_rx: qup-uart10-sleep-rx-state {
+			pins = "gpio120";
+			function = "gpio";
+		};
+
+		qup_uart11_cts: qup-uart11-cts-state {
+			pins = "gpio122";
+			function = "qup2_se3_l0";
+		};
+
+		qup_uart11_rts: qup-uart11-rts-state {
+			pins = "gpio123";
+			function = "qup2_se3_l1";
+		};
+
+		qup_uart11_tx: qup-uart11-tx-state {
+			pins = "gpio124";
+			function = "qup2_se3_l2";
+		};
+
+		qup_uart11_rx: qup-uart11-rx-state {
+			pins = "gpio125";
+			function = "qup2_se3_l3_mira";
+		};
+
+		qup_uart11_sleep_cts: qup-uart11-sleep-cts-state {
+			pins = "gpio122";
+			function = "gpio";
+		};
+
+		qup_uart11_sleep_rts: qup-uart11-sleep-rts-state {
+			pins = "gpio123";
+			function = "gpio";
+		};
+
+		qup_uart11_sleep_tx: qup-uart11-sleep-tx-state {
+			pins = "gpio124";
+			function = "gpio";
+		};
+
+		qup_uart11_sleep_rx: qup-uart11-sleep-rx-state {
+			pins = "gpio125";
+			function = "gpio";
+		};
+
+		qup_uart12_tx: qup-uart12-tx-state {
+			pins = "gpio208";
+			function = "qup2_se4_l2";
+		};
+
+		qup_uart12_rx: qup-uart12-rx-state {
+			pins = "gpio209";
+			function = "qup2_se4_l3";
+		};
+
+		qup_uart12_sleep: qup-uart12-sleep-state {
+			pins = "gpio208", "gpio209";
+			function = "gpio";
+		};
+
+		qup_uart13_cts: qup-uart13-cts-state {
+			pins = "gpio64";
+			function = "qup3_se0_l0";
+		};
+
+		qup_uart13_rts: qup-uart13-rts-state {
+			pins = "gpio65";
+			function = "qup3_se0_l1";
+		};
+
+		qup_uart13_tx: qup-uart13-tx-state {
+			pins = "gpio66";
+			function = "qup3_se0_l2";
+		};
+
+		qup_uart13_rx: qup-uart13-rx-state {
+			pins = "gpio67";
+			function = "qup3_se0_l3";
+		};
+
+		qup_uart13_sleep_cts: qup-uart13-sleep-cts-state {
+			pins = "gpio64";
+			function = "gpio";
+		};
+
+		qup_uart13_sleep_rts: qup-uart13-sleep-rts-state {
+			pins = "gpio65";
+			function = "gpio";
+		};
+
+		qup_uart13_sleep_tx: qup-uart13-sleep-tx-state {
+			pins = "gpio66";
+			function = "gpio";
+		};
+
+		qup_uart13_sleep_rx: qup-uart13-sleep-rx-state {
+			pins = "gpio67";
+			function = "gpio";
+		};
+
+		qup_uart14_cts: qup-uart14-cts-state {
+			pins = "gpio8";
+			function = "qup3_se1_l0";
+		};
+
+		qup_uart14_rts: qup-uart14-rts-state {
+			pins = "gpio9";
+			function = "qup3_se1_l1";
+		};
+
+		qup_uart14_tx: qup-uart14-tx-state {
+			pins = "gpio10";
+			function = "qup3_se1_l2";
+		};
+
+		qup_uart14_rx: qup-uart14-rx-state {
+			pins = "gpio11";
+			function = "qup3_se1_l3";
+		};
+
+		qup_uart14_sleep_cts: qup-uart14-sleep-cts-state {
+			pins = "gpio8";
+			function = "gpio";
+		};
+
+		qup_uart14_sleep_rts: qup-uart14-sleep-rts-state {
+			pins = "gpio9";
+			function = "gpio";
+		};
+
+		qup_uart14_sleep_tx: qup-uart14-sleep-tx-state {
+			pins = "gpio10";
+			function = "gpio";
+		};
+
+		qup_uart14_sleep_rx: qup-uart14-sleep-rx-state {
+			pins = "gpio11";
+			function = "gpio";
+		};
+
+		qup_uart15_cts: qup-uart15-cts-state {
+			pins = "gpio12";
+			function = "qup3_se2_l0";
+		};
+
+		qup_uart15_rts: qup-uart15-rts-state {
+			pins = "gpio13";
+			function = "qup3_se2_l1";
+		};
+
+		qup_uart15_tx: qup-uart15-tx-state {
+			pins = "gpio14";
+			function = "qup3_se2_l2";
+		};
+
+		qup_uart15_rx: qup-uart15-rx-state {
+			pins = "gpio15";
+			function = "qup3_se2_l3";
+		};
+
+		qup_uart15_sleep_cts: qup-uart15-sleep-cts-state {
+			pins = "gpio12";
+			function = "gpio";
+		};
+
+		qup_uart15_sleep_rts: qup-uart15-sleep-rts-state {
+			pins = "gpio13";
+			function = "gpio";
+		};
+
+		qup_uart15_sleep_tx: qup-uart15-sleep-tx-state {
+			pins = "gpio14";
+			function = "gpio";
+		};
+
+		qup_uart15_sleep_rx: qup-uart15-sleep-rx-state {
+			pins = "gpio15";
+			function = "gpio";
+		};
+
+		qup_uart16_cts: qup-uart16-cts-state {
+			pins = "gpio16";
+			function = "qup3_se3_l0";
+		};
+
+		qup_uart16_rts: qup-uart16-rts-state {
+			pins = "gpio17";
+			function = "qup3_se3_l1";
+		};
+
+		qup_uart16_tx: qup-uart16-tx-state {
+			pins = "gpio18";
+			function = "qup3_se3_l2";
+		};
+
+		qup_uart16_rx: qup-uart16-rx-state {
+			pins = "gpio19";
+			function = "qup3_se3_l3";
+		};
+
+		qup_uart16_sleep_cts: qup-uart16-sleep-cts-state {
+			pins = "gpio16";
+			function = "gpio";
+		};
+
+		qup_uart16_sleep_rts: qup-uart16-sleep-rts-state {
+			pins = "gpio17";
+			function = "gpio";
+		};
+
+		qup_uart16_sleep_tx: qup-uart16-sleep-tx-state {
+			pins = "gpio18";
+			function = "gpio";
+		};
+
+		qup_uart16_sleep_rx: qup-uart16-sleep-rx-state {
+			pins = "gpio19";
+			function = "gpio";
+		};
+
+		qup_uart17_cts: qup-uart17-cts-state {
+			pins = "gpio20";
+			function = "qup3_se4_l0";
+		};
+
+		qup_uart17_rts: qup-uart17-rts-state {
+			pins = "gpio21";
+			function = "qup3_se4_l1";
+		};
+
+		qup_uart17_tx: qup-uart17-tx-state {
+			pins = "gpio22";
+			function = "qup3_se4_l2";
+		};
+
+		qup_uart17_rx: qup-uart17-rx-state {
+			pins = "gpio23";
+			function = "qup3_se4_l3";
+		};
+
+		qup_uart17_sleep_cts: qup-uart17-sleep-cts-state {
+			pins = "gpio20";
+			function = "gpio";
+		};
+
+		qup_uart17_sleep_rts: qup-uart17-sleep-rts-state {
+			pins = "gpio21";
+			function = "gpio";
+		};
+
+		qup_uart17_sleep_tx: qup-uart17-sleep-tx-state {
+			pins = "gpio22";
+			function = "gpio";
+		};
+
+		qup_uart17_sleep_rx: qup-uart17-sleep-rx-state {
+			pins = "gpio23";
+			function = "gpio";
+		};
+
+		qup_uart18_cts: qup-uart18-cts-state {
+			pins = "gpio24";
+			function = "qup3_se5_l0";
+		};
+
+		qup_uart18_rts: qup-uart18-rts-state {
+			pins = "gpio25";
+			function = "qup3_se5_l1";
+		};
+
+		qup_uart18_tx: qup-uart18-tx-state {
+			pins = "gpio26";
+			function = "qup3_se5_l2";
+		};
+
+		qup_uart18_rx: qup-uart18-rx-state {
+			pins = "gpio27";
+			function = "qup3_se5_l3";
+		};
+
+		qup_uart18_sleep_cts: qup-uart18-sleep-cts-state {
+			pins = "gpio24";
+			function = "gpio";
+		};
+
+		qup_uart18_sleep_rts: qup-uart18-sleep-rts-state {
+			pins = "gpio25";
+			function = "gpio";
+		};
+
+		qup_uart18_sleep_tx: qup-uart18-sleep-tx-state {
+			pins = "gpio26";
+			function = "gpio";
+		};
+
+		qup_uart18_sleep_rx: qup-uart18-sleep-rx-state {
+			pins = "gpio27";
+			function = "gpio";
+		};
+
+		qup_uart19_cts: qup-uart19-cts-state {
+			pins = "gpio48";
+			function = "qup4_se0_l0";
+		};
+
+		qup_uart19_rts: qup-uart19-rts-state {
+			pins = "gpio49";
+			function = "qup4_se0_l1";
+		};
+
+		qup_uart19_tx: qup-uart19-tx-state {
+			pins = "gpio50";
+			function = "qup4_se0_l2";
+		};
+
+		qup_uart19_rx: qup-uart19-rx-state {
+			pins = "gpio51";
+			function = "qup4_se0_l3";
+		};
+
+		qup_uart19_sleep_cts: qup-uart19-sleep-cts-state {
+			pins = "gpio48";
+			function = "gpio";
+		};
+
+		qup_uart19_sleep_rts: qup-uart19-sleep-rts-state {
+			pins = "gpio49";
+			function = "gpio";
+		};
+
+		qup_uart19_sleep_tx: qup-uart19-sleep-tx-state {
+			pins = "gpio50";
+			function = "gpio";
+		};
+
+		qup_uart19_sleep_rx: qup-uart19-sleep-rx-state {
+			pins = "gpio51";
+			function = "gpio";
+		};
+
+		qup_uart20_cts: qup-uart20-cts-state {
+			pins = "gpio28";
+			function = "qup4_se1_l0";
+		};
+
+		qup_uart20_rts: qup-uart20-rts-state {
+			pins = "gpio29";
+			function = "qup4_se1_l1";
+		};
+
+		qup_uart20_tx: qup-uart20-tx-state {
+			pins = "gpio30";
+			function = "qup4_se1_l2";
+		};
+
+		qup_uart20_rx: qup-uart20-rx-state {
+			pins = "gpio31";
+			function = "qup4_se1_l3";
+		};
+
+		qup_uart20_sleep_cts: qup-uart20-sleep-cts-state {
+			pins = "gpio28";
+			function = "gpio";
+		};
+
+		qup_uart20_sleep_rts: qup-uart20-sleep-rts-state {
+			pins = "gpio29";
+			function = "gpio";
+		};
+
+		qup_uart20_sleep_tx: qup-uart20-sleep-tx-state {
+			pins = "gpio30";
+			function = "gpio";
+		};
+
+		qup_uart20_sleep_rx: qup-uart20-sleep-rx-state {
+			pins = "gpio31";
+			function = "gpio";
+		};
+
+		qup_uart21_cts: qup-uart21-cts-state {
+			pins = "gpio32";
+			function = "qup4_se2_l0";
+		};
+
+		qup_uart21_rts: qup-uart21-rts-state {
+			pins = "gpio33";
+			function = "qup4_se2_l1";
+		};
+
+		qup_uart21_tx: qup-uart21-tx-state {
+			pins = "gpio34";
+			function = "qup4_se2_l2";
+		};
+
+		qup_uart21_rx: qup-uart21-rx-state {
+			pins = "gpio35";
+			function = "qup4_se2_l3";
+		};
+
+		qup_uart21_sleep_cts: qup-uart21-sleep-cts-state {
+			pins = "gpio32";
+			function = "gpio";
+		};
+
+		qup_uart21_sleep_rts: qup-uart21-sleep-rts-state {
+			pins = "gpio33";
+			function = "gpio";
+		};
+
+		qup_uart21_sleep_tx: qup-uart21-sleep-tx-state {
+			pins = "gpio34";
+			function = "gpio";
+		};
+
+		qup_uart21_sleep_rx: qup-uart21-sleep-rx-state {
+			pins = "gpio35";
+			function = "gpio";
+		};
+
+		qup_uart22_tx: qup-uart22-tx-state {
+			pins = "gpio121";
+			function = "qup4_se3_l2";
+		};
+
+		qup_uart22_rx: qup-uart22-rx-state {
+			pins = "gpio98";
+			function = "qup4_se3_l3_mirb";
+		};
+
+		qup_uart22_sleep: qup-uart22-sleep-state {
+			pins = "gpio121", "gpio98";
+			function = "gpio";
+		};
+
+		qup_uart23_tx: qup-uart23-tx-state {
+			pins = "gpio161";
+			function = "qup4_se4_l2";
+		};
+
+		qup_uart23_rx: qup-uart23-rx-state {
+			pins = "gpio162";
+			function = "qup4_se4_l3_mira";
+		};
+
+		qup_uart23_sleep: qup-uart23-sleep-state {
+			pins = "gpio161", "gpio162";
+			function = "gpio";
+		};
+
+		i2s0_sck {
+			i2s0_sck_sleep: i2s0_sck_sleep {
+				mux {
+					pins = "gpio122";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio122";
+					drive-strength = <2>;   /* 2 mA */
+					bias-pull-down;         /* PULL DOWN */
+					input-enable;
+				};
+			};
+
+			i2s0_sck_active: i2s0_sck_active {
+				mux {
+					pins = "gpio122";
+					function = "i2s0_sck";
+				};
+
+				config {
+					pins = "gpio122";
+					drive-strength = <8>;   /* 8 mA */
+					bias-disable;           /* NO PULL */
+				};
+			};
+		};
+
+		i2s0_ws {
+			i2s0_ws_sleep: i2s0_ws_sleep {
+				mux {
+					pins = "gpio125";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio125";
+					drive-strength = <2>;   /* 2 mA */
+					bias-pull-down;         /* PULL DOWN */
+					input-enable;
+				};
+			};
+
+			i2s0_ws_active: i2s0_ws_active {
+				mux {
+					pins = "gpio125";
+					function = "i2s0_ws";
+				};
+
+				config {
+					pins = "gpio125";
+					drive-strength = <8>;   /* 8 mA */
+					bias-disable;           /* NO PULL */
+				};
+			};
+		};
+
+		i2s0_sd0 {
+			i2s0_sd0_sleep: i2s0_sd0_sleep {
+				mux {
+					pins = "gpio123";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio123";
+					drive-strength = <2>;   /* 2 mA */
+					bias-pull-down;         /* PULL DOWN */
+					input-enable;
+				};
+			};
+
+			i2s0_sd0_active: i2s0_sd0_active {
+				mux {
+					pins = "gpio123";
+					function = "i2s0_data0";
+				};
+
+				config {
+					pins = "gpio123";
+					drive-strength = <8>;   /* 8 mA */
+					bias-disable;           /* NO PULL */
+				};
+			};
+		};
+
+		i2s0_sd1 {
+			i2s0_sd1_sleep: i2s0_sd1_sleep {
+				mux {
+					pins = "gpio124";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio124";
+					drive-strength = <2>;   /* 2 mA */
+					bias-pull-down;         /* PULL DOWN */
+					input-enable;
+				};
+			};
+
+			i2s0_sd1_active: i2s0_sd1_active {
+				mux {
+					pins = "gpio124";
+					function = "i2s0_data1";
+				};
+
+				config {
+					pins = "gpio124";
+					drive-strength = <8>;   /* 8 mA */
+					bias-disable;           /* NO PULL */
+				};
+			};
+		};
+
+		i2s1_sck {
+			i2s1_sck_sleep: i2s1_sck_sleep {
+				mux {
+					pins = "gpio117";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio117";
+					drive-strength = <2>;   /* 2 mA */
+					bias-pull-down;         /* PULL DOWN */
+					input-enable;
+				};
+			};
+
+			i2s1_sck_active: i2s1_sck_active {
+				mux {
+					pins = "gpio117";
+					function = "i2s1_sck";
+				};
+
+				config {
+					pins = "gpio117";
+					drive-strength = <8>;   /* 8 mA */
+					bias-disable;           /* NO PULL */
+				};
+			};
+		};
+
+		i2s1_ws {
+			i2s1_ws_sleep: i2s1_ws_sleep {
+				mux {
+					pins = "gpio119";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio119";
+					drive-strength = <2>;   /* 2 mA */
+					bias-pull-down;         /* PULL DOWN */
+					input-enable;
+				};
+			};
+
+			i2s1_ws_active: i2s1_ws_active {
+				mux {
+					pins = "gpio119";
+					function = "i2s1_ws";
+				};
+
+				config {
+					pins = "gpio119";
+					drive-strength = <8>;   /* 8 mA */
+					bias-disable;           /* NO PULL */
+				};
+			};
+		};
+
+		i2s1_sd0 {
+			i2s1_sd0_sleep: i2s1_sd0_sleep {
+				mux {
+					pins = "gpio118";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio118";
+					drive-strength = <2>;   /* 2 mA */
+					bias-pull-down;         /* PULL DOWN */
+					input-enable;
+				};
+			};
+
+			i2s1_sd0_active: i2s1_sd0_active {
+				mux {
+					pins = "gpio118";
+					function = "i2s1_data0";
+				};
+
+				config {
+					pins = "gpio118";
+					drive-strength = <8>;   /* 8 mA */
+					bias-disable;           /* NO PULL */
+				};
+			};
+		};
+
+		i2s1_sd1 {
+			i2s1_sd1_sleep: i2s1_sd1_sleep {
+				mux {
+					pins = "gpio120";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio120";
+					drive-strength = <2>;   /* 2 mA */
+					bias-pull-down;         /* PULL DOWN */
+					input-enable;
+				};
+			};
+
+			i2s1_sd1_active: i2s1_sd1_active {
+				mux {
+					pins = "gpio120";
+					function = "i2s1_data1";
+				};
+
+				config {
+					pins = "gpio120";
+					drive-strength = <8>;   /* 8 mA */
+					bias-disable;           /* NO PULL */
+				};
+			};
+		};
+
+		tdm0_clk {
+			tdm0_clk_sleep: tdm0_clk_sleep {
+				mux {
+					pins = "gpio122";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio122";
+					drive-strength = <2>;   /* 2 mA */
+					bias-pull-down;         /* PULL DOWN */
+					input-enable;
+				};
+			};
+
+			tdm0_clk_active: tdm0_clk_active {
+				mux {
+					pins = "gpio122";
+					function = "i2s0_sck";
+				};
+
+				config {
+					pins = "gpio122";
+					drive-strength = <8>;   /* 8 mA */
+					bias-disable;           /* NO PULL */
+				};
+			};
+		};
+
+		tdm0_ws {
+			tdm0_ws_sleep: tdm0_ws_sleep {
+				mux {
+					pins = "gpio125";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio125";
+					drive-strength = <2>;   /* 2 mA */
+					bias-pull-down;         /* PULL DOWN */
+					input-enable;
+				};
+			};
+
+			tdm0_ws_active: tdm0_ws_active {
+				mux {
+					pins = "gpio125";
+					function = "i2s0_ws";
+				};
+
+				config {
+					pins = "gpio125";
+					drive-strength = <8>;   /* 8 mA */
+					bias-disable;           /* NO PULL */
+				};
+			};
+		};
+
+		tdm0_sd0 {
+			tdm0_sd0_sleep: tdm0_sd0_sleep {
+				mux {
+					pins = "gpio123";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio123";
+					drive-strength = <2>;   /* 2 mA */
+					bias-pull-down;         /* PULL DOWN */
+					input-enable;
+				};
+			};
+
+			tdm0_sd0_active: tdm0_sd0_active {
+				mux {
+					pins = "gpio123";
+					function = "i2s0_data0";
+				};
+
+				config {
+					pins = "gpio123";
+					drive-strength = <8>;   /* 8 mA */
+					bias-disable;           /* NO PULL */
+				};
+			};
+		};
+
+		tdm0_sd1 {
+			tdm0_sd1_sleep: tdm0_sd1_sleep {
+				mux {
+					pins = "gpio124";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio124";
+					drive-strength = <2>;   /* 2 mA */
+					bias-pull-down;         /* PULL DOWN */
+					input-enable;
+				};
+			};
+
+			tdm0_sd1_active: tdm0_sd1_active {
+				mux {
+					pins = "gpio124";
+					function = "i2s0_data1";
+				};
+
+				config {
+					pins = "gpio124";
+					drive-strength = <8>;   /* 8 mA */
+					bias-disable;           /* NO PULL */
+				};
+			};
+		};
+
+		tdm1_clk {
+			tdm1_clk_sleep: tdm1_clk_sleep {
+				mux {
+					pins = "gpio117";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio117";
+					drive-strength = <2>;   /* 2 mA */
+					bias-pull-down;         /* PULL DOWN */
+					input-enable;
+				};
+			};
+
+			tdm1_clk_active: tdm1_clk_active {
+				mux {
+					pins = "gpio117";
+					function = "i2s1_sck";
+				};
+
+				config {
+					pins = "gpio117";
+					drive-strength = <8>;   /* 8 mA */
+					bias-disable;           /* NO PULL */
+				};
+			};
+		};
+
+		tdm1_ws {
+			tdm1_ws_sleep: tdm1_ws_sleep {
+				mux {
+					pins = "gpio119";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio119";
+					drive-strength = <2>;   /* 2 mA */
+					bias-pull-down;         /* PULL DOWN */
+					input-enable;
+				};
+			};
+
+			tdm1_ws_active: tdm1_ws_active {
+				mux {
+					pins = "gpio119";
+					function = "i2s1_ws";
+				};
+
+				config {
+					pins = "gpio119";
+					drive-strength = <8>;   /* 8 mA */
+					bias-disable;           /* NO PULL */
+				};
+			};
+		};
+
+		tdm1_sd0 {
+			tdm1_sd0_sleep: tdm1_sd0_sleep {
+				mux {
+					pins = "gpio118";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio118";
+					drive-strength = <2>;   /* 2 mA */
+					bias-pull-down;         /* PULL DOWN */
+					input-enable;
+				};
+			};
+
+			tdm1_sd0_active: tdm1_sd0_active {
+				mux {
+					pins = "gpio118";
+					function = "i2s1_data0";
+				};
+
+				config {
+					pins = "gpio118";
+					drive-strength = <8>;   /* 8 mA */
+					bias-disable;           /* NO PULL */
+				};
+			};
+		};
+
+		tdm1_sd1 {
+			tdm1_sd1_sleep: tdm1_sd1_sleep {
+				mux {
+					pins = "gpio120";
+					function = "gpio";
+				};
+
+				config {
+					pins = "gpio120";
+					drive-strength = <2>;   /* 2 mA */
+					bias-pull-down;         /* PULL DOWN */
+					input-enable;
+				};
+			};
+
+			tdm1_sd1_active: tdm1_sd1_active {
+				mux {
+					pins = "gpio120";
+					function = "i2s1_data1";
+				};
+
+				config {
+					pins = "gpio120";
+					drive-strength = <8>;   /* 8 mA */
+					bias-disable;           /* NO PULL */
+				};
+			};
+		};
+
+		/* WCD reset pin */
+		wcd939x_reset_active: wcd939x_reset_active {
+			mux {
+				pins = "gpio161";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio161";
+				drive-strength = <16>;
+				output-high;
+			};
+		};
+
+		wcd939x_reset_sleep: wcd939x_reset_sleep {
+			mux {
+				pins = "gpio161";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio161";
+				drive-strength = <16>;
+				bias-disable;
+				output-low;
+			};
+		};
+
+		/* Speaker Interrupt pin */
+		spkr_interrupt_active: spkr-interrupt-state {
+			pins = "gpio98";
+			function = "gpio";
+		};
+	};
+
+	cam_crm: crm@9548000 {
+		label = "cam_crm";
+		compatible = "qcom,cam-crm-v4";
+		reg = <0x0 0x9548000 0x0 0x1e00>, <0x0 0x9549e00 0x0 0x400>,
+		      <0x0 0x954a200 0x0 0x400>, <0x0 0x954a600 0x0 0x2000>,
+		      <0x0 0x954c600 0x0 0x600>, <0x0 0x954cc00 0x0 0x200>;
+		reg-names = "base", "crm_b", "crm_b_pt", "crm_c", "crm_v", "common";
+		interrupts = <GIC_ESPI 185 IRQ_TYPE_EDGE_RISING>;
+		interrupt-names = "cam_crm_drv0";
+		clocks = <&camcc CAM_CC_DRV_AHB_CLK>;
+		qcom,hw-drv-ids = <0 1 2>;
+		qcom,sw-drv-ids = <0>;
+	};
+
+	pcie_crm: crm@1d01000 {
+		status = "disabled";
+		label = "pcie_crm";
+		compatible = "qcom,pcie-crm-v4";
+		reg = <0x0 0x1d01000 0x0 0x2000>, <0x0 0x1d03000 0x0 0x400>,
+		      <0x0 0x1d03400 0x0 0x400>, <0x0 0x1d03800 0x0 0x2000>,
+		      <0x0 0x1d05800 0x0 0x600>, <0x0 0x1d05e00 0x0 0x200>;
+		reg-names = "base", "crm_b", "crm_b_pt", "crm_c", "crm_v", "common";
+		interrupts = <GIC_ESPI 705 IRQ_TYPE_EDGE_RISING>;
+		interrupt-names = "pcie_crm_drv0";
+		clocks = <&pcie_0_pipe_clk>;
+		qcom,hw-drv-ids = <0 1>;
+		qcom,sw-drv-ids = <0>;
+	};
+
+	pcie_pdc: pdc@b370000 {
+		compatible = "qcom,pebble-pcie-pdc", "qcom,pcie-pdc";
+		reg = <0x0 0xb370000 0x0 0x10000>;
 	};
 
 	cluster-device {
@@ -846,6 +6079,286 @@
 	va_mini_dump {
 		compatible = "qcom,va-minidump";
 		memory-region = <&va_md_mem>;
+	};
+
+	qcom,smp2p-adsp {
+		compatible = "qcom,smp2p";
+		qcom,smem = <443>, <429>;
+		interrupt-parent = <&ipcc_mproc>;
+		interrupts = <IPCC_MPROC_LPASS IPCC_MPROC_SIGNAL_SMP2P
+			      IRQ_TYPE_EDGE_RISING>;
+		mboxes = <&ipcc_mproc IPCC_MPROC_LPASS
+			  IPCC_MPROC_SIGNAL_SMP2P>;
+		qcom,local-pid = <0>;
+		qcom,remote-pid = <2>;
+
+		adsp_smp2p_out: master-kernel {
+			qcom,entry-name = "master-kernel";
+			#qcom,smem-state-cells = <1>;
+		};
+
+		adsp_smp2p_in: slave-kernel {
+			qcom,entry-name = "slave-kernel";
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
+
+		sleepstate_smp2p_out: sleepstate-out {
+			qcom,entry-name = "sleepstate";
+			#qcom,smem-state-cells = <1>;
+		};
+
+		sleepstate_smp2p_in: qcom,sleepstate-in {
+			qcom,entry-name = "sleepstate_see";
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
+
+		smp2p_rdbg2_out: qcom,smp2p-rdbg2-out {
+			qcom,entry-name = "rdbg";
+			#qcom,smem-state-cells = <1>;
+		};
+
+		smp2p_rdbg2_in: qcom,smp2p-rdbg2-in {
+			qcom,entry-name = "rdbg";
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
+
+		smp2p_test2_in: qcom,smp2p-test2-in {
+			qcom,entry-name = "smp2p";
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
+
+		smp2p_test2_out: qcom,smp2p-test2-out {
+			qcom,entry-name = "smp2p";
+			#qcom,smem-state-cells = <1>;
+		};
+	};
+
+	qcom,smp2p-cdsp {
+		compatible = "qcom,smp2p";
+		qcom,smem = <94>, <432>;
+		interrupt-parent = <&ipcc_mproc>;
+		interrupts = <IPCC_MPROC_CDSP IPCC_MPROC_SIGNAL_SMP2P
+			      IRQ_TYPE_EDGE_RISING>;
+		mboxes = <&ipcc_mproc IPCC_MPROC_CDSP IPCC_MPROC_SIGNAL_SMP2P>;
+		qcom,local-pid = <0>;
+		qcom,remote-pid = <5>;
+
+		cdsp_smp2p_out: master-kernel {
+			qcom,entry-name = "master-kernel";
+			#qcom,smem-state-cells = <1>;
+		};
+
+		cdsp_smp2p_in: slave-kernel {
+			qcom,entry-name = "slave-kernel";
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
+
+		smp2p_rdbg5_out: qcom,smp2p-rdbg5-out {
+			qcom,entry-name = "rdbg";
+			#qcom,smem-state-cells = <1>;
+		};
+
+		smp2p_rdbg5_in: qcom,smp2p-rdbg5-in {
+			qcom,entry-name = "rdbg";
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
+
+		smp2p_test5_in: qcom,smp2p-test5-in {
+			qcom,entry-name = "smp2p";
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
+
+		smp2p_test5_out: qcom,smp2p-test5-out {
+			qcom,entry-name = "smp2p";
+			#qcom,smem-state-cells = <1>;
+		};
+	};
+
+	qcom,smp2p-modem {
+		compatible = "qcom,smp2p";
+		qcom,smem = <435>, <428>;
+		interrupt-parent = <&ipcc_mproc>;
+		interrupts = <IPCC_MPROC_MPSS IPCC_MPROC_SIGNAL_SMP2P
+			      IRQ_TYPE_EDGE_RISING>;
+		mboxes = <&ipcc_mproc IPCC_MPROC_MPSS IPCC_MPROC_SIGNAL_SMP2P>;
+		qcom,local-pid = <0>;
+		qcom,remote-pid = <1>;
+
+		modem_smp2p_out: master-kernel {
+			qcom,entry-name = "master-kernel";
+			#qcom,smem-state-cells = <1>;
+		};
+
+		modem_smp2p_in: slave-kernel {
+			qcom,entry-name = "slave-kernel";
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
+
+		smp2p_ipa_1_out: qcom,smp2p-ipa-1-out {
+			qcom,entry-name = "ipa";
+			#qcom,smem-state-cells = <1>;
+		};
+
+		/* ipa - inbound entry from mss */
+		smp2p_ipa_1_in: qcom,smp2p-ipa-1-in {
+			qcom,entry-name = "ipa";
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
+
+		smp2p_smem_mailbox_1_out: qcom,smp2p-smem-mailbox-1-out {
+			qcom,entry-name = "smem-mailbox";
+			#qcom,smem-state-cells = <1>;
+		};
+
+		smp2p_smem_mailbox_1_in: qcom,smp2p-smem-mailbox-1-in {
+			qcom,entry-name = "smem-mailbox";
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
+
+		smp2p_test1_in: qcom,smp2p-test1-in {
+			qcom,entry-name = "smp2p";
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
+
+		smp2p_test1_out: qcom,smp2p-test1-out {
+			qcom,entry-name = "smp2p";
+			#qcom,smem-state-cells = <1>;
+		};
+	};
+
+	qcom,smp2p-soccp {
+		compatible = "qcom,smp2p";
+		qcom,smem = <617>, <616>;
+		interrupt-parent = <&ipcc_mproc>;
+		interrupts = <IPCC_MPROC_SOCCP IPCC_MPROC_SIGNAL_SMP2P
+			      IRQ_TYPE_EDGE_RISING>;
+		mboxes = <&ipcc_mproc IPCC_MPROC_SOCCP IPCC_MPROC_SIGNAL_SMP2P>;
+		qcom,local-pid = <0>;
+		qcom,remote-pid = <19>;
+
+		soccp_smp2p_out: master-kernel {
+			qcom,entry-name = "master-kernel";
+			#qcom,smem-state-cells = <1>;
+		};
+
+		soccp_smp2p_in: slave-kernel {
+			qcom,entry-name = "slave-kernel";
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
+
+		smp2p_test19_in: qcom,smp2p-test19-in {
+			qcom,entry-name = "smp2p";
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
+
+		smp2p_test19_out: qcom,smp2p-test19-out {
+			qcom,entry-name = "smp2p";
+			#qcom,smem-state-cells = <1>;
+		};
+	};
+
+	qcom_smp2p_dcp: qcom,smp2p-dcp {
+		compatible = "qcom,smp2p";
+		qcom,smem = <617>, <616>;
+		interrupt-parent = <&ipcc_mproc>;
+		interrupts = <IPCC_MPROC_DCP IPCC_MPROC_SIGNAL_SMP2P
+			      IRQ_TYPE_EDGE_RISING>;
+		mboxes = <&ipcc_mproc IPCC_MPROC_DCP IPCC_MPROC_SIGNAL_SMP2P>;
+		qcom,local-pid = <0>;
+		qcom,remote-pid = <22>;
+
+		dcp_smp2p_out: master-kernel {
+			qcom,entry-name = "master-kernel";
+			#qcom,smem-state-cells = <1>;
+		};
+
+		dcp_smp2p_in: slave-kernel {
+			qcom,entry-name = "slave-kernel";
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
+
+		smp2p_test22_in: qcom,smp2p-test22-in {
+			qcom,entry-name = "smp2p";
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
+
+		smp2p_test22_out: qcom,smp2p-test22-out {
+			qcom,entry-name = "smp2p";
+			#qcom,smem-state-cells = <1>;
+		};
+	};
+
+	qcom,smp2p-wpss {
+		compatible = "qcom,smp2p";
+		qcom,smem = <617>, <616>;
+		interrupt-parent = <&ipcc_mproc>;
+		interrupts = <IPCC_MPROC_WPSS IPCC_MPROC_SIGNAL_SMP2P
+			      IRQ_TYPE_EDGE_RISING>;
+		mboxes = <&ipcc_mproc IPCC_MPROC_WPSS IPCC_MPROC_SIGNAL_SMP2P>;
+		qcom,local-pid = <0>;
+		qcom,remote-pid = <13>;
+
+		wpss_smp2p_out: master-kernel {
+			qcom,entry-name = "master-kernel";
+			#qcom,smem-state-cells = <1>;
+		};
+
+		wpss_smp2p_in: slave-kernel {
+			qcom,entry-name = "slave-kernel";
+			interrupt-controller;
+			#interrupt-cells = <2>;
+		};
+	};
+
+	qcom,smp2p_sleepstate {
+		compatible = "qcom,smp2p-sleepstate";
+		qcom,smem-states = <&sleepstate_smp2p_out 0>;
+		interrupt-parent = <&sleepstate_smp2p_in>;
+		interrupts = <0 0>;
+		interrupt-names = "smp2p-sleepstate-in";
+	};
+
+	qcom,qrtr-mhi-cnss {
+		compatible = "qcom,qrtr-mhi";
+		qcom,dev-id = <0x1103>;
+		qcom,net-id = <0>;
+		qcom,low-latency;
+	};
+
+	qcom,qrtr-mhi-cnss {
+		compatible = "qcom,qrtr-mhi";
+		qcom,dev-id = <0x1107>;
+		qcom,net-id = <1>;
+		qcom,low-latency;
+	};
+
+	qcom,qrtr-mhi-cnss {
+		compatible = "qcom,qrtr-mhi";
+		qcom,dev-id = <0x110E>;
+		qcom,net-id = <1>;
+		qcom,low-latency;
+	};
+
+	qcom,qrtr-mhi-cnss {
+		compatible = "qcom,qrtr-mhi";
+		qcom,dev-id = <0x1111>;
+		qcom,net-id = <1>;
+		qcom,low-latency;
 	};
 
 	eud: qcom,msm-eud@fe0000 {
@@ -1074,32 +6587,319 @@
 		ranges;
 	};
 
-	modem_pas: remoteproc-mss@04000000 {
-		compatible = "qcom,art-modem-pas";
-		reg = <0x0 0x4000000 0x0 0x10000>;
+	adsp_sleepmon: adsp-sleepmon {
+		compatible = "qcom,adsp-sleepmon";
+		qcom,rproc-handle = <&adsp_pas>;
+	};
 
-		status = "disabled";
+	modem_pas: remoteproc-mss@04000000 {
+		compatible = "qcom,pebble-modem-pas";
+		reg = <0x0 0x4000000 0x0 0x10000>;
+		status = "ok";
+
+		clocks = <&rpmhcc RPMH_CXO_CLK>;
+		clock-names = "xo";
+
+		cx-supply = <&VDD_CX_LEVEL>;
+		cx-uV-uA = <RPMH_REGULATOR_LEVEL_TURBO 100000>;
+		mx-supply = <&VDD_MXA_LEVEL>;
+		mx-uV-uA = <RPMH_REGULATOR_LEVEL_TURBO 100000>;
+		reg-names = "cx", "mx";
+
+		qcom,qmp = <&aoss_qmp>;
+
+		interconnects = <&mc_virt MASTER_LLCC &mc_virt SLAVE_EBI1>,
+				<&aggre_noc MASTER_CRYPTO &mc_virt SLAVE_EBI1>;
+		interconnect-names = "rproc_ddr", "crypto_ddr";
+
+		memory-region = <&mpss_mem &q6_mpss_dtb_mem &system_cma &dsm_partition_1_mem &dsm_partition_2_mem &mpss_crashdump_overlay_mem>;
+		firmware-name = "modem.mdt", "modem_dtb.mdt";
+
+		/* Inputs from mss */
+		interrupts-extended = <&intc GIC_ESPI 328 IRQ_TYPE_EDGE_RISING>,
+					<&modem_smp2p_in 0 0>,
+					<&modem_smp2p_in 2 0>,
+					<&modem_smp2p_in 1 0>,
+					<&modem_smp2p_in 3 0>,
+					<&modem_smp2p_in 7 0>;
+
+		interrupt-names = "wdog",
+				"fatal",
+				"handover",
+				"ready",
+				"stop-ack",
+				"shutdown-ack";
+
+		/* Outputs to mss */
+		qcom,smem-states = <&modem_smp2p_out 0>;
+		qcom,smem-state-names = "stop";
+
+		glink-edge {
+			qcom,remote-pid = <1>;
+			transport = "smem";
+			mboxes = <&ipcc_mproc IPCC_MPROC_MPSS
+				  IPCC_MPROC_SIGNAL_GLINK_QMP>;
+			mbox-names = "mpss_smem";
+			interrupt-parent = <&ipcc_mproc>;
+			interrupts = <IPCC_MPROC_MPSS
+				      IPCC_MPROC_SIGNAL_GLINK_QMP
+				      IRQ_TYPE_EDGE_RISING>;
+
+			label = "modem";
+			qcom,glink-label = "mpss";
+
+			qcom,modem_qrtr {
+				qcom,glink-channels = "IPCRTR";
+				qcom,low-latency;
+				qcom,intents = <0x800  5
+						0x2000 3
+						0x4400 2>;
+			};
+
+			qcom,modem_ds {
+				qcom,glink-channels = "DS";
+				qcom,intents = <0x4000 0x2>;
+			};
+		};
 	};
 
 	adsp_pas: remoteproc-adsp@07000000 {
-		compatible = "qcom,art-adsp-pas";
+		compatible = "qcom,pebble-adsp-pas";
 		reg = <0x0 0x07000000 0x0 0x10000>;
+		status = "ok";
 
-		status = "disabled";
+		cx-supply = <&VDD_LPI_CX_LEVEL>;
+		cx-uV-uA = <RPMH_REGULATOR_LEVEL_TURBO 0>;
+		mx-supply = <&VDD_LPI_MX_LEVEL>;
+		mx-uV-uA = <RPMH_REGULATOR_LEVEL_TURBO 0>;
+		reg-names = "cx", "mx";
+
+		clocks = <&rpmhcc RPMH_CXO_CLK>;
+		clock-names = "xo";
+
+		qcom,qmp = <&aoss_qmp>;
+
+		interconnects = <&lpass_lpicx_noc MASTER_LPASS_PROC &mc_virt SLAVE_EBI1>,
+				<&aggre_noc MASTER_CRYPTO &mc_virt SLAVE_EBI1>;
+		interconnect-names = "rproc_ddr", "crypto_ddr";
+
+		firmware-name = "adsp.mdt", "adsp_dtb.mdt";
+
+		memory-region = <&adspslpi_mem &q6_adsp_dtb_mem>;
+
+		/* Inputs from ssc */
+		interrupts-extended = <&pdc 6 IRQ_TYPE_EDGE_RISING>,
+					<&adsp_smp2p_in 0 0>,
+					<&adsp_smp2p_in 2 0>,
+					<&adsp_smp2p_in 1 0>,
+					<&adsp_smp2p_in 3 0>,
+					<&adsp_smp2p_in 7 0>;
+
+		interrupt-names = "wdog",
+				"fatal",
+				"handover",
+				"ready",
+				"stop-ack",
+				"shutdown-ack";
+
+		/* Outputs to turing */
+		qcom,smem-states = <&adsp_smp2p_out 0>;
+		qcom,smem-state-names = "stop";
+
+		remoteproc_adsp_glink: glink-edge {
+			qcom,remote-pid = <2>;
+			transport = "smem";
+			mboxes = <&ipcc_mproc IPCC_MPROC_LPASS
+				  IPCC_MPROC_SIGNAL_GLINK_QMP>;
+			mbox-names = "adsp_smem";
+			interrupt-parent = <&ipcc_mproc>;
+			interrupts = <IPCC_MPROC_LPASS
+				      IPCC_MPROC_SIGNAL_GLINK_QMP
+				      IRQ_TYPE_EDGE_RISING>;
+
+			label = "adsp";
+			qcom,glink-label = "lpass";
+
+			qcom,adsp_qrtr {
+				qcom,glink-channels = "IPCRTR";
+				qcom,net-id = <2>;
+				qcom,intents = <0x800  5
+						0x2000 3
+						0x4400 2>;
+
+				qcom,no-wake-svc = <0x190>;
+			};
+
+			qcom,msm_adspsleepmon_rpmsg {
+				compatible = "qcom,msm-adspsleepmon-rpmsg";
+				qcom,glink-channels = "sleepmonglink-apps-adsp";
+				qcom,intents = <0x1000 8>;
+			};
+		};
 	};
 
 	cdsp_pas: remoteproc-cdsp@26300000 {
-		compatible = "qcom,art-cdsp-pas";
+		compatible = "qcom,pebble-cdsp-pas";
 		reg = <0x0 0x26300000 0x0 0x10000>;
+		status = "ok";
 
-		status = "disabled";
+		cx-supply = <&VDD_CX_LEVEL>;
+		cx-uV-uA = <RPMH_REGULATOR_LEVEL_TURBO 100000>;
+		mx-supply = <&VDD_MXC_LEVEL>;
+		mx-uV-uA = <RPMH_REGULATOR_LEVEL_TURBO 100000>;
+		nsp-supply = <&VDD_NSP1_LEVEL>;
+		nsp-uV-uA = <RPMH_REGULATOR_LEVEL_TURBO 100000>;
+		reg-names = "cx","mx","nsp";
+
+		firmware-name = "cdsp.mdt", "cdsp_dtb.mdt";
+		memory-region = <&cdsp_mem &q6_cdsp_dtb_mem>;
+
+		clocks = <&rpmhcc RPMH_CXO_CLK>;
+		clock-names = "xo";
+
+		qcom,qmp = <&aoss_qmp>;
+
+		interconnects = <&nsp_noc MASTER_CDSP_PROC &mc_virt SLAVE_EBI1>,
+				<&aggre_noc MASTER_CRYPTO &mc_virt SLAVE_EBI1>;
+		interconnect-names = "rproc_ddr", "crypto_ddr";
+
+		/* Inputs from turing */
+		interrupts-extended = <&intc GIC_ESPI 642 IRQ_TYPE_EDGE_RISING>,
+					<&cdsp_smp2p_in 0 0>,
+					<&cdsp_smp2p_in 2 0>,
+					<&cdsp_smp2p_in 1 0>,
+					<&cdsp_smp2p_in 3 0>,
+					<&cdsp_smp2p_in 7 0>;
+
+		interrupt-names = "wdog",
+				"fatal",
+				"handover",
+				"ready",
+				"stop-ack",
+				"shutdown-ack";
+
+		/* Outputs to turing */
+		qcom,smem-states = <&cdsp_smp2p_out 0>;
+		qcom,smem-state-names = "stop";
+
+		remoteproc_cdsp_glink: glink-edge {
+			qcom,remote-pid = <5>;
+			transport = "smem";
+			mboxes = <&ipcc_mproc IPCC_MPROC_CDSP
+				  IPCC_MPROC_SIGNAL_GLINK_QMP>;
+			mbox-names = "cdsp_smem";
+			interrupt-parent = <&ipcc_mproc>;
+			interrupts = <IPCC_MPROC_CDSP
+				      IPCC_MPROC_SIGNAL_GLINK_QMP
+				      IRQ_TYPE_EDGE_RISING>;
+
+			label = "cdsp";
+			qcom,glink-label = "cdsp";
+
+			#address-cells = <2>;
+			#size-cells = <2>;
+
+			qcom,cdsp_qrtr {
+				qcom,glink-channels = "IPCRTR";
+				qcom,intents = <0x800  5
+						0x2000 3
+						0x4400 2>;
+			};
+
+			qcom,msm_cdsprm_rpmsg {
+				compatible = "qcom,msm-cdsprm-rpmsg";
+				qcom,glink-channels = "cdsprmglink-apps-dsp";
+				qcom,intents = <0x20 12
+						0xF00 12>;
+
+				msm_cdsp_rm: qcom,msm_cdsp_rm {
+					compatible = "qcom,msm-cdsp-rm";
+					qcom,qos-cores = <0 1>;
+					qcom,qos-latency-us = <70>;
+					qcom,qos-maxhold-ms = <20>;
+				};
+			};
+
+			qcom,cdsp_mpam_rpmsg {
+				qcom,glink-channels = "mpam-glink-apps-dsp";
+			};
+		};
 	};
 
 	soccp_pas: remoteproc-soccp@a0480000 {
-		compatible = "qcom,art-soccp-pas";
+		compatible = "qcom,pebble-soccp-pas";
 		reg = <0x0 0xa0480000 0x0 0x10000>;
+		status = "ok";
 
-		status = "disabled";
+		cx-supply = <&VDD_CX_LEVEL>;
+		cx-uV-uA = <RPMH_REGULATOR_LEVEL_LOW_SVS 0>;
+		mx-supply = <&VDD_MX_LEVEL>;
+		mx-uV-uA = <RPMH_REGULATOR_LEVEL_LOW_SVS 0>;
+		reg-names = "cx", "mx";
+
+		clocks = <&rpmhcc RPMH_CXO_CLK>;
+		clock-names = "xo";
+
+		firmware-name = "soccp.mbn", "soccp_dtb.mbn";
+		memory-region = <&soccp_mem &soccp_dtb_mem>;
+
+		interconnects = <&aggre_noc MASTER_SOCCP_PROC &mc_virt SLAVE_EBI1>,
+				<&gem_noc MASTER_APPSS_PROC &cnoc_main SLAVE_SOCCP>;
+		interconnect-names = "rproc_ddr", "rproc_cnoc";
+
+		/* Inputs from SOCCP */
+		interrupts-extended = <&intc GIC_ESPI 231 IRQ_TYPE_EDGE_RISING>,
+					<&soccp_smp2p_in 0 0>,
+					<&soccp_smp2p_in 1 0>,
+					<&soccp_smp2p_in 3 0>,
+					<&soccp_smp2p_in 2 0>,
+					<&soccp_smp2p_in 9 0>,
+					<&soccp_smp2p_in 10 0>;
+
+		interrupt-names = "wdog",
+				"fatal",
+				"ready",
+				"stop-ack",
+				"handover",
+				"pong",
+				"wake-ack";
+
+		/* Outputs to soccp */
+		qcom,smem-states = <&soccp_smp2p_out 0>, <&soccp_smp2p_out 10>, <&soccp_smp2p_out 9>, <&soccp_smp2p_out 8>;
+		qcom,smem-state-names = "stop", "wakeup", "sleep", "ping";
+
+		glink-edge {
+			qcom,remote-pid = <19>;
+			transport = "smem";
+			mboxes = <&ipcc_mproc IPCC_MPROC_SOCCP
+				  IPCC_MPROC_SIGNAL_GLINK_QMP>;
+			mbox-names = "soccp_smem";
+			interrupt-parent = <&ipcc_mproc>;
+			interrupts = <IPCC_MPROC_SOCCP
+				      IPCC_MPROC_SIGNAL_GLINK_QMP
+				      IRQ_TYPE_EDGE_RISING>;
+
+			label = "soccp";
+			qcom,glink-label = "soccp";
+
+			qcom,soccp_qrtr {
+				qcom,glink-channels = "IPCRTR";
+				qcom,intents = <0x800  5
+						0x2000 3
+						0x4400 2>;
+			};
+
+			pmic-glink-rpmsg {
+				qcom,glink-channels = "PMIC_RTR_SOCCP_APPS";
+			};
+
+			pmic-glink-log-rpmsg {
+				qcom,glink-channels = "PMIC_LOGS_SOCCP_APPS";
+				qcom,intents = <0x800 5
+						0xc00 3
+						0x2000 1>;
+			};
+		};
 	};
 
 	pmic_arbiter: arbiter@c400000 {
@@ -1315,8 +7115,189 @@
 	wpss_pas: remoteproc-wpss@9e300000 {
 		compatible = "qcom,pebble-wpss-pas";
 		reg = <0x0 0x9e300000 0x0 0x10000>;
+		status = "ok";
 
-		status = "disabled";
+		memory-region = <&wpss_mem &q6_wpss_dtb_mem>;
+
+		firmware-name = "wcn7750/wpss.mdt", "wcn7750/wpss_dtb.mdt";
+
+		clocks = <&rpmhcc RPMH_CXO_CLK>;
+		clock-names = "xo";
+
+		cx-supply = <&VDD_CX_LEVEL>;
+		cx-uV-uA = <RPMH_REGULATOR_LEVEL_TURBO 100000>;
+		mx-supply = <&VDD_MX_LEVEL>;
+		mx-uV-uA = <RPMH_REGULATOR_LEVEL_TURBO 100000>;
+		reg-names = "cx","mx";
+
+		qcom,qmp = <&aoss_qmp>;
+
+		/* Inputs from wpss */
+		interrupts-extended = <&intc GIC_ESPI 115 IRQ_TYPE_EDGE_RISING>,
+				      <&wpss_smp2p_in 0 0>,
+				      <&wpss_smp2p_in 2 0>,
+				      <&wpss_smp2p_in 1 0>,
+				      <&wpss_smp2p_in 3 0>,
+				      <&wpss_smp2p_in 7 0>;
+
+		interrupt-names = "wdog",
+				   "fatal",
+				   "handover",
+				   "ready",
+				   "stop-ack",
+				   "shutdown-ack";
+
+		/* Outputs to wpss */
+		qcom,smem-states = <&wpss_smp2p_out 0>;
+		qcom,smem-state-names = "stop";
+
+		glink-edge {
+			qcom,remote-pid = <13>;
+			transport = "smem";
+			mboxes = <&ipcc_mproc IPCC_MPROC_WPSS
+				  IPCC_MPROC_SIGNAL_GLINK_QMP>;
+			mbox-names = "wpss_smem";
+			interrupt-parent = <&ipcc_mproc>;
+			interrupts = <IPCC_MPROC_WPSS
+					  IPCC_MPROC_SIGNAL_GLINK_QMP
+					  IRQ_TYPE_EDGE_RISING>;
+
+			label = "wpss";
+			qcom,glink-label = "wpss";
+
+			qcom,wpss_qrtr {
+				qcom,glink-channels = "IPCRTR";
+				qcom,intents = <0x800  5
+						0x2000 3
+						0x4400 2>;
+			};
+		};
+	};
+
+	qcom,glink {
+		compatible = "qcom,glink";
+	};
+
+	qcom,glinkpkt {
+		compatible = "qcom,glinkpkt";
+
+		qcom,glinkpkt-ctrl-cdsp {
+			qcom,glinkpkt-edge = "cdsp";
+			qcom,glinkpkt-ch-name = "LOOPBACK_CTL_CDSP";
+			qcom,glinkpkt-dev-name = "glink_pkt_ctrl_cdsp";
+		};
+
+		qcom,glinkpkt-data-cdsp {
+			qcom,glinkpkt-edge = "cdsp";
+			qcom,glinkpkt-ch-name = "LOOPBACK_DATA_CDSP";
+			qcom,glinkpkt-dev-name = "glink_pkt_data_cdsp";
+		};
+
+		qcom,glinkpkt-ctrl-soccp {
+			qcom,glinkpkt-edge = "soccp";
+			qcom,glinkpkt-ch-name = "LOOPBACK_CTL_SOCCP";
+			qcom,glinkpkt-dev-name = "glink_pkt_ctrl_soccp";
+		};
+
+		qcom,glinkpkt-data-soccp {
+			qcom,glinkpkt-edge = "soccp";
+			qcom,glinkpkt-ch-name = "LOOPBACK_DATA_SOCCP";
+			qcom,glinkpkt-dev-name = "glink_pkt_data_soccp";
+		};
+
+		qcom,glinkpkt-ctrl-lpass {
+			qcom,glinkpkt-edge = "lpass";
+			qcom,glinkpkt-ch-name = "LOOPBACK_CTL_LPASS";
+			qcom,glinkpkt-dev-name = "glink_pkt_ctrl_lpass";
+		};
+
+		qcom,glinkpkt-data-lpass {
+			qcom,glinkpkt-edge = "lpass";
+			qcom,glinkpkt-ch-name = "LOOPBACK_DATA_LPASS";
+			qcom,glinkpkt-dev-name = "glink_pkt_data_lpass";
+		};
+
+		qcom,glinkpkt-ctrl-mpss {
+			qcom,glinkpkt-edge = "mpss";
+			qcom,glinkpkt-ch-name = "LOOPBACK_CTL_MPSS";
+			qcom,glinkpkt-dev-name = "glink_pkt_ctrl_mpss";
+		};
+
+		qcom,glinkpkt-data-mpss {
+			qcom,glinkpkt-edge = "mpss";
+			qcom,glinkpkt-ch-name = "LOOPBACK_DATA_MPSS";
+			qcom,glinkpkt-dev-name = "glink_pkt_data_mpss";
+		};
+
+		qcom,glinkpkt-at-mdm0 {
+			qcom,glinkpkt-edge = "mpss";
+			qcom,glinkpkt-ch-name = "DS";
+			qcom,glinkpkt-dev-name = "at_mdm0";
+		};
+
+		qcom,glinkpkt-apr-apps2 {
+			qcom,glinkpkt-edge = "adsp";
+			qcom,glinkpkt-ch-name = "apr_apps2";
+			qcom,glinkpkt-dev-name = "apr_apps2";
+		};
+
+		qcom,glinkpkt-data40-cntl {
+			qcom,glinkpkt-edge = "mpss";
+			qcom,glinkpkt-ch-name = "DATA40_CNTL";
+			qcom,glinkpkt-dev-name = "smdcntl8";
+		};
+
+		qcom,glinkpkt-data1 {
+			qcom,glinkpkt-edge = "mpss";
+			qcom,glinkpkt-ch-name = "DATA1";
+			qcom,glinkpkt-dev-name = "smd7";
+		};
+
+		qcom,glinkpkt-data4 {
+			qcom,glinkpkt-edge = "mpss";
+			qcom,glinkpkt-ch-name = "DATA4";
+			qcom,glinkpkt-dev-name = "smd8";
+		};
+
+		qcom,glinkpkt-data11 {
+			qcom,glinkpkt-edge = "mpss";
+			qcom,glinkpkt-ch-name = "DATA11";
+			qcom,glinkpkt-dev-name = "smd11";
+		};
+
+		qcom,glinkpkt-qmc-dma {
+			qcom,glinkpkt-edge = "mpss";
+			qcom,glinkpkt-ch-name = "QMC_DMA_LINE";
+			qcom,glinkpkt-dev-name = "qmc_dma";
+			qcom,glinkpkt-enable-ch-close;
+		};
+
+		qcom,glinkpkt-qmc-cma {
+			qcom,glinkpkt-edge = "mpss";
+			qcom,glinkpkt-ch-name = "QMC_CMA_LINE";
+			qcom,glinkpkt-dev-name = "qmc_cma";
+			qcom,glinkpkt-enable-ch-close;
+		};
+
+		qcom,glinkpkt-ims-sub-1 {
+			qcom,glinkpkt-edge = "mpss";
+			qcom,glinkpkt-ch-name = "Ims_dc_sub1";
+			qcom,glinkpkt-dev-name = "ims_dc_sub1";
+			qcom,glinkpkt-enable-ch-close;
+		};
+
+		qcom,glinkpkt-ims-sub-2 {
+			qcom,glinkpkt-edge = "mpss";
+			qcom,glinkpkt-ch-name = "Ims_dc_sub2";
+			qcom,glinkpkt-dev-name = "ims_dc_sub2";
+			qcom,glinkpkt-enable-ch-close;
+		};
+
+		qcom,glinkpkt-xpan_control {
+			qcom,glinkpkt-edge = "adsp";
+			qcom,glinkpkt-ch-name = "bt_cp_ctrl";
+			qcom,glinkpkt-dev-name = "bt_cp_ctrl";
+		};
 	};
 
 	clocks {
@@ -1377,73 +7358,403 @@
 		};
 	};
 
-	rpmhcc: clock-controller {
-		compatible = "fixed-clock";
-		clock-output-names = "rpmh_clocks";
-		clock-frequency = <19200000>;
-		#clock-cells = <1>;
-	};
-
 	cambistmclkcc: clock-controller@1760000 {
-		compatible = "qcom,dummycc";
-		clock-output-names = "cambistmclkcc_clocks";
+		compatible = "qcom,art-cambistmclkcc", "syscon";
+		reg = <0x0 0x1760000 0x0 0x6000>;
+		reg-name = "cc_base";
+		vdd_mx-supply = <&VDD_MX_LEVEL>;
+		clocks = <&rpmhcc RPMH_CXO_CLK>,
+			 <&sleep_clk>,
+			 <&gcc GCC_CAM_BIST_MCLK_AHB_CLK>;
+		clock-names = "bi_tcxo",
+			      "sleep_clk",
+			      "iface";
 		#clock-cells = <1>;
 		#reset-cells = <1>;
 	};
 
+	camcc_crmc: syscon@954a600 {
+		compatible = "syscon";
+		reg = <0x0 0x954a600 0x0 0x2000>;
+	};
+
 	camcc: clock-controller@956d000 {
-		compatible = "qcom,dummycc";
-		clock-output-names = "camcc_clocks";
+		compatible = "qcom,pebble-camcc", "syscon";
+		reg = <0x0 0x956d000 0x0 0x80000>;
+		reg-name = "cc_base";
+		vdd_mm-supply = <&VDD_MM_LEVEL>;
+		vdd_mx-supply = <&VDD_MX_LEVEL>;
+		vdd_mxc-supply = <&VDD_MXC_LEVEL>;
+		vdd_cx-supply = <&VDD_CX_LEVEL>;
+		vdd_mm_mxc_voter-supply = <&VDD_MM_MXC_VOTER_LEVEL>;
+		clocks = <&rpmhcc RPMH_CXO_CLK>,
+			 <&rpmhcc RPMH_CXO_CLK_A>,
+			 <&sleep_clk>,
+			 <&gcc GCC_CAMERA_AHB_CLK>;
+		clock-names = "bi_tcxo",
+			      "bi_tcxo_ao",
+			      "sleep_clk",
+			      "iface";
+		interconnects = <&mmss_noc MASTER_CAMNOC_HF &mc_virt SLAVE_EBI1>;
+		interconnect-names = "cam-to-ddr";
+		qcom,cam_crm-crmc = <&camcc_crmc>;
 		#clock-cells = <1>;
 		#reset-cells = <1>;
 		#power-domain-cells = <1>;
 	};
 
 	evacc: clock-controller@24f0000 {
-		compatible = "qcom,dummycc";
-		clock-output-names = "evacc_clocks";
+		compatible = "qcom,pebble-evacc", "syscon";
+		reg = <0x0 0x024f0000 0x0 0x10000>;
+		reg-name = "cc_base";
+		vdd_mm-supply = <&VDD_MM_LEVEL>;
+		vdd_mxc-supply = <&VDD_MXC_LEVEL>;
+		vdd_mm_mxc_voter-supply = <&VDD_MM_MXC_VOTER_LEVEL>;
+		clocks = <&rpmhcc RPMH_CXO_CLK>,
+			<&gcc GCC_EVA_AHB_CLK> ;
+		clock-names = "bi_tcxo", "iface";
 		#clock-cells = <1>;
 		#reset-cells = <1>;
 		#power-domain-cells = <1>;
 	};
 
 	gcc: clock-controller@100000 {
-		compatible = "qcom,dummycc";
-		clock-output-names = "gcc_clocks";
+		compatible = "qcom,pebble-gcc", "syscon";
+		reg = <0x0 0x100000 0x0 0x1f4200>;
+		reg-name = "cc_base";
+		vdd_cx-supply = <&VDD_CX_LEVEL>;
+		vdd_mx-supply = <&VDD_MX_LEVEL>;
+		clocks = <&rpmhcc RPMH_CXO_CLK>,
+			 <&pcie_0_pipe_clk>,
+			 <&pcie_1_pipe_clk>,
+			 <&sleep_clk>,
+			 <&ufs_phy_rx_symbol_0_clk>,
+			 <&ufs_phy_rx_symbol_1_clk>,
+			 <&ufs_phy_tx_symbol_0_clk>,
+			 <&usb3_phy_wrapper_gcc_usb30_pipe_clk>;
+		clock-names = "bi_tcxo",
+			      "pcie_0_pipe_clk",
+			      "pcie_1_pipe_clk",
+			      "sleep_clk",
+			      "ufs_phy_rx_symbol_0_clk",
+			      "ufs_phy_rx_symbol_1_clk",
+			      "ufs_phy_tx_symbol_0_clk",
+			      "usb3_phy_wrapper_gcc_usb30_pipe_clk";
 		#clock-cells = <1>;
 		#reset-cells = <1>;
 		#power-domain-cells = <1>;
 	};
 
 	gpucc: clock-controller@3d90000 {
-		compatible = "qcom,dummycc";
-		clock-output-names = "gpucc_clocks";
+		compatible = "qcom,pebble-gpucc", "syscon";
+		reg = <0x0 0x03d90000 0x0 0x9800>;
+		reg-name = "cc_base";
+		vdd_cx-supply = <&VDD_CX_LEVEL>;
+		vdd_mx-supply = <&VDD_MX_LEVEL>;
+		vdd_gmxc-supply = <&VDD_GFX_MXC_LEVEL>;
+		clocks = <&rpmhcc RPMH_CXO_CLK>,
+			 <&gcc GCC_GPU_GPLL0_CLK_SRC>,
+			 <&gcc GCC_GPU_GPLL0_DIV_CLK_SRC>;
+		clock-names = "bi_tcxo",
+			      "gpll0_out_main",
+			      "gpll0_out_main_div";
 		#clock-cells = <1>;
 		#reset-cells = <1>;
 		#power-domain-cells = <1>;
 	};
 
 	gxclkctl: clock-controller@3d68024 {
-		compatible = "qcom,dummycc";
-		clock-output-names = "gxclkctl_clocks";
-		#clock-cells = <1>;
-		#reset-cells = <1>;
+		compatible = "qcom,art-gx_clkctl";
+		reg = <0x0 0x3d68024 0x0 0x8>;
+		reg-name = "cc_base";
+		power-domains = <&gpucc GPU_CC_CX_GDSC>;
+		vdd_gfx-supply = <&VDD_GFX_GFX_MXC_VOTER_LEVEL>;
 		#power-domain-cells = <1>;
 	};
 
 	tcsrcc: clock-controller@3b13040 {
-		compatible = "qcom,dummycc";
+		compatible = "qcom,art-tcsrcc", "syscon";
 		clock-output-names = "tcsrcc_clocks";
+		reg = <0x0 0x3b13040 0x0 0x50>;
+		reg-name = "cc_base";
 		#clock-cells = <1>;
 		#reset-cells = <1>;
 	};
 
 	videocc: clock-controller@20f0000 {
-		compatible = "qcom,dummycc";
-		clock-output-names = "videocc_clocks";
+		compatible = "qcom,pebble-videocc", "syscon";
+		reg = <0x0 0x20f0000 0x0 0x10000>;
+		reg-name = "cc_base";
+		vdd_mm-supply = <&VDD_MM_LEVEL>;
+		vdd_mxc-supply = <&VDD_MXC_LEVEL>;
+		vdd_mm_mxc_voter-supply = <&VDD_MM_MXC_VOTER_LEVEL>;
+		clocks = <&rpmhcc RPMH_CXO_CLK>,
+			<&rpmhcc RPMH_CXO_CLK_A>,
+			 <&gcc GCC_VIDEO_AHB_CLK>;
+		clock-names = "bi_tcxo",
+				"bi_tcxo_ao",
+				"iface";
 		#clock-cells = <1>;
 		#reset-cells = <1>;
 		#power-domain-cells = <1>;
+	};
+
+	apsscc: syscon@17c00000 {
+		compatible = "syscon";
+		reg = <0x0 0x17c00000 0x0 0x1dc0000>;
+	};
+
+	gxclkctldebugcc: syscon@3d64000 {
+		compatible = "syscon";
+		reg = <0x0 0x3d64000 0x0 0x5000>;
+	};
+
+	mccc: syscon@310ba000 {
+		compatible = "syscon";
+		reg = <0x0 0x310ba000 0x0 0x800>;
+	};
+
+	debugcc: clock-controller@0 {
+		compatible = "qcom,pebble-debugcc";
+		qcom,apsscc = <&apsscc>;
+		qcom,cambistmclkcc = <&cambistmclkcc>;
+		qcom,camcc = <&camcc>;
+		qcom,evacc = <&evacc>;
+		qcom,gcc = <&gcc>;
+		qcom,gpucc = <&gpucc>;
+		qcom,gxclkctl = <&gxclkctldebugcc>;
+		qcom,tcsrcc = <&tcsrcc>;
+		qcom,videocc = <&videocc>;
+		qcom,mccc = <&mccc>;
+		clocks = <&rpmhcc RPMH_CXO_CLK>,
+			 <&cambistmclkcc 0>,
+			 <&camcc 0>,
+			 <&evacc 0>,
+			 <&gcc 0>,
+			 <&gpucc 0>,
+			 <&tcsrcc 0>,
+			 <&videocc 0>;
+		clock-names = "xo_clk_src",
+			      "cambistmclkcc",
+			      "camcc",
+			      "evacc",
+			      "gcc",
+			      "gpucc",
+			      "tcsrcc",
+			      "videocc";
+		#clock-cells = <1>;
+	};
+
+	ufsphy_mem: ufsphy_mem@1d80000 {
+		reg = <0x0 0x1d80000 0x0 0x4000>;
+		reg-names = "phy_mem";
+		#phy-cells = <0>;
+
+		power-domains = <&gcc GCC_UFS_MEM_PHY_GDSC>;
+		lanes-per-direction = <2>;
+		clock-names = "ref_clk_src",
+			      "ref_aux_clk", "qref_clk",
+			      "rx_sym0_mux_clk", "rx_sym1_mux_clk", "tx_sym0_mux_clk",
+			      "rx_sym0_phy_clk", "rx_sym1_phy_clk", "tx_sym0_phy_clk";
+		clocks = <&rpmhcc RPMH_CXO_CLK>,
+			 <&gcc GCC_UFS_PHY_PHY_AUX_CLK>,
+			 <&tcsrcc TCSR_UFS_CLKREF_EN>,
+			 <&gcc GCC_UFS_PHY_RX_SYMBOL_0_CLK_SRC>,
+			 <&gcc GCC_UFS_PHY_RX_SYMBOL_1_CLK_SRC>,
+			 <&gcc GCC_UFS_PHY_TX_SYMBOL_0_CLK_SRC>,
+			 <&ufs_phy_rx_symbol_0_clk>,
+			 <&ufs_phy_rx_symbol_1_clk>,
+			 <&ufs_phy_tx_symbol_0_clk>;
+
+		resets = <&ufshc_mem 0>;
+		status = "disabled";
+	};
+
+	ufshc_dma_resv: ufshc_dma_resv_region {
+		/*
+		 * Restrict IOVA mappings for UFSHC buffers to the 3 GB region
+		 * from 0x1000 - 0xffffffff.
+		 */
+		iommu-addresses = <&ufshc_mem 0x0 0x0 0x0 0x1000>;
+	};
+
+	ufshc_opp_table: ufshc-opp-table {
+		compatible = "operating-points-v2";
+
+		// LOW_SVS initial support for HS-G2.
+		opp-100000000 {
+			opp-hz = /bits/ 64 <100000000>,
+				 /bits/ 64 <0>,
+				 /bits/ 64 <0>,
+				 /bits/ 64 <100000000>,
+				 /bits/ 64 <100000000>,
+				 /bits/ 64 <0>,
+				 /bits/ 64 <0>,
+				 /bits/ 64 <0>,
+				 /bits/ 64 <0>;
+			opp-level = <2>; /* HS-G2 */
+		};
+
+		// NOM/TURBO initial support for HS-G6.
+		opp-450000000 {
+			opp-hz = /bits/ 64 <450000000>,
+				 /bits/ 64 <0>,
+				 /bits/ 64 <0>,
+				 /bits/ 64 <403000000>,
+				 /bits/ 64 <403000000>,
+				 /bits/ 64 <0>,
+				 /bits/ 64 <0>,
+				 /bits/ 64 <0>,
+				 /bits/ 64 <0>;
+			opp-level = <6>; /* HS-G6 */
+		};
+	};
+
+	ufshc_mem: ufshc@1d84000 {
+		compatible = "qcom,ufshc";
+		#address-cells = <2>;
+		#size-cells = <2>;
+		reg = <0x0 0x1d84000 0x0 0x3000>,
+		      <0x0 0x1da0000 0x0 0x15000>,
+		      <0x0 0x1d88000 0x0 0x18000>;
+		reg-names = "ufs_mem", "mcq", "ice";
+
+		interrupts = <GIC_ESPI 329 IRQ_TYPE_LEVEL_HIGH>;
+		phys = <&ufsphy_mem>;
+		phy-names = "ufsphy";
+		#reset-cells = <1>;
+
+		qcom,cluster-mask = <0x07 0x38 0xd0>;
+
+		/* affine cpu for each CQ starting from CQ:0 to CQ:max_cqs */
+		qcom,esi-affinity-mask = <2 2 1 5 5 4 7 7>;
+
+		power-domains = <&gcc GCC_UFS_PHY_GDSC>;
+		lanes-per-direction = <2>;
+
+		clock-names =
+			"core_clk",
+			"bus_aggr_clk",
+			"iface_clk",
+			"core_clk_unipro",
+			"core_clk_ice",
+			"ref_clk",
+			"tx_lane0_sync_clk",
+			"rx_lane0_sync_clk",
+			"rx_lane1_sync_clk";
+		clocks =
+			<&gcc GCC_UFS_PHY_AXI_CLK>,
+			<&gcc GCC_AGGRE_UFS_PHY_AXI_CLK>,
+			<&gcc GCC_UFS_PHY_AHB_CLK>,
+			<&gcc GCC_UFS_PHY_UNIPRO_5_CORE_CLK>,
+			<&gcc GCC_UFS_PHY_ICE_CORE_CLK>,
+			<&rpmhcc RPMH_LN_BB_CLK3>,
+			<&gcc GCC_UFS_PHY_TX_SYMBOL_0_CLK>,
+			<&gcc GCC_UFS_PHY_RX_SYMBOL_0_CLK>,
+			<&gcc GCC_UFS_PHY_RX_SYMBOL_1_CLK>;
+
+		operating-points-v2 = <&ufshc_opp_table>;
+
+		interconnects = <&aggre_noc MASTER_UFS_MEM &mc_virt SLAVE_EBI1>,
+		      <&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_UFS_MEM_CFG>;
+		interconnect-names = "ufs-ddr", "cpu-ufs";
+
+		/* set the dependency that smmu being probed before ufs */
+		depends-on-supply = <&apps_smmu>;
+
+		iommus = <&apps_smmu 0x60 0x0>;
+		qcom,iommu-dma = "fastmap";
+		qcom,iommu-msi-size = <0x1000>;
+		msi-parent = <&gic_its 0x60>;
+		memory-region = <&ufshc_dma_resv>;
+		dma-coherent;
+
+		qcom,max-cpus = <8>;
+
+		reset-gpios = <&tlmm 226 GPIO_ACTIVE_LOW>;
+		resets = <&gcc GCC_UFS_PHY_BCR>;
+		reset-names = "rst";
+
+		status = "disabled";
+
+		qos0 {
+			vote = <44>;
+			perf;
+		};
+
+		qos1 {
+			vote = <44>;
+		};
+	};
+
+	qcom,rmtfs_sharedmem@0 {
+		compatible = "qcom,sharedmem-uio";
+		reg = <0x0 0x0 0x0 0x680000>;
+		reg-names = "rmtfs";
+		qcom,client-id = <0x00000001>;
+	};
+
+	sdhc_2_dma_resv: sdhc_2_dma_resv_region {
+		/*
+		 * Restrict IOVA mappings for SDHC2 buffers to the 256 MB region
+		 * from 0x40000000 - 0x4fffffff.
+		 */
+		iommu-addresses = <&sdhc_2 0x0 0x0 0x0 0x40000000>,
+				  <&sdhc_2 0x0 0x50000000 0xffffffff 0xb0000000>;
+	};
+
+	sdhc_2: mmc@1C44000 {
+		compatible = "qcom,sdhci-msm-v5";
+		reg = <0x0 0x1C44000 0x0 0x1000>;
+		reg-names = "hc";
+
+		interrupts = <GIC_SPI 207 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 223 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-names = "hc_irq", "pwr_irq";
+
+		clocks = <&gcc GCC_SDCC2_AHB_CLK>,
+			 <&gcc GCC_SDCC2_APPS_CLK>,
+			 <&rpmhcc RPMH_CXO_CLK>;
+		clock-names = "iface", "core", "xo";
+
+		interconnects = <&aggre_noc MASTER_SDCC_2 QCOM_ICC_TAG_ALWAYS
+				 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
+				<&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
+				 &config_noc SLAVE_SDCC_2 QCOM_ICC_TAG_ACTIVE_ONLY>;
+		interconnect-names = "sdhc-ddr", "cpu-sdhc";
+
+		operating-points-v2 = <&sdhc2_opp_table>;
+
+		qcom,dll-config = <0x0007442C>;
+		qcom,ddr-config = <0x80040868>;
+
+		iommus = <&apps_smmu 0x140 0x0>;
+		dma-coherent;
+		qcom,iommu-dma = "fastmap";
+		memory-region = <&sdhc_2_dma_resv>;
+		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
+
+		bus-width = <4>;
+		max-sd-hs-hz = <37500000>;
+
+		resets = <&gcc GCC_SDCC2_BCR>;
+		status = "disabled";
+
+		sdhc2_opp_table: opp-table {
+			compatible = "operating-points-v2";
+
+			opp-100000000 {
+				opp-hz = /bits/ 64 <100000000>;
+				opp-peak-kBps = <160000 100000>;
+				opp-avg-kBps = <50000 0>;
+			};
+
+			opp-202000000 {
+				opp-hz = /bits/ 64 <202000000>;
+				opp-peak-kBps = <200000 120000>;
+				opp-avg-kBps = <104000 0>;
+			};
+		};
 	};
 
 	gunyah-cma-mem {
@@ -1550,7 +7861,9 @@
 		tuivm {
 			qcom,label = <0x08>;
 			qcom,vmid = <45>;
-			tlmm-vm-gpio-list = <&tlmm 28 0>;
+			tlmm-vm-gpio-list = <&tlmm 28 0 &tlmm 29 0 &tlmm 30 0 &tlmm 31 0 &tlmm 48 0
+					     &tlmm 49 0 &tlmm 50 0 &tlmm 51 0 &tlmm 210 0 &tlmm 86 0
+					     &tlmm 88 0 &tlmm 122 0 &tlmm 158 0>;
 		};
 	};
 
@@ -1560,10 +7873,31 @@
 		tlmm-vm-gpio-list = <&tlmm 28 0>;
 	};
 
+	thermal_zones: thermal-zones {
+	};
+
+	qcom,msm-adsprpc-mem {
+		compatible = "qcom,msm-adsprpc-mem-region";
+		memory-region = <&adsp_mem_heap>;
+		restrict-access;
+	};
 };
 
 #include "pebble-pinctrl.dtsi"
+#include "pebble-thermal.dtsi"
+#include "pebble-coresight.dtsi"
 #include "pebble-debug.dtsi"
 #include "pebble-regulators.dtsi"
 #include "pebble-usb.dtsi"
 #include "ipcc-test-pebble.dtsi"
+#include "pebble-pcie.dtsi"
+#include "msm-rdbg.dtsi"
+
+&i2c3 {
+	status = "okay";
+	wcd_usbss: wcd939x_i2c@e {
+		compatible = "qcom,wcd939x-i2c";
+		reg = <0xe>;
+		vdd-usb-cp-supply = <&L15B>;
+	};
+};

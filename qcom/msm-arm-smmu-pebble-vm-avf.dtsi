@@ -1,0 +1,64 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+
+/ {
+	vm-config {
+		vdevices {
+			vsmmu@2e00000 {
+				vdevice-type = "vsmmu-v2";
+				smmu-handle = <0x2e00000>;
+				num-cbs = <0xd>;
+				num-smrs = <0x1b>;
+				patch = "/soc/apps-smmu@2e00000";
+			};
+		};
+	};
+};
+
+&soc {
+	apps_smmu: apps-smmu@2e00000 {
+		/*
+		 * reg, #global-interrupts & interrupts  properties will
+		 * be added dynamically by bootloader.
+		 */
+		compatible = "qcom,qsmmu-v500", "qcom,virt-smmu";
+		#iommu-cells = <2>;
+		qcom,use-3-lvl-tables;
+		dma-coherent;
+
+		qcom,actlr =
+				/* Camera IPA*/
+				<0x1408 0x0020 0x00000001>,
+				<0x1410 0x0000 0x00000001>,
+				<0x1441 0x0000 0x00000001>,
+				<0x1461 0x0000 0x00000001>,
+				<0x1481 0x0000 0x00000001>,
+				<0x14c2 0x0000 0x00000001>,
+				<0x1582 0x0000 0x00000001>,
+
+				/*Camera non-IFE */
+				<0x14f0 0x0000 0x00000103>,
+				<0x14e8 0x0000 0x00000103>,
+				<0x1430 0x0000 0x00000103>,
+				<0x1808 0x0000 0x00000103>,
+				<0x1810 0x0000 0x00000103>,
+
+				/* Compute */
+				<0x080b 0x0000 0x00000303>,
+				<0x080d 0x0000 0x00000303>,
+				<0x080e 0x0000 0x00000303>,
+
+				/* Display */
+				<0x0404 0x0002 0x00000001>,
+				<0x15a5 0x0000 0x00000001>,
+
+				/* EVA */
+				<0x1501 0x0020 0x00000103>,
+				<0x1525 0x0000 0x00000103>;
+
+	};
+};

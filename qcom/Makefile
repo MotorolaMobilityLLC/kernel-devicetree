@@ -30,6 +30,7 @@ ART_BOARDS += \
 		art-omtp-overlay.dtbo \
 		art-qrd-fig-qmp1000-overlay.dtbo \
 		art-qrd-fig-harmonium-overlay.dtbo \
+		art-qrd-fig-harmonium-165hz-overlay.dtbo \
 		art-rcm-fig-overlay.dtbo \
 		art-rcm-peach-sn300u-overlay.dtbo \
 		artl-qrd-fig-qmp1000-overlay.dtbo \
@@ -53,7 +54,8 @@ ARTH_BASE_DTB += arth.dtb
 
 ARTH_BOARDS += \
 		arth-mtp-overlay.dtbo \
-		arth-cdp-overlay.dtbo
+		arth-cdp-overlay.dtbo \
+		arth-qrd-heap-overlay.dtbo
 
 art-dtb-$(CONFIG_ARCH_PEBBLE) += \
 	$(call add-overlays, $(ARTH_BOARDS),$(ARTH_BASE_DTB))
@@ -81,6 +83,7 @@ PEBBLE_BOARDS += \
 		pebble-mtp-rf-pandeiro-st33j-overlay.dtbo \
 		pebble-mtp-rf-pandeiro-st33j-ufs5-overlay.dtbo \
 		pebble-mtp-rf-pandeiro-ufs5-overlay.dtbo \
+		pebble-mtp-rf-wcd9395-qmp1000-overlay.dtbo \
 		pebble-qrd-overlay.dtbo \
 		pebble-qrd-ufs5-overlay.dtbo \
 		pebble-qrd-wcn7750-overlay.dtbo \
@@ -94,6 +97,15 @@ art-dtb-$(CONFIG_ARCH_PEBBLE) += \
 	$(call add-overlays, $(PEBBLE_BOARDS) $(NOAPQ_PEBBLE_BOARDS),$(PEBBLE_BASE_DTB)) \
 	$(call add-overlays, $(PEBBLE_BOARDS) $(APQ_PEBBLE_BOARDS),$(PEBBLE_APQ_BASE_DTB))
 art-overlays-dtb-$(CONFIG_ARCH_PEBBLE) += $(PEBBLE_BOARDS) $(NOAPQ_PEBBLE_BOARDS) $(PEBBLE_BASE_DTB) $(PEBBLE_APQ_BASE_DTB)
+
+COAST_BASE_DTB += coast.dtb
+
+NOAPQ_COAST_BOARDS += \
+		coast-rumi-overlay.dtbo
+
+art-dtb-$(CONFIG_ARCH_COAST) += \
+	$(call add-overlays, $(NOAPQ_COAST_BOARDS),$(COAST_BASE_DTB))
+art-overlays-dtb-$(CONFIG_ARCH_COAST) += $(NOAPQ_COAST_BOARDS) $(COAST_BASE_DTB)
 
 dtb-y += $(art-dtb-y) $(art-overlays-dtb-y)
 
@@ -536,6 +548,8 @@ art_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += pebble-vm-mtp-overlay.dtbo \
 				pebble-vm-qrd-overlay.dtbo \
 				pebble-vm-rcm-overlay.dtbo \
 				pebble-vm-cdp-overlay.dtbo \
+				pebble-vm-atp-overlay.dtbo \
+				pebble-oemvm-atp-overlay.dtbo \
 				pebble-oemvm-mtp-overlay.dtbo \
 				pebble-oemvm-qrd-overlay.dtbo \
 				pebble-oemvm-rcm-overlay.dtbo \

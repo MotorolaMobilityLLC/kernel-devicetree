@@ -10,6 +10,10 @@
 #include "art-pmic-overlay.dtsi"
 #include "art-thermal-overlay.dtsi"
 
+&spmi1_bus {
+	#include "pmg1110.dtsi"
+};
+
 &qupv3_id_1 {
 	status = "okay";
 };
@@ -48,12 +52,18 @@
 
 &usb2_phy {
 	status = "okay";
+	vdd-supply = <&L1I>;
+	qcom,vdd-voltage-level = <0 880000 880000>;
+	vdda12-supply = <&L3G>;
+	vdd_refgen-supply = <&L3I>;
 
 	phys = <&pmih010x_eusb2_repeater>;
 };
 
 &usb3_phy {
 	status = "okay";
+	vdda-phy-supply = <&L3G>;
+	vdda-pll-supply = <&L1I>;
 };
 
 &usb0 {
@@ -2100,18 +2110,55 @@
 	pinctrl-names = "default";
 };
 
+&thermal_zones {
+	pmg1110_temp_alarm: pmg1110_tz {
+		polling-delay-passive = <100>;
+		thermal-sensors = <&pmg1110_tz>;
+
+		trips {
+			trip0 {
+				temperature = <95000>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
+			trip1 {
+				temperature = <115000>;
+				hysteresis = <0>;
+				type = "critical";
+			};
+
+			trip2 {
+				temperature = <145000>;
+				hysteresis = <0>;
+				type = "critical";
+			};
+		};
+	};
+};
+
+&pmh0110_i_gpios {
+	key_vol_up {
+		key_vol_up_default: key_vol_up_default {
+			pins = "gpio13";
+			function = "normal";
+			input-enable;
+			bias-pull-up;
+			power-source = <1>;
+		};
+	};
+};
+
 &soc {
 	gpio_keys {
 		compatible = "gpio-keys";
 		label = "gpio-keys";
-
 		pinctrl-names = "default";
 		pinctrl-0 = <&key_vol_up_default>;
-
 		vol_up {
 			label = "volume_up";
-			gpios = <&tlmm 101 GPIO_ACTIVE_LOW>;
-			linux,input-type = <EV_KEY>;
+			gpios = <&pmh0110_i_gpios 13 GPIO_ACTIVE_LOW>;
+			linux,input-type = <1>;
 			linux,code = <KEY_VOLUMEUP>;
 			gpio-key,wakeup;
 			debounce-interval = <15>;

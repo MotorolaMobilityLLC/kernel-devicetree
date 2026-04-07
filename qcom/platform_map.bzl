@@ -25,12 +25,13 @@ _platform_map = {
             {"name": "art-mtp-peach-st54l-overlay.dtbo"},
             {"name": "art-omtp-overlay.dtbo"},
             {"name": "art-qrd-fig-harmonium-overlay.dtbo"},
+            {"name": "art-qrd-fig-harmonium-165hz-overlay.dtbo"},
             {"name": "art-qrd-fig-qmp1000-overlay.dtbo"},
             {"name": "art-rcm-fig-overlay.dtbo"},
             {"name": "art-rcm-peach-sn300u-overlay.dtbo"},
             {"name": "art-rumi-overlay.dtbo"},
         ],
-        "binary_compatible_with": ["pebble", "artl", "arth"],
+        "binary_compatible_with": ["pebble", "artl", "arth", "coast"],
     },
     "artl": {
         "dtb_list": [
@@ -60,6 +61,7 @@ _platform_map = {
             # keep sorted
             {"name": "arth-mtp-overlay.dtbo"},
             {"name": "arth-cdp-overlay.dtbo"},
+            {"name": "arth-qrd-heap-overlay.dtbo"},
         ],
     },
     "pebble": {
@@ -86,6 +88,7 @@ _platform_map = {
             {"name": "pebble-mtp-rf-pandeiro-st33j-overlay.dtbo"},
             {"name": "pebble-mtp-rf-pandeiro-st33j-ufs5-overlay.dtbo"},
             {"name": "pebble-mtp-rf-pandeiro-ufs5-overlay.dtbo"},
+            {"name": "pebble-mtp-rf-wcd9395-qmp1000-overlay.dtbo"},
             {"name": "pebble-qrd-overlay.dtbo"},
             {"name": "pebble-qrd-ufs5-overlay.dtbo"},
             {"name": "pebble-qrd-wcn7750-overlay.dtbo"},
@@ -152,10 +155,12 @@ _platform_map = {
     "pebble-tuivm": {
         "dtbo_list": [
             # keep sorted
+            {"name": "pebble-oemvm-atp-overlay.dtbo"},
             {"name": "pebble-oemvm-cdp-overlay.dtbo"},
             {"name": "pebble-oemvm-mtp-overlay.dtbo"},
             {"name": "pebble-oemvm-qrd-overlay.dtbo"},
             {"name": "pebble-oemvm-rcm-overlay.dtbo"},
+            {"name": "pebble-vm-atp-overlay.dtbo"},
             {"name": "pebble-vm-cdp-overlay.dtbo"},
             {"name": "pebble-vm-mtp-overlay.dtbo"},
             {"name": "pebble-vm-qrd-overlay.dtbo"},
@@ -165,10 +170,21 @@ _platform_map = {
     "pebble-oemvm": {
         "dtbo_list": [
             # keep sorted
+            {"name": "pebble-oemvm-atp-overlay.dtbo"},
             {"name": "pebble-oemvm-cdp-overlay.dtbo"},
             {"name": "pebble-oemvm-mtp-overlay.dtbo"},
             {"name": "pebble-oemvm-qrd-overlay.dtbo"},
             {"name": "pebble-oemvm-rcm-overlay.dtbo"},
+        ],
+    },
+    "coast": {
+        "dtb_list": [
+            # keep sorted
+            {"name": "coast.dtb"},
+        ],
+        "dtbo_list": [
+            # keep sorted
+            {"name": "coast-rumi-overlay.dtbo"},
         ],
     },
     "autogvm": {
