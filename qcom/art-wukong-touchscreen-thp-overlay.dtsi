@@ -1,0 +1,92 @@
+/*
+ * Motorola Mobility LLC
+*/
+
+//#include <dt-bindings/gpio/gpio.h>
+//#include <dt-bindings/iio/qcom,spmi-adc5-gen4-pmk8850.h>
+
+&i2c19 {
+	status = "disabled";
+};
+
+&L14B {
+	regulator-min-microvolt = <3200000>;
+	regulator-max-microvolt = <3200000>;
+	qcom,init-voltage = <3200000>;
+};
+
+&L4B {
+	regulator-min-microvolt = <1800000>;
+	regulator-max-microvolt = <1800000>;
+	qcom,init-voltage = <1800000>;
+};
+
+&spi19 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	status = "ok";
+
+	thp_goodix: goodix-berlin@0 {
+		status = "ok";
+		compatible = "goodix_thp";
+		reg = <0>;
+
+		spi-mode = <0>;
+		bits-per-word = <8>;
+		spi-max-frequency = <30000000>;
+		chip-type = <3>; // 1: 9897 2: 9916 3: 9966
+
+		//mmi,status = "/chosen","mmi,panel_name","contains","boe_ili97701A";
+		goodix,reset-gpio = <&tlmm 66 0x0>;
+		goodix,irq-gpio = <&tlmm 158 0x2002>;
+		goodix,irq-flags = <0x2002>; /* 1:trigger rising, 2:trigger falling;*/
+		goodix,panel-max-id = <10>;
+		goodix,panel-max-x = <35712>; /* 2232*16 */
+		goodix,panel-max-y = <39744>; /* 2484*16 */
+		goodix,panel-max-w = <255>;
+		goodix,panel-max-p = <4096>;
+		goodix,iovdd-name = "iovdd";
+		iovdd-supply = <&L4B>;
+		goodix,avdd-name = "avdd";
+		avdd-supply = <&L14B>;
+
+		pinctrl-names = "pmx_ts_active", "pmx_ts_suspend";
+		pinctrl-0 = <&ts0_active>;
+		pinctrl-1 = <&ts0_int_suspend &ts0_reset_suspend>;
+		goodix,edge-ctrl;
+		goodix,interpolation-ctrl;
+		goodix,gesture-wait-pm;
+		goodix,sample-ctrl;
+		goodix,stowed-mode-ctrl;
+		mmi,power-off-suspend;
+		mmi,enable-gestures;
+		mmi,usb-charger-detection;
+		mmi,supported_gesture_type = <0x07>;
+		mmi,resolution_boost = <16>;
+		goodix,esd-enable;
+
+		goodix,sched-priority = <90>;
+		goodix,cpu-affinity = <0xf0>;
+
+		/* report rate config example, without fps info */
+		goodix,report-rate-config {
+			goodix,rate-config-count = /bits/ 8 <0x02>;
+			goodix,interpolation-ctrl;
+
+			/* config item 0 */
+			goodix,report-rate-config-0 = [
+				00
+				00 82 //130HZ
+				9D 03
+			];
+
+			/* config item 1 */
+			goodix,report-rate-config-1 = [
+				01
+				01 68 //360Hz
+				9D 02
+			];
+		};
+	};
+};
