@@ -16,3 +16,4 @@
 
 #include "art-moto-common-overlay-base.dtsi"
 #include "art-moto-common-overlay.dtsi"
+#include "moto-wukong-camera-pmic.dtsi"
