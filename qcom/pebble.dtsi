@@ -7737,10 +7737,8 @@
 			 <&rpmhcc RPMH_CXO_CLK>;
 		clock-names = "iface", "core", "xo";
 
-		interconnects = <&aggre_noc MASTER_SDCC_2 QCOM_ICC_TAG_ALWAYS
-				 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
-				<&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-				 &config_noc SLAVE_SDCC_2 QCOM_ICC_TAG_ACTIVE_ONLY>;
+		interconnects = <&aggre_noc MASTER_SDCC_2 &mc_virt SLAVE_EBI1 >,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_SDCC_2 >;
 		interconnect-names = "sdhc-ddr", "cpu-sdhc";
 
 		operating-points-v2 = <&sdhc2_opp_table>;
