@@ -8100,6 +8100,21 @@
 		memory-region = <&adsp_mem_heap>;
 		restrict-access;
 	};
+
+	qcom_qpace: qcom,qpace {
+		compatible = "qcom,qpace";
+		iommus = <&apps_smmu 0x1C20 0x13>,
+			 <&apps_smmu 0x1C24 0x13>,
+			 <&apps_smmu 0x1C28 0x13>,
+			 <&apps_smmu 0x1C2C 0x13>;
+		qcom,iommu-dma = "bypass";
+		qcom,qpace-llc;
+		dma-coherent;
+		interconnects = <&gem_noc MASTER_QPACE &mc_virt SLAVE_EBI1>;
+		interrupts =	<GIC_ESPI 72 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 71 IRQ_TYPE_LEVEL_HIGH>;
+		status = "ok";
+	};
 };
 
 #include "pebble-pinctrl.dtsi"
