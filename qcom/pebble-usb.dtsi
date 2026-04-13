@@ -79,10 +79,9 @@
 			snps,dis_u3_susphy_quirk;
 			snps,ssp-u3-u0-quirk;
 			tx-fifo-resize;
-			dr_mode = "otg";
+			dr_mode = "peripheral";
 			maximum-speed = "super-speed-plus";
 			usb-role-switch;
-			xhci-skip-phy-init-quirk;
 		};
 	};
 
@@ -114,6 +113,12 @@
 		resets = <&gcc GCC_QUSB2PHY_PRIM_BCR>;
 		reset-names = "phy_reset";
 		status = "disabled";
+	};
+
+	usb_nop_phy: usb_nop_phy {
+		compatible = "qcom,usb-nop-phy";
+		#phy-cells = <0>;
+
 	};
 
 	/* Generic QMP Phy */
