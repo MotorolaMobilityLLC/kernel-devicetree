@@ -6387,20 +6387,42 @@
 		qcom,eud-utmi-delay = /bits/ 16 <255>;
 	};
 
+	pcie_crm_hw_0_bcm_voter: bcm_voter@0 {
+		compatible = "qcom,bcm-voter";
+		qcom,crm-name = "pcie_crm";
+		qcom,crm-client-idx = <0>;
+		qcom,crm-pwr-states = <5>;
+	};
+
+	pcie_crm_hw_1_bcm_voter: bcm_voter@1 {
+		compatible = "qcom,bcm-voter";
+		qcom,crm-name = "pcie_crm";
+		qcom,crm-client-idx = <1>;
+		qcom,crm-pwr-states = <5>;
+	};
+
 	clk_virt: interconnect@0 {
 		compatible = "qcom,pebble-clk_virt";
-		qcom,bcm-voter-names = "hlos";
-		qcom,bcm-voters = <&apps_bcm_voter>;
+		qcom,bcm-voter-names = "hlos",
+				       "pcie_crm_hw_0",
+				       "pcie_crm_hw_1";
+		qcom,bcm-voters = <&apps_bcm_voter>,
+				  <&pcie_crm_hw_0_bcm_voter>,
+				  <&pcie_crm_hw_1_bcm_voter>;
 		#interconnect-cells = <1>;
 	};
 
 	mc_virt: interconnect@1 {
 		compatible = "qcom,pebble-mc_virt";
 		qcom,bcm-voter-names = "hlos",
+				       "pcie_crm_hw_0",
+				       "pcie_crm_hw_1",
 				       "cam_ife_0",
 				       "cam_ife_1",
 				       "cam_ife_2";
 		qcom,bcm-voters = <&apps_bcm_voter>,
+				  <&pcie_crm_hw_0_bcm_voter>,
+				  <&pcie_crm_hw_1_bcm_voter>,
 				  <&cam_bcm_voter0>,
 				  <&cam_bcm_voter1>,
 				  <&cam_bcm_voter2>;
@@ -6442,8 +6464,12 @@
 	pcie_noc: interconnect@16c0000 {
 		compatible = "qcom,pebble-pcie_anoc";
 		reg = <0x0 0x016c0000 0x0 0x12400>;
-		qcom,bcm-voter-names = "hlos";
-		qcom,bcm-voters = <&apps_bcm_voter>;
+		qcom,bcm-voter-names = "hlos",
+				       "pcie_crm_hw_0",
+				       "pcie_crm_hw_1";
+		qcom,bcm-voters = <&apps_bcm_voter>,
+				  <&pcie_crm_hw_0_bcm_voter>,
+				  <&pcie_crm_hw_1_bcm_voter>;
 		#interconnect-cells = <1>;
 		clocks = <&gcc GCC_AGGRE_NOC_PCIE_AXI_CLK>,
 			 <&gcc GCC_CFG_NOC_PCIE_ANOC_AHB_CLK>;
@@ -6478,10 +6504,14 @@
 		compatible = "qcom,pebble-gem_noc";
 		reg = <0x0 0x31100000 0x0 0x160200>;
 		qcom,bcm-voter-names = "hlos",
+				       "pcie_crm_hw_0",
+				       "pcie_crm_hw_1",
 				       "cam_ife_0",
 				       "cam_ife_1",
 				       "cam_ife_2";
 		qcom,bcm-voters = <&apps_bcm_voter>,
+				  <&pcie_crm_hw_0_bcm_voter>,
+				  <&pcie_crm_hw_1_bcm_voter>,
 				  <&cam_bcm_voter0>,
 				  <&cam_bcm_voter1>,
 				  <&cam_bcm_voter2>;
