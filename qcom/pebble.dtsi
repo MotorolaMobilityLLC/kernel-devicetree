@@ -2773,7 +2773,6 @@
 		interrupts = <GIC_SPI 4496 IRQ_TYPE_LEVEL_HIGH>,
 			     <GIC_SPI 4497 IRQ_TYPE_LEVEL_HIGH>,
 			     <GIC_SPI 4498 IRQ_TYPE_LEVEL_HIGH>;
-		clocks = <&camcc CAM_CC_DRV_AHB_CLK>;
 
 		cam_rsc_drv0: drv@0 {
 			qcom,drv-id = <0>;
