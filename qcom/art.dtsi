@@ -6245,11 +6245,19 @@
 
 		qos0 {
 			vote = <44>;
-			perf;
+			cluster-id = <0>;
 		};
 
 		qos1 {
 			vote = <44>;
+			cluster-id = <1>;
+			perf;
+		};
+
+		qos2 {
+			vote = <44>;
+			cluster-id = <2>;
+			perf;
 		};
 	};
 
