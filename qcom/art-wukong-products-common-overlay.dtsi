@@ -19,6 +19,8 @@
 #include "art-wukong-touchscreen-thp-overlay.dtsi"
 #include "art-wukong-haptics-overlay.dtsi"
 #include "art-wukong-charger-overlay.dtsi"
+#include "art-wukong-sensors-overlay.dtsi"
+
 
 &pmh0110_d_gpios {
 	redriver_en_1p2_active: redriver_en_1p2_active {
