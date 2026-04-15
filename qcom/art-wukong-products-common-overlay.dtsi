@@ -24,16 +24,16 @@
 	redriver_en_1p2_active: redriver_en_1p2_active {
 		pins = "gpio11";
 		function = "paired";
-		input-disable;
-		output-enable;
+		input-enable;
+		output-disable;
 		power-source = <1>; /* 1.2 V */
 	};
 
 	redriver_en_1p8_active: redriver_en_1p8_active {
 		pins = "gpio12";
 		function = "paired";
-		input-enable;
-		output-disable;
+		input-disable;
+		output-enable;
 		power-source = <0>; /* 1.8 V */
 	};
 };
