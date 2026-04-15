@@ -14,7 +14,7 @@ description: |
   power domains on Art
 
   See also:
-  - dt-bindings/clock/qcom,gcc-art.h
+  - dt-bindings/clock/qcom,art-gcc.h
   - dt-bindings/clock/qcom,pebble-gcc.h
 
 properties:
