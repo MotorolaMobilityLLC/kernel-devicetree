@@ -7102,6 +7102,7 @@
 
 	qcom,fdcvs {
 		compatible = "qcom,fdcvs";
+		reg = <0x0 0x19990124 0x0 0x4>;
 		qcom,qmp = <&aoss_qmp>;
 	};
 
