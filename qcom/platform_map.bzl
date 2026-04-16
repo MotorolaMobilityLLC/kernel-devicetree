@@ -26,6 +26,7 @@ _platform_map = {
             {"name": "art-omtp-overlay.dtbo"},
             {"name": "art-qrd-fig-harmonium-overlay.dtbo"},
             {"name": "art-qrd-fig-harmonium-165hz-overlay.dtbo"},
+            {"name": "art-qrd-fig-harmonium-185hz-overlay.dtbo"},
             {"name": "art-qrd-fig-qmp1000-overlay.dtbo"},
             {"name": "art-rcm-fig-overlay.dtbo"},
             {"name": "art-rcm-peach-sn300u-overlay.dtbo"},
