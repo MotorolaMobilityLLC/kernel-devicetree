@@ -25,6 +25,7 @@ properties:
           - qcom,pmiv0104-eusb2-repeater
           - qcom,smb2360-eusb2-repeater
           - qcom,pmih010x-eusb2-repeater
+          - qcom,pmiv010x-eusb2-repeater
 
   reg:
     maxItems: 1
