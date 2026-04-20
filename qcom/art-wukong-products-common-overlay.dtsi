@@ -20,6 +20,7 @@
 #include "art-wukong-haptics-overlay.dtsi"
 #include "art-wukong-charger-overlay.dtsi"
 #include "art-wukong-sensors-overlay.dtsi"
+#include "moto-wukong-camera-pmic.dtsi"
 
 
 &pmh0110_d_gpios {
