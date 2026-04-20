@@ -4,8 +4,8 @@ redriver_mmi:redriver@28 {
 	vio-supply = <&L1B>;
 	vcc-supply = <&L15B>;
 	pinctrl-names = "default";
-	pinctrl-0 = <&redriver_enable &redriver_en_1p2_active &redriver_en_1p8_active>;
-	redriver,enable-gpio = <&tlmm 95 0x00>;
+	pinctrl-0 = <&redriver_en_1p8_active>;
+	redriver,enable-gpio = <&pmh0110_d_gpios 12 0x00>;
 	config-seq =
 		/* <reg_offset, value, delay_us> */
 		<0x9d 0x80 10000

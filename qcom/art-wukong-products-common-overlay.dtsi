@@ -23,50 +23,16 @@
 
 
 &pmh0110_d_gpios {
-	redriver_en_1p2_active: redriver_en_1p2_active {
-		pins = "gpio11";
-		function = "paired";
-		input-enable;
-		output-disable;
-		power-source = <1>; /* 1.2 V */
-	};
-
 	redriver_en_1p8_active: redriver_en_1p8_active {
 		pins = "gpio12";
-		function = "paired";
-		input-disable;
+		function = "normal";
 		output-enable;
+		bias-disable;
 		power-source = <0>; /* 1.8 V */
 	};
 };
 
 &tlmm {
-	redriver_enable: redriver_enable {
-		mux {
-			pins = "gpio95";
-			function = "gpio";
-		};
-
-		config {
-			pins = "gpio95";
-			drive-strength = <2>;
-			bias-disable; /* NO PULL */
-			output-high;
-		};
-	};
-	redriver_disable: redriver_disable {
-		mux {
-			pins = "gpio95";
-			function = "gpio";
-		};
-
-		config {
-			pins = "gpio95";
-			drive-strength = <2>;
-			output-low;
-		};
-	};
-
 	key_ai_default: key_ai_default {
 		mux {
 			pins = "gpio11";
