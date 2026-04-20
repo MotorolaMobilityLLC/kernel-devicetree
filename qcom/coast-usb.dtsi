@@ -49,6 +49,11 @@
 			compatible = "snps,dwc3";
 			reg = <0x0 0xa600000 0x0 0xe000>;
 
+			iommus = <&apps_smmu 0xc0 0x0>;
+			qcom,iommu-dma = "atomic";
+			memory-region = <&dwc3_mem_region>;
+			dma-coherent;
+
 			interrupts = <GIC_SPI 133 IRQ_TYPE_LEVEL_HIGH>;
 			snps,disable-clk-gating;
 			snps,has-lpm-erratum;
@@ -63,6 +68,11 @@
 			maximum-speed = "super-speed-plus";
 			usb-role-switch;
 		};
+	};
+
+	dwc3_mem_region: dwc3_mem_region {
+	iommu-addresses = <&dwc3_0 0x0 0x0 0x0 0x90000000>,
+				<&dwc3_0 0x0 0xf0000000 0xffffffff 0x10000000>;
 	};
 };
 
