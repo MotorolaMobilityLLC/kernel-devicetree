@@ -34,6 +34,39 @@ _platform_map = {
         ],
         "binary_compatible_with": ["pebble", "artl", "arth", "coast"],
     },
+    "pebble-le": {
+        "dtb_list": [
+            # keep sorted
+            {"name": "art.dtb"},
+            {
+                "name": "artp.dtb",
+                "apq": True,
+            },
+            {
+                "name": "artp-v2.dtb",
+                "apq": True,
+            },
+            {"name": "art-v2.dtb"},
+        ],
+        "dtbo_list": [
+            # keep sorted
+            {"name": "art-atp-overlay.dtbo"},
+            {"name": "art-cdp-overlay.dtbo"},
+            {"name": "art-mtp-fig-bt-st54l-overlay.dtbo"},
+            {"name": "art-mtp-fig-pro-overlay.dtbo"},
+            {"name": "art-mtp-fig-qmp1000-3.5mm-overlay.dtbo"},
+            {"name": "art-mtp-fig-qmp1000-overlay.dtbo"},
+            {"name": "art-mtp-fig-st54l-overlay.dtbo"},
+            {"name": "art-mtp-peach-st54l-overlay.dtbo"},
+            {"name": "art-omtp-overlay.dtbo"},
+            {"name": "art-qrd-fig-harmonium-overlay.dtbo"},
+            {"name": "art-qrd-fig-qmp1000-overlay.dtbo"},
+            {"name": "art-rcm-fig-overlay.dtbo"},
+            {"name": "art-rcm-peach-sn300u-overlay.dtbo"},
+            {"name": "art-rumi-overlay.dtbo"},
+        ],
+        "binary_compatible_with": ["pebble", "artl", "arth"],
+    },
     "artl": {
         "dtb_list": [
             # keep sorted
