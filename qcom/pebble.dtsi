@@ -9,7 +9,6 @@
 #include <dt-bindings/clock/qcom,art-evacc.h>
 #include <dt-bindings/clock/qcom,pebble-gcc.h>
 #include <dt-bindings/clock/qcom,art-gpucc.h>
-#include <dt-bindings/clock/qcom,art-gxclkctl.h>
 #include <dt-bindings/clock/qcom,art-tcsrcc.h>
 #include <dt-bindings/clock/qcom,pebble-videocc.h>
 #include <dt-bindings/clock/qcom,rpmh.h>
@@ -51,7 +50,7 @@
 	};
 
 	chosen: chosen {
-		bootargs = "nohlt android_arch_task_struct_size=512 loglevel=6 log_buf_len=512K earlycon cpufreq.default_governor=performance no-steal-acc sysctl.kernel.sched_pelt_multiplier=4 kpti=0 swiotlb=0 loop.max_part=7 fw_devlink.strict=1 rcupdate.rcu_expedited=1 rcu_nocbs=0-7 printk.console_no_auto_verbose=1 sysctl.kernel.panic_on_rcu_stall=1 ftrace_dump_on_oops irqaffinity=0-2 can.stats_timer=0 pcie_ports=compat kasan=off cgroup_disable=pressure cgroup.memory=nokmem,nosocket disable_dma32=on page_poison=on ";
+		bootargs = "android_arch_task_struct_size=512 loglevel=6 log_buf_len=512K earlycon cpufreq.default_governor=performance no-steal-acc sysctl.kernel.sched_pelt_multiplier=4 kpti=0 swiotlb=0 loop.max_part=7 fw_devlink.strict=1 rcupdate.rcu_expedited=1 rcu_nocbs=0-7 printk.console_no_auto_verbose=1 sysctl.kernel.panic_on_rcu_stall=1 ftrace_dump_on_oops irqaffinity=0-2 can.stats_timer=0 pcie_ports=compat kasan=off cgroup_disable=pressure cgroup.memory=nokmem,nosocket disable_dma32=on page_poison=on ";
 		stdout-path = "serial0:115200n8";
 	};
 
@@ -2635,6 +2634,7 @@
 		#interrupt-cells = <3>;
 		interrupt-controller;
 		#redistributor-regions = <1>;
+		redistributor-stride = <0x0 0x40000>;
 		reg = <0x0 0x17000000 0x0 0x10000>,	/* GICD */
 		      <0x0 0x17080000 0x0 0x200000>;	/* GICR * 8 */
 		interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH>;
@@ -2721,9 +2721,9 @@
 	apps_rsc: rsc@18900000 {
 		label = "apps_rsc";
 		compatible = "qcom,rpmh-rsc";
-		reg = <0x0 0x18900000 0x0 0x10000>,
-		      <0x0 0x18910000 0x0 0x10000>,
-		      <0x0 0x18920000 0x0 0x10000>;
+		reg = <0x18900000 0x10000>,
+		      <0x18910000 0x10000>,
+		      <0x18920000 0x10000>;
 		reg-names = "drv-0", "drv-1", "drv-2";
 		qcom,drv-count = <3>;
 		interrupts = <GIC_SPI 3 IRQ_TYPE_LEVEL_HIGH>,
@@ -2764,9 +2764,9 @@
 	cam_rsc: rsc@0x9545000 {
 		label = "cam_rsc";
 		compatible = "qcom,rpmh-rsc";
-		reg = <0x0 0x9545000 0x0 0x1000>,
-		      <0x0 0x9546000 0x0 0x1000>,
-		      <0x0 0x9547000 0x0 0x1000>;
+		reg = <0x9545000 0x1000>,
+		      <0x9546000 0x1000>,
+		      <0x9547000 0x1000>;
 		reg-names = "drv-0", "drv-1", "drv-2";
 		qcom,drv-count = <3>;
 		qcom,hw-channel;
@@ -5939,7 +5939,7 @@
 	pdc: interrupt-controller@b220000 {
 		compatible = "qcom,pebble-pdc", "qcom,pdc";
 		reg = <0x0 0xb220000 0x0 0x10000>, <0x0 0x179600f0 0x0 0xf8>;
-		qcom,pdc-ranges = <0 256 202>;
+		qcom,pdc-ranges = <6 20 1>, <7 23 1>;
 		#interrupt-cells = <2>;
 		interrupt-parent = <&intc>;
 		interrupt-controller;
