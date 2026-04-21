@@ -3261,7 +3261,6 @@
 	};
 
 	bwmon_llcc: qcom,bwmon-llcc@310B7400 {
-		status = "disabled";
 		compatible = "qcom,bwmon4";
 		reg = <0x0 0x310B7500 0x0 0x300>, <0x0 0x310B7400 0x0 0x200>;
 		reg-names = "base", "global_base";
@@ -3273,7 +3272,6 @@
 	};
 
 	bwmon_ddr: qcom,bwmon-ddr@31081000 {
-		status = "disabled";
 		compatible = "qcom,bwmon5";
 		reg = <0x0 0x31081000 0x0 0x1000>;
 		reg-names = "base";
