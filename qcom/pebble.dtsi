@@ -3,7 +3,6 @@
  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
-#include <dt-bindings/arm/msm/qti-smmu-proxy-dt-ids.h>
 #include <dt-bindings/clock/qcom,art-cambistmclkcc.h>
 #include <dt-bindings/clock/qcom,art-camcc.h>
 #include <dt-bindings/clock/qcom,art-evacc.h>
@@ -279,25 +278,14 @@
 	reserved_memory: reserved-memory { };
 
 	soc: soc { };
+
+	qcom_tzlog: tz-log { };
 };
 
 &firmware {
 	qcom_scm: qcom_scm {
 		compatible = "qcom,scm";
 		qcom,dload-mode = <&tcsr 0x2000>;
-	};
-
-	qcom_smcinvoke {
-		compatible = "qcom,smcinvoke";
-	};
-
-	qcom_si_core {
-		compatible = "qcom,si-core";
-		interrupts = <GIC_SPI 541 IRQ_TYPE_EDGE_RISING>;
-	};
-
-	qtee_shmbridge {
-		compatible = "qcom,tee-shared-memory-bridge";
 	};
 };
 
@@ -3318,7 +3306,7 @@
 		#interrupt-cells = <2>;
 		interrupts = <GIC_ESPI 272 IRQ_TYPE_LEVEL_HIGH>;
 		wakeup-parent = <&pdc>;
-		qcom,gpios-reserved = <36 37 38 39 119 120 144 145 211>;
+		qcom,gpios-reserved = <36 37 38 39 119 120 144 145>;
 
 		hub_i2c0_data: hub-i2c0-data-state {
 			pins = "gpio66";
@@ -6588,11 +6576,6 @@
 			compatible = "qcom,msm-imem-gpu-dump-skip";
 			reg = <0xb0c 0x4>;
 		};
-
-		reset_trigger_id@be4 {
-			compatible = "qcom,msm-imem-reset-trigger-id";
-			reg = <0xbe4 0x4>;
-		};
 	};
 
 	qfprom: qfprom@221c8000 {
@@ -7895,84 +7878,6 @@
 	};
 
 	thermal_zones: thermal-zones {
-	};
-
-	qcom_cedev: qcedev@1d40000 {
-		compatible = "qcom,qcedev";
-		reg = <0x0 0x1d40000 0x0 0x20000>,
-			<0x0 0x1d24000 0x0 0x22000>;
-		reg-names = "crypto-base","crypto-bam-base";
-		interrupts = <GIC_ESPI 336 IRQ_TYPE_LEVEL_HIGH>,
-			<GIC_ESPI 338 IRQ_TYPE_LEVEL_HIGH>;
-		interrupt-names = "bam-irq", "core-irq";
-		qcom,bam-pipe-pair = <2>;
-		qcom,offload-ops-support;
-		qcom,use-key-index;
-		qcom,bam-pipe-offload-cpb-hlos = <1>;
-		qcom,bam-pipe-offload-hlos-cpb = <3>;
-		qcom,bam-pipe-offload-hlos-cpb-1 = <8>;
-		qcom,bam-pipe-offload-hlos-hlos = <4>;
-		qcom,bam-pipe-offload-hlos-hlos-1 = <9>;
-		qcom,ce-hw-instance = <0>;
-		qcom,ce-device = <0>;
-		qcom,ce-hw-shared;
-		qcom,bam-ee = <0>;
-		qcom,smmu-s1-enable;
-		qcom,no-clock-support;
-		interconnect-names = "data_path";
-		interconnects = <&aggre_noc MASTER_CRYPTO &mc_virt SLAVE_EBI1>;
-		iommus = <&apps_smmu 0x01E0 0x0>,
-			<&apps_smmu 0x01E1 0x0>;
-		qcom,iommu-dma = "atomic";
-		dma-coherent;
-
-		qcom_cedev_ns_cb {
-			compatible = "qcom,qcedev,context-bank";
-			label = "ns_context";
-			iommus = <&apps_smmu 0x01E1 0x0>;
-			dma-coherent;
-		};
-
-		qcom_cedev_s_cb {
-			compatible = "qcom,qcedev,context-bank";
-			label = "secure_context";
-			iommus = <&apps_smmu 0x01E3 0x0>;
-			qcom,iommu-vmid = <0x9>;
-			qcom,secure-context-bank;
-			dma-noncoherent;
-		};
-	};
-
-	qcom,sps {
-		compatible = "qcom,msm-sps-4k";
-		qcom,pipe-attr-ee;
-	};
-
-	rng: rng@10c3000 {
-		compatible = "qcom,trng";
-		reg = <0x0 0x10c3000 0x0 0x1000>;
-	};
-
-	qcom,hdcp {
-		compatible = "qcom,hdcp";
-		qcom,use-smcinvoke = <1>;
-	};
-
-	qcom_tzlog: tz-log@14680720 {
-		compatible = "qcom,tz-log";
-		reg = <0x0 0x14680720 0x0 0x3000>;
-		qcom,hyplog-enabled;
-		hyplog-address-offset = <0x410>;
-		hyplog-size-offset = <0x414>;
-	};
-
-	qti,smmu-proxy {
-		compatible = "smmu-proxy-sender";
-	};
-
-	qcom,seccamtest {
-		compatible = "qcom,seccamtest";
-		qti,smmu-proxy-cb-id = <QTI_SMMU_PROXY_CAMERA_CB>;
 	};
 
 	qcom,msm-adsprpc-mem {
