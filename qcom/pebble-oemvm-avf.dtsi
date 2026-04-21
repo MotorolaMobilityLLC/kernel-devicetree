@@ -135,6 +135,18 @@
 				peer-default;
 				qcom,label = <0x000010c>;
 			};
+
+			qrtr-shm {
+				vdevice-type = "shm-doorbell";
+				generate = "/hypervisor/qrtr-shm";
+				push-compatible = "qcom,qrtr-gunyah-gen";
+				peer-default;
+				memory {
+					qcom,label = <0x108>;
+					#address-cells = <0x2>;
+					base = <0x0 0x64006000>;
+				};
+			};
 		};
 	};
 };
