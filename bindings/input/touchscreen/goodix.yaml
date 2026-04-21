@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 %YAML 1.2
 ---
 $id: http://devicetree.org/schemas/input/touchscreen/goodix.yaml#
@@ -30,6 +30,7 @@ properties:
       - goodix,gt9286
       - goodix,gt967
       - goodix,gt9916S
+      - goodix,atb
 
   reg:
     enum: [ 0x5d, 0x14 ]
