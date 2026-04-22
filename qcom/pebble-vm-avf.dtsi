@@ -5,6 +5,7 @@
 
 #include <dt-bindings/clock/qcom,pebble-gcc.h>
 #include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/arm/msm/qti-smmu-proxy-dt-ids.h>
 #include <dt-bindings/dma/qcom-gpi.h>
 
 / {
@@ -50,6 +51,11 @@
 			reg = <0x0 0x1781b000 0x0 0x1000>;
 			android,pvmfw,target = <&qcom_gh_qtimer>;
 		};
+
+		qcom,ipcc@1107000 {
+			reg = <0x0 0x1107000 0x0 0x1000>;
+			android,pvmfw,target =<&ipcc_mproc_ns1>;
+		};
 	};
 
 	qcom,vm-config {
@@ -70,7 +76,6 @@
 
 		vm-attrs = "context-dump", "crash-restart", "no-vpm-aggregation";
 
-
 		/* vmmio is nominated dynamically */
 		vmmio-ranges;
 
@@ -82,14 +87,16 @@
 
 		/* QUP4: GPII4 & GPII5 : region is 0x1a20000 and 0x1a24000 */
 		iomemory-ranges = <0x0 0x1a20000 0x0 0x1a20000 0x0 0x4000 0x0
-				   0x0 0x1a24000 0x0 0x1a24000 0x0 0x4000 0x0>;
+				   0x0 0x1a24000 0x0 0x1a24000 0x0 0x4000 0x0
+				   0x0 0x1107000 0x0 0x1107000 0x0 0x1000 0x0>;
 
 		/* For LEVM por usecases are QUP4_SE0 and QUP4_SE1.
 		 * QUP4: SE0: GPII4 : IRQ_4668
 		 * QUP4: SE1: GPII5 : IRQ_4669
 		 */
 		gic-irq-ranges = <4668 4668
-				  4669 4669>;
+				  4669 4669
+				  4407 4407>;
 
 		segments {
 			ramdisk = <3>;
@@ -299,6 +306,10 @@
 			&kinfo_mem
 			&tlmm_vm_mem_access
 			&tlmm_vm_test
+			&qti_smmu_proxy
+			&qti_smmu_proxy_camera_cb
+			&qti_smmu_proxy_display_cb
+			&qti_smmu_proxy_eva_cb
 			&qcom_test_dbl_tuivm
 			&qcom_test_msgq_tuivm
 			&qcom_test_large_dmabuf_tuivm
@@ -307,6 +318,9 @@
 			&qcom_mem_buf
 			&mem_buf_msgq
 			&virtio_mem_device
+			&qcom_smcinvoke
+			&qcom_mem_object
+			&qtee_shmbridge
 			&qcom_gunyah_panic_notifier
 			&google_debug_kinfo
 			&qcom_dma_heaps
@@ -520,6 +534,15 @@
 		};
 	};
 
+	ipcc_mproc_ns1: qcom,ipcc@1107000 {
+		compatible = "qcom,ipcc";
+		reg = <0x0 0x1107000 0x0 0x1000>;
+		interrupts = <GIC_ESPI 311 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-controller;
+		#interrupt-cells = <3>;
+		#mbox-cells = <2>;
+	};
+
 	qcom_gh_qtimer: qcom,gh-qtimer@1781b000 {
 		compatible = "qcom,gh-qtmr";
 		reg = <0x0 0x1781b000 0x0 0x1000>;
@@ -559,6 +582,55 @@
 	google_debug_kinfo: google,debug-kinfo {
 		compatible = "google,debug-kinfo";
 		memory-region = <&kinfo_mem>;
+	};
+
+	qti_smmu_proxy: qti,smmu-proxy {
+		compatible = "smmu-proxy-receiver";
+	};
+
+	qti_smmu_proxy_camera_cb: qti,smmu-proxy-camera-cb {
+		compatible = "smmu-proxy-cb";
+		qti,cb-id = <QTI_SMMU_PROXY_CAMERA_CB>;
+		qcom,iommu-defer-smr-config;
+		iommus = <&apps_smmu 0x1430 0x0>,
+			 <&apps_smmu 0x1810 0x0>,
+			 <&apps_smmu 0x14F0 0x0>;
+		dma-coherent;
+	};
+
+	qti_smmu_proxy_display_cb: qti,smmu-proxy-display-cb {
+		compatible = "smmu-proxy-cb";
+		qti,cb-id = <QTI_SMMU_PROXY_DISPLAY_CB>;
+		qcom,iommu-defer-smr-config;
+		memory-region = <&smmu_proxy_iommu_region>;
+		iommus = <&apps_smmu 0x401 0x0>;
+		dma-coherent;
+	};
+
+	qti_smmu_proxy_eva_cb: qti,smmu-proxy-eva-cb {
+		compatible = "smmu-proxy-cb";
+		qti,cb-id = <QTI_SMMU_PROXY_EVA_CB>;
+		qcom,iommu-defer-smr-config;
+		iommus = <&apps_smmu 0x1525 0x0>;
+		dma-coherent;
+	};
+
+	smmu_proxy_iommu_region: qti,smmu-proxy-iommu-region {
+		iommu-addresses = <&qti_smmu_proxy_display_cb 0x0 0x0 0x0 0x20000>;
+	};
+
+	qcom_smcinvoke: qcom_smcinvoke {
+		compatible = "qcom,smcinvoke";
+	};
+
+	qcom_mem_object: qcom_mem_object {
+		compatible = "qcom,mem-object";
+	};
+
+	qtee_shmbridge: qtee_shmbridge {
+		compatible = "qcom,tee-shared-memory-bridge";
+		qcom,custom-bridge-size = <64>;
+		qcom,support-hypervisor;
 	};
 };
 
