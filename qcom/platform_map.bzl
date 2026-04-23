@@ -91,6 +91,7 @@ _platform_map = {
             {"name": "pebble-mtp-rf-pandeiro-st33j-ufs5-overlay.dtbo"},
             {"name": "pebble-mtp-rf-pandeiro-ufs5-overlay.dtbo"},
             {"name": "pebble-mtp-rf-wcd9395-qmp1000-overlay.dtbo"},
+            {"name": "pebble-qrd-no-st33j-overlay.dtbo"},
             {"name": "pebble-qrd-overlay.dtbo"},
             {"name": "pebble-qrd-ufs5-overlay.dtbo"},
             {"name": "pebble-qrd-wcn7750-overlay.dtbo"},
