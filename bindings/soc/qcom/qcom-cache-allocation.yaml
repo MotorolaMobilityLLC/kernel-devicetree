@@ -30,6 +30,7 @@ properties:
     $ref: /schemas/types.yaml#/definitions/string
     items:
       - const: mon-base
+      - const: cpu-mon-base
 
   qcom,cluster-num:
     $ref: /schemas/types.yaml#/definitions/uint32
@@ -60,8 +61,8 @@ examples:
   - |
     qcom,cache-allocation {
        compatible = "qcom,cache-allocation-canoe";
-       reg = <0x0 0x1d83a400 0x0 0x400>;
-       reg-names = "mon-base";
+       reg = <0x0 0x1d83a400 0x0 0x400>, <0x0 0x1d83a000 0x0 0x400>;
+       reg-names = "mon-base", "cpu-mon-base";
        qcom,cluster-num = <2>;
        qcom,slc-size-kb = <8192>;
        qcom,devfreq = <&msm_gpu>;
