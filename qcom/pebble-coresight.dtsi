@@ -11,21 +11,26 @@
 		};
 
 		conn-1 {
-			qmi-id = <0x5>;
+			qmi-id = <0x3>;
 			service-id = <0x33>;
 		};
 
 		conn-2 {
-			qmi-id = <0xb>;
+			qmi-id = <0x5>;
 			service-id = <0x33>;
 		};
 
 		conn-3 {
-			qmi-id = <0xd>;
+			qmi-id = <0xb>;
 			service-id = <0x33>;
 		};
 
 		conn-4 {
+			qmi-id = <0xd>;
+			service-id = <0x33>;
+		};
+
+		conn-5 {
 			qmi-id = <0x20>;
 			service-id = <0x453>;
 		};
