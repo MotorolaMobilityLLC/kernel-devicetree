@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-only
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 %YAML 1.2
 ---
 $id: http://devicetree.org/schemas/iio/adc/qcom,spmi-vadc.yaml#
@@ -223,6 +223,12 @@ patternProperties:
         description: |
             Flag indicating that the channel is an ADC5 GEN4 channel. Defined for compatible
             "qcom,spmi-adc5-gen3".
+        type: boolean
+
+      qcom,adc5-gen3:
+        description: |
+            Flag indicating that the channel is an ADC5 GEN3 channel. Defined for compatible
+            "qcom,spmi-adc5-gen4".
         type: boolean
 
     required:
