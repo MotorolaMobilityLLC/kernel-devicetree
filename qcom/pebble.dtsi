@@ -301,6 +301,11 @@
 	qtee_shmbridge {
 		compatible = "qcom,tee-shared-memory-bridge";
 	};
+
+	sdei {
+		compatible = "arm,sdei-1.0";
+		method = "hvc";
+	};
 };
 
 &reserved_memory {
@@ -6100,6 +6105,10 @@
 	va_mini_dump {
 		compatible = "qcom,va-minidump";
 		memory-region = <&va_md_mem>;
+	};
+
+	qcom,sdei {
+		compatible = "qcom,sdei";
 	};
 
 	qcom,smp2p-adsp {
