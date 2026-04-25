@@ -5894,7 +5894,6 @@
 	};
 
 	pcie_crm: crm@1d01000 {
-		status = "disabled";
 		label = "pcie_crm";
 		compatible = "qcom,pcie-crm-v4";
 		reg = <0x0 0x1d01000 0x0 0x2000>, <0x0 0x1d03000 0x0 0x400>,
