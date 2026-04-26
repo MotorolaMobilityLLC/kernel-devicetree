@@ -9,6 +9,7 @@
 #include <dt-bindings/clock/qcom,art-evacc.h>
 #include <dt-bindings/clock/qcom,pebble-gcc.h>
 #include <dt-bindings/clock/qcom,art-gpucc.h>
+#include <dt-bindings/clock/qcom,art-gxclkctl.h>
 #include <dt-bindings/clock/qcom,art-tcsrcc.h>
 #include <dt-bindings/clock/qcom,pebble-videocc.h>
 #include <dt-bindings/clock/qcom,rpmh.h>
@@ -2922,7 +2923,7 @@
 
 		pdp_scmi_perf: protocol@13 {
 			reg = <0x13>;
-			#power-domain-cells = <1>;
+			#clock-cells = <1>;
 		};
 	};
 
