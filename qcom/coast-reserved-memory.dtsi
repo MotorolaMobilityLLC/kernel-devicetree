@@ -109,8 +109,10 @@
 	};
 
 	smem_mem: smem_region@82700000 {
+		compatible = "qcom,smem";
 		no-map;
 		reg = <0x0 0x82700000 0x0 0x400000>;
+		hwlocks = <&tcsr_mutex 3>;
 	};
 
 	wlan_msa_mem: wlan_msa_region@82f00000 {
