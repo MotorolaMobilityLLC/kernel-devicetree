@@ -214,7 +214,7 @@
 		compatible = "shared-dma-pool";
 		reusable;
 		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
-		size = <0x0 0xc800000>;
+		size = <0x0 0xfc00000>; /* 252MB */
 		alignment = <0x0 0x400000>;
 	};
 
