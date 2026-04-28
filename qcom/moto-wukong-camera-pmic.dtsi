@@ -4,7 +4,9 @@
  * to GCC.
  */
 
-
+&gcc {
+	qcom,critical-devices = <&i2c14>, <&i2c3>, <&qupv3_id_1>, <&qupv3_id_3>;
+};
 
 &i2c14 {
 	status = "ok";
