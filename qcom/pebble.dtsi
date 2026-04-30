@@ -3289,9 +3289,9 @@
 		};
 	};
 
-	bwmon_llcc: qcom,bwmon-llcc@310B7400 {
+	bwmon_llcc: qcom,bwmon-llcc@310B7300 {
 		compatible = "qcom,bwmon4";
-		reg = <0x0 0x310B7500 0x0 0x300>, <0x0 0x310B7400 0x0 0x200>;
+		reg = <0x0 0x310B7400 0x0 0x300>, <0x0 0x310B7300 0x0 0x200>;
 		reg-names = "base", "global_base";
 		interrupts = <GIC_ESPI 645 IRQ_TYPE_LEVEL_HIGH>;
 		qcom,mport = <0>;
