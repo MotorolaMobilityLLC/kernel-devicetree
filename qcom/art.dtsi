@@ -589,7 +589,11 @@
 			pinctrl-names = "default", "sleep";
 			#address-cells = <1>;
 			#size-cells = <0>;
-			status = "disabled";
+			spidev@0 {
+				compatible = "qbt-spi";
+				reg = <0>;
+				spi-max-frequency = <50000000>;
+			};
 		};
 
 		uart2: serial@a88000 {
