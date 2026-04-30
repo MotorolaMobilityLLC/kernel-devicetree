@@ -7783,7 +7783,7 @@
 				  <&sdhc_2 0x0 0x50000000 0xffffffff 0xb0000000>;
 	};
 
-	sdhc_2: mmc@1C44000 {
+	sdhc_2: sdhci@1C44000 {
 		compatible = "qcom,sdhci-msm-v5";
 		reg = <0x0 0x1C44000 0x0 0x1000>;
 		reg-names = "hc";
