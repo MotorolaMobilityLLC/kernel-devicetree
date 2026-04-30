@@ -8441,11 +8441,6 @@
 		reg = <0x0 0xd7a00000 0x0 0x200000>;
 	};
 
-	fastrpc_ipcmem_mem: fastrpc_ipcmem_region@d7c00000 {
-		no-map;
-		reg = <0x0 0xd7c00000 0x0 0x100000>;
-	};
-
 	hyp_ac_config_mem: hyp_ac_config_region@d8000000 {
 		no-map;
 		reg = <0x0 0xd8000000 0x0 0x1c000>;
