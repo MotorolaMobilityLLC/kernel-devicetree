@@ -51,3 +51,7 @@
 	qcom,tune-usb2-preem = /bits/ 8 <0x7>;		/* USB2 pre-emphasis */
 	qcom,tune-usb2-disc-thres = /bits/ 8 <0x4>;	/* HS Disconnect Threshold */
 };
+
+&usb0 {
+	qcom,wcd_usbss = <&wcd_usbss>;
+};
