@@ -2794,11 +2794,6 @@
 						   <CONTROL_TCS   0>,
 						   <FAST_PATH_TCS 0>;
 			};
-
-			cam_bcm_voter0: bcm_voter {
-				compatible = "qcom,bcm-voter";
-				qcom,no-amc;
-			};
 		};
 
 		cam_rsc_drv1: drv@1 {
@@ -2820,11 +2815,6 @@
 						   <CONTROL_TCS   0>,
 						   <FAST_PATH_TCS 0>;
 			};
-
-			cam_bcm_voter1: bcm_voter {
-				compatible = "qcom,bcm-voter";
-				qcom,no-amc;
-			};
 		};
 
 		cam_rsc_drv2: drv@2 {
@@ -2845,11 +2835,6 @@
 						   <WAKE_TCS      1>,
 						   <CONTROL_TCS   0>,
 						   <FAST_PATH_TCS 0>;
-			};
-
-			cam_bcm_voter2: bcm_voter {
-				compatible = "qcom,bcm-voter";
-				qcom,no-amc;
 			};
 		};
 	};
@@ -6431,14 +6416,8 @@
 
 	mc_virt: interconnect@1 {
 		compatible = "qcom,pebble-mc_virt";
-		qcom,bcm-voter-names = "hlos",
-				       "cam_ife_0",
-				       "cam_ife_1",
-				       "cam_ife_2";
-		qcom,bcm-voters = <&apps_bcm_voter>,
-				  <&cam_bcm_voter0>,
-				  <&cam_bcm_voter1>,
-				  <&cam_bcm_voter2>;
+		qcom,bcm-voter-names = "hlos";
+		qcom,bcm-voters = <&apps_bcm_voter>;
 		#interconnect-cells = <1>;
 	};
 
@@ -6498,28 +6477,16 @@
 	mmss_noc: interconnect@1780000 {
 		compatible = "qcom,pebble-mmss_noc";
 		reg = <0x0 0x1780000 0x0 0x5f800>;
-		qcom,bcm-voter-names = "hlos",
-				       "cam_ife_0",
-				       "cam_ife_1",
-				       "cam_ife_2";
-		qcom,bcm-voters = <&apps_bcm_voter>,
-				  <&cam_bcm_voter0>,
-				  <&cam_bcm_voter1>,
-				  <&cam_bcm_voter2>;
+		qcom,bcm-voter-names = "hlos";
+		qcom,bcm-voters = <&apps_bcm_voter>;
 		#interconnect-cells = <1>;
 	};
 
 	gem_noc: interconnect@31100000 {
 		compatible = "qcom,pebble-gem_noc";
 		reg = <0x0 0x31100000 0x0 0x160200>;
-		qcom,bcm-voter-names = "hlos",
-				       "cam_ife_0",
-				       "cam_ife_1",
-				       "cam_ife_2";
-		qcom,bcm-voters = <&apps_bcm_voter>,
-				  <&cam_bcm_voter0>,
-				  <&cam_bcm_voter1>,
-				  <&cam_bcm_voter2>;
+		qcom,bcm-voter-names = "hlos";
+		qcom,bcm-voters = <&apps_bcm_voter>;
 		#interconnect-cells = <1>;
 	};
 
