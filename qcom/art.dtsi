@@ -7499,12 +7499,24 @@
 			label = "modem";
 		};
 
-		qcom,adsp_0 {
+		qcom,client_adsp_test {
 			compatible = "qcom,memshare-peripheral-s1";
+			client_name = "test";
 			qcom,peripheral-size = <0x1000>;
 			qcom,client-id = <0>;
-			label = "adsp";
+			qcom,allocate-on-request;
 			iommus = <&apps_smmu 0x0c09 0x0>;
+			label = "adsp";
+		};
+
+		qcom,client_adsp_diag {
+			compatible = "qcom,memshare-peripheral-s1";
+			qcom,peripheral-size = <0x100000>;
+			client_name = "diag";
+			qcom,client-id = <2>;
+			qcom,allocate-on-request;
+			iommus = <&apps_smmu 0x0c09 0x0>;
+			label = "adsp";
 		};
 	};
 
