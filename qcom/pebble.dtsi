@@ -2720,9 +2720,9 @@
 	apps_rsc: rsc@18900000 {
 		label = "apps_rsc";
 		compatible = "qcom,rpmh-rsc";
-		reg = <0x0 0x18900000 0x0 0x10000>,
-		      <0x0 0x18910000 0x0 0x10000>,
-		      <0x0 0x18920000 0x0 0x10000>;
+		reg = <0x18900000 0x10000>,
+		      <0x18910000 0x10000>,
+		      <0x18920000 0x10000>;
 		reg-names = "drv-0", "drv-1", "drv-2";
 		qcom,drv-count = <3>;
 		interrupts = <GIC_SPI 3 IRQ_TYPE_LEVEL_HIGH>,
@@ -2763,9 +2763,9 @@
 	cam_rsc: rsc@0x9545000 {
 		label = "cam_rsc";
 		compatible = "qcom,rpmh-rsc";
-		reg = <0x0 0x9545000 0x0 0x1000>,
-		      <0x0 0x9546000 0x0 0x1000>,
-		      <0x0 0x9547000 0x0 0x1000>;
+		reg = <0x9545000 0x1000>,
+		      <0x9546000 0x1000>,
+		      <0x9547000 0x1000>;
 		reg-names = "drv-0", "drv-1", "drv-2";
 		qcom,drv-count = <3>;
 		qcom,hw-channel;
