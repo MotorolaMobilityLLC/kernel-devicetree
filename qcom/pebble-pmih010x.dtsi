@@ -113,9 +113,9 @@
 		label = "pmih010x_lite_die_temp";
 	};
 
-	pmih010x_usb_therm {
+	pmih010x_sys_therm_11 {
 		reg = <PMIH010X_ADC5_GEN4_AMUX_THM4_USB_THERM_100K_PU(1, PMIH010X_SID)>;
-		label = "pmih010x_usb_therm";
+		label = "pmih010x_sys_therm_11";
 		qcom,ratiometric;
 		qcom,hw-settle-time = <200>;
 		qcom,adc-tm-type = <1>;
