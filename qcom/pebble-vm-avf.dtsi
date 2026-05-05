@@ -599,6 +599,7 @@
 		qti,cb-id = <QTI_SMMU_PROXY_CAMERA_CB>;
 		qcom,iommu-defer-smr-config;
 		iommus = <&apps_smmu 0x1430 0x0>,
+			 <&apps_smmu 0x1410 0x0>,
 			 <&apps_smmu 0x1810 0x0>,
 			 <&apps_smmu 0x14F0 0x0>;
 		dma-coherent;
