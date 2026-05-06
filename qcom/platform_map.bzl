@@ -11,6 +11,7 @@ _platform_map = {
         "dtbo_list": [
             # keep sorted
             {"name": "art-wukong-evb-overlay.dtbo", "product": "wukong"},
+            {"name": "art-wukong-evb-na-overlay.dtbo", "product": "wukong"},
         ],
         #"binary_compatible_with": ["pebble", "artl", "arth", "coast"],
     },

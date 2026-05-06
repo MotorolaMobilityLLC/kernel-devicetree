@@ -1,0 +1,19 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#define WUKONG_RADIO_NA  2
+
+#include "art-wukong-products-common-overlay.dtsi"
+
+/ {
+	model = "wukong";
+	compatible = "qcom,art-mtp", "qcom,art", "qcom,artp-mtp", "qcom,artp",
+			"qcom,mtp";
+	qcom,msm-id = <707 0x10000>, <707 0x20000>, <708 0x10000>, <708 0x20000>;
+	qcom,board-id = <(WUKONG_RADIO_NA << 8 | 0x41) 9100>;
+};
