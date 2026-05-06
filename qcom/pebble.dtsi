@@ -9,6 +9,7 @@
 #include <dt-bindings/clock/qcom,art-evacc.h>
 #include <dt-bindings/clock/qcom,pebble-gcc.h>
 #include <dt-bindings/clock/qcom,art-gpucc.h>
+#include <dt-bindings/clock/qcom,art-gxclkctl.h>
 #include <dt-bindings/clock/qcom,art-tcsrcc.h>
 #include <dt-bindings/clock/qcom,pebble-videocc.h>
 #include <dt-bindings/clock/qcom,rpmh.h>
@@ -70,6 +71,7 @@
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <100>;
 			clocks = <&pdp_scmi_perf 1>;
+			#cooling-cells = <2>;
 			L2_0: l2-cache {
 				compatible = "cache";
 				cache-level = <2>;
@@ -299,6 +301,11 @@
 	qtee_shmbridge {
 		compatible = "qcom,tee-shared-memory-bridge";
 	};
+
+	sdei {
+		compatible = "arm,sdei-1.0";
+		method = "hvc";
+	};
 };
 
 &reserved_memory {
@@ -368,6 +375,15 @@
 		reusable;
 		alignment = <0x0 0x400000>;
 		size = <0x0 0x4800000>;
+	};
+
+	/* cdsp eva shared memory */
+	cdsp_eva_mem: cdsp_eva_region {
+		compatible = "shared-dma-pool";
+		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
+		reusable;
+		alignment = <0x0 0x400000>;
+		size = <0x0 0x400000>;
 	};
 };
 
@@ -2634,7 +2650,6 @@
 		#interrupt-cells = <3>;
 		interrupt-controller;
 		#redistributor-regions = <1>;
-		redistributor-stride = <0x0 0x40000>;
 		reg = <0x0 0x17000000 0x0 0x10000>,	/* GICD */
 		      <0x0 0x17080000 0x0 0x200000>;	/* GICR * 8 */
 		interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH>;
@@ -2721,9 +2736,9 @@
 	apps_rsc: rsc@18900000 {
 		label = "apps_rsc";
 		compatible = "qcom,rpmh-rsc";
-		reg = <0x18900000 0x10000>,
-		      <0x18910000 0x10000>,
-		      <0x18920000 0x10000>;
+		reg = <0x0 0x18900000 0x0 0x10000>,
+		      <0x0 0x18910000 0x0 0x10000>,
+		      <0x0 0x18920000 0x0 0x10000>;
 		reg-names = "drv-0", "drv-1", "drv-2";
 		qcom,drv-count = <3>;
 		interrupts = <GIC_SPI 3 IRQ_TYPE_LEVEL_HIGH>,
@@ -2764,16 +2779,15 @@
 	cam_rsc: rsc@0x9545000 {
 		label = "cam_rsc";
 		compatible = "qcom,rpmh-rsc";
-		reg = <0x9545000 0x1000>,
-		      <0x9546000 0x1000>,
-		      <0x9547000 0x1000>;
+		reg = <0x0 0x9545000 0x0 0x1000>,
+		      <0x0 0x9546000 0x0 0x1000>,
+		      <0x0 0x9547000 0x0 0x1000>;
 		reg-names = "drv-0", "drv-1", "drv-2";
 		qcom,drv-count = <3>;
 		qcom,hw-channel;
-		interrupts = <GIC_SPI 4496 IRQ_TYPE_LEVEL_HIGH>,
-			     <GIC_SPI 4497 IRQ_TYPE_LEVEL_HIGH>,
-			     <GIC_SPI 4498 IRQ_TYPE_LEVEL_HIGH>;
-		clocks = <&camcc CAM_CC_DRV_AHB_CLK>;
+		interrupts = <GIC_ESPI 432 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_ESPI 433 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_ESPI 444 IRQ_TYPE_LEVEL_HIGH>;
 
 		cam_rsc_drv0: drv@0 {
 			qcom,drv-id = <0>;
@@ -2793,6 +2807,11 @@
 						   <WAKE_TCS      1>,
 						   <CONTROL_TCS   0>,
 						   <FAST_PATH_TCS 0>;
+			};
+
+			cam_bcm_voter0: bcm_voter {
+				compatible = "qcom,bcm-voter";
+				qcom,no-amc;
 			};
 		};
 
@@ -2815,6 +2834,11 @@
 						   <CONTROL_TCS   0>,
 						   <FAST_PATH_TCS 0>;
 			};
+
+			cam_bcm_voter1: bcm_voter {
+				compatible = "qcom,bcm-voter";
+				qcom,no-amc;
+			};
 		};
 
 		cam_rsc_drv2: drv@2 {
@@ -2835,6 +2859,11 @@
 						   <WAKE_TCS      1>,
 						   <CONTROL_TCS   0>,
 						   <FAST_PATH_TCS 0>;
+			};
+
+			cam_bcm_voter2: bcm_voter {
+				compatible = "qcom,bcm-voter";
+				qcom,no-amc;
 			};
 		};
 	};
@@ -2923,7 +2952,7 @@
 
 		pdp_scmi_perf: protocol@13 {
 			reg = <0x13>;
-			#power-domain-cells = <1>;
+			#clock-cells = <1>;
 		};
 	};
 
@@ -5865,7 +5894,6 @@
 	};
 
 	pcie_crm: crm@1d01000 {
-		status = "disabled";
 		label = "pcie_crm";
 		compatible = "qcom,pcie-crm-v4";
 		reg = <0x0 0x1d01000 0x0 0x2000>, <0x0 0x1d03000 0x0 0x400>,
@@ -5939,7 +5967,7 @@
 	pdc: interrupt-controller@b220000 {
 		compatible = "qcom,pebble-pdc", "qcom,pdc";
 		reg = <0x0 0xb220000 0x0 0x10000>, <0x0 0x179600f0 0x0 0xf8>;
-		qcom,pdc-ranges = <6 20 1>, <7 23 1>;
+		qcom,pdc-ranges = <0 256 202>;
 		#interrupt-cells = <2>;
 		interrupt-parent = <&intc>;
 		interrupt-controller;
@@ -6091,6 +6119,10 @@
 	va_mini_dump {
 		compatible = "qcom,va-minidump";
 		memory-region = <&va_md_mem>;
+	};
+
+	qcom,sdei {
+		compatible = "qcom,sdei";
 	};
 
 	qcom,smp2p-adsp {
@@ -6345,6 +6377,29 @@
 		interrupt-names = "smp2p-sleepstate-in";
 	};
 
+	glink_smem_qecp: glink_qecp {
+		compatible = "qcom,glink-smem";
+		qcom,remote-pid = <25>;
+		mboxes = <&ipcc_mproc IPCC_MPROC_QECP
+			  IPCC_MPROC_SIGNAL_GLINK_QMP>;
+		mbox-names = "qecp_smem";
+		interrupt-parent = <&ipcc_mproc>;
+		interrupts = <IPCC_MPROC_QECP
+			      IPCC_MPROC_SIGNAL_GLINK_QMP
+			      IRQ_TYPE_EDGE_RISING>;
+
+		label = "qecp";
+		qcom,glink-label = "qecp";
+
+		qcom,qecp_qrtr {
+			qcom,glink-channels = "IPCRTR";
+			qcom,low-latency;
+			qcom,intents = <0x800  5
+					0x2000 3
+					0x4400 2>;
+		};
+	};
+
 	qcom,qrtr-mhi-cnss {
 		compatible = "qcom,qrtr-mhi";
 		qcom,dev-id = <0x1103>;
@@ -6384,19 +6439,45 @@
 		qcom,eud-utmi-delay = /bits/ 16 <255>;
 	};
 
+	pcie_crm_hw_0_bcm_voter: bcm_voter@0 {
+		compatible = "qcom,bcm-voter";
+		qcom,crm-name = "pcie_crm";
+		qcom,crm-client-idx = <0>;
+		qcom,crm-pwr-states = <5>;
+	};
+
+	pcie_crm_hw_1_bcm_voter: bcm_voter@1 {
+		compatible = "qcom,bcm-voter";
+		qcom,crm-name = "pcie_crm";
+		qcom,crm-client-idx = <1>;
+		qcom,crm-pwr-states = <5>;
+	};
+
 	clk_virt: interconnect@0 {
 		compatible = "qcom,pebble-clk_virt";
-		qcom,bcm-voter-names = "hlos";
-		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
+		qcom,bcm-voter-names = "hlos",
+				       "pcie_crm_hw_0",
+				       "pcie_crm_hw_1";
+		qcom,bcm-voters = <&apps_bcm_voter>,
+				  <&pcie_crm_hw_0_bcm_voter>,
+				  <&pcie_crm_hw_1_bcm_voter>;
 		#interconnect-cells = <1>;
 	};
 
 	mc_virt: interconnect@1 {
 		compatible = "qcom,pebble-mc_virt";
-		qcom,bcm-voter-names = "hlos";
-		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
+		qcom,bcm-voter-names = "hlos",
+				       "pcie_crm_hw_0",
+				       "pcie_crm_hw_1",
+				       "cam_ife_0",
+				       "cam_ife_1",
+				       "cam_ife_2";
+		qcom,bcm-voters = <&apps_bcm_voter>,
+				  <&pcie_crm_hw_0_bcm_voter>,
+				  <&pcie_crm_hw_1_bcm_voter>,
+				  <&cam_bcm_voter0>,
+				  <&cam_bcm_voter1>,
+				  <&cam_bcm_voter2>;
 		#interconnect-cells = <1>;
 	};
 
@@ -6405,7 +6486,6 @@
 		reg = <0x0 0x01500000 0x0 0x20000>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
 	};
 
@@ -6414,7 +6494,6 @@
 		reg = <0x0 0x01680000 0x0 0x20080>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
 	};
 
@@ -6423,7 +6502,6 @@
 		reg = <0x0 0x313c0000 0x0 0x9000>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
 	};
 
@@ -6432,17 +6510,21 @@
 		reg = <0x0 0x03000000 0x0 0xf9000>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
 	};
 
 	pcie_noc: interconnect@16c0000 {
 		compatible = "qcom,pebble-pcie_anoc";
 		reg = <0x0 0x016c0000 0x0 0x12400>;
-		qcom,bcm-voter-names = "hlos";
-		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
+		qcom,bcm-voter-names = "hlos",
+				       "pcie_crm_hw_0",
+				       "pcie_crm_hw_1";
+		qcom,bcm-voters = <&apps_bcm_voter>,
+				  <&pcie_crm_hw_0_bcm_voter>,
+				  <&pcie_crm_hw_1_bcm_voter>;
 		#interconnect-cells = <1>;
+		clocks = <&gcc GCC_AGGRE_NOC_PCIE_AXI_CLK>,
+			 <&gcc GCC_CFG_NOC_PCIE_ANOC_AHB_CLK>;
 	};
 
 	aggre_noc: interconnect@f00000 {
@@ -6450,25 +6532,41 @@
 		reg = <0x0 0x00f00000 0x0 0x56200>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
+		clocks = <&gcc GCC_AGGRE_UFS_PHY_AXI_CLK>,
+			 <&gcc GCC_CFG_NOC_USB3_PRIM_AXI_CLK>,
+			 <&rpmhcc RPMH_IPA_CLK>;
 	};
 
 	mmss_noc: interconnect@1780000 {
 		compatible = "qcom,pebble-mmss_noc";
 		reg = <0x0 0x1780000 0x0 0x5f800>;
-		qcom,bcm-voter-names = "hlos";
-		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
+		qcom,bcm-voter-names = "hlos",
+				       "cam_ife_0",
+				       "cam_ife_1",
+				       "cam_ife_2";
+		qcom,bcm-voters = <&apps_bcm_voter>,
+				  <&cam_bcm_voter0>,
+				  <&cam_bcm_voter1>,
+				  <&cam_bcm_voter2>;
 		#interconnect-cells = <1>;
 	};
 
 	gem_noc: interconnect@31100000 {
 		compatible = "qcom,pebble-gem_noc";
 		reg = <0x0 0x31100000 0x0 0x160200>;
-		qcom,bcm-voter-names = "hlos";
-		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
+		qcom,bcm-voter-names = "hlos",
+				       "pcie_crm_hw_0",
+				       "pcie_crm_hw_1",
+				       "cam_ife_0",
+				       "cam_ife_1",
+				       "cam_ife_2";
+		qcom,bcm-voters = <&apps_bcm_voter>,
+				  <&pcie_crm_hw_0_bcm_voter>,
+				  <&pcie_crm_hw_1_bcm_voter>,
+				  <&cam_bcm_voter0>,
+				  <&cam_bcm_voter1>,
+				  <&cam_bcm_voter2>;
 		#interconnect-cells = <1>;
 	};
 
@@ -6477,7 +6575,6 @@
 		reg = <0x0 0x260c0000 0x0 0x21280>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
 	};
 
@@ -6486,7 +6583,6 @@
 		reg = <0x0 0x08f40000 0x0 0xc080>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
 	};
 
@@ -6495,7 +6591,6 @@
 		reg = <0x0 0x07c00000 0x0 0x19080>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
 	};
 
@@ -6504,7 +6599,6 @@
 		reg = <0x0 0x07c20000 0x0 0x46080>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
 	};
 
@@ -6513,7 +6607,6 @@
 		reg = <0x0 0x07cd0000 0x0 0x17200>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 		#interconnect-cells = <1>;
 	};
 
@@ -6802,6 +6895,10 @@
 		/* Outputs to turing */
 		qcom,smem-states = <&cdsp_smp2p_out 0>;
 		qcom,smem-state-names = "stop";
+
+		/* For iommu-addresses used in pebble-dsp.dtsi */
+		#address-cells = <2>;
+		#size-cells = <2>;
 
 		remoteproc_cdsp_glink: glink-edge {
 			qcom,remote-pid = <5>;
@@ -7729,8 +7826,8 @@
 		reg = <0x0 0x1C44000 0x0 0x1000>;
 		reg-names = "hc";
 
-		interrupts = <GIC_SPI 207 IRQ_TYPE_LEVEL_HIGH>,
-			     <GIC_SPI 223 IRQ_TYPE_LEVEL_HIGH>;
+		interrupts = <GIC_ESPI 271 IRQ_TYPE_LEVEL_HIGH>,
+				<GIC_ESPI 287 IRQ_TYPE_LEVEL_HIGH>;
 		interrupt-names = "hc_irq", "pwr_irq";
 
 		clocks = <&gcc GCC_SDCC2_AHB_CLK>,
@@ -7738,10 +7835,8 @@
 			 <&rpmhcc RPMH_CXO_CLK>;
 		clock-names = "iface", "core", "xo";
 
-		interconnects = <&aggre_noc MASTER_SDCC_2 QCOM_ICC_TAG_ALWAYS
-				 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
-				<&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
-				 &config_noc SLAVE_SDCC_2 QCOM_ICC_TAG_ACTIVE_ONLY>;
+		interconnects = <&aggre_noc MASTER_SDCC_2 &mc_virt SLAVE_EBI1 >,
+				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_SDCC_2 >;
 		interconnect-names = "sdhc-ddr", "cpu-sdhc";
 
 		operating-points-v2 = <&sdhc2_opp_table>;
@@ -7754,6 +7849,8 @@
 		qcom,iommu-dma = "fastmap";
 		memory-region = <&sdhc_2_dma_resv>;
 		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
+
+		sdhci-caps-mask = <0x3 0>;
 
 		bus-width = <4>;
 		max-sd-hs-hz = <37500000>;

@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: "http://devicetree.org/schemas/soc/qcom/qcom,sdei.yaml#"
+$schema: "http://devicetree.org/meta-schemas/core.yaml#"
+
+title: Qualcomm Technologies, Inc. SDEI Driver
+
+maintainers:
+  - Huang Yiwei <huang.yiwei@oss.qualcomm.com>
+  - Wasim Nazir <wasim.nazir@oss.qualcomm.com>
+
+description: |
+  Qualcomm SDEI (Software Delegated Exception Interface) driver extends the
+  ARM SDEI framework (ARM DEN 0054A) to register and handle vendor-specific
+  SDEI events on Qualcomm SoCs.  The driver registers two events:
+
+    - A standard event (event 0x0) used to capture per-CPU register state
+      and optionally dump kernel stacks into the Minidump region at the time
+      of a system stop.
+
+    - A watchdog-bite event (event 0x40000000) that captures register state,
+      invokes the Gunyah crash cleaner, and triggers a PSCI system reset.
+
+  The node must be a child of the root '/' node and requires the ARM SDEI
+  firmware node (compatible "arm,sdei-1.0") to be present in the '/firmware'
+  node so that the underlying sdei_event_register() / sdei_event_enable()
+  APIs are available.
+
+properties:
+  compatible:
+    const: qcom,sdei
+
+required:
+  - compatible
+
+additionalProperties: false
+
+examples:
+  - |
+    qcom,sdei {
+        compatible = "qcom,sdei";
+    };

@@ -18,12 +18,16 @@ properties:
   compatible:
     const: qcom,fdcvs
 
+  reg:
+    maxItems: 1
+
   qcom,qmp:
     $ref: /schemas/types.yaml#/definitions/phandle
     description: Handle to the QMP mailbox.
 
 required:
   - compatible
+  - reg
   - qcom,qmp
 
 additionalProperties: false
@@ -32,6 +36,7 @@ examples:
   - |
     qcom,fdcvs {
         compatible = "qcom,fdcvs";
+        reg = <0x0 0x19990124 0x0 0x4>;
         qcom,qmp = <&aoss_qmp>;
     };
 ...

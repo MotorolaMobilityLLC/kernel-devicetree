@@ -5532,11 +5532,7 @@
 		qcom,bam-pipe-pair = <2>;
 		qcom,offload-ops-support;
 		qcom,use-key-index;
-		qcom,bam-pipe-offload-cpb-hlos = <1>;
 		qcom,bam-pipe-offload-hlos-cpb = <3>;
-		qcom,bam-pipe-offload-hlos-cpb-1 = <8>;
-		qcom,bam-pipe-offload-hlos-hlos = <4>;
-		qcom,bam-pipe-offload-hlos-hlos-1 = <9>;
 		qcom,ce-hw-instance = <0>;
 		qcom,ce-device = <0>;
 		qcom,ce-hw-shared;
@@ -5990,6 +5986,8 @@
 
 		bus-width = <4>;
 		max-sd-hs-hz = <37500000>;
+
+		sdhci-caps-mask = <0x3 0>;
 
 		interconnects = <&aggre2_noc MASTER_SDCC_2 &mc_virt SLAVE_EBI1>,
 			      <&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_SDCC_2>;
@@ -7093,8 +7091,8 @@
 	};
 
 	sys-pm-vx@c302000 {
-		compatible = "qcom,sys-pm-violators", "qcom,sys-pm-art";
-		reg = <0x0 0xc302000 0x0 0x400>;
+		compatible = "qcom,sys-pm-violators-v2", "qcom,sys-pm-art";
+		reg = <0x0 0xc302000 0x0 0x400>, <0x0 0xc305000 0x0 0x400>;
 		qcom,qmp = <&aoss_qmp>;
 	};
 

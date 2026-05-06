@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+%YAML 1.2
+---
+$id: http://devicetree.org/schemas/thermal/qcom,dynamic-limits-config.yaml#
+$schema: http://devicetree.org/meta-schemas/core.yaml#
+
+title: Qualcomm Technologies, Inc. (QTI) dynamic limits config driver
+
+maintainers:
+  - Serge Rudashevsky <serger@qti.qualcomm.com>
+
+description: |
+  The Qualcomm Technologies, Inc. (QTI) dynamic limits configuration
+  driver provides sysfs nodes for userspace clients to update different
+  limits hardware configurations dynamically via consolidated SCMI protocol.
+
+properties:
+  compatible:
+    enum:
+      - qcom,dynamic-limits-config
+
+  qcom,cpu-cluster-type:
+    $ref: /schemas/types.yaml#/definitions/uint32
+    description:
+      CPU cluster type for which to configure sysfs nodes.
+  qcom,cpu-core-group-type:
+    $ref: /schemas/types.yaml#/definitions/uint32
+    description:
+      CPU core group type for which to configure sysfs nodes.
+
+required:
+  - compatible
+  - qcom,cpu-cluster-type
+  - qcom,cpu-core-group-type
+
+additionalProperties: false
+
+examples:
+  - |
+    qcom,dynamic-limits-config@0 {
+      compatible = "qcom,dynamic-limits-config";
+      qcom,cpu-cluster-type = <0>;
+      qcom,cpu-core-group-type = <0>;
+    };
+
+    qcom,dynamic-limits-config@1 {
+      compatible = "qcom,dynamic-limits-config";
+      qcom,cpu-cluster-type = <0>;
+      qcom,cpu-core-group-type = <1>;
+    };
+
+    qcom,dynamic-limits-config@2 {
+      compatible = "qcom,dynamic-limits-config";
+      qcom,cpu-cluster-type = <0>;
+      qcom,cpu-core-group-type = <2>;
+    };
+...
