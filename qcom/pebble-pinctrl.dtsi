@@ -14,35 +14,6 @@
 		function = "qup1_se7_l3";
 	};
 
-	usb_phy_ps: usb_phy_ps {
-		usb3phy_portselect_default: usb3phy_portselect_default {
-			mux {
-				pins = "gpio60";
-				function = "usb_phy";
-			};
-
-			config {
-				pins = "gpio60";
-				bias-pull-down;
-				drive-strength = <2>;
-			};
-		};
-
-		usb3phy_portselect_gpio: usb3phy_portselect_gpio {
-			mux {
-				pins = "gpio60";
-				function = "gpio";
-			};
-
-			config {
-				pins = "gpio60";
-				drive-strength = <2>;
-				bias-pull-down;
-				input-enable;
-			};
-		};
-	};
-
 	pcie0 {
 		pcie0_perst_default: pcie0_perst_default {
 			mux {
