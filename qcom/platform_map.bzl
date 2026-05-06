@@ -47,39 +47,6 @@ _platform_map = {
         ],
         "binary_compatible_with": ["pebble", "artl", "arth", "coast"],
     },
-    "pebble-le": {
-        "dtb_list": [
-            # keep sorted
-            {"name": "art.dtb"},
-            {
-                "name": "artp.dtb",
-                "apq": True,
-            },
-            {
-                "name": "artp-v2.dtb",
-                "apq": True,
-            },
-            {"name": "art-v2.dtb"},
-        ],
-        "dtbo_list": [
-            # keep sorted
-            {"name": "art-atp-overlay.dtbo"},
-            {"name": "art-cdp-overlay.dtbo"},
-            {"name": "art-mtp-fig-bt-st54l-overlay.dtbo"},
-            {"name": "art-mtp-fig-pro-overlay.dtbo"},
-            {"name": "art-mtp-fig-qmp1000-3.5mm-overlay.dtbo"},
-            {"name": "art-mtp-fig-qmp1000-overlay.dtbo"},
-            {"name": "art-mtp-fig-st54l-overlay.dtbo"},
-            {"name": "art-mtp-peach-st54l-overlay.dtbo"},
-            {"name": "art-omtp-overlay.dtbo"},
-            {"name": "art-qrd-fig-harmonium-overlay.dtbo"},
-            {"name": "art-qrd-fig-qmp1000-overlay.dtbo"},
-            {"name": "art-rcm-fig-overlay.dtbo"},
-            {"name": "art-rcm-peach-sn300u-overlay.dtbo"},
-            {"name": "art-rumi-overlay.dtbo"},
-        ],
-        "binary_compatible_with": ["pebble", "artl", "arth"],
-    },
     "artl": {
         "dtb_list": [
             # keep sorted
@@ -151,6 +118,41 @@ _platform_map = {
             {"name": "pebble-mtp-wcn785x-overlay.dtbo"},
             {"name": "pebble-rcm-peach-pandeiro-overlay.dtbo"},
             {"name": "pebble-rcm-wcn785x-pandeiro-overlay.dtbo"},
+        ],
+    },
+    "pebble-le": {
+        "dtb_list": [
+            # keep sorted
+            {"name": "pebble.dtb"},
+            {
+                "name": "pebblep.dtb",
+                "apq": True,
+            },
+        ],
+        "dtbo_list": [
+            # keep sorted
+            {"name": "pebble-atp-overlay.dtbo"},
+            {"name": "pebble-atp-ufs5-overlay.dtbo"},
+            {"name": "pebble-cdp-fig-pandeiro-overlay.dtbo"},
+            {"name": "pebble-cdp-fig-pandeiro-ufs5-overlay.dtbo"},
+            {"name": "pebble-cdp-overlay.dtbo"},
+            {"name": "pebble-cdp-ufs5-overlay.dtbo"},
+            {"name": "pebble-cdp-wcn7750-overlay.dtbo"},
+            {"name": "pebble-mtp-fig-overlay.dtbo"},
+            {"name": "pebble-mtp-overlay.dtbo"},
+            {"name": "pebble-mtp-rf-pandeiro-overlay.dtbo"},
+            {"name": "pebble-mtp-rf-pandeiro-st33j-overlay.dtbo"},
+            {"name": "pebble-mtp-rf-pandeiro-st33j-ufs5-overlay.dtbo"},
+            {"name": "pebble-mtp-rf-pandeiro-ufs5-overlay.dtbo"},
+            {"name": "pebble-mtp-rf-wcd9395-qmp1000-overlay.dtbo"},
+            {"name": "pebble-qrd-overlay.dtbo"},
+            {"name": "pebble-qrd-ufs5-overlay.dtbo"},
+            {"name": "pebble-qrd-wcn7750-overlay.dtbo"},
+            {"name": "pebble-rcm-overlay.dtbo"},
+            {"name": "pebble-rcm-ufs5-overlay.dtbo"},
+            {"name": "pebble-rcm-ufs5-wcn7750-overlay.dtbo"},
+            {"name": "pebble-rcm-wcn7750-overlay.dtbo"},
+            {"name": "pebble-rumi-overlay.dtbo"},
         ],
     },
     "art-tuivm": {
