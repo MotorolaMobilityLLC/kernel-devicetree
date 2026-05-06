@@ -307,6 +307,13 @@
 		size = <0x0 0x1000>;
 		no-map;
 	};
+
+	md_mem: md_region {
+		compatible = "qcom,minidump-shm-gen";
+		alloc-ranges = <0x0 0x84000000 0x00 0x84100000>;
+		size = <0x0 0x100000>;
+		no-map;
+	};
 };
 
 &soc {
@@ -350,6 +357,7 @@
 			&sdei
 			&qcom_sdei
 			&gh_ssr_notifier
+			&md_mem
 			>;
 	};
 
