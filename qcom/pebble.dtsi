@@ -9,7 +9,6 @@
 #include <dt-bindings/clock/qcom,art-evacc.h>
 #include <dt-bindings/clock/qcom,pebble-gcc.h>
 #include <dt-bindings/clock/qcom,art-gpucc.h>
-#include <dt-bindings/clock/qcom,art-gxclkctl.h>
 #include <dt-bindings/clock/qcom,art-tcsrcc.h>
 #include <dt-bindings/clock/qcom,pebble-videocc.h>
 #include <dt-bindings/clock/qcom,rpmh.h>
@@ -71,7 +70,6 @@
 			capacity-dmips-mhz = <1024>;
 			dynamic-power-coefficient = <100>;
 			clocks = <&pdp_scmi_perf 1>;
-			#cooling-cells = <2>;
 			L2_0: l2-cache {
 				compatible = "cache";
 				cache-level = <2>;
@@ -2722,9 +2720,9 @@
 	apps_rsc: rsc@18900000 {
 		label = "apps_rsc";
 		compatible = "qcom,rpmh-rsc";
-		reg = <0x0 0x18900000 0x0 0x10000>,
-		      <0x0 0x18910000 0x0 0x10000>,
-		      <0x0 0x18920000 0x0 0x10000>;
+		reg = <0x18900000 0x10000>,
+		      <0x18910000 0x10000>,
+		      <0x18920000 0x10000>;
 		reg-names = "drv-0", "drv-1", "drv-2";
 		qcom,drv-count = <3>;
 		interrupts = <GIC_SPI 3 IRQ_TYPE_LEVEL_HIGH>,
@@ -2765,15 +2763,16 @@
 	cam_rsc: rsc@0x9545000 {
 		label = "cam_rsc";
 		compatible = "qcom,rpmh-rsc";
-		reg = <0x0 0x9545000 0x0 0x1000>,
-		      <0x0 0x9546000 0x0 0x1000>,
-		      <0x0 0x9547000 0x0 0x1000>;
+		reg = <0x9545000 0x1000>,
+		      <0x9546000 0x1000>,
+		      <0x9547000 0x1000>;
 		reg-names = "drv-0", "drv-1", "drv-2";
 		qcom,drv-count = <3>;
 		qcom,hw-channel;
-		interrupts = <GIC_ESPI 432 IRQ_TYPE_LEVEL_HIGH>,
-			     <GIC_ESPI 433 IRQ_TYPE_LEVEL_HIGH>,
-			     <GIC_ESPI 444 IRQ_TYPE_LEVEL_HIGH>;
+		interrupts = <GIC_SPI 4496 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 4497 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 4498 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&camcc CAM_CC_DRV_AHB_CLK>;
 
 		cam_rsc_drv0: drv@0 {
 			qcom,drv-id = <0>;
@@ -2923,7 +2922,7 @@
 
 		pdp_scmi_perf: protocol@13 {
 			reg = <0x13>;
-			#clock-cells = <1>;
+			#power-domain-cells = <1>;
 		};
 	};
 
@@ -3260,9 +3259,9 @@
 		};
 	};
 
-	bwmon_llcc: qcom,bwmon-llcc@310B7300 {
+	bwmon_llcc: qcom,bwmon-llcc@310B7400 {
 		compatible = "qcom,bwmon4";
-		reg = <0x0 0x310B7400 0x0 0x300>, <0x0 0x310B7300 0x0 0x200>;
+		reg = <0x0 0x310B7500 0x0 0x300>, <0x0 0x310B7400 0x0 0x200>;
 		reg-names = "base", "global_base";
 		interrupts = <GIC_ESPI 645 IRQ_TYPE_LEVEL_HIGH>;
 		qcom,mport = <0>;
@@ -5939,7 +5938,7 @@
 	pdc: interrupt-controller@b220000 {
 		compatible = "qcom,pebble-pdc", "qcom,pdc";
 		reg = <0x0 0xb220000 0x0 0x10000>, <0x0 0x179600f0 0x0 0xf8>;
-		qcom,pdc-ranges = <0 256 202>;
+		qcom,pdc-ranges = <6 20 1>, <7 23 1>;
 		#interrupt-cells = <2>;
 		interrupt-parent = <&intc>;
 		interrupt-controller;
@@ -6343,29 +6342,6 @@
 		interrupt-parent = <&sleepstate_smp2p_in>;
 		interrupts = <0 0>;
 		interrupt-names = "smp2p-sleepstate-in";
-	};
-
-	glink_smem_qecp: glink_qecp {
-		compatible = "qcom,glink-smem";
-		qcom,remote-pid = <25>;
-		mboxes = <&ipcc_mproc IPCC_MPROC_QECP
-			  IPCC_MPROC_SIGNAL_GLINK_QMP>;
-		mbox-names = "qecp_smem";
-		interrupt-parent = <&ipcc_mproc>;
-		interrupts = <IPCC_MPROC_QECP
-			      IPCC_MPROC_SIGNAL_GLINK_QMP
-			      IRQ_TYPE_EDGE_RISING>;
-
-		label = "qecp";
-		qcom,glink-label = "qecp";
-
-		qcom,qecp_qrtr {
-			qcom,glink-channels = "IPCRTR";
-			qcom,low-latency;
-			qcom,intents = <0x800  5
-					0x2000 3
-					0x4400 2>;
-		};
 	};
 
 	qcom,qrtr-mhi-cnss {
@@ -7752,8 +7728,8 @@
 		reg = <0x0 0x1C44000 0x0 0x1000>;
 		reg-names = "hc";
 
-		interrupts = <GIC_ESPI 271 IRQ_TYPE_LEVEL_HIGH>,
-				<GIC_ESPI 287 IRQ_TYPE_LEVEL_HIGH>;
+		interrupts = <GIC_SPI 207 IRQ_TYPE_LEVEL_HIGH>,
+			     <GIC_SPI 223 IRQ_TYPE_LEVEL_HIGH>;
 		interrupt-names = "hc_irq", "pwr_irq";
 
 		clocks = <&gcc GCC_SDCC2_AHB_CLK>,
@@ -7761,8 +7737,10 @@
 			 <&rpmhcc RPMH_CXO_CLK>;
 		clock-names = "iface", "core", "xo";
 
-		interconnects = <&aggre_noc MASTER_SDCC_2 &mc_virt SLAVE_EBI1 >,
-				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_SDCC_2 >;
+		interconnects = <&aggre_noc MASTER_SDCC_2 QCOM_ICC_TAG_ALWAYS
+				 &mc_virt SLAVE_EBI1 QCOM_ICC_TAG_ALWAYS>,
+				<&gem_noc MASTER_APPSS_PROC QCOM_ICC_TAG_ACTIVE_ONLY
+				 &config_noc SLAVE_SDCC_2 QCOM_ICC_TAG_ACTIVE_ONLY>;
 		interconnect-names = "sdhc-ddr", "cpu-sdhc";
 
 		operating-points-v2 = <&sdhc2_opp_table>;
@@ -7775,8 +7753,6 @@
 		qcom,iommu-dma = "fastmap";
 		memory-region = <&sdhc_2_dma_resv>;
 		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
-
-		sdhci-caps-mask = <0x3 0>;
 
 		bus-width = <4>;
 		max-sd-hs-hz = <37500000>;

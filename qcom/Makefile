@@ -90,13 +90,7 @@ PEBBLE_BOARDS += \
 		pebble-rcm-overlay.dtbo \
 		pebble-rcm-ufs5-overlay.dtbo \
 		pebble-rcm-ufs5-wcn7750-overlay.dtbo \
-		pebble-rcm-wcn7750-overlay.dtbo \
-		pebble-mtp-peach-estoril-overlay.dtbo \
-		pebble-mtp-peach-overlay.dtbo \
-		pebble-mtp-wcn785x-estoril-overlay.dtbo \
-		pebble-mtp-wcn785x-overlay.dtbo \
-		pebble-rcm-peach-pandeiro-overlay.dtbo \
-		pebble-rcm-wcn785x-pandeiro-overlay.dtbo
+		pebble-rcm-wcn7750-overlay.dtbo
 
 
 art-dtb-$(CONFIG_ARCH_PEBBLE) += \

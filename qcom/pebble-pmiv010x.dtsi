@@ -3,14 +3,12 @@
  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
-#include <dt-bindings/iio/qcom,spmi-adc5-gen4-pmih010x.h>
+#include <dt-bindings/iio/qcom,spmi-adc5-gen3-pmiv010x.h>
 #include <dt-bindings/thermal/thermal.h>
 
 &spmi1_bus {
 	#include "pmiv010x.dtsi"
 };
-
-#define PMIH010X_SID		7
 
 /delete-node/&pmiv010x_amoled;
 /delete-node/&pmiv010x_amoled_ecm;
@@ -53,83 +51,73 @@
 };
 
 &pmiv010x_tz {
-	io-channels = <&pmk8850_vadc PMIH010X_ADC5_GEN4_DIE_TEMP(1, PMIH010X_SID)>;
+	io-channels = <&pmk8850_vadc PMIV010X_ADC5_GEN3_DIE_TEMP>;
 	io-channel-names = "thermal";
 };
 
 &pmk8850_vadc {
 	pmiv010x_ref_gnd {
-		reg = <PMIH010X_ADC5_GEN4_OFFSET_REF(1, PMIH010X_SID)>;
+		reg = <PMIV010X_ADC5_GEN3_OFFSET_REF>;
 		label = "pmiv010x_ref_gnd";
 		qcom,pre-scaling = <1 1>;
-		qcom,adc5-gen3;
 	};
 
 	pmiv010x_vref_1p25 {
-		reg = <PMIH010X_ADC5_GEN4_1P25VREF(1, PMIH010X_SID)>;
+		reg = <PMIV010X_ADC5_GEN3_1P25VREF>;
 		label = "pmiv010x_vref_1p25";
 		qcom,pre-scaling = <1 1>;
-		qcom,adc5-gen3;
 	};
 
 	pmiv010x_die_temp {
-		reg = <PMIH010X_ADC5_GEN4_DIE_TEMP(1, PMIH010X_SID)>;
+		reg = <PMIV010X_ADC5_GEN3_DIE_TEMP>;
 		label = "pmiv010x_die_temp";
 		qcom,pre-scaling = <1 1>;
-		qcom,adc5-gen3;
 	};
 
 	pmiv010x_vph_pwr {
-		reg = <PMIH010X_ADC5_GEN4_VPH_PWR(1, PMIH010X_SID)>;
+		reg = <PMIV010X_ADC5_GEN3_VPH_PWR>;
 		label = "pmiv010x_vph_pwr";
 		qcom,pre-scaling = <1 3>;
-		qcom,adc5-gen3;
 	};
 
 	pmiv010x_vbat_sns_qbg {
-		reg = <PMIH010X_ADC5_GEN4_VBAT_SNS_QBG(1, PMIH010X_SID)>;
+		reg = <PMIV010X_ADC5_GEN3_VBAT_SNS_QBG>;
 		label = "pmiv010x_vbat_sns";
 		qcom,pre-scaling = <1 3>;
-		qcom,adc5-gen3;
 	};
 
 	pmiv010x_chg_temp {
-		reg = <PMIH010X_ADC5_GEN4_CHG_TEMP(1, PMIH010X_SID)>;
+		reg = <PMIV010X_ADC5_GEN3_CHG_TEMP>;
 		label = "pmiv010x_chg_temp";
 		qcom,pre-scaling = <1 1>;
-		qcom,adc5-gen3;
 	};
 
 	pmiv010x_bat_id {
-		reg = <PMIH010X_ADC5_GEN4_AMUX_THM2_BAT_ID_100K_PU(1, PMIH010X_SID)>;
+		reg = <PMIV010X_ADC5_GEN3_AMUX_THM2_BATT_ID_100K_PU>;
 		label = "pmiv010x_bat_id";
 		qcom,ratiometric;
 		qcom,hw-settle-time = <200>;
 		qcom,pre-scaling = <1 1>;
 		qcom,scale-fn-type = <ADC_SCALE_HW_CALIB_PM5_GEN3_BATT_ID_100K>;
-		qcom,adc5-gen3;
 	};
 
 	pmiv010x_iin_fb {
-		reg = <PMIH010X_ADC5_GEN4_IIN(1, PMIH010X_SID)>;
+		reg = <PMIV010X_ADC5_GEN3_IIN_FB>;
 		label = "pmiv010x_iin_fb";
-		qcom,adc5-gen3;
 	};
 
 	pmiv010x_ichg_fb {
-		reg = <PMIH010X_ADC5_GEN4_ICHG_FB(1, PMIH010X_SID)>;
+		reg = <PMIV010X_ADC5_GEN3_ICHG_FB>;
 		label = "pmiv010x_ichg_fb";
-		qcom,adc5-gen3;
 	};
 
-	pmiv010x_usb_therm {
-		reg = <PMIH010X_ADC5_GEN4_AMUX_THM4_USB_THERM_100K_PU(1, PMIH010X_SID)>;
-		label = "pmiv010x_usb_therm";
+	pmiv010x_sys_therm_8 {
+		reg = <PMIV010X_ADC5_GEN3_AMUX_THM4_USB_THERM_100K_PU>;
+		label = "pmiv010x_sys_therm_8";
 		qcom,ratiometric;
 		qcom,hw-settle-time = <200>;
 		qcom,pre-scaling = <1 1>;
 		qcom,adc-tm-type = <1>;
-		qcom,adc5-gen3;
 	};
 };
 
@@ -161,7 +149,7 @@
 	sys-therm-11 {
 		polling-delay-passive = <0>;
 		polling-delay = <0>;
-		thermal-sensors = <&pmk8850_vadc PMIH010X_ADC5_GEN4_AMUX_THM4_USB_THERM_100K_PU(1, PMIH010X_SID)>;
+		thermal-sensors = <&pmk8850_vadc PMIV010X_ADC5_GEN3_AMUX_THM4_USB_THERM_100K_PU>;
 		trips {
 			active-config0 {
 				temperature = <125000>;
