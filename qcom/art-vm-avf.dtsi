@@ -506,7 +506,7 @@
 
 	qti_smmu_proxy_video_c2pa_bitstream_cb: qti,qti-smmu-proxy-video-c2pa-bitstream-cb {
 		compatible = "smmu-proxy-cb";
-		qti,cb-id = <QTI_SMMU_PROXY_VIDEO_BITSTREAM_CB>;
+		qti,cb-id = <QTI_SMMU_PROXY_VIDEO_C2PA_BITSTREAM_CB>;
 		qcom,iommu-defer-smr-config;
 		memory-region = <&smmu_proxy_iommu_region>;
 		iommus = <&apps_smmu 0x1547 0x0>;
