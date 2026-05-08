@@ -22,6 +22,7 @@ ART_BOARDS += \
 		art-atp-overlay.dtbo \
 		art-cdp-overlay.dtbo \
 		art-cdp-peach-overlay.dtbo \
+		art-cdp-firewheel-overlay.dtbo \
 		art-mtp-fig-bt-st54l-overlay.dtbo \
 		art-mtp-fig-st54l-overlay.dtbo \
 		art-mtp-fig-qmp1000-3.5mm-overlay.dtbo \
@@ -30,10 +31,12 @@ ART_BOARDS += \
 		art-mtp-peach-st54l-overlay.dtbo \
 		art-omtp-overlay.dtbo \
 		art-qrd-fig-qmp1000-overlay.dtbo \
+		art-qrd-fig-qmp1000-firewheel-overlay.dtbo \
 		art-qrd-fig-harmonium-overlay.dtbo \
 		art-qrd-fig-harmonium-165hz-overlay.dtbo \
 		art-qrd-fig-harmonium-185hz-overlay.dtbo \
 		art-rcm-fig-overlay.dtbo \
+		art-rcm-fig-firewheel-overlay.dtbo \
 		art-rcm-peach-sn300u-overlay.dtbo \
 		artl-qrd-fig-qmp1000-overlay.dtbo \
 		artl-qrd-fig-harmonium-overlay.dtbo \
