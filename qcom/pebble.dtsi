@@ -8097,3 +8097,13 @@
 		vdd-usb-cp-supply = <&L15B>;
 	};
 };
+
+&wcd_usbss {
+	mode-switch;
+
+	port {
+		wcd_usbss_mux: endpoint {
+			remote-endpoint = <&ucsi_audio_mux>;
+		};
+	};
+};

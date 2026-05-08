@@ -28,6 +28,7 @@
 
 		resets = <&gcc GCC_USB30_PRIM_BCR>;
 		reset-names = "core_reset";
+		extcon = <&eud>;
 
 		interrupts-extended = <&intc GIC_ESPI 194 IRQ_TYPE_LEVEL_HIGH>,
 			<&pdc 14 IRQ_TYPE_EDGE_RISING>,
@@ -218,6 +219,19 @@
 					remote-endpoint = <&usb_port0>;
 				};
 			};
+
+			port@1 {
+				reg = <1>;
+
+				ucsi_audio_mux: endpoint {
+					remote-endpoint = <&wcd_usbss_mux>;
+				};
+			};
 		};
 	};
+};
+
+&eud {
+	phys = <&usb2_phy>;
+	phy-names = "usb2-phy";
 };
