@@ -21,6 +21,7 @@
 #include "art-wukong-charger-overlay.dtsi"
 #include "art-wukong-sensors-overlay.dtsi"
 #include "moto-wukong-camera-pmic.dtsi"
+#include "art-wukong-thermal-overlay.dtsi"
 
 
 &pmh0110_d_gpios {
