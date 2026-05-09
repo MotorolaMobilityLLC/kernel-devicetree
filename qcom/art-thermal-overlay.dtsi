@@ -311,7 +311,8 @@
 		cooling-maps {
 			therm_cdev0 {
 				trip = <&trip_config0>;
-				cooling-device = <&APC1_MX_CX_PAUSE 1 1
+				cooling-device = <&APC2_MX_CX_PAUSE 1 1
+					&APC1_MX_CX_PAUSE 1 1
 					&APC0_MX_CX_PAUSE 1 1
 					&cdsp_sw 5 THERMAL_NO_LIMIT
 					&msm_gpu 5 THERMAL_NO_LIMIT>;
@@ -319,9 +320,7 @@
 
 			therm_cdev1 {
 				trip = <&trip_config1>;
-				cooling-device = <&cpu1_hotplug 1 1
-					&cpu2_hotplug 1 1
-					&cpu3_hotplug 1 1
+				cooling-device = <&cpu3_hotplug 1 1
 					&cpu4_hotplug 1 1
 					&cpu5_hotplug 1 1
 					&cpu6_hotplug 1 1
