@@ -3357,6 +3357,7 @@
 		qcom,cti-id = <0x0 0x120c0000>;
 		device-name = "cti_apss_crosstrigger";
 
+		status = "disabled";
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3367,6 +3368,7 @@
 		qcom,cti-id = <0x0 0x1218a000>;
 		device-name = "cti_apss_dl";
 
+		status = "disabled";
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
