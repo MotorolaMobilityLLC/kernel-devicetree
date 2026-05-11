@@ -1603,8 +1603,10 @@
 		compatible = "qcom,coresight-tpdm-qdcp";
 		qcom,trace-source-id = <0x0 0x12180000>;
 
-		clocks = <&aoss_qmp>;
-		clock-names = "apb_pclk";
+		clocks = <&aoss_qmp>,
+			<&cpucp_scmi_clk 0>;
+		clock-names = "apb_pclk",
+				"atclk";
 
 		device-name = "tpdm_llm_lmh";
 		qcom,cmb-msrs-num = <12>;
@@ -1623,8 +1625,10 @@
 		compatible = "qcom,coresight-tpdm-qdcp";
 		qcom,trace-source-id = <0x0 0x12183000>;
 
-		clocks = <&aoss_qmp>;
-		clock-names = "apb_pclk";
+		clocks = <&aoss_qmp>,
+			<&cpucp_scmi_clk 0>;
+		clock-names = "apb_pclk",
+				"atclk";
 
 		device-name = "tpdm_ext_cmb";
 		qcom,cmb-msrs-num = <7>;
@@ -1643,8 +1647,10 @@
 		compatible = "qcom,coresight-tpdm-qdcp";
 		qcom,trace-source-id = <0x0 0x12185000>;
 
-		clocks = <&aoss_qmp>;
-		clock-names = "apb_pclk";
+		clocks = <&aoss_qmp>,
+			<&cpucp_scmi_clk 0>;
+		clock-names = "apb_pclk",
+				"atclk";
 
 		device-name = "tpdm_ext_dsb";
 		qcom,dsb-msrs-num = <32>;
