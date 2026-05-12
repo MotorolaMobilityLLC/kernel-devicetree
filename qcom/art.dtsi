@@ -2541,7 +2541,7 @@
 	};
 
 	spmi0-err-debug@c426000 {
-		compatible = "qcom,spmi-pmic-err-debug";
+		compatible = "qcom,art-spmi-pmic-err-debug";
 		reg = <0x0 0xc426000 0x0 0x4000>,
 		      <0x0 0xc425000 0x0 0x4c>,
 		      <0x0 0xc400064 0x0 0x10>;
@@ -2553,7 +2553,7 @@
 	};
 
 	spmi1-err-debug@c437000 {
-		compatible = "qcom,spmi-pmic-err-debug";
+		compatible = "qcom,art-spmi-pmic-err-debug";
 		reg = <0x0 0xc437000 0x0 0x4000>,
 		      <0x0 0xc436000 0x0 0x4c>,
 		      <0x0 0xc400068 0x0 0x10>;
