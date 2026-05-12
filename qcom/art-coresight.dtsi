@@ -1600,7 +1600,7 @@
 		reg = <0x0 0x12180000 0x0 0x1000>;
 		reg-names = "tpdm-base";
 		qcom,cmb-element-bits = <32>;
-		qcom,cmb-msrs-num = <12>;
+		qcom,cmb-msrs-num = <14>;
 
 		qcom,trace-source-id = <0x0 0x12180000>;
 		clocks = <&aoss_qmp>,
