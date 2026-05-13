@@ -242,7 +242,16 @@
 	};
 
 	pmih010x-bcl-lvl0 {
+		polling-delay-passive = <100>;
+		thermal-sensors = <&pmih010x_bcl 5>;
+
 		trips {
+			thermal-engine-trip {
+				temperature = <100>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
 			thermal-hal-trip {
 				temperature = <100>;
 				hysteresis = <0>;
@@ -260,6 +269,7 @@
 			lbat_lvl0 {
 				trip = <&b_bcl_lvl0>;
 				cooling-device = <&msm_gpu 0 2>,
+						<&modem_bcl 0 1>,
 						<&modem_lte_dsc 8 8>,
 						<&modem_fr1_scg_dsc 100 100>,
 						<&modem_fr2_scg_dsc 100 100>,
@@ -270,7 +280,16 @@
 	};
 
 	pmih010x-bcl-lvl1 {
+		polling-delay-passive = <100>;
+		thermal-sensors = <&pmih010x_bcl 6>;
+
 		trips {
+			thermal-engine-trip {
+				temperature = <100>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
 			thermal-hal-trip {
 				temperature = <100>;
 				hysteresis = <0>;
@@ -288,6 +307,7 @@
 			lbat_lvl1 {
 				trip = <&b_bcl_lvl1>;
 				cooling-device = <&msm_gpu 0 3>,
+						<&modem_bcl 0 1>,
 						<&modem_lte_dsc 8 8>,
 						<&modem_fr1_scg_dsc 100 100>,
 						<&modem_fr2_scg_dsc 100 100>,
@@ -298,14 +318,23 @@
 	};
 
 	pmih010x-bcl-lvl2 {
+		polling-delay-passive = <100>;
+		thermal-sensors = <&pmih010x_bcl 7>;
+
 		trips {
+			thermal-engine-trip {
+				temperature = <100>;
+				hysteresis = <0>;
+				type = "passive";
+			};
+
 			thermal-hal-trip {
 				temperature = <100>;
 				hysteresis = <0>;
 				type = "passive";
 			};
 
-		b_bcl_lvl2: b-bcl-lvl2 {
+			b_bcl_lvl2: b-bcl-lvl2 {
 				temperature = <1>;
 				hysteresis = <0>;
 				type = "passive";
