@@ -3125,7 +3125,7 @@
 		qcom_llcc_dcvs_hw: llcc {
 			compatible = "qcom,dcvs-hw";
 			qcom,dcvs-hw-type = <1>;
-			qcom,bus-width = <32>;
+			qcom,bus-width = <16>;
 			qcom,freq-tbl = <&llcc_freq_table>;
 
 			llcc_dcvs_sp: sp {
