@@ -1134,6 +1134,45 @@
 		};
 	};
 
+	rpmh-regulator-l2i-e0 {
+		compatible = "qcom,rpmh-vrm-regulator";
+		qcom,resource-name = "L2I_E0";
+		qcom,regulator-type = "pmic7-ldo";
+		qcom,supported-modes = <RPMH_REGULATOR_MODE_LPM
+					RPMH_REGULATOR_MODE_AUTO>;
+		qcom,mode-threshold-currents = <0 30000>;
+		qcom,send-defaults;
+
+		L2I: L2I_E0: pmh0110_i_l2: regulator-pmh0110-i-l2 {
+			regulator-name = "pmh0110_i_l2";
+			qcom,set = <RPMH_REGULATOR_SET_ALL>;
+			regulator-min-microvolt = <645000>;
+			regulator-max-microvolt = <1050000>;
+			qcom,init-voltage = <880000>;
+			qcom,init-mode = <RPMH_REGULATOR_MODE_AUTO>;
+		};
+
+		L2I_AO: L2I_E0_AO: pmh0110_i_l2_ao: regulator-pmh0110-i-l2-ao {
+			regulator-name = "pmh0110_i_l2_ao";
+			qcom,set = <RPMH_REGULATOR_SET_ACTIVE>;
+			regulator-min-microvolt = <645000>;
+			regulator-max-microvolt = <1050000>;
+			qcom,init-voltage = <880000>;
+			qcom,init-mode = <RPMH_REGULATOR_MODE_AUTO>;
+			regulator-always-on;
+		};
+
+		regulator-pmh0110-i-l2-so {
+			regulator-name = "pmh0110_i_l2_so";
+			qcom,set = <RPMH_REGULATOR_SET_SLEEP>;
+			regulator-min-microvolt = <645000>;
+			regulator-max-microvolt = <1050000>;
+			qcom,init-voltage = <880000>;
+			qcom,init-mode = <RPMH_REGULATOR_MODE_AUTO>;
+			qcom,init-enable = <0>;
+		};
+	};
+
 	rpmh-regulator-l3i-e0 {
 		compatible = "qcom,rpmh-vrm-regulator";
 		qcom,resource-name = "L3I_E0";
