@@ -963,7 +963,7 @@
 		compatible = "qcom,rpmh-vrm-regulator";
 		qcom,resource-name = "L3F_E0";
 		qcom,regulator-type = "pmic7-ldo";
-		qcom,supported-modes = <RPMH_REGULATOR_MODE_LPM
+		qcom,supported-modes = <RPMH_REGULATOR_MODE_RET
 					RPMH_REGULATOR_MODE_AUTO>;
 		qcom,mode-threshold-currents = <0 30000>;
 		L3F: L3F_E0:
@@ -1059,7 +1059,7 @@
 		compatible = "qcom,rpmh-vrm-regulator";
 		qcom,resource-name = "L4G_E0";
 		qcom,regulator-type = "pmic7-ldo";
-		qcom,supported-modes = <RPMH_REGULATOR_MODE_LPM
+		qcom,supported-modes = <RPMH_REGULATOR_MODE_RET
 					RPMH_REGULATOR_MODE_AUTO>;
 		qcom,mode-threshold-currents = <0 30000>;
 		L4G: L4G_E0:
