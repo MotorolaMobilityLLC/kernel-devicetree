@@ -5536,11 +5536,7 @@
 		qcom,bam-pipe-pair = <2>;
 		qcom,offload-ops-support;
 		qcom,use-key-index;
-		qcom,bam-pipe-offload-cpb-hlos = <1>;
 		qcom,bam-pipe-offload-hlos-cpb = <3>;
-		qcom,bam-pipe-offload-hlos-cpb-1 = <8>;
-		qcom,bam-pipe-offload-hlos-hlos = <4>;
-		qcom,bam-pipe-offload-hlos-hlos-1 = <9>;
 		qcom,ce-hw-instance = <0>;
 		qcom,ce-device = <0>;
 		qcom,ce-hw-shared;
