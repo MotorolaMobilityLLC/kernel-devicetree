@@ -80,15 +80,12 @@ PEBBLE_BOARDS += \
 		pebble-cdp-ufs5-overlay.dtbo \
 		pebble-cdp-wcn7750-overlay.dtbo \
 		pebble-mtp-fig-overlay.dtbo \
-		pebble-mtp-harmonium-overlay.dtbo \
 		pebble-mtp-overlay.dtbo \
 		pebble-mtp-rf-pandeiro-overlay.dtbo \
 		pebble-mtp-rf-pandeiro-st33j-overlay.dtbo \
 		pebble-mtp-rf-pandeiro-st33j-ufs5-overlay.dtbo \
 		pebble-mtp-rf-pandeiro-ufs5-overlay.dtbo \
 		pebble-mtp-rf-wcd9395-qmp1000-overlay.dtbo \
-		pebble-mtp-rf-pandeiro-peach-overlay.dtbo \
-		pebble-mtp-rf-pandeiro-wcn785x-overlay.dtbo \
 		pebble-qrd-no-st33j-overlay.dtbo \
 		pebble-qrd-overlay.dtbo \
 		pebble-qrd-ufs5-overlay.dtbo \
