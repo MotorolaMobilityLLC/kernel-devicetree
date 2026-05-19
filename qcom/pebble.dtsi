@@ -3025,7 +3025,7 @@
 			compatible = "qcom,slc-mpam";
 			reg = <0x1d83a800 0x800>;
 			reg-names = "mon-base";
-			qcom,msc-id = <1>;
+			qcom,msc-id = <2>;
 			qcom,msc-name = "slc";
 			qcom,dev-index = <0>;
 		};
