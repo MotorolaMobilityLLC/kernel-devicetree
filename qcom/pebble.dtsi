@@ -6496,7 +6496,7 @@
 	eud: qcom,msm-eud@fe0000 {
 		compatible = "qcom,msm-eud";
 		interrupt-names = "eud_irq";
-		interrupts-extended = <&pdc 11 IRQ_TYPE_LEVEL_HIGH>;
+		interrupts = <11 IRQ_TYPE_LEVEL_HIGH>;
 		reg = <0x0 0xfe0000 0x0 0x2000>,
 				<0x0 0xfe2000 0x0 0x1000>;
 		reg-names = "eud_base", "eud_mode_mgr2";
