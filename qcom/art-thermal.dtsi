@@ -305,22 +305,19 @@
 		};
 	};
 
-	qcom,dynamic-limits-config@0 {
-		compatible = "qcom,dynamic-limits-config";
+	qcom,dynamic-thermal-tripi@0 {
+		compatible = "qcom,thermal-hw-trip";
 		qcom,cpu-cluster-type = <0>;
-		qcom,cpu-core-group-type = <0>;
 	};
 
-	qcom,dynamic-limits-config@1 {
-		compatible = "qcom,dynamic-limits-config";
-		qcom,cpu-cluster-type = <0>;
-		qcom,cpu-core-group-type = <1>;
+	qcom,dynamic-thermal-tripi@1 {
+		compatible = "qcom,thermal-hw-trip";
+		qcom,cpu-cluster-type = <1>;
 	};
 
-	qcom,dynamic-limits-config@2 {
-		compatible = "qcom,dynamic-limits-config";
-		qcom,cpu-cluster-type = <0>;
-		qcom,cpu-core-group-type = <2>;
+	qcom,dynamic-thermal-tripi@2 {
+		compatible = "qcom,thermal-hw-trip";
+		qcom,cpu-cluster-type = <2>;
 	};
 
 	qmi_tmd: qmi-tmd-devices {
