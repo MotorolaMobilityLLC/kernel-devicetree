@@ -330,11 +330,6 @@
 		size = <0x0 0x800000>;
 	};
 
-	splash_memory: splash_region {
-		reg = <0x0 0xF8C60000 0x0 0x02B00000>;
-		label = "cont_splash_region";
-	};
-
 	llcc_lpi_mem: llcc_lpi_region@ff800000 {
 		no-map;
 		reg = <0x0 0xff800000 0x0 0x600000>;
