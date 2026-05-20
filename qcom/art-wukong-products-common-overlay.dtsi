@@ -102,7 +102,7 @@
 	qcom,param-override-seq =
 		/* <value reg_offset> */
 		/* Adjust HS trasmit amplitude */
-		<0x6 0x51
+		<0x8 0x51
 		/* HS termination resistor */
 		 0x1 0x52
 		/* HS disconnect threshold */
@@ -114,11 +114,11 @@
 		/* USB2 Rx Equalization */
 		 0x0 0x56
 		/* Tx pre-emphasis tuning */
-		 0x0 0x57>;
+		 0x7 0x57>;
 	qcom,host-param-override-seq =
 		/* <value reg_offset> */
 		/* Adjust HS trasmit amplitude */
-		<0x6 0x51
+		<0x8 0x51
 		/* HS termination resistor */
 		 0x1 0x52
 		/* HS disconnect threshold */
@@ -128,7 +128,7 @@
 		/* USB2 Tx slew rate */
 		 0x3 0x55
 		/* USB2 Rx Equalization */
-		 0x0 0x56
+		 0x3 0x56
 		/* Tx pre-emphasis tuning */
-		 0x0 0x57>;
+		 0x7 0x57>;
 };
