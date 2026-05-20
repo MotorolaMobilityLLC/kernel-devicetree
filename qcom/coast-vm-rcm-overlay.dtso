@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+/dts-v1/;
+
+#include "coast-vm-avf.dtsi"
+#include "coast-vm-rcm-avf.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. COAST SVM RCM";
+	compatible = "qcom,coast-rcm", "qcom,coast", "qcom,rcm";
+	qcom,board-id = <0x10015 0>;
+};
