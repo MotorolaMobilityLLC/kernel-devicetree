@@ -5,7 +5,6 @@
 
 #include <dt-bindings/clock/qcom,pebble-gcc.h>
 #include <dt-bindings/phy/qcom,usb3-3nm-qmp-combo.h>
-#include "pebble-pinctrl.dtsi"
 
 &soc {
 	usb0: ssusb@a600000 {
@@ -28,7 +27,6 @@
 
 		resets = <&gcc GCC_USB30_PRIM_BCR>;
 		reset-names = "core_reset";
-		extcon = <&eud>;
 
 		interrupts-extended = <&intc GIC_ESPI 194 IRQ_TYPE_LEVEL_HIGH>,
 			<&pdc 14 IRQ_TYPE_EDGE_RISING>,
@@ -39,12 +37,6 @@
 
 		qcom,use-pdc-interrupts;
 		qcom,use-eusb2-phy;
-
-		qcom,pm-qos-latency = <2>;
-
-		pinctrl-names = "default";
-		pinctrl-0 = <&usb3phy_portselect_gpio>;
-		gpios = <&tlmm 60 0>;
 
 		qcom,dis-sending-cm-l1-quirk;
 		qcom,core-clk-rate = <200000000>;
@@ -91,28 +83,6 @@
 			maximum-speed = "super-speed-plus";
 			usb-role-switch;
 			xhci-skip-phy-init-quirk;
-			num-hc-interrupters = /bits/ 16 <3>;
-		};
-
-		ports {
-			#address-cells = <1>;
-			#size-cells = <0>;
-
-			port@0 {
-				reg = <0>;
-
-				usb_port0: endpoint {
-					remote-endpoint = <&usb_port0_connector>;
-				};
-			};
-
-			port@1 {
-				reg = <1>;
-
-				dwc3_msm_out: endpoint {
-					remote-endpoint = <&qmp_combo_phy_in>;
-				};
-			};
 		};
 	};
 
@@ -179,59 +149,5 @@
 		vdda-phy-supply = <&L3G>;
 		vdda-pll-supply = <&L1I>;
 		status = "disabled";
-
-		orientation-switch;
-
-		ports {
-			#address-cells = <1>;
-			#size-cells = <0>;
-
-			port@0 {
-				reg = <0>;
-
-				qmp_combo_phy_in: endpoint {
-					remote-endpoint = <&dwc3_msm_out>;
-				};
-			};
-		};
 	};
-
-	usb_audio_qmi_dev {
-		compatible = "qcom,usb-audio-qmi-dev";
-		iommus = <&apps_smmu 0xc0b 0x0>;
-		qcom,usb-audio-stream-id = <0xb>;
-		qcom,usb-audio-intr-num = <2>;
-	};
-};
-
-&ucsi {
-	connector {
-		compatible = "usb-c-connector";
-
-		ports {
-			#address-cells = <1>;
-			#size-cells = <0>;
-
-			port@0 {
-				reg = <0>;
-
-				usb_port0_connector: endpoint {
-					remote-endpoint = <&usb_port0>;
-				};
-			};
-
-			port@1 {
-				reg = <1>;
-
-				ucsi_audio_mux: endpoint {
-					remote-endpoint = <&wcd_usbss_mux>;
-				};
-			};
-		};
-	};
-};
-
-&eud {
-	phys = <&usb2_phy>;
-	phy-names = "usb2-phy";
 };

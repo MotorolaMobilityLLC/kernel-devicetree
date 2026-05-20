@@ -2062,10 +2062,6 @@
 	status = "okay";
 };
 
-&usb0 {
-	usb-role-switch;
-};
-
 &spi19 {
 	#address-cells = <1>;
 	#size-cells = <0>;

@@ -7102,7 +7102,6 @@
 
 	qcom,fdcvs {
 		compatible = "qcom,fdcvs";
-		reg = <0x0 0x19990124 0x0 0x4>;
 		qcom,qmp = <&aoss_qmp>;
 	};
 
@@ -8184,6 +8183,11 @@
 		reg = <0x0 0x80000000 0x0 0xe00000>;
 	};
 
+	hypervisor_extended_heap_mem: hypervisor_extended_heap_region@80e00000 {
+		no-map;
+		reg = <0x0 0x80e00000 0x0 0x400000>;
+	};
+
 	cpucp_mem: cpucp_region@81200000 {
 		no-map;
 		reg = <0x0 0x81200000 0x0 0x100000>;
@@ -8216,11 +8220,6 @@
 	xbl_dtlog_mem: xbl_dtlog_region@81a00000 {
 		no-map;
 		reg = <0x0 0x81a00000 0x0 0x60000>;
-	};
-
-	xbl_to_tz_elf_metadata_mem: xbl_to_tz_elf_metadata_region@81a60000 {
-		no-map;
-		reg = <0x0 0x81a60000 0x0 0x8000>;
 	};
 
 	aop_image_mem: aop_image_region@81c00000 {
@@ -8416,7 +8415,7 @@
 
 	adspslpi_mem: adspslpi_region@a1400000 {
 		no-map;
-		reg = <0x0 0xa1400000 0x0 0x5f00000>;
+		reg = <0x0 0xa1400000 0x0 0x5c00000>;
 	};
 
 	dsm_partition_1_mem: dsm_partition_1_region@bd500000 {
@@ -8427,11 +8426,6 @@
 	dsm_partition_2_mem: dsm_partition_2_region@c2680000 {
 		no-map;
 		reg = <0x0 0xc2680000 0x0 0x1700000>;
-	};
-
-	hypervisor_extended_heap_mem: hypervisor_extended_heap_region@c42e0000 {
-		no-map;
-		reg = <0x0 0xc42e0000 0x0 0x400000>;
 	};
 
 	/* UEFI region at 0xC4800000 is reclaimed by Linux */
