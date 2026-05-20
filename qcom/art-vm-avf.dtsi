@@ -307,6 +307,13 @@
 		size = <0x0 0x1000>;
 		no-map;
 	};
+
+	md_mem: md_region {
+		compatible = "qcom,minidump-shm-gen";
+		alloc-ranges = <0x0 0x84000000 0x00 0x84100000>;
+		size = <0x0 0x100000>;
+		no-map;
+	};
 };
 
 &soc {
@@ -330,6 +337,9 @@
 			&qti_smmu_proxy_camera_cb
 			&qti_smmu_proxy_display_cb
 			&qti_smmu_proxy_eva_cb
+			&qti_smmu_proxy_video_c2pa_non_pxl_cb
+			&qti_smmu_proxy_video_c2pa_pxl_cb
+			&qti_smmu_proxy_video_c2pa_bitstream_cb
 			&qcom_test_dbl_tuivm
 			&qcom_test_msgq_tuivm
 			&qcom_test_large_dmabuf_tuivm
@@ -347,6 +357,7 @@
 			&sdei
 			&qcom_sdei
 			&gh_ssr_notifier
+			&md_mem
 			>;
 	};
 
@@ -474,8 +485,42 @@
 		dma-coherent;
 	};
 
+	qti_smmu_proxy_video_c2pa_non_pxl_cb: qti,qti-smmu-proxy-video-c2pa-non-pxl-cb {
+		compatible = "smmu-proxy-cb";
+		qti,cb-id = <QTI_SMMU_PROXY_VIDEO_C2PA_NON_PIXEL_CB>;
+		qcom,iommu-defer-smr-config;
+		memory-region = <&smmu_proxy_iommu_region>;
+		iommus = <&apps_smmu 0x1549 0x0>,
+			<&apps_smmu 0x1623 0x0>;
+		dma-coherent;
+	};
+
+	qti_smmu_proxy_video_c2pa_pxl_cb: qti,qti-smmu-proxy-video-c2pa-pxl-cb {
+		compatible = "smmu-proxy-cb";
+		qti,cb-id = <QTI_SMMU_PROXY_VIDEO_C2PA_PIXEL_CB>;
+		qcom,iommu-defer-smr-config;
+		memory-region = <&smmu_proxy_iommu_region>;
+		iommus = <&apps_smmu 0x1548 0x0>;
+		dma-coherent;
+	};
+
+	qti_smmu_proxy_video_c2pa_bitstream_cb: qti,qti-smmu-proxy-video-c2pa-bitstream-cb {
+		compatible = "smmu-proxy-cb";
+		qti,cb-id = <QTI_SMMU_PROXY_VIDEO_BITSTREAM_CB>;
+		qcom,iommu-defer-smr-config;
+		memory-region = <&smmu_proxy_iommu_region>;
+		iommus = <&apps_smmu 0x1547 0x0>;
+		dma-coherent;
+	};
+
 	smmu_proxy_iommu_region: qti,smmu-proxy-iommu-region {
-		iommu-addresses = <&qti_smmu_proxy_display_cb 0x0 0x0 0x0 0x20000>;
+		iommu-addresses = <&qti_smmu_proxy_display_cb 0x0 0x0 0x0 0x20000>,
+		  <&qti_smmu_proxy_video_c2pa_non_pxl_cb 0x0 0x0 0x0 0x01000000>,
+		  <&qti_smmu_proxy_video_c2pa_non_pxl_cb 0x0 0x0d000000 0x0 0xf3000000>,
+		  <&qti_smmu_proxy_video_c2pa_pxl_cb 0x0 0x0 0x0 0x00100000>,
+		  <&qti_smmu_proxy_video_c2pa_pxl_cb 0x0 0xffc00000 0x0 0x400000>,
+		  <&qti_smmu_proxy_video_c2pa_bitstream_cb 0x0 0x0 0x0 0x00100000>,
+		  <&qti_smmu_proxy_video_c2pa_bitstream_cb 0x0 0xffc00000 0x0 0x400000>;
 	};
 
 	qcom_test_dbl_tuivm: qcom,test-dbl-tuivm {

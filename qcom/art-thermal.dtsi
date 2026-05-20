@@ -146,20 +146,20 @@
 		};
 
 		APC0_MX_CX_PAUSE: apc0-mx-cx-pause {
-			qcom,cpus = <&CPU6 &CPU7>;
-			qcom,cdev-alias = "thermal-pause-C0";
+			qcom,cpus = <&CPU2>;
+			qcom,cdev-alias = "thermal-pause-4";
 			#cooling-cells = <2>;
 		};
 
 		APC1_MX_CX_PAUSE: apc1-mx-cx-pause {
-			qcom,cpus = <&CPU0 &CPU1 &CPU2>;
-			qcom,cdev-alias = "thermal-pause-7";
+			qcom,cpus = <&CPU3 &CPU4 &CPU5>;
+			qcom,cdev-alias = "thermal-pause-38";
 			#cooling-cells = <2>;
 		};
 
 		APC2_MX_CX_PAUSE: apc2-mx-cx-pause {
-			qcom,cpus = <&CPU3 &CPU4 &CPU5>;
-			qcom,cdev-alias = "thermal-pause-38";
+			qcom,cpus = <&CPU6 &CPU7>;
+			qcom,cdev-alias = "thermal-pause-C0";
 			#cooling-cells = <2>;
 		};
 
@@ -305,19 +305,22 @@
 		};
 	};
 
-	qcom,dynamic-thermal-tripi@0 {
-		compatible = "qcom,thermal-hw-trip";
+	qcom,dynamic-limits-config@0 {
+		compatible = "qcom,dynamic-limits-config";
 		qcom,cpu-cluster-type = <0>;
+		qcom,cpu-core-group-type = <0>;
 	};
 
-	qcom,dynamic-thermal-tripi@1 {
-		compatible = "qcom,thermal-hw-trip";
-		qcom,cpu-cluster-type = <1>;
+	qcom,dynamic-limits-config@1 {
+		compatible = "qcom,dynamic-limits-config";
+		qcom,cpu-cluster-type = <0>;
+		qcom,cpu-core-group-type = <1>;
 	};
 
-	qcom,dynamic-thermal-tripi@2 {
-		compatible = "qcom,thermal-hw-trip";
-		qcom,cpu-cluster-type = <2>;
+	qcom,dynamic-limits-config@2 {
+		compatible = "qcom,dynamic-limits-config";
+		qcom,cpu-cluster-type = <0>;
+		qcom,cpu-core-group-type = <2>;
 	};
 
 	qmi_tmd: qmi-tmd-devices {

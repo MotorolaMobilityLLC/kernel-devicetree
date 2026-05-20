@@ -2063,6 +2063,10 @@
 	status = "okay";
 };
 
+&usb0 {
+	usb-role-switch;
+};
+
 &pmh0104_c_gpios {
 	sd_card_eldo_en: sd-card-eldo-en {
 		pins = "gpio5";
