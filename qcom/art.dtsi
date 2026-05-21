@@ -2543,25 +2543,25 @@
 	spmi0-err-debug@c426000 {
 		compatible = "qcom,spmi-pmic-err-debug";
 		reg = <0x0 0xc426000 0x0 0x4000>,
-		      <0x0 0xc425000 0x0 0x4c>,
-		      <0x0 0xc400064 0x0 0x10>;
-		reg-names = "cnfg", "geni", "retry-ctl";
+		      <0x0 0xc425000 0x0 0x4c>;
+		reg-names = "cnfg", "geni";
 		interrupts-extended = <&pdc 23 IRQ_TYPE_LEVEL_HIGH>;
 		interrupt-names = "protocol_irq";
 		nvmem-cells = <&tz_dbg_en>;
 		nvmem-cell-names = "tz_dbg";
+		status = "disabled";
 	};
 
 	spmi1-err-debug@c437000 {
 		compatible = "qcom,spmi-pmic-err-debug";
 		reg = <0x0 0xc437000 0x0 0x4000>,
-		      <0x0 0xc436000 0x0 0x4c>,
-		      <0x0 0xc400068 0x0 0x10>;
-		reg-names = "cnfg", "geni", "retry-ctl";
+		      <0x0 0xc436000 0x0 0x4c>;
+		reg-names = "cnfg", "geni";
 		interrupts-extended = <&pdc 0 IRQ_TYPE_LEVEL_HIGH>;
 		interrupt-names = "protocol_irq";
 		nvmem-cells = <&tz_dbg_en>;
 		nvmem-cell-names = "tz_dbg";
+		status = "disabled";
 	};
 
 	pmic-arb-debug@11314000 {
