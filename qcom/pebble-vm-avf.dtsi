@@ -74,7 +74,7 @@
 		vm-uri = "vmuid/trusted-ui";
 		vm-guid = "598085da-c516-5b25-a9c1-927a02819770";
 
-		vm-attrs = "context-dump", "crash-restart", "no-vpm-aggregation", "sdei";
+		vm-attrs = "context-dump", "crash-restart", "no-vpm-aggregation", "sdei", "guest-ram-dump";
 
 		/* vmmio is nominated dynamically */
 		vmmio-ranges = <0x00 0x2e8 0x00 0x08		/* Serial[3] */
