@@ -21,6 +21,27 @@
 	qcom,init-voltage = <1800000>;
 };
 
+&pmk8850_gpios {
+	stylus_clk_ctrl {
+		stylus_clk_active: stylus_clk_active {
+			pins = "gpio5";
+			function = "func2";
+			bias-disable; // No Pull
+			output-enable; // digital output, no invert
+			input-disable; // prevent GPIO from being set to DIO
+			power-source = <0>;
+		};
+		stylus_clk_suspend: stylus_clk_suspend {
+			pins = "gpio5";
+			function = "func2";
+			bias-high-impedance;
+			output-enable; // digital output, no invert
+			input-disable; // prevent GPIO from being set to DIO
+			power-source = <0>;
+		};
+	};
+};
+
 &spi19 {
 	#address-cells = <1>;
 	#size-cells = <0>;
@@ -51,9 +72,11 @@
 		goodix,avdd-name = "avdd";
 		avdd-supply = <&L14B>;
 
-		pinctrl-names = "pmx_ts_active", "pmx_ts_suspend";
+		pinctrl-names = "pmx_ts_active", "pmx_ts_suspend", "stylus_clk_active", "stylus_clk_suspend";
 		pinctrl-0 = <&ts0_active>;
 		pinctrl-1 = <&ts0_int_suspend &ts0_reset_suspend>;
+		pinctrl-2 = <&stylus_clk_active>;
+		pinctrl-3 = <&stylus_clk_suspend>;
 		goodix,edge-ctrl;
 		goodix,interpolation-ctrl;
 		goodix,gesture-wait-pm;
@@ -65,6 +88,7 @@
 		mmi,supported_gesture_type = <0x07>;
 		mmi,resolution_boost = <16>;
 		goodix,esd-enable;
+		goodix,stylus_mode-ctrl;
 
 		goodix,sched-priority = <90>;
 		goodix,cpu-affinity = <0xf0>;
