@@ -57,6 +57,7 @@
 		bits-per-word = <8>;
 		spi-max-frequency = <30000000>;
 		chip-type = <2>; // 1: 9897 2: 9916 3: 9966
+		specified-chip-name = "GT9926";
 
 		mmi,status = "/chosen","mmi,panel_name","contains","boe_ili97712A";
 		goodix,reset-gpio = <&tlmm 66 0x0>;
