@@ -3394,6 +3394,12 @@
 		qcom,qmp = <&aoss_qmp>;
 	};
 
+	qcom,fdcvs {
+		compatible = "qcom,fdcvs";
+		reg = <0x0 0x19990124 0x0 0x4>;
+		qcom,qmp = <&aoss_qmp>;
+	};
+
 	ipcc_mproc: qcom,ipcc@1106000 {
 		compatible = "qcom,ipcc";
 		reg = <0x0 0x1106000 0x0 0x1000>;
