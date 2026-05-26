@@ -3460,8 +3460,8 @@
 	};
 
 	cpuss-sleep-stats {
-		compatible = "qcom,cpuss-sleep-stats-v6";
-		num-clusters = <2>;
+		compatible = "qcom,cpuss-sleep-stats-v6", "qcom,cpuss-sleep-pebble";
+		num-clusters = <1>;
 	};
 
 	sys-pm-vx@c302000 {
