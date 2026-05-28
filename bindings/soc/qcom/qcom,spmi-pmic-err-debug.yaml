@@ -17,17 +17,17 @@ description: |
 
 properties:
   compatible:
-    enum:
-      - qcom,spmi-pmic-err-debug
-      - qcom,art-spmi-pmic-err-debug
+    const: qcom,spmi-pmic-err-debug
 
   reg:
-    minItems: 2
-    maxItems: 3
+    items:
+      - description: configuration registers
+      - description: geni registers
 
   reg-names:
-    minItems: 2
-    maxItems: 3
+    items:
+      - const: cnfg
+      - const: geni
 
   interrupts:
     maxItems: 1
@@ -48,41 +48,6 @@ required:
   - interrupts
   - interrupt-names
 
-allOf:
-  - if:
-      properties:
-        compatible:
-          contains:
-            const: qcom,spmi-pmic-err-debug
-    then:
-      properties:
-        reg:
-          items:
-            - description: configuration registers
-            - description: geni registers
-        reg-names:
-          items:
-            - const: cnfg
-            - const: geni
-
-  - if:
-      properties:
-        compatible:
-          contains:
-            const: qcom,art-spmi-pmic-err-debug
-    then:
-      properties:
-        reg:
-          items:
-            - description: configuration registers
-            - description: geni registers
-            - description: PMIC arbiter core retry control and status registers
-        reg-names:
-          items:
-            - const: cnfg
-            - const: geni
-            - const: retry-ctl
-
 additionalProperties: false
 
 examples:
@@ -93,21 +58,6 @@ examples:
         reg = <0xc42d000 0x4000>,
               <0xc42c000 0x4c>;
         reg-names = "cnfg", "geni";
-
-        interrupts-extended = <&pdc 23 IRQ_TYPE_LEVEL_HIGH>;
-        interrupt-names = "protocol_irq";
-        nvmem-cells = <&tz_dbg_en>;
-        nvmem-cell-names = "tz_dbg";
-    };
-
-  - |
-    #include <dt-bindings/interrupt-controller/irq.h>
-    spmi-err@c42d000 {
-        compatible = "qcom,art-spmi-pmic-err-debug";
-        reg = <0xc426000 0x4000>,
-              <0xc425000 0x4c>,
-              <0xc400064 0x10>;
-        reg-names = "cnfg", "geni", "retry-ctl";
 
         interrupts-extended = <&pdc 23 IRQ_TYPE_LEVEL_HIGH>;
         interrupt-names = "protocol_irq";
