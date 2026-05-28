@@ -12,7 +12,7 @@
 
 &pmih010x_haptics {
 	qcom,rt-imp-detect;
-	qcom,vmax-mv = <1300>;
+	qcom,vmax-mv = <2380>;
 	moto,wf-vmax-mv = <9000>;
 	qcom,lra-period-us = <5714>;
 	moto,lra-period-us-min = <5406>;
