@@ -636,6 +636,7 @@
 			pinctrl-1 = <&qup_uart1_sleep_cts>, <&qup_uart1_sleep_rts>,
 				    <&qup_uart1_sleep_tx>, <&qup_uart1_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -704,6 +705,7 @@
 			pinctrl-1 = <&qup_uart2_sleep_cts>, <&qup_uart2_sleep_rts>,
 				    <&qup_uart2_sleep_tx>, <&qup_uart2_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -773,6 +775,7 @@
 			pinctrl-1 = <&qup_uart3_sleep_cts>, <&qup_uart3_sleep_rts>,
 				    <&qup_uart3_sleep_tx>, <&qup_uart3_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -841,6 +844,7 @@
 			pinctrl-1 = <&qup_uart4_sleep_cts>, <&qup_uart4_sleep_rts>,
 				    <&qup_uart4_sleep_tx>, <&qup_uart4_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -942,6 +946,7 @@
 			pinctrl-1 = <&qup_uart5_sleep_cts>, <&qup_uart5_sleep_rts>,
 				    <&qup_uart5_sleep_tx>, <&qup_uart5_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1010,6 +1015,7 @@
 			pinctrl-1 = <&qup_uart6_sleep_cts>, <&qup_uart6_sleep_rts>,
 				    <&qup_uart6_sleep_tx>, <&qup_uart6_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1215,6 +1221,7 @@
 			pinctrl-1 = <&qup_uart8_sleep_cts>, <&qup_uart8_sleep_rts>,
 				    <&qup_uart8_sleep_tx>, <&qup_uart8_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1347,6 +1354,7 @@
 			pinctrl-1 = <&qup_uart9_sleep_cts>, <&qup_uart9_sleep_rts>,
 				    <&qup_uart9_sleep_tx>, <&qup_uart9_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1415,6 +1423,7 @@
 			pinctrl-1 = <&qup_uart10_sleep_cts>, <&qup_uart10_sleep_rts>,
 				    <&qup_uart10_sleep_tx>, <&qup_uart10_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1483,6 +1492,7 @@
 			pinctrl-1 = <&qup_uart11_sleep_cts>, <&qup_uart11_sleep_rts>,
 				    <&qup_uart11_sleep_tx>, <&qup_uart11_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1512,7 +1522,7 @@
 		};
 
 		uart12: serial@890000 {
-			compatible = "qcom,geni-debug-uart";
+			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0x890000 0x0 0x4000>;
 			interrupts = <GIC_ESPI 421 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP2_S4_CLK>;
@@ -1525,6 +1535,7 @@
 			pinctrl-0 = <&qup_uart12_tx>, <&qup_uart12_rx>;
 			pinctrl-1 = <&qup_uart12_sleep>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 	};
@@ -1632,6 +1643,7 @@
 			pinctrl-1 = <&qup_uart13_sleep_cts>, <&qup_uart13_sleep_rts>,
 				    <&qup_uart13_sleep_tx>, <&qup_uart13_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1732,6 +1744,7 @@
 			pinctrl-1 = <&qup_uart14_sleep_cts>, <&qup_uart14_sleep_rts>,
 				    <&qup_uart14_sleep_tx>, <&qup_uart14_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1832,6 +1845,7 @@
 			pinctrl-1 = <&qup_uart15_sleep_cts>, <&qup_uart15_sleep_rts>,
 				    <&qup_uart15_sleep_tx>, <&qup_uart15_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1932,6 +1946,7 @@
 			pinctrl-1 = <&qup_uart16_sleep_cts>, <&qup_uart16_sleep_rts>,
 				    <&qup_uart16_sleep_tx>, <&qup_uart16_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -2001,6 +2016,7 @@
 			pinctrl-1 = <&qup_uart17_sleep_cts>, <&qup_uart17_sleep_rts>,
 				    <&qup_uart17_sleep_tx>, <&qup_uart17_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -2070,6 +2086,7 @@
 			pinctrl-1 = <&qup_uart18_sleep_cts>, <&qup_uart18_sleep_rts>,
 				    <&qup_uart18_sleep_tx>, <&qup_uart18_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -2209,6 +2226,7 @@
 			pinctrl-1 = <&qup_uart19_sleep_cts>, <&qup_uart19_sleep_rts>,
 				    <&qup_uart19_sleep_tx>, <&qup_uart19_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -2309,6 +2327,7 @@
 			pinctrl-1 = <&qup_uart20_sleep_cts>, <&qup_uart20_sleep_rts>,
 				    <&qup_uart20_sleep_tx>, <&qup_uart20_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -2409,6 +2428,7 @@
 			pinctrl-1 = <&qup_uart21_sleep_cts>, <&qup_uart21_sleep_rts>,
 				    <&qup_uart21_sleep_tx>, <&qup_uart21_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -2470,7 +2490,7 @@
 		};
 
 		uart22: serial@1a8c000 {
-			compatible = "qcom,geni-debug-uart";
+			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0x1a8c000 0x0 0x4000>;
 			interrupts = <GIC_ESPI 923 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP4_S3_CLK>;
@@ -2483,6 +2503,7 @@
 			pinctrl-0 = <&qup_uart22_tx>, <&qup_uart22_rx>;
 			pinctrl-1 = <&qup_uart22_sleep>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -2512,7 +2533,7 @@
 		};
 
 		uart23: serial@1a90000 {
-			compatible = "qcom,geni-debug-uart";
+			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0x1a90000 0x0 0x4000>;
 			interrupts = <GIC_ESPI 924 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP4_S4_CLK>;
@@ -2525,6 +2546,7 @@
 			pinctrl-0 = <&qup_uart23_tx>, <&qup_uart23_rx>;
 			pinctrl-1 = <&qup_uart23_sleep>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 	};
