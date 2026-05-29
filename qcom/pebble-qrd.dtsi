@@ -2141,6 +2141,11 @@
 	};
 };
 
+&battery_charger {
+	qcom,ship-mode-immediate;
+	qcom,wireless-fw-name = "cps4061.bin";
+};
+
 &pmh0104_c_gpios {
 	sd_card_eldo_en: sd-card-eldo-en {
 		pins = "gpio5";
