@@ -69,3 +69,52 @@
 &wcd_usbss {
 	status = "disabled";
 };
+
+&pmh0110_f_gpios {
+	sbu_mux_sel_default: sbu_mux_sel_default {
+		pins = "gpio8";
+		function = "normal";
+		qcom,drive-strength = <1>;
+		input-disable;
+		output-low;
+		bias-pull-up;
+	};
+
+	sbu_mux_en_default: sbu_mux_en_default {
+		pins = "gpio7";
+		function = "normal";
+		qcom,drive-strength = <1>;
+		input-disable;
+		output-low;
+		bias-pull-up;
+	};
+};
+
+&soc {
+	sbu_gpio_mux {
+		compatible = "gpio-sbu-mux";
+
+		select-gpios = <&pmh0110_f_gpios 8 GPIO_ACTIVE_LOW>;
+		enable-gpios = <&pmh0110_f_gpios 7 GPIO_ACTIVE_LOW>;
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&sbu_mux_sel_default &sbu_mux_en_default>;
+
+		orientation-switch;
+		mode-switch;
+
+		port {
+			sbu_gpio_mux_in: endpoint {
+				remote-endpoint = <&altmode_sbu_mux_out>;
+			};
+		};
+	};
+};
+
+&altmode {
+	port {
+		altmode_sbu_mux_out: endpoint {
+			remote-endpoint = <&sbu_gpio_mux_in>;
+		};
+	};
+};
