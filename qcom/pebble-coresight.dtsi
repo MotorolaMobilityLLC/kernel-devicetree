@@ -3273,8 +3273,10 @@
 		compatible = "qcom,coresight-tmc-qdcp";
 		qcom,tmc-id = <0x0 0x11305000>;
 
-		clocks = <&aoss_qmp>;
-		clock-names = "apb_pclk";
+		clocks = <&aoss_qmp>,
+			<&cpucp_scmi_clk 0>;
+		clock-names = "apb_pclk",
+				"atclk";
 
 		device-name = "tmc_etf0";
 		in-ports {
@@ -3397,8 +3399,10 @@
 		interrupts = <GIC_ESPI 802 IRQ_TYPE_EDGE_RISING>;
 		interrupt-names = "byte-cntr-irq";
 
-		clocks = <&aoss_qmp>;
-		clock-names = "apb_pclk";
+		clocks = <&aoss_qmp>,
+			<&cpucp_scmi_clk 0>;
+		clock-names = "apb_pclk",
+				"atclk";
 
 		in-ports {
 			port {
@@ -3429,8 +3433,10 @@
 		interrupts = <GIC_ESPI 801 IRQ_TYPE_EDGE_RISING>;
 		interrupt-names = "byte-cntr-irq";
 
-		clocks = <&aoss_qmp>;
-		clock-names = "apb_pclk";
+		clocks = <&aoss_qmp>,
+			<&cpucp_scmi_clk 0>;
+		clock-names = "apb_pclk",
+				"atclk";
 
 		in-ports {
 			port {
