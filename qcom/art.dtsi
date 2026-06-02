@@ -6832,6 +6832,11 @@
 		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH>;
 	};
 
+	spe_pmu: spe-pmu {
+		compatible = "arm,statistical-profiling-extension-v1";
+		interrupts = <GIC_PPI 5 IRQ_TYPE_LEVEL_HIGH>;
+	};
+
 	qfprom: qfprom@221c8000 {
 		compatible = "qcom,art-qfprom", "qcom,qfprom";
 		reg = <0x0 0x221c8000 0x0 0x1000>;
