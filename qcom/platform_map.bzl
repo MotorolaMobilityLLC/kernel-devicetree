@@ -17,7 +17,6 @@ _platform_map = {
             # keep sorted
             {"name": "art-atp-overlay.dtbo"},
             {"name": "art-cdp-overlay.dtbo"},
-            {"name": "art-cdp-peach-overlay.dtbo"},
             {"name": "art-mtp-fig-bt-st54l-overlay.dtbo"},
             {"name": "art-mtp-fig-pro-overlay.dtbo"},
             {"name": "art-mtp-fig-qmp1000-3.5mm-overlay.dtbo"},

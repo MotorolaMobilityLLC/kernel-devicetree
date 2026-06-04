@@ -21,7 +21,6 @@ ART_APQ_BASE_DTB += artp.dtb artp-v2.dtb
 ART_BOARDS += \
 		art-atp-overlay.dtbo \
 		art-cdp-overlay.dtbo \
-		art-cdp-peach-overlay.dtbo \
 		art-mtp-fig-bt-st54l-overlay.dtbo \
 		art-mtp-fig-st54l-overlay.dtbo \
 		art-mtp-fig-qmp1000-3.5mm-overlay.dtbo \
