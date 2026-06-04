@@ -3403,30 +3403,6 @@
 		#mbox-cells = <2>;
 	};
 
-	slimbam: bamdma@7404000 {
-		compatible = "qcom,bam-v1.7.0";
-		reg = <0x0 0x7404000 0x0 0x20000>, <0x0 0x8efb000 0x0 0x1000>;
-		reg-names = "bam", "bam_remote_mem";
-		interrupts = <0 164 IRQ_TYPE_LEVEL_HIGH>;
-		num-channels  = <31>;
-		#dma-cells = <1>;
-		qcom,controlled-remotely;
-		qcom,ee = <1>;
-		qcom,num-ees = <2>;
-	};
-
-	slim_msm: slim@74440000 {
-		compatible = "qcom,slim-ngd-v1.5.0";
-		reg = <0x0 0x7440000 0x0 0x2c000>, <0x0 0x8efa000 0x0 0x1000>;
-		reg-names = "ctrl", "slimbus_remote_mem";
-		interrupts = <0 163 IRQ_TYPE_LEVEL_HIGH>;
-		dmas = <&slimbam 3>, <&slimbam 4>;
-		dma-names = "rx", "tx";
-		#address-cells = <1>;
-		#size-cells = <0>;
-		status = "disabled";
-	};
-
 	tlmm: pinctrl@f000000 {
 		compatible = "qcom,pebble-tlmm";
 		reg = <0x0 0xf000000 0x0 0x1000000>;
