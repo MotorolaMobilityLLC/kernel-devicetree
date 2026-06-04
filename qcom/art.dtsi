@@ -6709,6 +6709,20 @@
 		qcom,eud-utmi-delay = /bits/ 16 <255>;
 	};
 
+	qcom,msm-adsprpc-mem {
+		compatible = "qcom,msm-adsprpc-mem-region";
+		memory-region = <&adsp_mem_heap>;
+		restrict-access;
+	};
+
+	adsp_mem_heap: adsp_heap_region {
+		compatible = "shared-dma-pool";
+		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
+		reusable;
+		alignment = <0x0 0x400000>;
+		size = <0x0 0xC00000>;
+	};
+
 	cache_cont: cache-controller@31800000 {
 		compatible = "qcom,art-llcc";
 		reg = <0x0 0x31800000 0x0 0x200000>, <0x0 0x32800000 0x0 0x200000>,
@@ -7167,12 +7181,6 @@
 			};
 
 		};
-	};
-
-	qcom,msm-adsprpc-mem {
-		compatible = "qcom,msm-adsprpc-mem-region";
-		memory-region = <&adsp_mem_heap>;
-		restrict-access;
 	};
 
 	adsp_pas: remoteproc-adsp@07000000 {
@@ -8534,14 +8542,6 @@
 		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
 		size = <0x0 0xc800000>;
 		alignment = <0x0 0x400000>;
-	};
-
-	adsp_mem_heap: adsp_heap_region {
-		compatible = "shared-dma-pool";
-		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
-		reusable;
-		alignment = <0x0 0x200000>;
-		size = <0x0 0xC00000>;
 	};
 
 	qmc_dma_mem: qmc_dma_region {
