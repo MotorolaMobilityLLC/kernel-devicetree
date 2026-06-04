@@ -1772,7 +1772,6 @@
 
 	uetm {
 		compatible = "qcom,coresight-uetm";
-		qcom,qdcp_support;
 
 		out-ports {
 			port {
@@ -3309,9 +3308,9 @@
 
 			port@1 {
 				reg = <1>;
-				replicator_etr_out_replicator_etr1: endpoint {
+				replicator_etr_out_tmc_etr1: endpoint {
 					remote-endpoint =
-					<&replicator_etr1_in_replicator_etr>;
+					<&tmc_etr1_in_replicator_etr>;
 				};
 			};
 		};
@@ -3330,7 +3329,6 @@
 
 		qcom,sw-usb;
 		coresight-csr = <&csr>;
-		coresight-swao-csr = <&swao_csr>;
 		csr-atid-offset = <0xf8>;
 		csr-irqctrl-offset = <0x6c>;
 		byte-cntr-name = "byte-cntr";
@@ -3338,7 +3336,6 @@
 		interrupts = <GIC_ESPI 802 IRQ_TYPE_EDGE_RISING>;
 		interrupt-names = "byte-cntr-irq";
 
-		qcom,usb-buf-size = <0x10000000>;
 		clocks = <&aoss_qmp>,
 			<&cpucp_scmi_clk 0>;
 		clock-names = "apb_pclk",
@@ -3349,42 +3346,6 @@
 				tmc_etr_in_replicator_etr: endpoint {
 					remote-endpoint =
 					<&replicator_etr_out_tmc_etr>;
-				};
-			};
-		};
-	};
-
-	replicator_etr1 {
-		compatible = "arm,coresight-static-replicator";
-
-		device-name = "replicator_etr1";
-
-		in-ports {
-			port {
-				replicator_etr1_in_replicator_etr: endpoint {
-					remote-endpoint =
-					<&replicator_etr_out_replicator_etr1>;
-				};
-			};
-		};
-
-		out-ports {
-			#address-cells = <1>;
-			#size-cells = <0>;
-
-			port@0 {
-				reg = <0>;
-				replicator_etr1_out_tmc_modem: endpoint {
-					remote-endpoint =
-					<&tmc_modem_in_replicator_etr1>;
-				};
-			};
-
-			port@1 {
-				reg = <1>;
-				replicator_etr1_out_tmc_etr1: endpoint {
-					remote-endpoint =
-					<&tmc_etr1_in_replicator_etr1>;
 				};
 			};
 		};
@@ -3416,38 +3377,15 @@
 
 		in-ports {
 			port {
-				tmc_etr1_in_replicator_etr1: endpoint {
+				tmc_etr1_in_replicator_etr: endpoint {
 					remote-endpoint =
-					<&replicator_etr1_out_tmc_etr1>;
+					<&replicator_etr_out_tmc_etr1>;
 				};
 			};
 		};
 
 		tmc_etr1_region: tmc_etr1_region {
 			iommu-addresses = <&tmc_etr1 0x1 0x0 0xfe 0x0>;
-		};
-	};
-
-	tmc_modem: tmc-modem {
-		compatible = "qcom,coresight-secure-etr-qdcp";
-
-		device-name = "tmc_modem_etr1";
-
-		real-name = "tmc_etr1";
-		qdss,buffer-size = <0x2000000>;
-		qcom,secure-component;
-		memory-region = <&qdss_apps_mem>;
-		clocks = <&aoss_qmp>;
-		clock-names = "apb_pclk";
-
-		qcom,qmi-id= <2>;
-		in-ports {
-			port {
-				tmc_modem_in_replicator_etr1: endpoint {
-					remote-endpoint =
-					<&replicator_etr1_out_tmc_modem>;
-				};
-			};
 		};
 	};
 
@@ -3463,20 +3401,6 @@
 		qcom,cti-gpio-trigout = <20>;
 		pinctrl-names = "cti-trigout-pctrl";
 		pinctrl-0 = <&trigout_a>;
-
-		#address-cells = <1>;
-		#size-cells = <0>;
-
-		trig-conns@0 {
-			reg = <0>;
-			arm,trig-out-sigs = <3>;
-			arm,cs-dev-assoc = <&tmc_etr>;
-		};
-
-		trig-conns@1 {
-			reg = <1>;
-			arm,trig-out-sigs = <20>;
-		};
 	};
 
 	cti@11005000 {
@@ -3550,22 +3474,6 @@
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
-
-		#address-cells = <1>;
-		#size-cells = <0>;
-
-		trig-conns@0 {
-			reg = <0>;
-			arm,trig-in-sigs = <4>;
-			arm,cs-dev-assoc = <&tmc_etr>;
-		};
-
-		trig-conns@1 {
-			reg = <1>;
-			arm,trig-in-sigs = <24>;
-			arm,trig-out-sigs = <1>;
-			arm,cs-dev-assoc = <&tmc_etf>;
-		};
 	};
 
 	cti@11335000 {
