@@ -22,6 +22,7 @@ properties:
           - qcom,art-qfprom
           - qcom,canoe-qfprom
           - qcom,chora-qfprom
+          - qcom,coast-qfprom
           - qcom,ipq8064-qfprom
           - qcom,msm8974-qfprom
           - qcom,msm8916-qfprom

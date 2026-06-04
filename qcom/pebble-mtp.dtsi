@@ -5,6 +5,7 @@
 
 #include "pebble-pmic-overlay.dtsi"
 #include "pebble-pmih010x-smb1500.dtsi"
+#include "pebble-thermal-overlay.dtsi"
 #include <dt-bindings/gpio/gpio.h>
 
 &qupv3_id_1 {
