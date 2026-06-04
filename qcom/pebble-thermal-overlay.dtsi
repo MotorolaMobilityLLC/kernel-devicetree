@@ -251,57 +251,6 @@
 		};
 	};
 
-	pmh0104_c_tz {
-		cooling-maps {
-			pmh0104_modem {
-				trip = <&pmh0104_c_trip0>;
-				cooling-device = <&modem_lte_dsc 255 255>,
-					<&modem_fr1_mcg_dsc 255 255>,
-					<&modem_fr2_mcg_dsc 255 255>,
-					<&modem_fr1_scg_dsc 255 255>,
-					<&modem_fr2_scg_dsc 255 255>;
-			};
-		};
-	};
-
-	pmh0110_d_tz {
-		cooling-maps {
-			pmh0110_cdsp {
-				trip = <&pmh0110_d_trip0>;
-				cooling-device = <&cdsp_sw 0 THERMAL_NO_LIMIT>;
-			};
-		};
-	};
-
-	pmh0110_f_tz {
-		cooling-maps {
-			pmh0110_gpu {
-				trip = <&pmh0110_f_trip0>;
-				cooling-device = <&msm_gpu 0 THERMAL_NO_LIMIT>;
-			};
-		};
-	};
-
-	pmh0110_g_tz {
-		cooling-maps {
-			pmh0110_cpu-1 {
-				trip = <&pmh0110_g_trip0>;
-				cooling-device = <&cpu1_pause 0 1>,
-					<&cpu2_pause 0 1>,
-					<&APC2_MX_CX_PAUSE 0 1>;
-			};
-		};
-	};
-
-	pmh0110_i_tz {
-		cooling-maps {
-			pmh0110_cpu-0 {
-				trip = <&pmh0110_i_trip0>;
-				cooling-device = <&APC0_MX_CX_PAUSE 0 1>;
-			};
-		};
-	};
-
 	/* XO_THERM */
 	sys-therm-0 {
 		trips {
