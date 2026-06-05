@@ -1109,7 +1109,7 @@
 &qup_spi18_miso_sleep {
 	output-disable;
 	input-enable;
-	bias-disable;
+	bias-pull-down;
 	drive-strength = <6>;
 };
 
