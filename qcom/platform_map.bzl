@@ -1,3 +1,5 @@
+load("@bazel_skylib//lib:sets.bzl", "sets")
+
 _platform_map = {
     "art": {
         "dtb_list": [
@@ -17,6 +19,7 @@ _platform_map = {
             # keep sorted
             {"name": "art-atp-overlay.dtbo"},
             {"name": "art-cdp-overlay.dtbo"},
+            {"name": "art-cdp-peach-overlay.dtbo"},
             {"name": "art-mtp-fig-bt-st54l-overlay.dtbo"},
             {"name": "art-mtp-fig-pro-overlay.dtbo"},
             {"name": "art-mtp-fig-qmp1000-3.5mm-overlay.dtbo"},
@@ -46,39 +49,6 @@ _platform_map = {
             {"name": "art-rcm-peach-sn300u-lp6-overlay.dtbo"},
         ],
         "binary_compatible_with": ["pebble", "artl", "arth", "coast"],
-    },
-    "pebble-le": {
-        "dtb_list": [
-            # keep sorted
-            {"name": "art.dtb"},
-            {
-                "name": "artp.dtb",
-                "apq": True,
-            },
-            {
-                "name": "artp-v2.dtb",
-                "apq": True,
-            },
-            {"name": "art-v2.dtb"},
-        ],
-        "dtbo_list": [
-            # keep sorted
-            {"name": "art-atp-overlay.dtbo"},
-            {"name": "art-cdp-overlay.dtbo"},
-            {"name": "art-mtp-fig-bt-st54l-overlay.dtbo"},
-            {"name": "art-mtp-fig-pro-overlay.dtbo"},
-            {"name": "art-mtp-fig-qmp1000-3.5mm-overlay.dtbo"},
-            {"name": "art-mtp-fig-qmp1000-overlay.dtbo"},
-            {"name": "art-mtp-fig-st54l-overlay.dtbo"},
-            {"name": "art-mtp-peach-st54l-overlay.dtbo"},
-            {"name": "art-omtp-overlay.dtbo"},
-            {"name": "art-qrd-fig-harmonium-overlay.dtbo"},
-            {"name": "art-qrd-fig-qmp1000-overlay.dtbo"},
-            {"name": "art-rcm-fig-overlay.dtbo"},
-            {"name": "art-rcm-peach-sn300u-overlay.dtbo"},
-            {"name": "art-rumi-overlay.dtbo"},
-        ],
-        "binary_compatible_with": ["pebble", "artl", "arth"],
     },
     "artl": {
         "dtb_list": [
@@ -130,12 +100,15 @@ _platform_map = {
             {"name": "pebble-cdp-ufs5-overlay.dtbo"},
             {"name": "pebble-cdp-wcn7750-overlay.dtbo"},
             {"name": "pebble-mtp-fig-overlay.dtbo"},
+            {"name": "pebble-mtp-harmonium-overlay.dtbo"},
             {"name": "pebble-mtp-overlay.dtbo"},
             {"name": "pebble-mtp-rf-pandeiro-overlay.dtbo"},
             {"name": "pebble-mtp-rf-pandeiro-st33j-overlay.dtbo"},
             {"name": "pebble-mtp-rf-pandeiro-st33j-ufs5-overlay.dtbo"},
             {"name": "pebble-mtp-rf-pandeiro-ufs5-overlay.dtbo"},
             {"name": "pebble-mtp-rf-wcd9395-qmp1000-overlay.dtbo"},
+            {"name": "pebble-mtp-rf-pandeiro-peach-overlay.dtbo"},
+            {"name": "pebble-mtp-rf-pandeiro-wcn785x-overlay.dtbo"},
             {"name": "pebble-qrd-no-st33j-overlay.dtbo"},
             {"name": "pebble-qrd-overlay.dtbo"},
             {"name": "pebble-qrd-ufs5-overlay.dtbo"},
@@ -153,6 +126,41 @@ _platform_map = {
             {"name": "pebble-rcm-wcn785x-pandeiro-overlay.dtbo"},
         ],
     },
+    "pebble-le": {
+        "dtb_list": [
+            # keep sorted
+            {"name": "pebble.dtb"},
+            {
+                "name": "pebblep.dtb",
+                "apq": True,
+            },
+        ],
+        "dtbo_list": [
+            # keep sorted
+            {"name": "pebble-atp-overlay.dtbo"},
+            {"name": "pebble-atp-ufs5-overlay.dtbo"},
+            {"name": "pebble-cdp-fig-pandeiro-overlay.dtbo"},
+            {"name": "pebble-cdp-fig-pandeiro-ufs5-overlay.dtbo"},
+            {"name": "pebble-cdp-overlay.dtbo"},
+            {"name": "pebble-cdp-ufs5-overlay.dtbo"},
+            {"name": "pebble-cdp-wcn7750-overlay.dtbo"},
+            {"name": "pebble-mtp-fig-overlay.dtbo"},
+            {"name": "pebble-mtp-overlay.dtbo"},
+            {"name": "pebble-mtp-rf-pandeiro-overlay.dtbo"},
+            {"name": "pebble-mtp-rf-pandeiro-st33j-overlay.dtbo"},
+            {"name": "pebble-mtp-rf-pandeiro-st33j-ufs5-overlay.dtbo"},
+            {"name": "pebble-mtp-rf-pandeiro-ufs5-overlay.dtbo"},
+            {"name": "pebble-mtp-rf-wcd9395-qmp1000-overlay.dtbo"},
+            {"name": "pebble-qrd-overlay.dtbo"},
+            {"name": "pebble-qrd-ufs5-overlay.dtbo"},
+            {"name": "pebble-qrd-wcn7750-overlay.dtbo"},
+            {"name": "pebble-rcm-overlay.dtbo"},
+            {"name": "pebble-rcm-ufs5-overlay.dtbo"},
+            {"name": "pebble-rcm-ufs5-wcn7750-overlay.dtbo"},
+            {"name": "pebble-rcm-wcn7750-overlay.dtbo"},
+            {"name": "pebble-rumi-overlay.dtbo"},
+        ],
+    },
     "art-tuivm": {
         "dtb_list": [
             # keep sorted
@@ -161,12 +169,6 @@ _platform_map = {
         ],
         "dtbo_list": [
             # keep sorted
-            {"name": "art-oemvm-cdp-overlay.dtbo"},
-            {"name": "art-oemvm-mtp-overlay.dtbo"},
-            {"name": "art-oemvm-omtp-overlay.dtbo"},
-            {"name": "art-oemvm-qrd-overlay.dtbo"},
-            {"name": "art-oemvm-rcm-overlay.dtbo"},
-            {"name": "art-oemvm-rumi-overlay.dtbo"},
             {"name": "art-vm-cdp-overlay.dtbo"},
             {"name": "art-vm-mtp-overlay.dtbo"},
             {"name": "art-vm-omtp-overlay.dtbo"},
@@ -193,10 +195,41 @@ _platform_map = {
         ],
         "binary_compatible_with": ["arth-oemvm", "pebble-oemvm"],
     },
+    "art-vms": {
+        "dtb_list": [
+            {"name": "art-oemvm-base.dtb"},
+            {"name": "art-vm-base.dtb"},
+        ],
+        "dtbo_list": [
+            {"name": "art-oemvm-cdp-overlay.dtbo", "id": "0x00000031"},
+            {"name": "art-oemvm-mtp-overlay.dtbo", "id": "0x00000031"},
+            {"name": "art-oemvm-omtp-overlay.dtbo", "id": "0x00000031"},
+            {"name": "art-oemvm-qrd-overlay.dtbo", "id": "0x00000031"},
+            {"name": "art-oemvm-rcm-overlay.dtbo", "id": "0x00000031"},
+            {"name": "art-oemvm-rumi-overlay.dtbo", "id": "0x00000031"},
+            {"name": "art-vm-cdp-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "art-vm-mtp-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "art-vm-omtp-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "art-vm-qrd-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "art-vm-rcm-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "art-vm-rumi-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "arth-oemvm-mtp-overlay.dtbo", "id": "0x00000031"},
+            {"name": "arth-vm-mtp-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "pebble-oemvm-atp-overlay.dtbo", "id": "0x00000031"},
+            {"name": "pebble-oemvm-cdp-overlay.dtbo", "id": "0x00000031"},
+            {"name": "pebble-oemvm-mtp-overlay.dtbo", "id": "0x00000031"},
+            {"name": "pebble-oemvm-qrd-overlay.dtbo", "id": "0x00000031"},
+            {"name": "pebble-oemvm-rcm-overlay.dtbo", "id": "0x00000031"},
+            {"name": "pebble-vm-atp-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "pebble-vm-cdp-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "pebble-vm-mtp-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "pebble-vm-qrd-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "pebble-vm-rcm-overlay.dtbo", "id": "0x0000002D"},
+        ],
+    },
     "arth-tuivm": {
         "dtbo_list": [
             # keep sorted
-            {"name": "arth-oemvm-mtp-overlay.dtbo"},
             {"name": "arth-vm-mtp-overlay.dtbo"},
         ],
     },
@@ -209,11 +242,6 @@ _platform_map = {
     "pebble-tuivm": {
         "dtbo_list": [
             # keep sorted
-            {"name": "pebble-oemvm-atp-overlay.dtbo"},
-            {"name": "pebble-oemvm-cdp-overlay.dtbo"},
-            {"name": "pebble-oemvm-mtp-overlay.dtbo"},
-            {"name": "pebble-oemvm-qrd-overlay.dtbo"},
-            {"name": "pebble-oemvm-rcm-overlay.dtbo"},
             {"name": "pebble-vm-atp-overlay.dtbo"},
             {"name": "pebble-vm-cdp-overlay.dtbo"},
             {"name": "pebble-vm-mtp-overlay.dtbo"},
@@ -588,19 +616,9 @@ _platform_map = {
     "canoe-tuivm": {
         "dtb_list": [
             # keep sorted
-            {"name": "alor-interposer-oemvm-mtp.dtb"},
-            {"name": "alor-interposer-oemvm-qrd.dtb"},
-            {"name": "alor-interposer-oemvm-rcm.dtb"},
             {"name": "alor-interposer-vm-mtp.dtb"},
             {"name": "alor-interposer-vm-qrd.dtb"},
             {"name": "alor-interposer-vm-rcm.dtb"},
-            {"name": "canoe-oemvm-base.dtb"},
-            {"name": "canoe-oemvm-cdp.dtb"},
-            {"name": "canoe-oemvm-mtp.dtb"},
-            {"name": "canoe-oemvm-qrd.dtb"},
-            {"name": "canoe-oemvm-rcm.dtb"},
-            {"name": "canoep-oemvm-hdk.dtb"},
-            {"name": "canoe-oemvm-rumi.dtb"},
             {"name": "canoe-vm-base.dtb"},
             {"name": "canoe-vm-cdp.dtb"},
             {"name": "canoe-vm-mtp.dtb"},
@@ -618,10 +636,6 @@ _platform_map = {
             {"name": "alor-interposer-vm-mtp-overlay.dtbo"},
             {"name": "alor-interposer-vm-qrd-overlay.dtbo"},
             {"name": "alor-interposer-vm-rcm-overlay.dtbo"},
-            {"name": "canoe-oemvm-mtp-overlay.dtbo"},
-            {"name": "canoe-oemvm-qrd-overlay.dtbo"},
-            {"name": "canoe-oemvm-rcm-overlay.dtbo"},
-            {"name": "canoe-oemvm-cdp-overlay.dtbo"},
         ],
         "binary_compatible_with": ["alor-vm"],
     },
@@ -631,9 +645,6 @@ _platform_map = {
             {"name": "alor-interposer-oemvm-mtp.dtb"},
             {"name": "alor-interposer-oemvm-qrd.dtb"},
             {"name": "alor-interposer-oemvm-rcm.dtb"},
-            {"name": "alor-interposer-vm-mtp.dtb"},
-            {"name": "alor-interposer-vm-qrd.dtb"},
-            {"name": "alor-interposer-vm-rcm.dtb"},
             {"name": "canoe-oemvm-base.dtb"},
             {"name": "canoe-oemvm-cdp.dtb"},
             {"name": "canoe-oemvm-mtp.dtb"},
@@ -641,13 +652,6 @@ _platform_map = {
             {"name": "canoe-oemvm-rcm.dtb"},
             {"name": "canoe-oemvm-rumi.dtb"},
             {"name": "canoep-oemvm-hdk.dtb"},
-            {"name": "canoe-vm-base.dtb"},
-            {"name": "canoe-vm-cdp.dtb"},
-            {"name": "canoe-vm-mtp.dtb"},
-            {"name": "canoe-vm-qrd.dtb"},
-            {"name": "canoe-vm-rcm.dtb"},
-            {"name": "canoe-vm-rumi.dtb"},
-            {"name": "canoep-vm-hdk.dtb"},
         ],
         "dtbo_list": [
             # keep sorted
@@ -660,6 +664,33 @@ _platform_map = {
             {"name": "alor-interposer-oemvm-rcm-overlay.dtbo"},
         ],
         "binary_compatible_with": ["alor-oemvm"],
+    },
+    "canoe-vms": {
+        "dtb_list": [
+            {"name": "canoe-oemvm-base.dtb"},
+            {"name": "canoe-vm-base.dtb"},
+        ],
+        "dtbo_list": [
+            {"name": "canoe-oemvm-cdp-overlay.dtbo", "id": "0x00000031"},
+            {"name": "canoe-oemvm-mtp-overlay.dtbo", "id": "0x00000031"},
+            {"name": "canoe-oemvm-qrd-overlay.dtbo", "id": "0x00000031"},
+            {"name": "canoe-oemvm-rcm-overlay.dtbo", "id": "0x00000031"},
+            {"name": "alor-interposer-oemvm-mtp-overlay.dtbo", "id": "0x00000031"},
+            {"name": "alor-interposer-oemvm-qrd-overlay.dtbo", "id": "0x00000031"},
+            {"name": "alor-interposer-oemvm-rcm-overlay.dtbo", "id": "0x00000031"},
+            {"name": "canoe-vm-mtp-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "canoe-vm-qrd-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "canoe-vm-rcm-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "canoe-vm-cdp-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "alor-interposer-vm-mtp-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "alor-interposer-vm-qrd-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "alor-interposer-vm-rcm-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "alor-vm-atp-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "alor-vm-cdp-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "alor-vm-mtp-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "alor-vm-qrd-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "alor-vm-rcm-overlay.dtbo", "id": "0x0000002D"},
+        ],
     },
     "alor-vm": {
         "dtbo_list": [
@@ -830,6 +861,62 @@ _platform_map = {
             {"name": "sun-vm-rumi.dtb"},
         ],
         "binary_compatible_with": ["tuna-oemvm"],
+    },
+    "sun-vms": {
+        "dtb_list": [
+            {"name": "sun-oemvm-cdp.dtb"},
+            {"name": "sun-oemvm-mtp.dtb"},
+            {"name": "sun-oemvm-mtp-v8.dtb"},
+            {"name": "sun-oemvm-qrd.dtb"},
+            {"name": "sun-oemvm-rcm.dtb"},
+            {"name": "sunp-oemvm-hdk.dtb"},
+            {"name": "sun-oemvm-rumi.dtb"},
+            {"name": "sun-vm-cdp.dtb"},
+            {"name": "sun-vm-mtp.dtb"},
+            {"name": "sun-vm-mtp-v8.dtb"},
+            {"name": "sun-vm-qrd.dtb"},
+            {"name": "sun-vm-rcm.dtb"},
+            {"name": "sunp-vm-hdk.dtb"},
+            {"name": "sun-vm-rumi.dtb"},
+        ],
+        "dtbo_list": [
+            {"name": "sun-oemvm-cdp-overlay.dtbo", "id": "0x00000031"},
+            {"name": "sun-oemvm-mtp-overlay.dtbo", "id": "0x00000031"},
+            {"name": "sun-oemvm-mtp-v8-overlay.dtbo", "id": "0x00000031"},
+            {"name": "sun-oemvm-qrd-overlay.dtbo", "id": "0x00000031"},
+            {"name": "sun-oemvm-rcm-overlay.dtbo", "id": "0x00000031"},
+            {"name": "sunp-oemvm-hdk-overlay.dtbo", "id": "0x00000031"},
+            {"name": "sun-oemvm-rumi-overlay.dtbo", "id": "0x00000031"},
+            {"name": "sun-vm-cdp-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "sun-vm-mtp-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "sun-vm-mtp-v8-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "sun-vm-qrd-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "sun-vm-rcm-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "sunp-vm-hdk-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "sun-vm-rumi-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "tuna-oemvm-atp-overlay.dtbo", "id": "0x00000031"},
+            {"name": "tuna-oemvm-cdp-overlay.dtbo", "id": "0x00000031"},
+            {"name": "tuna-oemvm-mtp-overlay.dtbo", "id": "0x00000031"},
+            {"name": "tuna-oemvm-mtp-kiwi-overlay.dtbo", "id": "0x00000031"},
+            {"name": "tuna-oemvm-mtp-qmp1000-overlay.dtbo", "id": "0x00000031"},
+            {"name": "tuna-oemvm-qrd-overlay.dtbo", "id": "0x00000031"},
+            {"name": "tuna-oemvm-rcm-overlay.dtbo", "id": "0x00000031"},
+            {"name": "tuna-oemvm-rcm-kiwi-overlay.dtbo", "id": "0x00000031"},
+            {"name": "tuna-oemvm-rumi-overlay.dtbo", "id": "0x00000031"},
+            {"name": "tunap-oemvm-overlay.dtbo", "id": "0x00000031"},
+            {"name": "tuna7-oemvm-overlay.dtbo", "id": "0x00000031"},
+            {"name": "tuna-vm-atp-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "tuna-vm-cdp-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "tuna-vm-mtp-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "tuna-vm-mtp-kiwi-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "tuna-vm-mtp-qmp1000-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "tuna-vm-qrd-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "tuna-vm-rcm-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "tuna-vm-rcm-kiwi-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "tuna-vm-rumi-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "tunap-vm-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "tuna7-vm-overlay.dtbo", "id": "0x0000002D"},
+        ],
     },
     "tuna-tuivm": {
         "dtb_list": [
@@ -1056,3 +1143,17 @@ def get_dtb_list(target, dt_overlay_supported = True):
 
 def get_dtbo_list(target, dt_overlay_supported = True):
     return [dtb["name"] for dtb in _get_dtb_lists(target, dt_overlay_supported).get("dtbo_list", [])]
+
+def get_all_targets_list():
+    targets = []
+    for t in _platform_map:
+        targets += [t]
+
+    return targets
+
+def get_dtbo_ids(target, dt_overlay_supported = True):
+    ids = []
+    for dtb_node in [target] + _platform_map[target].get("binary_compatible_with", []):
+        for dtbo in _platform_map[dtb_node].get("dtbo_list", []):
+            ids.append(dtbo.get("id", "0x00000000"))
+    return ids
