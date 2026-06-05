@@ -8188,6 +8188,11 @@
 		qcom,slc-size-kb = <8192>;
 		qcom,devfreq = <&msm_gpu>;
 	};
+
+	aiff_perf: aiff-perf {
+		compatible = "qcom,aiff-perf";
+		status = "okay";
+	};
 };
 
 &reserved_memory {
