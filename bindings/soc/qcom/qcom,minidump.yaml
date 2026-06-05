@@ -13,10 +13,13 @@ description: |
   Minidump driver allows clients to register memory regions. It can dump
   registered memory regions when system goes wrong.
 
+additionalProperties: false
+
 properties:
   compatible:
     enum:
       - qcom,minidump
+      - qcom,minidump_rm
       - qcom,minidump-rm
 
 required:
