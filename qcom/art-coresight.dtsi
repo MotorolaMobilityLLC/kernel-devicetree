@@ -3395,6 +3395,7 @@
 
 		qcom,sw-usb;
 		coresight-csr = <&csr>;
+		coresight-swao-csr = <&swao_csr>;
 		csr-atid-offset = <0xf8>;
 		csr-irqctrl-offset = <0x6c>;
 		byte-cntr-name = "byte-cntr";
@@ -3402,6 +3403,7 @@
 		interrupts = <GIC_ESPI 802 IRQ_TYPE_EDGE_RISING>;
 		interrupt-names = "byte-cntr-irq";
 
+		qcom,usb-buf-size = <0x10000000>;
 		clocks = <&aoss_qmp>,
 			<&cpucp_scmi_clk 0>;
 		clock-names = "apb_pclk",
@@ -3526,6 +3528,20 @@
 		qcom,cti-gpio-trigout = <20>;
 		pinctrl-names = "cti-trigout-pctrl";
 		pinctrl-0 = <&trigout_a>;
+
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		trig-conns@0 {
+			reg = <0>;
+			arm,trig-out-sigs = <3>;
+			arm,cs-dev-assoc = <&tmc_etr>;
+		};
+
+		trig-conns@1 {
+			reg = <1>;
+			arm,trig-out-sigs = <20>;
+		};
 	};
 
 	cti@11005000 {
@@ -3599,6 +3615,22 @@
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
+
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		trig-conns@0 {
+			reg = <0>;
+			arm,trig-in-sigs = <4>;
+			arm,cs-dev-assoc = <&tmc_etr>;
+		};
+
+		trig-conns@1 {
+			reg = <1>;
+			arm,trig-in-sigs = <24>;
+			arm,trig-out-sigs = <1>;
+			arm,cs-dev-assoc = <&tmc_etf>;
+		};
 	};
 
 	cti@11335000 {
