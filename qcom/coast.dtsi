@@ -1712,6 +1712,8 @@
 			vote = <44>;
 		};
 	};
+
+	thermal_zones: thermal_zones {};
 };
 
 &firmware {
