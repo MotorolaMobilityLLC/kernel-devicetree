@@ -1600,29 +1600,40 @@
 	};
 
 	tpdm_llm_lmh: tpdm@12180000 {
-		compatible = "qcom,coresight-tpdm-qdcp";
-		qcom,trace-source-id = <0x0 0x12180000>;
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000f0e00>;
+		reg = <0x0 0x12180000 0x0 0x1000>;
+		reg-names = "tpdm-base";
+		qcom,cmb-element-bits = <32>;
+		qcom,cmb-msrs-num = <12>;
 
+		qcom,trace-source-id = <0x0 0x12180000>;
 		clocks = <&aoss_qmp>,
 			<&cpucp_scmi_clk 0>;
 		clock-names = "apb_pclk",
 				"atclk";
 
 		device-name = "tpdm_llm_lmh";
-		qcom,cmb-msrs-num = <12>;
 
 		out-ports {
 			port {
-				tpdm_llm_lmh_out_funnel_apss: endpoint {
+				tpdm_llm_lmh_out_tpda_apss: endpoint {
 					remote-endpoint =
-					<&funnel_apss_in_tpdm_llm_lmh>;
+					<&tpda_apss_in_tpdm_llm_lmh>;
 				};
 			};
 		};
 	};
 
 	tpdm_ext_cmb: tpdm@12183000 {
-		compatible = "qcom,coresight-tpdm-qdcp";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000f0e00>;
+		reg = <0x0 0x12183000 0x0 0x1000>;
+		reg-names = "tpdm-base";
+		qcom,cmb-element-bits = <64>;
+		qcom,cmb-msrs-num = <7>;
+
+		device-name = "tpdm_ext_cmb0";
 		qcom,trace-source-id = <0x0 0x12183000>;
 
 		clocks = <&aoss_qmp>,
@@ -1630,21 +1641,25 @@
 		clock-names = "apb_pclk",
 				"atclk";
 
-		device-name = "tpdm_ext_cmb";
-		qcom,cmb-msrs-num = <7>;
-
 		out-ports {
 			port {
-				tpdm_ext_cmb_out_funnel_apss: endpoint {
+				tpdm_ext_cmb_out_tpda_apss: endpoint {
 					remote-endpoint =
-					<&funnel_apss_in_tpdm_ext_cmb>;
+					<&tpda_apss_in_tpdm_ext_cmb>;
 				};
 			};
 		};
 	};
 
 	tpdm_ext_dsb: tpdm@12185000 {
-		compatible = "qcom,coresight-tpdm-qdcp";
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000f0e00>;
+		reg = <0x0 0x12185000 0x0 0x1000>;
+		reg-names = "tpdm-base";
+		qcom,dsb-element-bits = <32>;
+		qcom,dsb-msrs-num = <32>;
+
+		device-name = "tpdm_ext_dsb0";
 		qcom,trace-source-id = <0x0 0x12185000>;
 
 		clocks = <&aoss_qmp>,
@@ -1652,22 +1667,28 @@
 		clock-names = "apb_pclk",
 				"atclk";
 
-		device-name = "tpdm_ext_dsb";
-		qcom,dsb-msrs-num = <32>;
-
 		out-ports {
 			port {
-				tpdm_ext_dsb_out_funnel_apss: endpoint {
+				tpdm_ext_dsb_out_tpda_apss: endpoint {
 					remote-endpoint =
-					<&funnel_apss_in_tpdm_ext_dsb>;
+					<&tpda_apss_in_tpdm_ext_dsb>;
 				};
 			};
 		};
 	};
 
-	funnel_apss {
-		compatible = "arm,coresight-static-funnel";
-		device-name = "funnel_apss";
+	tpda_apss: tpda@1218b000 {
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000f0f00>;
+		reg = <0x0 0x1218b000 0x0 0x1000>;
+		reg-names = "tpda-base";
+
+		device-name = "tpda_apss";
+
+		clocks = <&aoss_qmp>,
+			<&cpucp_scmi_clk 0>;
+		clock-names = "apb_pclk",
+				"atclk";
 
 		in-ports {
 			#address-cells = <1>;
@@ -1675,25 +1696,71 @@
 
 			port@0 {
 				reg = <0>;
-				funnel_apss_in_tpdm_llm_lmh: endpoint {
+				tpda_apss_in_tpdm_llm_lmh: endpoint {
 					remote-endpoint =
-					<&tpdm_llm_lmh_out_funnel_apss>;
+					<&tpdm_llm_lmh_out_tpda_apss>;
 				};
 			};
 
-			port@1 {
-				reg = <1>;
-				funnel_apss_in_tpdm_ext_cmb: endpoint {
+			port@3 {
+				reg = <3>;
+				tpda_apss_in_tpdm_ext_cmb: endpoint {
 					remote-endpoint =
-					<&tpdm_ext_cmb_out_funnel_apss>;
+					<&tpdm_ext_cmb_out_tpda_apss>;
 				};
 			};
 
-			port@2 {
-				reg = <2>;
-				funnel_apss_in_tpdm_ext_dsb: endpoint {
+			port@4 {
+				reg = <4>;
+				tpda_apss_in_tpdm_ext_dsb: endpoint {
 					remote-endpoint =
-					<&tpdm_ext_dsb_out_funnel_apss>;
+					<&tpdm_ext_dsb_out_tpda_apss>;
+				};
+			};
+		};
+
+		out-ports {
+			port {
+				tpda_apss_out_funnel_apss: endpoint {
+					remote-endpoint =
+					<&funnel_apss_in_tpda_apss>;
+				};
+			};
+		};
+	};
+
+	funnel_apss: funnel@12080000 {
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb908>;
+		reg = <0x0 0x12080000 0x0 0x1000>;
+		reg-names = "funnel-base";
+
+		device-name = "funnel_apss";
+
+		clocks = <&aoss_qmp>,
+			<&cpucp_scmi_clk 0>;
+		clock-names = "apb_pclk",
+				"atclk";
+		qcom,atclk-dependence;
+
+
+		in-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				funnel_apss_in_etf_ncc0: endpoint {
+					remote-endpoint =
+					<&etf_ncc0_out_funnel_apss>;
+				};
+			};
+
+			port@5 {
+				reg = <5>;
+				funnel_apss_in_tpda_apss: endpoint {
+					remote-endpoint =
+					<&tpda_apss_out_funnel_apss>;
 				};
 			};
 		};
@@ -1724,8 +1791,7 @@
 		compatible = "arm,embedded-trace-extension";
 		cpu = <&CPU0>;
 		qcom,skip-power-up;
-		qcom,qdcp-support;
-
+		qcom,trace-source-id = <1>;
 		out-ports {
 			port {
 				ete0_out_replicator_ncc_etr0: endpoint {
@@ -1739,7 +1805,7 @@
 		compatible = "arm,embedded-trace-extension";
 		cpu = <&CPU1>;
 		qcom,skip-power-up;
-		qcom,qdcp-support;
+		qcom,trace-source-id = <33>;
 
 		out-ports {
 			port {
@@ -1754,7 +1820,7 @@
 		compatible = "arm,embedded-trace-extension";
 		cpu = <&CPU2>;
 		qcom,skip-power-up;
-		qcom,qdcp-support;
+		qcom,trace-source-id = <34>;
 
 		out-ports {
 			port {
@@ -1769,7 +1835,7 @@
 		compatible = "arm,embedded-trace-extension";
 		cpu = <&CPU3>;
 		qcom,skip-power-up;
-		qcom,qdcp-support;
+		qcom,trace-source-id = <35>;
 
 		out-ports {
 			port {
@@ -1784,7 +1850,7 @@
 		compatible = "arm,embedded-trace-extension";
 		cpu = <&CPU4>;
 		qcom,skip-power-up;
-		qcom,qdcp-support;
+		qcom,trace-source-id = <36>;
 
 		out-ports {
 			port {
@@ -1799,7 +1865,7 @@
 		compatible = "arm,embedded-trace-extension";
 		cpu = <&CPU5>;
 		qcom,skip-power-up;
-		qcom,qdcp-support;
+		qcom,trace-source-id = <37>;
 
 		out-ports {
 			port {
@@ -1814,7 +1880,7 @@
 		compatible = "arm,embedded-trace-extension";
 		cpu = <&CPU6>;
 		qcom,skip-power-up;
-		qcom,qdcp-support;
+		qcom,trace-source-id = <38>;
 
 		out-ports {
 			port {
@@ -1829,7 +1895,7 @@
 		compatible = "arm,embedded-trace-extension";
 		cpu = <&CPU7>;
 		qcom,skip-power-up;
-		qcom,qdcp-support;
+		qcom,trace-source-id = <39>;
 
 		out-ports {
 			port {
@@ -2443,9 +2509,9 @@
 
 		out-ports {
 			port {
-				etf_uc0_out_tn_ag: endpoint {
+				etf_ncc0_out_funnel_apss: endpoint {
 					remote-endpoint =
-					<&tn_ag_in_etf_uc0>;
+					<&funnel_apss_in_etf_ncc0>;
 				};
 			};
 		};
@@ -2854,17 +2920,8 @@
 				};
 			};
 
-
 			port@21 {
 				reg = <33>;
-				tn_ag_in_etf_uc0: endpoint {
-					remote-endpoint =
-					<&etf_uc0_out_tn_ag>;
-				};
-			};
-
-			port@22 {
-				reg = <34>;
 				tn_ag_in_gladiator: endpoint {
 					remote-endpoint =
 					<&gladiator_out_tn_ag>;
