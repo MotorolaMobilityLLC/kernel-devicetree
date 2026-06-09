@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+
+#include "pebblep-v1_1.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. PebbleP v1.1 SoC";
+	compatible = "qcom,pebblep";
+	qcom,board-id = <0 0>;
+};
