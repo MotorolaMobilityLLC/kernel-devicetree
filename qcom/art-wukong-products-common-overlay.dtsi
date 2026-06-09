@@ -35,6 +35,9 @@
 };
 
 &tlmm {
+	/* remove gpio40/41/42/43 as they are used as QFP SPI, which are accessed only by TEE */
+	qcom,gpios-reserved = <36 37 38 39 40 41 42 43 74 119 120 144 145>;
+
 	key_ai_default: key_ai_default {
 		mux {
 			pins = "gpio11";
@@ -64,6 +67,10 @@
 			linux,can-disable;
 		};
 	};
+};
+
+&spi2 {
+	status = "disabled";
 };
 
 &wcd_usbss {
