@@ -57,7 +57,8 @@ ART_BOARDS += \
 		art-qrd-fig-harmonium-lp6-overlay.dtbo  \
 		art-qrd-fig-qmp1000-lp6-overlay.dtbo  \
 		art-rcm-fig-lp6-overlay.dtbo  \
-		art-rcm-peach-sn300u-lp6-overlay.dtbo
+		art-rcm-peach-sn300u-lp6-overlay.dtbo \
+		artp-hdk-fig-qmp1000-overlay.dtbo
 
 NOAPQ_ART_BOARDS += \
                art-rumi-overlay.dtbo

@@ -47,6 +47,7 @@ _platform_map = {
             {"name": "art-qrd-fig-qmp1000-lp6-overlay.dtbo"},
             {"name": "art-rcm-fig-lp6-overlay.dtbo"},
             {"name": "art-rcm-peach-sn300u-lp6-overlay.dtbo"},
+            {"name": "artp-hdk-fig-qmp1000-overlay.dtbo"},
         ],
         "binary_compatible_with": ["pebble", "artl", "arth", "coast"],
     },
