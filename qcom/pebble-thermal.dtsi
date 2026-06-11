@@ -99,7 +99,7 @@
 
 		cpu0_pause: cpu0-pause {
 			qcom,cpus = <&CPU0>;
-			qcom,cdev-alias = "thermal-pause-2";
+			qcom,cdev-alias = "thermal-pause-1";
 			#cooling-cells = <2>;
 		};
 
@@ -146,20 +146,20 @@
 		};
 
 		APC0_MX_CX_PAUSE: apc0-mx-cx-pause {
-			qcom,cpus = <&CPU6 &CPU7>;
-			qcom,cdev-alias = "thermal-pause-C0";
+			qcom,cpus = <&CPU2>;
+			qcom,cdev-alias = "thermal-pause-4";
 			#cooling-cells = <2>;
 		};
 
 		APC1_MX_CX_PAUSE: apc1-mx-cx-pause {
-			qcom,cpus = <&CPU0 &CPU1 &CPU2>;
-			qcom,cdev-alias = "thermal-pause-7";
+			qcom,cpus = <&CPU3 &CPU4 &CPU5>;
+			qcom,cdev-alias = "thermal-pause-38";
 			#cooling-cells = <2>;
 		};
 
 		APC2_MX_CX_PAUSE: apc2-mx-cx-pause {
-			qcom,cpus = <&CPU3 &CPU4 &CPU5>;
-			qcom,cdev-alias = "thermal-pause-38";
+			qcom,cpus = <&CPU6 &CPU7>;
+			qcom,cdev-alias = "thermal-pause-C0";
 			#cooling-cells = <2>;
 		};
 
@@ -261,6 +261,14 @@
 		qcom,freq-tbl = < 3187200 >;
 	};
 
+	ddr_cdev: qcom,ddr-cdev {
+		compatible = "qcom,ddr-cooling-device";
+		#cooling-cells = <2>;
+		qcom,bus-width = <4>;
+		qcom,freq-table = <&thermal_ddr_freq_table>;
+		interconnects = <&mc_virt MASTER_LLCC &mc_virt SLAVE_EBI1>;
+	};
+
 	qcom,devfreq-cdev {
 		compatible = "qcom,devfreq-cdev";
 		qcom,devfreq = <&msm_gpu>;
@@ -297,19 +305,22 @@
 		};
 	};
 
-	qcom,dynamic-thermal-tripi@0 {
-		compatible = "qcom,thermal-hw-trip";
+	qcom,dynamic-limits-config@0 {
+		compatible = "qcom,dynamic-limits-config";
 		qcom,cpu-cluster-type = <0>;
+		qcom,cpu-core-group-type = <0>;
 	};
 
-	qcom,dynamic-thermal-tripi@1 {
-		compatible = "qcom,thermal-hw-trip";
-		qcom,cpu-cluster-type = <1>;
+	qcom,dynamic-limits-config@1 {
+		compatible = "qcom,dynamic-limits-config";
+		qcom,cpu-cluster-type = <0>;
+		qcom,cpu-core-group-type = <1>;
 	};
 
-	qcom,dynamic-thermal-tripi@2 {
-		compatible = "qcom,thermal-hw-trip";
-		qcom,cpu-cluster-type = <2>;
+	qcom,dynamic-limits-config@2 {
+		compatible = "qcom,dynamic-limits-config";
+		qcom,cpu-cluster-type = <0>;
+		qcom,cpu-core-group-type = <2>;
 	};
 
 	qmi_tmd: qmi-tmd-devices {
@@ -380,7 +391,7 @@
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
@@ -404,8 +415,8 @@
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -416,7 +427,7 @@
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
@@ -440,8 +451,8 @@
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -452,7 +463,7 @@
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
@@ -476,8 +487,8 @@
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -500,7 +511,7 @@
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
@@ -524,8 +535,8 @@
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -548,7 +559,7 @@
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
@@ -572,8 +583,8 @@
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -596,7 +607,7 @@
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
@@ -620,8 +631,8 @@
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -644,7 +655,7 @@
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
@@ -668,8 +679,8 @@
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -692,7 +703,7 @@
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
@@ -716,8 +727,8 @@
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -740,7 +751,7 @@
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
@@ -764,8 +775,8 @@
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -788,7 +799,7 @@
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
@@ -812,8 +823,8 @@
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -836,7 +847,7 @@
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
@@ -860,8 +871,8 @@
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -884,7 +895,7 @@
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
@@ -908,8 +919,8 @@
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -960,13 +971,13 @@
 			cpu_cdev0 {
 				trip = <&cpull0_emerg0>;
 				cooling-device = <&cpu6_pause 0 1>,
-				<&cpu7_pause 0 1>;
+						 <&cpu7_pause 0 1>;
 			};
 
 			cpu_cdev1 {
 				trip = <&cpull0_emerg1>;
 				cooling-device = <&cpu6_hotplug 0 1>,
-				<&cpu7_hotplug 0 1>;
+						 <&cpu7_hotplug 0 1>;
 			};
 		};
 	};
@@ -1004,13 +1015,13 @@
 			cpu_cdev0 {
 				trip = <&cpull1_emerg0>;
 				cooling-device = <&cpu6_pause 0 1>,
-				<&cpu7_pause 0 1>;
+						 <&cpu7_pause 0 1>;
 			};
 
 			cpu_cdev1 {
 				trip = <&cpull1_emerg1>;
 				cooling-device = <&cpu6_hotplug 0 1>,
-				<&cpu7_hotplug 0 1>;
+						 <&cpu7_hotplug 0 1>;
 			};
 		};
 	};
@@ -1110,7 +1121,7 @@
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
@@ -1134,8 +1145,8 @@
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -1158,7 +1169,7 @@
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
@@ -1182,8 +1193,8 @@
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -1206,7 +1217,7 @@
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
@@ -1230,8 +1241,8 @@
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -1254,7 +1265,7 @@
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
@@ -1278,8 +1289,8 @@
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -1302,7 +1313,7 @@
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
@@ -1326,8 +1337,8 @@
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -1350,7 +1361,7 @@
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
@@ -1374,8 +1385,8 @@
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -1789,14 +1800,14 @@
 			};
 
 			thermal-hal-config {
-				temperature = <103000>;
+				temperature = <105000>;
 				hysteresis = <5000>;
 				type = "passive";
 			};
 
 			gpu_0_0_tj_cfg: tj_cfg {
-				temperature = <103000>;
-				hysteresis = <5000>;
+				temperature = <105000>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 
@@ -1804,6 +1815,13 @@
 				temperature = <125000>;
 				hysteresis = <0>;
 				type = "hot";
+			};
+		};
+
+		cooling-maps {
+			gpu_0_0_cdev {
+				trip = <&gpu_0_0_tj_cfg>;
+				cooling-device = <&msm_gpu 0 THERMAL_NO_LIMIT>;
 			};
 		};
 	};
@@ -1820,14 +1838,14 @@
 			};
 
 			thermal-hal-config {
-				temperature = <103000>;
+				temperature = <105000>;
 				hysteresis = <5000>;
 				type = "passive";
 			};
 
 			gpu_0_1_tj_cfg: tj_cfg {
-				temperature = <103000>;
-				hysteresis = <5000>;
+				temperature = <105000>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 
@@ -1858,14 +1876,14 @@
 			};
 
 			thermal-hal-config {
-				temperature = <103000>;
+				temperature = <105000>;
 				hysteresis = <5000>;
 				type = "passive";
 			};
 
 			gpu_0_2_tj_cfg: tj_cfg {
-				temperature = <103000>;
-				hysteresis = <5000>;
+				temperature = <105000>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 
@@ -1896,14 +1914,14 @@
 			};
 
 			thermal-hal-config {
-				temperature = <103000>;
+				temperature = <105000>;
 				hysteresis = <5000>;
 				type = "passive";
 			};
 
 			gpu_1_0_tj_cfg: tj_cfg {
-				temperature = <103000>;
-				hysteresis = <5000>;
+				temperature = <105000>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 
@@ -1934,14 +1952,14 @@
 			};
 
 			thermal-hal-config {
-				temperature = <103000>;
+				temperature = <105000>;
 				hysteresis = <5000>;
 				type = "passive";
 			};
 
 			gpu_1_1_tj_cfg: tj_cfg {
-				temperature = <103000>;
-				hysteresis = <5000>;
+				temperature = <105000>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 
@@ -1972,14 +1990,14 @@
 			};
 
 			thermal-hal-config {
-				temperature = <103000>;
+				temperature = <105000>;
 				hysteresis = <5000>;
 				type = "passive";
 			};
 
 			gpu_1_2_tj_cfg: tj_cfg {
-				temperature = <103000>;
-				hysteresis = <5000>;
+				temperature = <105000>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 
@@ -2010,14 +2028,14 @@
 			};
 
 			thermal-hal-config {
-				temperature = <103000>;
+				temperature = <105000>;
 				hysteresis = <5000>;
 				type = "passive";
 			};
 
 			gpu_2_0_tj_cfg: tj_cfg {
-				temperature = <103000>;
-				hysteresis = <5000>;
+				temperature = <105000>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 
@@ -2048,14 +2066,14 @@
 			};
 
 			thermal-hal-config {
-				temperature = <103000>;
+				temperature = <105000>;
 				hysteresis = <5000>;
 				type = "passive";
 			};
 
 			gpu_2_1_tj_cfg: tj_cfg {
-				temperature = <103000>;
-				hysteresis = <5000>;
+				temperature = <105000>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 
@@ -2086,14 +2104,14 @@
 			};
 
 			thermal-hal-config {
-				temperature = <103000>;
+				temperature = <105000>;
 				hysteresis = <5000>;
 				type = "passive";
 			};
 
 			gpu_2_2_tj_cfg: tj_cfg {
-				temperature = <103000>;
-				hysteresis = <5000>;
+				temperature = <105000>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 
@@ -2118,26 +2136,26 @@
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
 
 			thermal-hal-config {
-				temperature = <125000>;
-				hysteresis = <1000>;
+				temperature = <105000>;
+				hysteresis = <5000>;
 				type = "passive";
 			};
 
 			gpuss_0_tj_cfg: tj_cfg {
-				temperature = <95000>;
-				hysteresis = <5000>;
+				temperature = <105000>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -2156,26 +2174,26 @@
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
 
 			thermal-hal-config {
-				temperature = <125000>;
-				hysteresis = <1000>;
+				temperature = <105000>;
+				hysteresis = <5000>;
 				type = "passive";
 			};
 
 			gpuss_1_tj_cfg: tj_cfg {
-				temperature = <95000>;
-				hysteresis = <5000>;
+				temperature = <105000>;
+				hysteresis = <0>;
 				type = "passive";
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -2189,17 +2207,12 @@
 	};
 
 	mdmss-0 {
+		polling-delay-passive = <100>;
 		thermal-sensors = <&tsens6 0>;
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
-				hysteresis = <1000>;
-				type = "passive";
-			};
-
-			thermal-hal-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
@@ -2217,8 +2230,8 @@
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -2243,17 +2256,12 @@
 	};
 
 	mdmss-1 {
+		polling-delay-passive = <100>;
 		thermal-sensors = <&tsens6 1>;
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
-				hysteresis = <1000>;
-				type = "passive";
-			};
-
-			thermal-hal-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
@@ -2271,8 +2279,8 @@
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -2297,17 +2305,12 @@
 	};
 
 	mdmss-2 {
+		polling-delay-passive = <100>;
 		thermal-sensors = <&tsens6 2>;
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
-				hysteresis = <1000>;
-				type = "passive";
-			};
-
-			thermal-hal-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
@@ -2325,8 +2328,8 @@
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -2351,17 +2354,12 @@
 	};
 
 	mdmss-3 {
+		polling-delay-passive = <100>;
 		thermal-sensors = <&tsens6 3>;
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
-				hysteresis = <1000>;
-				type = "passive";
-			};
-
-			thermal-hal-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
@@ -2379,8 +2377,8 @@
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -2409,14 +2407,14 @@
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -2427,14 +2425,14 @@
 
 		trips {
 			thermal-engine-config {
-				temperature = <125000>;
+				temperature = <135000>;
 				hysteresis = <1000>;
 				type = "passive";
 			};
 
 			reset-mon-cfg {
-				temperature = <115000>;
-				hysteresis = <5000>;
+				temperature = <125000>;
+				hysteresis = <0>;
 				type = "hot";
 			};
 		};
@@ -2478,6 +2476,13 @@
 				temperature = <125000>;
 				hysteresis = <0>;
 				type = "hot";
+			};
+		};
+
+		cooling-maps {
+			ddr_cdev {
+				trip = <&ddr_config0>;
+				cooling-device = <&ddr_cdev 1 1>;
 			};
 		};
 	};
