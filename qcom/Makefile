@@ -585,6 +585,15 @@ dtb-y += $(art_tuivm-dtb-y)
 endif
 endif
 
+ifeq ($(CONFIG_ARCH_COAST), y)
+ifeq ($(CONFIG_ARCH_QTI_VM), y)
+art_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += coast-vm-mtp-overlay.dtbo \
+				coast-oemvm-mtp-overlay.dtbo
+dtb-y += $(art_tuivm-dtb-y)
+
+endif
+endif
+
 ifeq ($(CONFIG_ARCH_PINEAPPLE), y)
 ifeq ($(CONFIG_ARCH_QTI_VM), y)
 pineapple_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += pineapple-vm-rumi.dtb \
