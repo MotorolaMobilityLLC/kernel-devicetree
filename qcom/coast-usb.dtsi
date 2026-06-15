@@ -66,6 +66,8 @@
 			memory-region = <&dwc3_mem_region>;
 			dma-coherent;
 
+			phys = <&usb2_phy>, <&usb3_phy QMP_USB43DP_USB3_PHY>;
+			phy-names = "usb2-phy", "usb3-phy";
 			interrupts = <GIC_SPI 133 IRQ_TYPE_LEVEL_HIGH>;
 			snps,disable-clk-gating;
 			snps,has-lpm-erratum;
@@ -85,6 +87,66 @@
 	dwc3_mem_region: dwc3_mem_region {
 	iommu-addresses = <&dwc3_0 0x0 0x0 0x0 0x90000000>,
 				<&dwc3_0 0x0 0xf0000000 0xffffffff 0x10000000>;
+	};
+
+	/* Generic eUSB2 Phy */
+	usb2_phy: phy@fe3000 {
+		compatible = "qcom,usb-snps-eusb2-phy";
+		reg = <0x0 0x88e3000 0x0 0x154>,
+			<0x0 0x088e2000 0x0 0x4>,
+			<0x0 0x0c278000 0x0 0x4>;
+		reg-names = "eusb2_phy_base",
+			"eud_enable_reg",
+			"eud_detect_reg";
+
+		vdd-supply = <&L9B>;
+		qcom,vdd-voltage-level = <0 880000 880000>;
+		vdda12-supply = <&L4B>;
+		vdd_refgen-supply = <&L2B>;
+
+		clocks = <&rpmhcc RPMH_CXO_PAD_CLK>,
+			<&tcsrcc TCSR_USB2_CLKREF_EN>;
+		clock-names = "ref_clk_src", "ref_clk";
+
+		#phy-cells = <0>;
+		resets = <&gcc GCC_QUSB2PHY_PRIM_BCR>;
+		reset-names = "phy_reset";
+		status = "disabled";
+	};
+
+	/* Generic QMP Phy */
+	usb3_phy: phy@fe8000 {
+		compatible = "qcom,sm8550-qmp-usb3-dp-phy";
+		reg = <0x0 0x88e8000 0x0 0x3000>;
+		reg-names = "qmp_phy_base";
+
+		clocks = <&gcc GCC_USB3_PRIM_PHY_AUX_CLK>,
+			 <&rpmhcc RPMH_CXO_CLK>,
+			 <&tcsrcc TCSR_USB3_CLKREF_EN>,
+			 <&gcc GCC_USB3_PRIM_PHY_COM_AUX_CLK>,
+			 <&gcc GCC_USB3_PRIM_PHY_PIPE_CLK_SRC>,
+			 <&usb3_phy_wrapper_gcc_usb30_pipe_clk>,
+			 <&gcc GCC_USB3_PRIM_PHY_PIPE_CLK>;
+		clock-names = "aux",
+				  "ref",
+				  "ref_en",
+				  "com_aux",
+				  "pipe_clk_mux",
+				  "pipe_clk_ext_src",
+				  "usb3_pipe";
+		resets = <&gcc GCC_USB3_PHY_PRIM_BCR>,
+			 <&gcc GCC_USB3_DP_PHY_PRIM_BCR>;
+		reset-names = "phy",
+				  "common";
+
+		power-domains = <&gcc GCC_USB3_PHY_GDSC>;
+
+		#clock-cells = <1>;
+		#phy-cells = <1>;
+
+		vdda-phy-supply = <&L4B>;
+		vdda-pll-supply = <&L9B>;
+		status = "disabled";
 	};
 };
 
