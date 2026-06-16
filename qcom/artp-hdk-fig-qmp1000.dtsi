@@ -5,6 +5,10 @@
 
 #include "art-qrd-fig-qmp1000.dtsi"
 
+&sdhc_2 {
+	cd-gpios = <&tlmm 55 GPIO_ACTIVE_HIGH>;
+};
+
 &spi19 {
 	#address-cells = <1>;
 	#size-cells = <0>;
