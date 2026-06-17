@@ -11,6 +11,6 @@
 / {
 	model = "Qualcomm Technologies, Inc. Pebble MTP + RF(A) + Fig + WCD9395(QMP mics)";
 	compatible = "qcom,pebble-mtp", "qcom,pebblep-mtp", "qcom,mtp", "qcom,pebble", "qcom,pebblep";
-	qcom,msm-id = <735 0x10000>, <735 0x10001>, <741 0x10000>, <741 0x10001>;
+	qcom,msm-id = <735 0x10000>, <741 0x10000>;
 	qcom,board-id = <0x50008 0x0>;
 };

@@ -89,11 +89,6 @@ _platform_map = {
                 "name": "pebblep.dtb",
                 "apq": True,
             },
-            {"name": "pebble-v1_1.dtb"},
-            {
-                "name": "pebblep-v1_1.dtb",
-                "apq": True,
-            },
         ],
         "dtbo_list": [
             # keep sorted
