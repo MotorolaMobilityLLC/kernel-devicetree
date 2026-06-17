@@ -78,8 +78,8 @@ art-overlays-dtb-$(CONFIG_ARCH_PEBBLE) += $(ARTH_BOARDS) $(ARTH_BASE_DTB)
 
 dtb-y += $(art-dtb-y) $(art-overlays-dtb-y)
 
-PEBBLE_BASE_DTB += pebble.dtb pebble-v1_1.dtb
-PEBBLE_APQ_BASE_DTB += pebblep.dtb pebblep-v1_1.dtb
+PEBBLE_BASE_DTB += pebble.dtb
+PEBBLE_APQ_BASE_DTB += pebblep.dtb
 
 NOAPQ_PEBBLE_BOARDS += \
 		pebble-rumi-overlay.dtbo
