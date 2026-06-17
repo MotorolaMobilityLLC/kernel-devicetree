@@ -47,7 +47,7 @@
 		vm-uri = "vmuid/oemvm";
 		vm-guid = "847bfe26-0b12-5728-812a-06103f6bdec0";
 
-		vm-attrs = "context-dump", "crash-restart", "no-vpm-aggregation", "guest-ram-dump";
+		vm-attrs = "context-dump", "crash-restart", "no-vpm-aggregation";
 
 		/* vmmio is nominated dynamically */
 		vmmio-ranges = <0x00 0x2e8 0x00 0x08		/* Serial[3] */
