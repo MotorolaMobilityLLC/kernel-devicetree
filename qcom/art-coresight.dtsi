@@ -3621,7 +3621,7 @@
 
 		trig-conns@0 {
 			reg = <0>;
-			arm,trig-in-sigs = <4>;
+			arm,trig-in-sigs = <4 5>;
 			arm,cs-dev-assoc = <&tmc_etr>;
 		};
 
