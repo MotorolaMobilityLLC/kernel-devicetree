@@ -1603,10 +1603,8 @@
 		compatible = "qcom,coresight-tpdm-qdcp";
 		qcom,trace-source-id = <0x0 0x12180000>;
 
-		clocks = <&aoss_qmp>,
-			<&cpucp_scmi_clk 0>;
-		clock-names = "apb_pclk",
-				"atclk";
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
 
 		device-name = "tpdm_llm_lmh";
 		qcom,cmb-msrs-num = <12>;
@@ -1625,10 +1623,8 @@
 		compatible = "qcom,coresight-tpdm-qdcp";
 		qcom,trace-source-id = <0x0 0x12183000>;
 
-		clocks = <&aoss_qmp>,
-			<&cpucp_scmi_clk 0>;
-		clock-names = "apb_pclk",
-				"atclk";
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
 
 		device-name = "tpdm_ext_cmb";
 		qcom,cmb-msrs-num = <7>;
@@ -1647,10 +1643,8 @@
 		compatible = "qcom,coresight-tpdm-qdcp";
 		qcom,trace-source-id = <0x0 0x12185000>;
 
-		clocks = <&aoss_qmp>,
-			<&cpucp_scmi_clk 0>;
-		clock-names = "apb_pclk",
-				"atclk";
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
 
 		device-name = "tpdm_ext_dsb";
 		qcom,dsb-msrs-num = <32>;
@@ -3035,10 +3029,8 @@
 		compatible = "qcom,coresight-tmc-qdcp";
 		qcom,tmc-id = <0x0 0x11305000>;
 
-		clocks = <&aoss_qmp>,
-			<&cpucp_scmi_clk 0>;
-		clock-names = "apb_pclk",
-				"atclk";
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
 
 		device-name = "tmc_etf0";
 		in-ports {
@@ -3161,10 +3153,8 @@
 		interrupts = <GIC_ESPI 802 IRQ_TYPE_EDGE_RISING>;
 		interrupt-names = "byte-cntr-irq";
 
-		clocks = <&aoss_qmp>,
-			<&cpucp_scmi_clk 0>;
-		clock-names = "apb_pclk",
-				"atclk";
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
 
 		in-ports {
 			port {
@@ -3195,10 +3185,8 @@
 		interrupts = <GIC_ESPI 801 IRQ_TYPE_EDGE_RISING>;
 		interrupt-names = "byte-cntr-irq";
 
-		clocks = <&aoss_qmp>,
-			<&cpucp_scmi_clk 0>;
-		clock-names = "apb_pclk",
-				"atclk";
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
 
 		in-ports {
 			port {
@@ -3369,7 +3357,6 @@
 		qcom,cti-id = <0x0 0x120c0000>;
 		device-name = "cti_apss_crosstrigger";
 
-		status = "disabled";
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
@@ -3380,7 +3367,6 @@
 		qcom,cti-id = <0x0 0x1218a000>;
 		device-name = "cti_apss_dl";
 
-		status = "disabled";
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
