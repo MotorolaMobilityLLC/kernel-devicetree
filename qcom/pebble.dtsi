@@ -7933,7 +7933,7 @@
 		phy-names = "ufsphy";
 		#reset-cells = <1>;
 
-		qcom,cluster-mask = <0x07 0x38 0xd0>;
+		qcom,cluster-mask = <0x07 0x38 0xc0>;
 
 		/* affine cpu for each CQ starting from CQ:0 to CQ:max_cqs */
 		qcom,esi-affinity-mask = <2 2 1 5 5 4 7 7>;
