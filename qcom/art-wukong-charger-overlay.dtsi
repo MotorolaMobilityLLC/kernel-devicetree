@@ -24,8 +24,8 @@
 	mmi,factory-syspoweroff-wait;
 	mmi,direct-power-supply;
 
-	main-ids-map = "107000", "ATLSR52NVT", "38000", "ATLSR52NVP";
-	profile-ids-map = "107000", "ATLSR52NVT", "38000", "ATLSR52NVP";
+	main-ids-map = "107000", "ATLTZ70NVT";
+	profile-ids-map = "107000", "ATLTZ70NVT";
 	mmi,upper-limit-capacity = <70>;
 	mmi,lower-limit-capacity = <60>;
 	charger_device_0 {
