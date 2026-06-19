@@ -1308,6 +1308,63 @@
 		};
 	};
 
+	funnel_gfx: funnel@11163000 {
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb908>;
+		reg = <0x0 0x11163000 0x0 0x1000>;
+		reg-names = "funnel-base";
+
+		device-name = "funnel_gfx";
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+		status = "disabled";
+
+		out-ports {
+			port {
+				funnel_gfx_out_tn_gpu: endpoint {
+				remote-endpoint =
+					<&tn_gpu_in_funnel_gfx>;
+				};
+			};
+		};
+	};
+
+	tn_gpu: tn@11100000 {
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000f0c00>;
+		reg = <0x0 0x11100000 0x0 0x1000>;
+		reg-names = "traceNoc-base";
+
+		device-name = "tracenoc_gpu";
+		qcom,interconnect-trace-noc;
+
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		in-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@1 {
+				reg = <1>;
+				tn_gpu_in_funnel_gfx: endpoint {
+					remote-endpoint =
+					<&funnel_gfx_out_tn_gpu>;
+				};
+			};
+		};
+
+		out-ports {
+			port {
+				tn_gpu_out_tn_ag: endpoint {
+					remote-endpoint =
+					<&tn_ag_in_tn_gpu>;
+				};
+			};
+		};
+	};
+
 	tpdm_llcc_0: tpdm@11521000 {
 		compatible = "qcom,coresight-tpdm-qdcp";
 		qcom,trace-source-id = <0x0 0x11521000>;
@@ -2810,6 +2867,14 @@
 					<&gladiator_out_tn_ag>;
 				};
 			};
+
+			port@22 {
+				reg = <34>;
+				tn_ag_in_tn_gpu: endpoint {
+					remote-endpoint =
+					<&tn_gpu_out_tn_ag>;
+				};
+			};
 		};
 
 		out-ports {
@@ -3330,6 +3395,7 @@
 
 		qcom,sw-usb;
 		coresight-csr = <&csr>;
+		coresight-swao-csr = <&swao_csr>;
 		csr-atid-offset = <0xf8>;
 		csr-irqctrl-offset = <0x6c>;
 		byte-cntr-name = "byte-cntr";
@@ -3337,6 +3403,7 @@
 		interrupts = <GIC_ESPI 802 IRQ_TYPE_EDGE_RISING>;
 		interrupt-names = "byte-cntr-irq";
 
+		qcom,usb-buf-size = <0x10000000>;
 		clocks = <&aoss_qmp>,
 			<&cpucp_scmi_clk 0>;
 		clock-names = "apb_pclk",
@@ -3461,6 +3528,20 @@
 		qcom,cti-gpio-trigout = <20>;
 		pinctrl-names = "cti-trigout-pctrl";
 		pinctrl-0 = <&trigout_a>;
+
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		trig-conns@0 {
+			reg = <0>;
+			arm,trig-out-sigs = <3>;
+			arm,cs-dev-assoc = <&tmc_etr>;
+		};
+
+		trig-conns@1 {
+			reg = <1>;
+			arm,trig-out-sigs = <20>;
+		};
 	};
 
 	cti@11005000 {
@@ -3534,6 +3615,22 @@
 		qcom,extended_cti;
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
+
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		trig-conns@0 {
+			reg = <0>;
+			arm,trig-in-sigs = <4>;
+			arm,cs-dev-assoc = <&tmc_etr>;
+		};
+
+		trig-conns@1 {
+			reg = <1>;
+			arm,trig-in-sigs = <24>;
+			arm,trig-out-sigs = <1>;
+			arm,cs-dev-assoc = <&tmc_etf>;
+		};
 	};
 
 	cti@11335000 {

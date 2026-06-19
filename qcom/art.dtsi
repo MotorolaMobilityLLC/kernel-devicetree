@@ -2545,7 +2545,7 @@
 	};
 
 	spmi0-err-debug@c426000 {
-		compatible = "qcom,spmi-pmic-err-debug";
+		compatible = "qcom,art-spmi-pmic-err-debug";
 		reg = <0x0 0xc426000 0x0 0x4000>,
 		      <0x0 0xc425000 0x0 0x4c>,
 		      <0x0 0xc400064 0x0 0x10>;
@@ -2557,7 +2557,7 @@
 	};
 
 	spmi1-err-debug@c437000 {
-		compatible = "qcom,spmi-pmic-err-debug";
+		compatible = "qcom,art-spmi-pmic-err-debug";
 		reg = <0x0 0xc437000 0x0 0x4000>,
 		      <0x0 0xc436000 0x0 0x4c>,
 		      <0x0 0xc400068 0x0 0x10>;
@@ -6110,7 +6110,7 @@
 		qcom,cluster-mask = <0x3f 0xc0>;
 
 		/* affine cpu for each CQ starting from CQ:0 to CQ:max_cqs */
-		qcom,esi-affinity-mask = <4 5 3 4 5 3 7 7>;
+		qcom,esi-affinity-mask = <2 2 2 5 5 5 7 7>;
 
 		power-domains = <&gcc GCC_UFS_PHY_GDSC>;
 		lanes-per-direction = <2>;
@@ -6372,6 +6372,7 @@
 		qcom,hyplog-enabled;
 		hyplog-address-offset = <0x410>;
 		hyplog-size-offset = <0x414>;
+		tmecrashdump-address-offset = <0x81CA0000>;
 	};
 
 	qcom,glink {
@@ -6832,6 +6833,11 @@
 		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH>;
 	};
 
+	spe_pmu: spe-pmu {
+		compatible = "arm,statistical-profiling-extension-v1";
+		interrupts = <GIC_PPI 5 IRQ_TYPE_LEVEL_HIGH>;
+	};
+
 	qfprom: qfprom@221c8000 {
 		compatible = "qcom,art-qfprom", "qcom,qfprom";
 		reg = <0x0 0x221c8000 0x0 0x1000>;
@@ -6842,6 +6848,10 @@
 
 		ssip_config: ssip_config@148 {
 			reg = <0x148 0x4>;
+		};
+
+		disp_qultiv_fuse:disp_qultiv_fuse@144 {
+			reg = <0x144 0x4>;
 		};
 
 		gpu_speed_bin: gpu_speed_bin@142 {
@@ -7265,7 +7275,7 @@
 		mx-supply = <&VDD_MXC_LEVEL>;
 		mx-uV-uA = <RPMH_REGULATOR_LEVEL_TURBO 100000>;
 		nsp-supply = <&VDD_NSP1_LEVEL>;
-		nsp-uV-uA = <RPMH_REGULATOR_LEVEL_TURBO 100000>;
+		nsp-uV-uA = <RPMH_REGULATOR_LEVEL_NOM 100000>;
 		reg-names = "cx","mx","nsp";
 
 		firmware-name = "cdsp.mdt", "cdsp_dtb.mdt";
@@ -8181,6 +8191,11 @@
 		qcom,cluster-num = <1>;
 		qcom,slc-size-kb = <8192>;
 		qcom,devfreq = <&msm_gpu>;
+	};
+
+	aiff_perf: aiff-perf {
+		compatible = "qcom,aiff-perf";
+		status = "okay";
 	};
 };
 
