@@ -6890,6 +6890,10 @@
 		ssip_config: ssip_config@148 {
 			reg = <0x148 0x4>;
 		};
+
+		disp_qultiv_fuse:disp_qultiv_fuse@144 {
+			reg = <0x144 0x4>;
+		};
 	};
 
 	adsp_sleepmon: adsp-sleepmon {
