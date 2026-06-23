@@ -8286,6 +8286,14 @@
 				<GIC_ESPI 71 IRQ_TYPE_LEVEL_HIGH>;
 		status = "ok";
 	};
+
+	qcom,cache-allocation@1d83a400 {
+		compatible = "qcom,cache-allocation-pebble";
+		reg = <0x0 0x1d83a400 0x0 0x400>, <0x0 0x1d83a000 0x0 0x400>;
+		reg-names = "mon-base", "cpu-mon-base";
+		qcom,cluster-num = <1>;
+		qcom,slc-size-kb = <6144>;
+	};
 };
 
 #include "pebble-pinctrl.dtsi"
