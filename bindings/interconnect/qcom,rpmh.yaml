@@ -307,6 +307,16 @@ properties:
       - qcom,pebble-stdst_cfg
       - qcom,pebble-stdst_main
       - qcom,pebble-system_noc
+      - qcom,coast-aggre1_noc
+      - qcom,coast-clk_virt
+      - qcom,coast-cnoc_cfg
+      - qcom,coast-cnoc_main
+      - qcom,coast-gem_noc
+      - qcom,coast-mc_virt
+      - qcom,coast-mmss_noc
+      - qcom,coast-nsp_noc
+      - qcom,coast-pcie_anoc
+      - qcom,coast-system_noc
 
   '#interconnect-cells': true
 
