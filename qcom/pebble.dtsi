@@ -7811,6 +7811,7 @@
 		memory-region = <&ufshc_dma_resv>;
 		dma-coherent;
 
+		qcom,bypass-pbl-rst-wa;
 		qcom,max-cpus = <8>;
 
 		reset-gpios = <&tlmm 226 GPIO_ACTIVE_LOW>;
