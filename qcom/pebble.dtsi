@@ -6382,6 +6382,14 @@
 		memory-region = <&va_md_mem>;
 	};
 
+	mini_dump_rm_shm {
+		compatible = "qcom,minidump-rm-shm";
+		qcom,label = <0x110>;
+		peer-name = <2>;
+		memory-region = <&vm_comm_mem>;
+		shared-buffer-size = <0x2000>;
+	};
+
 	qcom,sdei {
 		compatible = "qcom,sdei";
 	};

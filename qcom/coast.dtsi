@@ -1323,6 +1323,14 @@
 		memory-region = <&va_md_mem>;	/* TODO: Add the mem in reserved_memory */
 	};
 
+	mini_dump_rm_shm {
+		compatible = "qcom,minidump-rm-shm";
+		qcom,label = <0x110>;
+		peer-name = <2>;
+		memory-region = <&vm_comm_mem>;
+		shared-buffer-size = <0x2000>;
+	};
+
 	wpss_pas: remoteproc-wpss@08a00000 {
 		compatible = "qcom,coast-qca6750-wpss-pas";
 		reg = <0x0 0x08a00000 0x0 0x10000>;
