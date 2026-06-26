@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "coast-rcm.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Coast RCM + LP5 + WCN7750 + UFS4.1";
+	compatible = "qcom,coast-rcm", "qcom,rcm", "qcom,coast";
+	qcom,msm-id = <761 0x10000>;
+	qcom,board-id = <0x10015 0x0>;
+};

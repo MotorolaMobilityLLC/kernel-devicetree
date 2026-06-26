@@ -126,6 +126,22 @@ art-overlays-dtb-$(CONFIG_ARCH_PEBBLE) += $(PEBBLE_BOARDS) $(NOAPQ_PEBBLE_BOARDS
 
 COAST_BASE_DTB += coast.dtb
 
+COAST_BOARDS += \
+		coast-atp-overlay.dtbo \
+		coast-cdp-overlay.dtbo \
+		coast-mtp-overlay.dtbo \
+		coast-mtp-st33j-overlay.dtbo \
+		coast-mtp-lp5-ufs3-overlay.dtbo \
+		coast-mtp-lp5-ufs3-st33j-overlay.dtbo \
+		coast-mtp-wcd9395dmic-overlay.dtbo \
+		coast-mtp-wcd9395dmic-st33j-overlay.dtbo \
+		coast-qrd-overlay.dtbo \
+		coast-qrd-qca6750-overlay.dtbo \
+		coast-rcm-overlay.dtbo \
+		coast-rcm-lp5-qca6750-overlay.dtbo \
+		coast-rcm-lp4-qca6750-overlay.dtbo \
+		coast-rcm-lp4-overlay.dtbo
+
 NOAPQ_COAST_BOARDS += \
 		coast-rumi-overlay.dtbo
 
