@@ -410,11 +410,21 @@ properties:
 
       - description: Qualcomm Technologies, Inc. COAST
         items:
-          - enum:
-              - qcom,coast-rumi
-              - qcom,rumi
-          - const: qcom,coast
-
+          oneOf:
+            - enum:
+                - qcom,coast-atp
+                - qcom,atp
+                - qcom,coast-cdp
+                - qcom,cdp
+                - qcom,coast-mtp
+                - qcom,mtp
+                - qcom,coast-qrd
+                - qcom,qrd
+                - qcom,coast-rcm
+                - qcom,rcm
+                - qcom,coast-rumi
+                - qcom,rumi
+            - const: qcom,coast
 
       - description: Qualcomm Technologies, Inc. PEBBLE
         items:
