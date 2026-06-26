@@ -678,6 +678,7 @@
 			regulator-max-microvolt = <2700000>;
 			qcom,init-voltage = <2504000>;
 			qcom,init-mode = <RPMH_REGULATOR_MODE_HPM>;
+			vin-supply = <&L17B>;
 		};
 	};
 
@@ -1036,6 +1037,7 @@
 			qcom,proxy-consumer-current = <31000>;
 			qcom,init-voltage = <1200000>;
 			qcom,init-mode = <RPMH_REGULATOR_MODE_AUTO>;
+			vin-supply = <&L1G>;
 		};
 	};
 
