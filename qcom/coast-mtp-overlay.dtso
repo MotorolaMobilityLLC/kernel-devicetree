@@ -7,6 +7,7 @@
 /plugin/;
 
 #include "coast-mtp.dtsi"
+#include "coast-pmiv010x.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. Coast MTP + LP4 + WCN7750 + UFS2.2 + WCD9395 QMP";

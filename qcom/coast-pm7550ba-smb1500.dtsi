@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+#include "coast-pm7550ba.dtsi"
+
+&pmic_glink_debug {
+	i2c_pmic: i2c@10b {
+		reg = <0x10b>;  /* I2C instance 11 in ADSP for SE3 QUP 2 */
+		#address-cells = <1>;
+		#size-cells = <0>;
+		qcom,bus-type = "i2c";
+
+		qcom,smb1500@68 {
+			compatible = "qcom,i2c-pmic";
+			reg = <0x68>;
+			qcom,can-sleep;
+		};
+	};
+};
+
+&pmic_glink_adc {
+	status = "ok";
+
+	smb1500_1_iin {
+		reg = <0x10b6801>;
+		label = "smb1500_1_iin";
+	};
+
+	smb1500_1_ichg {
+		reg = <0x10b6802>;
+		label = "smb1500_1_ichg";
+	};
+
+	smb1500_1_die_temp {
+		reg = <0x10b6803>;
+		label = "smb1500_1_die_temp";
+	};
+};
