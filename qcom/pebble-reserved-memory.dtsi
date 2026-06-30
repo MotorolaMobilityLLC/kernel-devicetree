@@ -280,7 +280,7 @@
 
 	hypervisor_extended_heap_mem: hypervisor_extended_heap_region@c3dd0000 {
 		no-map;
-		reg = <0x0 0xc3dd0000 0x0 0x800000>;
+		reg = <0x0 0xc3dd0000 0x0 0x400000>;
 	};
 
 	/* UEFI region at 0xc4800000 is reclaimed by Linux */
