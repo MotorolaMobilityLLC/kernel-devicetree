@@ -1,7 +1,6 @@
 redriver_mmi:redriver@28 {
 	compatible = "parade,ps5169-redriver";
 	reg = <0x28>;
-	vio-supply = <&L1B>;
 	vcc-supply = <&L15B>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&redriver_en_1p8_active>;
@@ -12,7 +11,7 @@ redriver_mmi:redriver@28 {
 		0x9d 0x00 0
 		0x40 0x80 0
 		0x51 0x87 0
-		0x50 0x40 0
+		0x50 0x20 0
 		0x54 0x11 0
 		0x5d 0x66 0
 		0x52 0x50 0
