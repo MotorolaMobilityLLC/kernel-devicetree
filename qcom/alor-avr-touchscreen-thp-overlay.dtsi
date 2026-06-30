@@ -89,6 +89,7 @@
 		pinctrl-1 = <&ts_int_suspend>;
 		pinctrl-2 = <&ts_release>;
 		goodix,edge-ctrl;
+		goodix,edge-ctrl-type = <0x03>;
 		goodix,interpolation-ctrl;
 		goodix,gesture-wait-pm;
 		goodix,sample-ctrl;
