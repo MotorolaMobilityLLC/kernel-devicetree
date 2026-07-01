@@ -494,6 +494,15 @@
 		qcom,skip-qos;
 	};
 
+	lpass_ag_noc: interconnect@3c40000 {
+		compatible = "qcom,coast-lpass_ag_noc";
+		reg = <0x0 0x03c40000 0x0 0x1c080>;
+		#interconnect-cells = <1>;
+		qcom,bcm-voter-names = "hlos";
+		qcom,bcm-voters = <&apps_bcm_voter>;
+		qcom,skip-qos;
+	};
+
 	cache-controller@24800000 {
 		compatible = "qcom,coast-llcc";
 		reg = <0x0 0x24800000 0x0 0x200000>, <0x0 0x24c00000 0x0 0x200000>,
