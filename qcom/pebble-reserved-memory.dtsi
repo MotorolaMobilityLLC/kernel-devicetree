@@ -325,11 +325,10 @@
 		size = <0x0 0x800000>;
 	};
 
-	display_buffer_mem: display_buffer_region@f8c60000 {
-		no-map;
-		reg = <0x0 0xf8c60000 0x0 0x800000>;
-	};
-
+	/* remove display_buffer_region carveout from memory map
+	 * This is not consistent with specified regions but need to update
+	 * to allow display team to use splash region as below
+	 */
 	splash_memory: splash_region {
 		reg = <0x0 0xF8C60000 0x0 0x02B00000>;
 		label = "cont_splash_region";
