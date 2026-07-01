@@ -400,7 +400,7 @@
 		interrupt-controller;
 		#interrupt-cells = <2>;
 		interrupts = <GIC_SPI 208 IRQ_TYPE_LEVEL_HIGH>;
-		/* TODO: Add qcom,gpios-reserved */
+		qcom,gpios-reserved = <119>;
 	};
 
 	clk_virt: interconnect@0 {
@@ -778,6 +778,7 @@
 		qcom,hyplog-enabled;
 		hyplog-address-offset = <0x410>;
 		hyplog-size-offset = <0x414>;
+		tmecrashdump-address-offset = <0x81CA0000>;
 	};
 
 	qti,smmu-proxy {
@@ -1035,7 +1036,7 @@
 
 	qcom_si_core {
 		compatible = "qcom,si-core";
-		interrupts = <GIC_SPI 541 IRQ_TYPE_EDGE_RISING>;
+		interrupts = <GIC_SPI 602 IRQ_TYPE_EDGE_RISING>;
 	};
 };
 
