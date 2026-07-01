@@ -10,5 +10,5 @@
 / {
 	model = "Qualcomm Technologies, Inc. COAST SVM RCM";
 	compatible = "qcom,coast-rcm", "qcom,coast", "qcom,rcm";
-	qcom,board-id = <0x10015 0>;
+	qcom,board-id = <0x10015 0>, <0x10115 0x0>, <0x20115 0x0>, <0x20015 0x0>;
 };

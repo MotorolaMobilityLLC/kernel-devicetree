@@ -11,5 +11,5 @@
 / {
 	model = "Qualcomm Technologies, Inc. COAST OEMVM QRD";
 	compatible = "qcom,coast-qrd", "qcom,coast", "qcom,qrd";
-	qcom,board-id = <0x1000b 0>;	//TODO
+	qcom,board-id = <0x1000b 0>, <0x2000b 0x0>;
 };
