@@ -537,11 +537,9 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
-			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
 			interconnect-names = "qup-core",
-					     "qup-config",
-					     "qup-memory";
+					     "qup-config";
 			pinctrl-0 = <&qup_uart1_cts>, <&qup_uart1_rts>,
 				    <&qup_uart1_tx>, <&qup_uart1_rx>;
 			pinctrl-1 = <&qup_uart1_sleep_cts>, <&qup_uart1_sleep_rts>,
@@ -613,11 +611,9 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
-			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
 			interconnect-names = "qup-core",
-					     "qup-config",
-					     "qup-memory";
+					     "qup-config";
 			pinctrl-0 = <&qup_uart2_cts>, <&qup_uart2_rts>,
 				    <&qup_uart2_tx>, <&qup_uart2_rx>;
 			pinctrl-1 = <&qup_uart2_sleep_cts>, <&qup_uart2_sleep_rts>,
@@ -686,11 +682,9 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
-			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
 			interconnect-names = "qup-core",
-					     "qup-config",
-					     "qup-memory";
+					     "qup-config";
 			pinctrl-0 = <&qup_uart3_cts>, <&qup_uart3_rts>,
 				    <&qup_uart3_tx>, <&qup_uart3_rx>;
 			pinctrl-1 = <&qup_uart3_sleep_cts>, <&qup_uart3_sleep_rts>,
@@ -758,11 +752,9 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
-			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
 			interconnect-names = "qup-core",
-					     "qup-config",
-					     "qup-memory";
+					     "qup-config";
 			pinctrl-0 = <&qup_uart4_cts>, <&qup_uart4_rts>,
 				    <&qup_uart4_tx>, <&qup_uart4_rx>;
 			pinctrl-1 = <&qup_uart4_sleep_cts>, <&qup_uart4_sleep_rts>,
@@ -863,11 +855,9 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
-			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
 			interconnect-names = "qup-core",
-					     "qup-config",
-					     "qup-memory";
+					     "qup-config";
 			pinctrl-0 = <&qup_uart5_cts>, <&qup_uart5_rts>,
 				    <&qup_uart5_tx>, <&qup_uart5_rx>;
 			pinctrl-1 = <&qup_uart5_sleep_cts>, <&qup_uart5_sleep_rts>,
@@ -1150,11 +1140,9 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>,
-			<&aggre_noc MASTER_QUP_2 &mc_virt SLAVE_EBI1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>;
 			interconnect-names = "qup-core",
-					     "qup-config",
-					     "qup-memory";
+					     "qup-config";
 			pinctrl-0 = <&qup_uart8_cts>, <&qup_uart8_rts>,
 				    <&qup_uart8_tx>, <&qup_uart8_rx>;
 			pinctrl-1 = <&qup_uart8_sleep_cts>, <&qup_uart8_sleep_rts>,
@@ -1286,11 +1274,9 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>,
-			<&aggre_noc MASTER_QUP_2 &mc_virt SLAVE_EBI1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>;
 			interconnect-names = "qup-core",
-					     "qup-config",
-					     "qup-memory";
+					     "qup-config";
 			pinctrl-0 = <&qup_uart9_cts>, <&qup_uart9_rts>,
 				    <&qup_uart9_tx>, <&qup_uart9_rx>;
 			pinctrl-1 = <&qup_uart9_sleep_cts>, <&qup_uart9_sleep_rts>,
@@ -1358,11 +1344,9 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>,
-			<&aggre_noc MASTER_QUP_2 &mc_virt SLAVE_EBI1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>;
 			interconnect-names = "qup-core",
-					     "qup-config",
-					     "qup-memory";
+					     "qup-config";
 			pinctrl-0 = <&qup_uart10_cts>, <&qup_uart10_rts>,
 				    <&qup_uart10_tx>, <&qup_uart10_rx>;
 			pinctrl-1 = <&qup_uart10_sleep_cts>, <&qup_uart10_sleep_rts>,
@@ -1430,11 +1414,9 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>,
-			<&aggre_noc MASTER_QUP_2 &mc_virt SLAVE_EBI1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>;
 			interconnect-names = "qup-core",
-					     "qup-config",
-					     "qup-memory";
+					     "qup-config";
 			pinctrl-0 = <&qup_uart11_cts>, <&qup_uart11_rts>,
 				    <&qup_uart11_tx>, <&qup_uart11_rx>;
 			pinctrl-1 = <&qup_uart11_sleep_cts>, <&qup_uart11_sleep_rts>,
@@ -1626,11 +1608,9 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
-			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
 			interconnect-names = "qup-core",
-					     "qup-config",
-					     "qup-memory";
+					     "qup-config";
 			pinctrl-0 = <&qup_uart14_cts>, <&qup_uart14_rts>,
 				    <&qup_uart14_tx>, <&qup_uart14_rx>;
 			pinctrl-1 = <&qup_uart14_sleep_cts>, <&qup_uart14_sleep_rts>,
@@ -1730,11 +1710,9 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
-			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
 			interconnect-names = "qup-core",
-					     "qup-config",
-					     "qup-memory";
+					     "qup-config";
 			pinctrl-0 = <&qup_uart15_cts>, <&qup_uart15_rts>,
 				    <&qup_uart15_tx>, <&qup_uart15_rx>;
 			pinctrl-1 = <&qup_uart15_sleep_cts>, <&qup_uart15_sleep_rts>,
@@ -1834,11 +1812,9 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
-			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
 			interconnect-names = "qup-core",
-					     "qup-config",
-					     "qup-memory";
+					     "qup-config";
 			pinctrl-0 = <&qup_uart16_cts>, <&qup_uart16_rts>,
 				    <&qup_uart16_tx>, <&qup_uart16_rx>;
 			pinctrl-1 = <&qup_uart16_sleep_cts>, <&qup_uart16_sleep_rts>,
@@ -1907,11 +1883,9 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
-			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
 			interconnect-names = "qup-core",
-					     "qup-config",
-					     "qup-memory";
+					     "qup-config";
 			pinctrl-0 = <&qup_uart17_cts>, <&qup_uart17_rts>,
 				    <&qup_uart17_tx>, <&qup_uart17_rx>;
 			pinctrl-1 = <&qup_uart17_sleep_cts>, <&qup_uart17_sleep_rts>,
@@ -1981,11 +1955,9 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
-			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
 			interconnect-names = "qup-core",
-					     "qup-config",
-					     "qup-memory";
+					     "qup-config";
 			pinctrl-0 = <&qup_uart18_cts>, <&qup_uart18_rts>,
 				    <&qup_uart18_tx>, <&qup_uart18_rx>;
 			pinctrl-1 = <&qup_uart18_sleep_cts>, <&qup_uart18_sleep_rts>,
@@ -2125,11 +2097,9 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>,
-			<&aggre_noc MASTER_QUP_4 &mc_virt SLAVE_EBI1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>;
 			interconnect-names = "qup-core",
-					     "qup-config",
-					     "qup-memory";
+					     "qup-config";
 			pinctrl-0 = <&qup_uart19_cts>, <&qup_uart19_rts>,
 				    <&qup_uart19_tx>, <&qup_uart19_rx>;
 			pinctrl-1 = <&qup_uart19_sleep_cts>, <&qup_uart19_sleep_rts>,
@@ -2229,11 +2199,9 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>,
-			<&aggre_noc MASTER_QUP_4 &mc_virt SLAVE_EBI1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>;
 			interconnect-names = "qup-core",
-					     "qup-config",
-					     "qup-memory";
+					     "qup-config";
 			pinctrl-0 = <&qup_uart20_cts>, <&qup_uart20_rts>,
 				    <&qup_uart20_tx>, <&qup_uart20_rx>;
 			pinctrl-1 = <&qup_uart20_sleep_cts>, <&qup_uart20_sleep_rts>,
@@ -2333,11 +2301,9 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>,
-			<&aggre_noc MASTER_QUP_4 &mc_virt SLAVE_EBI1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>;
 			interconnect-names = "qup-core",
-					     "qup-config",
-					     "qup-memory";
+					     "qup-config";
 			pinctrl-0 = <&qup_uart21_cts>, <&qup_uart21_rts>,
 				    <&qup_uart21_tx>, <&qup_uart21_rx>;
 			pinctrl-1 = <&qup_uart21_sleep_cts>, <&qup_uart21_sleep_rts>,
