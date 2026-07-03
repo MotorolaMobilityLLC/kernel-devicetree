@@ -168,6 +168,8 @@
 	non_devices_common: non-devices-common {
 		reg = <0x0 0x0 0x0 0x0>;
 		required-subnodes = <&qcom_scm
+			&qcom_smcinvoke
+			&qcom_mem_object
 			&qcom_mem_buf
 			&virtio_mem_device
 			&qcom_test_dbl_oemvm
@@ -179,6 +181,14 @@
 			&google_debug_kinfo
 			&kinfo_mem
 			>;
+	};
+
+	qcom_smcinvoke: qcom_smcinvoke {
+		compatible = "qcom,smcinvoke";
+	};
+
+	qcom_mem_object: qcom_mem_object {
+		compatible = "qcom,mem-object";
 	};
 
 	qcom_mem_buf: qcom,mem-buf {
