@@ -8243,6 +8243,11 @@
 		reg = <0x0 0x81a00000 0x0 0x60000>;
 	};
 
+	xbl_to_tz_elf_metadata_mem: xbl_to_tz_elf_metadata_region@81a60000 {
+		no-map;
+		reg = <0x0 0x81a60000 0x0 0x8000>;
+	};
+
 	aop_image_mem: aop_image_region@81c00000 {
 		no-map;
 		reg = <0x0 0x81c00000 0x0 0x60000>;
@@ -8401,12 +8406,12 @@
 
 	cdsp_mem: cdsp_region@9b900000 {
 		no-map;
-		reg = <0x0 0x9b900000 0x0 0x2000000>;
+		reg = <0x0 0x9b900000 0x0 0x1900000>;
 	};
 
-	q6_cdsp_dtb_mem: q6_cdsp_dtb_region@9d900000 {
+	q6_cdsp_dtb_mem: q6_cdsp_dtb_region@9d200000 {
 		no-map;
-		reg = <0x0 0x9d900000 0x0 0x80000>;
+		reg = <0x0 0x9d200000 0x0 0x80000>;
 	};
 
 	dcp_dtb_mem: dcp_dtb_region@a0000000 {
@@ -8454,11 +8459,6 @@
 		reg = <0x0 0xc42e0000 0x0 0x400000>;
 	};
 
-	apps_qecp_shared_mem: apps_qecp_shared_region@bd400000 {
-		no-map;
-		reg = <0x0 0xbd400000 0x0 0x100000>;
-	};
-
 	/* UEFI region at 0xC4800000 is reclaimed by Linux */
 	/* Linux kernel image is loaded at 0xC7800000 */
 	xbl_ramdump_mem: xbl_ramdump_region@d7800000 {
@@ -8491,14 +8491,14 @@
 		reg = <0x0 0xd808c000 0x0 0x108000>;
 	};
 
-	tfa_mem: tfa_region@d8194000 {
+	tf_a_mem: tf_a_region@d8194000 {
 		no-map;
-		reg = <0x0 0xd8194000 0x0 0xc9000>;
+		reg = <0x0 0xd8194000 0x0 0x4c000>;
 	};
 
-	qtee_mem: qtee_region@d825d000 {
+	qtee_mem: qtee_region@d81e0000 {
 		no-map;
-		reg = <0x0 0xd825d000 0x0 0x5a3000>;
+		reg = <0x0 0xd81e0000 0x0 0x620000>;
 	};
 
 	/* vm_kernel_memoem_configurable_mem was split into trust_ui_vm_mem & oem_vm_mem below */
