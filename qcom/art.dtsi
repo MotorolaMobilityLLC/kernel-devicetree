@@ -1949,8 +1949,7 @@
 		uart18: serial@1994000 {
 			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0x1994000 0x0 0x4000>;
-			interrupts-extended  = <&intc GIC_ESPI 651 IRQ_TYPE_LEVEL_HIGH>,
-					       <&tlmm 27 IRQ_TYPE_EDGE_FALLING>;
+			interrupts = <GIC_ESPI 651 IRQ_TYPE_LEVEL_HIGH>;
 			clocks = <&gcc GCC_QUPV3_WRAP3_S5_CLK>;
 			clock-names = "se";
 			interconnects =
