@@ -46,9 +46,9 @@
 };
 
 &pmih010x_eusb2_repeater {
-	qcom,tune-usb2-amplitude = /bits/ 8 <0x0D>;	/* HS transmit amplitude */
-	qcom,tune-squelch = /bits/ 8 <0x06>;		/* HS Squelch Detector Threshold */
-	qcom,tune-usb2-preem = /bits/ 8 <0x7>;		/* USB2 pre-emphasis */
+	qcom,tune-usb2-amplitude = /bits/ 8 <0x0E>;	/* HS transmit amplitude */
+	qcom,tune-squelch = /bits/ 8 <0x04>;		/* HS Squelch Detector Threshold */
+	qcom,tune-usb2-preem = /bits/ 8 <0x6>;		/* USB2 pre-emphasis */
 	qcom,tune-usb2-disc-thres = /bits/ 8 <0x4>;	/* HS Disconnect Threshold */
 };
 
