@@ -132,3 +132,32 @@
 		/* Tx pre-emphasis tuning */
 		 0x7 0x57>;
 };
+
+&regulator_ocp_notifier {
+	/delete-property/ periph-1c8-supply;
+	/delete-property/ periph-99b-supply;
+	/delete-property/ periph-99e-supply;
+	/delete-property/ periph-9a1-supply;
+	/delete-property/ periph-9a4-supply;
+	/delete-property/ periph-ac1-supply;
+	/delete-property/ periph-ac2-supply;
+	/delete-property/ periph-ac3-supply;
+	/delete-property/ periph-ac4-supply;
+	/delete-property/ periph-ac5-supply;
+	/delete-property/ periph-ac6-supply;
+	/delete-property/ periph-ac7-supply;
+	/delete-property/ periph-c40-supply;
+	/delete-property/ periph-c41-supply;
+	/delete-property/ periph-c42-supply;
+	/delete-property/ periph-c43-supply;
+	/delete-property/ periph-c44-supply;
+	/delete-property/ periph-c45-supply;
+	/delete-property/ periph-c46-supply;
+	/delete-property/ periph-d40-supply;
+	/delete-property/ periph-d41-supply;
+	/delete-property/ periph-d42-supply;
+	/delete-property/ periph-d43-supply;
+	/delete-property/ periph-d44-supply;
+	/delete-property/ periph-d45-supply;
+	/delete-property/ periph-d46-supply;
+};
