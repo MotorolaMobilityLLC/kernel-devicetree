@@ -38,7 +38,7 @@
 	memory@38000000 { device_type = "memory"; reg = <0x0 0x38000000 0x0 0x200000>; };
 
 	chosen: chosen {
-		bootargs = "android_arch_task_struct_size=512 loglevel=6 log_buf_len=512K cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc kpti=0 swiotlb=0 loop.max_part=7 fw_devlink.strict=1 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 disable_dma32=on cgroup_disable=pressure printk.console_no_auto_verbose=1 sysctl.kernel.panic_on_rcu_stall=1 ftrace_dump_on_oops pcie_ports=compat pci-msm-drv.pcie_sm_regs=0x1d07000,0x1040,0x1048,0x3000,0x2 irqaffinity=0-1 can.stats_timer=0 qcom_ice.use_wrapped_keys=1";
+		bootargs = "android_arch_task_struct_size=512 loglevel=6 log_buf_len=512K cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc kpti=0 swiotlb=0 loop.max_part=7 fw_devlink.strict=1 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 disable_dma32=on cgroup_disable=pressure printk.console_no_auto_verbose=1 sysctl.kernel.panic_on_rcu_stall=1 ftrace_dump_on_oops restrict_cma_redirect=false pcie_ports=compat pci-msm-drv.pcie_sm_regs=0x1d07000,0x1040,0x1048,0x3000,0x2 irqaffinity=0-1 can.stats_timer=0 qcom_ice.use_wrapped_keys=1";
 		stdout-path = "/soc/geniqup@ac0000/serial@a9c000:115200n8";
 	};
 
@@ -441,9 +441,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			dmas = <&gpi_dma1 0 0 QCOM_GPI_SPI>,
 			       <&gpi_dma1 1 0 QCOM_GPI_SPI>;
 			dma-names = "tx",
@@ -509,9 +511,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			dmas = <&gpi_dma1 0 1 QCOM_GPI_SPI>,
 			       <&gpi_dma1 1 1 QCOM_GPI_SPI>;
 			dma-names = "tx",
@@ -533,9 +537,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			pinctrl-0 = <&qup_uart1_cts>, <&qup_uart1_rts>,
 				    <&qup_uart1_tx>, <&qup_uart1_rx>;
 			pinctrl-1 = <&qup_uart1_sleep_cts>, <&qup_uart1_sleep_rts>,
@@ -577,9 +583,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			dmas = <&gpi_dma1 0 2 QCOM_GPI_SPI>,
 			       <&gpi_dma1 1 2 QCOM_GPI_SPI>;
 			dma-names = "tx",
@@ -605,9 +613,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			pinctrl-0 = <&qup_uart2_cts>, <&qup_uart2_rts>,
 				    <&qup_uart2_tx>, <&qup_uart2_rx>;
 			pinctrl-1 = <&qup_uart2_sleep_cts>, <&qup_uart2_sleep_rts>,
@@ -650,9 +660,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			dmas = <&gpi_dma1 0 3 QCOM_GPI_SPI>,
 			       <&gpi_dma1 1 3 QCOM_GPI_SPI>;
 			dma-names = "tx",
@@ -674,9 +686,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			pinctrl-0 = <&qup_uart3_cts>, <&qup_uart3_rts>,
 				    <&qup_uart3_tx>, <&qup_uart3_rx>;
 			pinctrl-1 = <&qup_uart3_sleep_cts>, <&qup_uart3_sleep_rts>,
@@ -718,9 +732,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			dmas = <&gpi_dma1 0 4 QCOM_GPI_SPI>,
 			       <&gpi_dma1 1 4 QCOM_GPI_SPI>;
 			dma-names = "tx",
@@ -742,9 +758,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			pinctrl-0 = <&qup_uart4_cts>, <&qup_uart4_rts>,
 				    <&qup_uart4_tx>, <&qup_uart4_rx>;
 			pinctrl-1 = <&qup_uart4_sleep_cts>, <&qup_uart4_sleep_rts>,
@@ -819,9 +837,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			dmas = <&gpi_dma1 0 5 QCOM_GPI_SPI>,
 			       <&gpi_dma1 1 5 QCOM_GPI_SPI>;
 			dma-names = "tx",
@@ -843,9 +863,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			pinctrl-0 = <&qup_uart5_cts>, <&qup_uart5_rts>,
 				    <&qup_uart5_tx>, <&qup_uart5_rx>;
 			pinctrl-1 = <&qup_uart5_sleep_cts>, <&qup_uart5_sleep_rts>,
@@ -887,9 +909,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			dmas = <&gpi_dma1 0 6 QCOM_GPI_SPI>,
 			       <&gpi_dma1 1 6 QCOM_GPI_SPI>;
 			dma-names = "tx",
@@ -955,9 +979,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_1 &clk_virt SLAVE_QUP_CORE_1>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_1>,
+			<&aggre_noc MASTER_QUP_1 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			dmas = <&gpi_dma1 0 7 QCOM_GPI_SPI>,
 			       <&gpi_dma1 1 7 QCOM_GPI_SPI>;
 			dma-names = "tx",
@@ -1098,9 +1124,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>,
+			<&aggre_noc MASTER_QUP_2 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			dmas = <&gpi_dma2 0 0 QCOM_GPI_SPI>,
 			       <&gpi_dma2 1 0 QCOM_GPI_SPI>;
 			dma-names = "tx",
@@ -1122,9 +1150,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>,
+			<&aggre_noc MASTER_QUP_2 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			pinctrl-0 = <&qup_uart8_cts>, <&qup_uart8_rts>,
 				    <&qup_uart8_tx>, <&qup_uart8_rx>;
 			pinctrl-1 = <&qup_uart8_sleep_cts>, <&qup_uart8_sleep_rts>,
@@ -1198,9 +1228,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>,
+			<&aggre_noc MASTER_QUP_2 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			dmas = <&gpi_dma2 0 1 QCOM_GPI_SPI>,
 			       <&gpi_dma2 1 1 QCOM_GPI_SPI>;
 			dma-names = "tx",
@@ -1254,9 +1286,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>,
+			<&aggre_noc MASTER_QUP_2 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			pinctrl-0 = <&qup_uart9_cts>, <&qup_uart9_rts>,
 				    <&qup_uart9_tx>, <&qup_uart9_rx>;
 			pinctrl-1 = <&qup_uart9_sleep_cts>, <&qup_uart9_sleep_rts>,
@@ -1298,9 +1332,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>,
+			<&aggre_noc MASTER_QUP_2 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			dmas = <&gpi_dma2 0 2 QCOM_GPI_SPI>,
 			       <&gpi_dma2 1 2 QCOM_GPI_SPI>;
 			dma-names = "tx",
@@ -1322,9 +1358,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>,
+			<&aggre_noc MASTER_QUP_2 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			pinctrl-0 = <&qup_uart10_cts>, <&qup_uart10_rts>,
 				    <&qup_uart10_tx>, <&qup_uart10_rx>;
 			pinctrl-1 = <&qup_uart10_sleep_cts>, <&qup_uart10_sleep_rts>,
@@ -1366,9 +1404,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>,
+			<&aggre_noc MASTER_QUP_2 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			dmas = <&gpi_dma2 0 3 QCOM_GPI_SPI>,
 			       <&gpi_dma2 1 3 QCOM_GPI_SPI>;
 			dma-names = "tx",
@@ -1390,9 +1430,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_2 &clk_virt SLAVE_QUP_CORE_2>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_2>,
+			<&aggre_noc MASTER_QUP_2 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			pinctrl-0 = <&qup_uart11_cts>, <&qup_uart11_rts>,
 				    <&qup_uart11_tx>, <&qup_uart11_rx>;
 			pinctrl-1 = <&qup_uart11_sleep_cts>, <&qup_uart11_sleep_rts>,
@@ -1558,9 +1600,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
+			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			dmas = <&gpi_dma3 0 1 QCOM_GPI_SPI>,
 			       <&gpi_dma3 1 1 QCOM_GPI_SPI>;
 			dma-names = "tx",
@@ -1582,9 +1626,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
+			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			pinctrl-0 = <&qup_uart14_cts>, <&qup_uart14_rts>,
 				    <&qup_uart14_tx>, <&qup_uart14_rx>;
 			pinctrl-1 = <&qup_uart14_sleep_cts>, <&qup_uart14_sleep_rts>,
@@ -1658,9 +1704,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
+			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			dmas = <&gpi_dma3 0 2 QCOM_GPI_SPI>,
 			       <&gpi_dma3 1 2 QCOM_GPI_SPI>;
 			dma-names = "tx",
@@ -1682,9 +1730,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
+			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			pinctrl-0 = <&qup_uart15_cts>, <&qup_uart15_rts>,
 				    <&qup_uart15_tx>, <&qup_uart15_rx>;
 			pinctrl-1 = <&qup_uart15_sleep_cts>, <&qup_uart15_sleep_rts>,
@@ -1758,9 +1808,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
+			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			dmas = <&gpi_dma3 0 3 QCOM_GPI_SPI>,
 			       <&gpi_dma3 1 3 QCOM_GPI_SPI>;
 			dma-names = "tx",
@@ -1782,9 +1834,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
+			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			pinctrl-0 = <&qup_uart16_cts>, <&qup_uart16_rts>,
 				    <&qup_uart16_tx>, <&qup_uart16_rx>;
 			pinctrl-1 = <&qup_uart16_sleep_cts>, <&qup_uart16_sleep_rts>,
@@ -1826,9 +1880,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
+			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			dmas = <&gpi_dma3 0 4 QCOM_GPI_SPI>,
 			       <&gpi_dma3 1 4 QCOM_GPI_SPI>;
 			dma-names = "tx",
@@ -1851,9 +1907,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
+			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			pinctrl-0 = <&qup_uart17_cts>, <&qup_uart17_rts>,
 				    <&qup_uart17_tx>, <&qup_uart17_rx>;
 			pinctrl-1 = <&qup_uart17_sleep_cts>, <&qup_uart17_sleep_rts>,
@@ -1895,9 +1953,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
+			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			dmas = <&gpi_dma3 0 5 QCOM_GPI_SPI>,
 			       <&gpi_dma3 1 5 QCOM_GPI_SPI>;
 			dma-names = "tx",
@@ -1915,14 +1975,17 @@
 		uart18: serial@1994000 {
 			compatible = "qcom,geni-uart-hs";
 			reg = <0x0 0x1994000 0x0 0x4000>;
-			interrupts = <GIC_ESPI 651 IRQ_TYPE_LEVEL_HIGH>;
+			interrupts-extended  = <&intc GIC_ESPI 651 IRQ_TYPE_LEVEL_HIGH>,
+					       <&tlmm 27 IRQ_TYPE_EDGE_FALLING>;
 			clocks = <&gcc GCC_QUPV3_WRAP3_S5_CLK>;
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_3 &clk_virt SLAVE_QUP_CORE_3>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_3>,
+			<&aggre_noc MASTER_QUP_3 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			pinctrl-0 = <&qup_uart18_cts>, <&qup_uart18_rts>,
 				    <&qup_uart18_tx>, <&qup_uart18_rx>;
 			pinctrl-1 = <&qup_uart18_sleep_cts>, <&qup_uart18_sleep_rts>,
@@ -2036,9 +2099,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>,
+			<&aggre_noc MASTER_QUP_4 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			dmas = <&gpi_dma4 0 0 QCOM_GPI_SPI>,
 			       <&gpi_dma4 1 0 QCOM_GPI_SPI>;
 			dma-names = "tx",
@@ -2060,9 +2125,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>,
+			<&aggre_noc MASTER_QUP_4 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			pinctrl-0 = <&qup_uart19_cts>, <&qup_uart19_rts>,
 				    <&qup_uart19_tx>, <&qup_uart19_rx>;
 			pinctrl-1 = <&qup_uart19_sleep_cts>, <&qup_uart19_sleep_rts>,
@@ -2136,9 +2203,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>,
+			<&aggre_noc MASTER_QUP_4 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			dmas = <&gpi_dma4 0 1 QCOM_GPI_SPI>,
 			       <&gpi_dma4 1 1 QCOM_GPI_SPI>;
 			dma-names = "tx",
@@ -2160,9 +2229,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>,
+			<&aggre_noc MASTER_QUP_4 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			pinctrl-0 = <&qup_uart20_cts>, <&qup_uart20_rts>,
 				    <&qup_uart20_tx>, <&qup_uart20_rx>;
 			pinctrl-1 = <&qup_uart20_sleep_cts>, <&qup_uart20_sleep_rts>,
@@ -2236,9 +2307,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>,
+			<&aggre_noc MASTER_QUP_4 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			dmas = <&gpi_dma4 0 2 QCOM_GPI_SPI>,
 			       <&gpi_dma4 1 2 QCOM_GPI_SPI>;
 			dma-names = "tx",
@@ -2260,9 +2333,11 @@
 			clock-names = "se";
 			interconnects =
 			<&clk_virt MASTER_QUP_CORE_4 &clk_virt SLAVE_QUP_CORE_4>,
-			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>;
+			<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_QUP_4>,
+			<&aggre_noc MASTER_QUP_4 &mc_virt SLAVE_EBI1>;
 			interconnect-names = "qup-core",
-					     "qup-config";
+					     "qup-config",
+					     "qup-memory";
 			pinctrl-0 = <&qup_uart21_cts>, <&qup_uart21_rts>,
 				    <&qup_uart21_tx>, <&qup_uart21_rx>;
 			pinctrl-1 = <&qup_uart21_sleep_cts>, <&qup_uart21_sleep_rts>,
@@ -6107,7 +6182,7 @@
 
 		qcom,prime-mask = <0xc0>;
 		qcom,silver-mask = <0x3f>;
-		qcom,cluster-mask = <0x3f 0xc0>;
+		qcom,cluster-mask = <0x07 0x38 0xc0>;
 
 		/* affine cpu for each CQ starting from CQ:0 to CQ:max_cqs */
 		qcom,esi-affinity-mask = <2 2 2 5 5 5 7 7>;
@@ -6319,7 +6394,7 @@
 
 	pdc: interrupt-controller@b220000 {
 		compatible = "qcom,pdc", "qcom,art-pdc";
-		reg = <0x0 0xb220000 0x0 0x10000>, <0x0 0x179600f0 0x0 0xf4>;
+		reg = <0x0 0xb220000 0x0 0x10000>;
 		qcom,pdc-ranges = <0 256 196>;
 		#interrupt-cells = <2>;
 		interrupt-parent = <&intc>;
@@ -7840,6 +7915,7 @@
 
 	qcom_slc_mpam: qcom,slc_mpam {
 		compatible = "qcom,mpam-slc";
+		qcom,client-level-mon;
 		qcom,msc-name = "slc";
 	};
 
@@ -8243,11 +8319,6 @@
 		reg = <0x0 0x81a00000 0x0 0x60000>;
 	};
 
-	xbl_to_tz_elf_metadata_mem: xbl_to_tz_elf_metadata_region@81a60000 {
-		no-map;
-		reg = <0x0 0x81a60000 0x0 0x8000>;
-	};
-
 	aop_image_mem: aop_image_region@81c00000 {
 		no-map;
 		reg = <0x0 0x81c00000 0x0 0x60000>;
@@ -8406,12 +8477,12 @@
 
 	cdsp_mem: cdsp_region@9b900000 {
 		no-map;
-		reg = <0x0 0x9b900000 0x0 0x1900000>;
+		reg = <0x0 0x9b900000 0x0 0x2000000>;
 	};
 
-	q6_cdsp_dtb_mem: q6_cdsp_dtb_region@9d200000 {
+	q6_cdsp_dtb_mem: q6_cdsp_dtb_region@9d900000 {
 		no-map;
-		reg = <0x0 0x9d200000 0x0 0x80000>;
+		reg = <0x0 0x9d900000 0x0 0x80000>;
 	};
 
 	dcp_dtb_mem: dcp_dtb_region@a0000000 {
@@ -8442,6 +8513,11 @@
 	adspslpi_mem: adspslpi_region@a1400000 {
 		no-map;
 		reg = <0x0 0xa1400000 0x0 0x5f00000>;
+	};
+
+	apps_qecp_shared_mem: apps_qecp_shared_region@bd400000 {
+		no-map;
+		reg = <0x0 0xbd400000 0x0 0x100000>;
 	};
 
 	dsm_partition_1_mem: dsm_partition_1_region@bd500000 {
@@ -8491,14 +8567,14 @@
 		reg = <0x0 0xd808c000 0x0 0x108000>;
 	};
 
-	tf_a_mem: tf_a_region@d8194000 {
+	tfa_mem: tfa_region@d8194000 {
 		no-map;
-		reg = <0x0 0xd8194000 0x0 0x4c000>;
+		reg = <0x0 0xd8194000 0x0 0xc9000>;
 	};
 
-	qtee_mem: qtee_region@d81e0000 {
+	qtee_mem: qtee_region@d825d000 {
 		no-map;
-		reg = <0x0 0xd81e0000 0x0 0x620000>;
+		reg = <0x0 0xd825d000 0x0 0x5a3000>;
 	};
 
 	/* vm_kernel_memoem_configurable_mem was split into trust_ui_vm_mem & oem_vm_mem below */

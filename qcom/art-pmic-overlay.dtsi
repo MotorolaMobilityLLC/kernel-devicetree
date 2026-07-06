@@ -416,3 +416,8 @@
 	vdd18-supply = <&L15B>;
 	vdd3-supply = <&L5B>;
 };
+
+&pmk8850_qvadj {
+	compatible = "qcom,vadj-art", "qcom,vadj";
+	qcom,qmp = <&aoss_qmp>;
+};

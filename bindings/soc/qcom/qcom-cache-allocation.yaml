@@ -21,6 +21,7 @@ properties:
       - qcom,cache-allocation-canoe
       - qcom,cache-allocation-alor
       - qcom,cache-allocation-art
+      - qcom,cache-allocation-pebble
 
   reg:
     description: |

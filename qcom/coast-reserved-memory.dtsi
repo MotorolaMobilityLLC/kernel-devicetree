@@ -109,8 +109,10 @@
 	};
 
 	smem_mem: smem_region@82700000 {
+		compatible = "qcom,smem";
 		no-map;
 		reg = <0x0 0x82700000 0x0 0x400000>;
+		hwlocks = <&tcsr_mutex 3>;
 	};
 
 	wlan_msa_mem: wlan_msa_region@82f00000 {
@@ -292,4 +294,11 @@
 		reg = <0x0 0xff800000 0x0 0x180000>;
 	};
 
+	vm_comm_mem: vm_comm_mem_region {
+		compatible = "shared-dma-pool";
+		alloc-ranges = <0x0 0x00000000 0x0 0xffffffff>;
+		reusable;
+		alignment = <0x0 0x400000>;
+		size = <0x0 0x800000>;
+	};
 };

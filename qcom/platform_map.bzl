@@ -47,6 +47,7 @@ _platform_map = {
             {"name": "art-qrd-fig-qmp1000-lp6-overlay.dtbo"},
             {"name": "art-rcm-fig-lp6-overlay.dtbo"},
             {"name": "art-rcm-peach-sn300u-lp6-overlay.dtbo"},
+            {"name": "artp-hdk-fig-qmp1000-overlay.dtbo"},
         ],
         "binary_compatible_with": ["pebble", "artl", "arth", "coast"],
     },
@@ -181,7 +182,7 @@ _platform_map = {
             {"name": "art-vm-rcm-overlay.dtbo"},
             {"name": "art-vm-rumi-overlay.dtbo"},
         ],
-        "binary_compatible_with": ["arth-tuivm", "pebble-tuivm"],
+        "binary_compatible_with": ["arth-tuivm", "pebble-tuivm", "coast-tuivm"],
     },
     "art-oemvm": {
         "dtb_list": [
@@ -198,7 +199,7 @@ _platform_map = {
             {"name": "art-oemvm-rcm-overlay.dtbo"},
             {"name": "art-oemvm-rumi-overlay.dtbo"},
         ],
-        "binary_compatible_with": ["arth-oemvm", "pebble-oemvm"],
+        "binary_compatible_with": ["arth-oemvm", "pebble-oemvm", "coast-oemvm"],
     },
     "art-vms": {
         "dtb_list": [
@@ -272,6 +273,31 @@ _platform_map = {
         "dtbo_list": [
             # keep sorted
             {"name": "coast-rumi-overlay.dtbo"},
+        ],
+    },
+    "coast-tuivm": {
+        "dtbo_list": [
+            # keep sorted
+            {"name": "coast-oemvm-atp-overlay.dtbo"},
+            {"name": "coast-oemvm-cdp-overlay.dtbo"},
+            {"name": "coast-oemvm-mtp-overlay.dtbo"},
+            {"name": "coast-oemvm-qrd-overlay.dtbo"},
+            {"name": "coast-oemvm-rcm-overlay.dtbo"},
+            {"name": "coast-vm-atp-overlay.dtbo"},
+            {"name": "coast-vm-cdp-overlay.dtbo"},
+            {"name": "coast-vm-mtp-overlay.dtbo"},
+            {"name": "coast-vm-qrd-overlay.dtbo"},
+            {"name": "coast-vm-rcm-overlay.dtbo"},
+        ],
+    },
+    "coast-oemvm": {
+        "dtbo_list": [
+            # keep sorted
+            {"name": "coast-oemvm-atp-overlay.dtbo"},
+            {"name": "coast-oemvm-cdp-overlay.dtbo"},
+            {"name": "coast-oemvm-mtp-overlay.dtbo"},
+            {"name": "coast-oemvm-qrd-overlay.dtbo"},
+            {"name": "coast-oemvm-rcm-overlay.dtbo"},
         ],
     },
     "autogvm": {

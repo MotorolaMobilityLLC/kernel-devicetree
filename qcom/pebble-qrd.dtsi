@@ -2000,14 +2000,6 @@
 	bias-disable;
 };
 
-&usb2_phy {
-	status = "okay";
-};
-
-&usb3_phy {
-	status = "okay";
-};
-
 &usb0 {
 	usb-role-switch;
 };
@@ -2065,6 +2057,10 @@
 	/delete-node/ smb1500_2_iin;
 	/delete-node/ smb1500_2_ichg;
 	/delete-node/ smb1500_2_die_temp;
+};
+
+&pmih010x_eusb2_repeater {
+	qcom,tune-usb2-disc-thres = /bits/ 8 <0x3>;	/* HS Disconnect Threshold */
 };
 
 &usb2_phy {
@@ -2140,6 +2136,11 @@
 		qts,trusted-touch-vm-gpio-list = <&tlmm 48 0 &tlmm 49 0 &tlmm 50 0
 						&tlmm 51 0 &tlmm 122 0 &tlmm 158 0x2008>;
 	};
+};
+
+&battery_charger {
+	qcom,ship-mode-immediate;
+	qcom,wireless-fw-name = "cps4061.bin";
 };
 
 &pmh0104_c_gpios {

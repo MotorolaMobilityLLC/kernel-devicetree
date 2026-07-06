@@ -92,6 +92,7 @@ allOf:
               - qcom,cpuss-sleep-stats-v6
               - qcom,cpuss-sleep-stats-canoe
               - qcom,cpuss-sleep-stats-art
+              - qcom,cpuss-sleep-stats-pebble
     then:
       properties:
         reg:

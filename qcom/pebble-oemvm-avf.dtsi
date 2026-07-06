@@ -47,7 +47,7 @@
 		vm-uri = "vmuid/oemvm";
 		vm-guid = "847bfe26-0b12-5728-812a-06103f6bdec0";
 
-		vm-attrs = "context-dump", "crash-restart", "no-vpm-aggregation";
+		vm-attrs = "context-dump", "crash-restart", "no-vpm-aggregation", "guest-ram-dump";
 
 		/* vmmio is nominated dynamically */
 		vmmio-ranges = <0x00 0x2e8 0x00 0x08		/* Serial[3] */
@@ -176,6 +176,13 @@
 		size = <0x0 0x1000>;
 		no-map;
 	};
+
+	md_mem: md_region {
+		compatible = "qcom,minidump-shm-gen";
+		alloc-ranges = <0x0 0x84000000 0x00 0x84100000>;
+		size = <0x0 0x100000>;
+		no-map;
+	};
 };
 
 &soc {
@@ -201,6 +208,7 @@
 					&google_debug_kinfo
 					&kinfo_mem
 					&qcom_dma_heaps
+					&md_mem
 					>;
 	};
 

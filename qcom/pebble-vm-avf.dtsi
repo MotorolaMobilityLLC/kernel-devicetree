@@ -74,7 +74,7 @@
 		vm-uri = "vmuid/trusted-ui";
 		vm-guid = "598085da-c516-5b25-a9c1-927a02819770";
 
-		vm-attrs = "context-dump", "crash-restart", "no-vpm-aggregation";
+		vm-attrs = "context-dump", "crash-restart", "no-vpm-aggregation", "sdei", "guest-ram-dump";
 
 		/* vmmio is nominated dynamically */
 		vmmio-ranges = <0x00 0x2e8 0x00 0x08		/* Serial[3] */
@@ -238,6 +238,14 @@
 				};
 			};
 
+			sdei-dbl {
+				vdevice-type = "doorbell";
+				generate = "/hypervisor/sdei-dbl";
+				push-compatible = "qcom,sdei-dbl";
+				peer-default;
+				qcom,label = <0x10F>;
+				sdei-event-number = <0x40000000>;
+			};
 
 
 		};
@@ -293,6 +301,13 @@
 		size = <0x0 0x1000>;
 		no-map;
 	};
+
+	md_mem: md_region {
+		compatible = "qcom,minidump-shm-gen";
+		alloc-ranges = <0x0 0x84000000 0x00 0x84100000>;
+		size = <0x0 0x100000>;
+		no-map;
+	};
 };
 
 &soc {
@@ -330,6 +345,9 @@
 			&qcom_gunyah_panic_notifier
 			&google_debug_kinfo
 			&qcom_dma_heaps
+			&sdei
+			&qcom_sdei
+			&md_mem
 			>;
 	};
 
@@ -623,8 +641,42 @@
 		dma-coherent;
 	};
 
+	qti_smmu_proxy_video_c2pa_non_pxl_cb: qti,qti-smmu-proxy-video-c2pa-non-pxl-cb {
+		compatible = "smmu-proxy-cb";
+		qti,cb-id = <QTI_SMMU_PROXY_VIDEO_C2PA_NON_PIXEL_CB>;
+		qcom,iommu-defer-smr-config;
+		memory-region = <&smmu_proxy_iommu_region>;
+		iommus = <&apps_smmu 0x1549 0x0>,
+			 <&apps_smmu 0x1623 0x0>;
+		dma-coherent;
+	};
+
+	qti_smmu_proxy_video_c2pa_pxl_cb: qti,qti-smmu-proxy-video-c2pa-pxl-cb {
+		compatible = "smmu-proxy-cb";
+		qti,cb-id = <QTI_SMMU_PROXY_VIDEO_C2PA_PIXEL_CB>;
+		qcom,iommu-defer-smr-config;
+		memory-region = <&smmu_proxy_iommu_region>;
+		iommus = <&apps_smmu 0x1548 0x0>;
+		dma-coherent;
+	};
+
+	qti_smmu_proxy_video_c2pa_bitstream_cb: qti,qti-smmu-proxy-video-c2pa-bitstream-cb {
+		compatible = "smmu-proxy-cb";
+		qti,cb-id = <QTI_SMMU_PROXY_VIDEO_C2PA_BITSTREAM_CB>;
+		qcom,iommu-defer-smr-config;
+		memory-region = <&smmu_proxy_iommu_region>;
+		iommus = <&apps_smmu 0x1547 0x0>;
+		dma-coherent;
+	};
+
 	smmu_proxy_iommu_region: qti,smmu-proxy-iommu-region {
-		iommu-addresses = <&qti_smmu_proxy_display_cb 0x0 0x0 0x0 0x20000>;
+		iommu-addresses = <&qti_smmu_proxy_display_cb 0x0 0x0 0x0 0x20000>,
+				  <&qti_smmu_proxy_video_c2pa_non_pxl_cb 0x0 0x0 0x0 0x01000000>,
+				  <&qti_smmu_proxy_video_c2pa_non_pxl_cb 0x0 0x0d000000 0x0 0xf3000000>,
+				  <&qti_smmu_proxy_video_c2pa_pxl_cb 0x0 0x0 0x0 0x00100000>,
+				  <&qti_smmu_proxy_video_c2pa_pxl_cb 0x0 0xffc00000 0x0 0x400000>,
+				  <&qti_smmu_proxy_video_c2pa_bitstream_cb 0x0 0x0 0x0 0x00100000>,
+				  <&qti_smmu_proxy_video_c2pa_bitstream_cb 0x0 0xffc00000 0x0 0x400000>;
 	};
 
 	qcom_smcinvoke: qcom_smcinvoke {
@@ -639,6 +691,15 @@
 		compatible = "qcom,tee-shared-memory-bridge";
 		qcom,custom-bridge-size = <64>;
 		qcom,support-hypervisor;
+	};
+
+	sdei: sdei {
+		compatible = "arm,sdei-1.0";
+		method = "smc";
+	};
+
+	qcom_sdei: qcom,sdei {
+		compatible = "qcom,sdei";
 	};
 };
 

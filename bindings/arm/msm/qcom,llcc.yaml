@@ -45,6 +45,7 @@ properties:
       - qcom,vienna-llcc
       - qcom,sdmshrike-llcc
       - qcom,alor-llcc
+      - qcom,coast-llcc
 
   reg:
     minItems: 2

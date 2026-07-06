@@ -57,7 +57,8 @@ ART_BOARDS += \
 		art-qrd-fig-harmonium-lp6-overlay.dtbo  \
 		art-qrd-fig-qmp1000-lp6-overlay.dtbo  \
 		art-rcm-fig-lp6-overlay.dtbo  \
-		art-rcm-peach-sn300u-lp6-overlay.dtbo
+		art-rcm-peach-sn300u-lp6-overlay.dtbo \
+		artp-hdk-fig-qmp1000-overlay.dtbo
 
 NOAPQ_ART_BOARDS += \
                art-rumi-overlay.dtbo
@@ -579,6 +580,23 @@ art_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += pebble-vm-mtp-overlay.dtbo \
 				pebble-oemvm-qrd-overlay.dtbo \
 				pebble-oemvm-rcm-overlay.dtbo \
 				pebble-oemvm-cdp-overlay.dtbo
+dtb-y += $(art_tuivm-dtb-y)
+
+endif
+endif
+
+ifeq ($(CONFIG_ARCH_COAST), y)
+ifeq ($(CONFIG_ARCH_QTI_VM), y)
+art_tuivm-dtb-$(CONFIG_ARCH_QTI_VM) += coast-vm-mtp-overlay.dtbo \
+				coast-vm-qrd-overlay.dtbo \
+				coast-vm-rcm-overlay.dtbo \
+				coast-vm-cdp-overlay.dtbo \
+				coast-vm-atp-overlay.dtbo \
+				coast-oemvm-mtp-overlay.dtbo \
+				coast-oemvm-atp-overlay.dtbo \
+				coast-oemvm-qrd-overlay.dtbo \
+				coast-oemvm-rcm-overlay.dtbo \
+				coast-oemvm-cdp-overlay.dtbo
 dtb-y += $(art_tuivm-dtb-y)
 
 endif
