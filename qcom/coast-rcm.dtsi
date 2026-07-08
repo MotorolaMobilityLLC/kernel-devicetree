@@ -6,6 +6,7 @@
 #include "coast-pmic-overlay.dtsi"
 #include "coast-pmiv010x.dtsi"
 #include "coast-thermal-overlay.dtsi"
+#include <dt-bindings/gpio/gpio.h>
 
 &pmiv010x_amoled {
 	status = "ok";
@@ -66,6 +67,22 @@
 
 	qcom,vccq-proxy-vote-supply = <&L3G_E0>;
 	qcom,vccq-proxy-vote-max-microamp = <1200000>;
+
+	status = "ok";
+};
+
+&sdhc_2 {
+	vdd-supply = <&L13B_E0>;
+	qcom,vdd-voltage-level = <2950000 2960000>;
+	qcom,vdd-current-level = <0 976310>;
+
+	vdd-io-supply = <&L23B_E0>;
+	qcom,vdd-io-voltage-level = <1800000 2960000>;
+	qcom,vdd-io-current-level = <0 5830>;
+
+	pinctrl-0 = <&sdc2_default>;
+	pinctrl-1 = <&sdc2_sleep>;
+	pinctrl-names = "default", "sleep";
 
 	status = "ok";
 };
