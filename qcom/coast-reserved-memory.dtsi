@@ -103,6 +103,12 @@
 		reg = <0x0 0x825a0000 0x0 0x60000>;
 	};
 
+	qdss_apps_mem: qdss_apps_region@fd000000 {
+		compatible = "shared-dma-pool";
+		reg = <0x0 0xfd000000 0x0 0x2000000>;
+		reusable;
+	};
+
 	tz_stat_mem: tz_stat_region@82600000 {
 		no-map;
 		reg = <0x0 0x82600000 0x0 0x100000>;
