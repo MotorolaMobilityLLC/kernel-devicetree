@@ -3529,9 +3529,9 @@
 
 	slimbam: bamdma@7404000 {
 		compatible = "qcom,bam-v1.7.0";
-		reg = <0x0 0x7404000 0x0 0x20000>, <0x0 0x8efb000 0x0 0x1000>;
+		reg = <0x0 0x7404000 0x0 0x20000>, <0x0 0x67ff000 0x0 0x1000>;
 		reg-names = "bam", "bam_remote_mem";
-		interrupts = <0 164 IRQ_TYPE_LEVEL_HIGH>;
+		interrupts = <GIC_ESPI 228 IRQ_TYPE_LEVEL_HIGH>;
 		num-channels  = <31>;
 		#dma-cells = <1>;
 		qcom,controlled-remotely;
@@ -3541,9 +3541,9 @@
 
 	slim_msm: slim@74440000 {
 		compatible = "qcom,slim-ngd-v1.5.0";
-		reg = <0x0 0x7440000 0x0 0x2c000>, <0x0 0x8efa000 0x0 0x1000>;
+		reg = <0x0 0x7440000 0x0 0x2c000>, <0x0 0x67fe000 0x0 0x1000>;
 		reg-names = "ctrl", "slimbus_remote_mem";
-		interrupts = <0 163 IRQ_TYPE_LEVEL_HIGH>;
+		interrupts = <GIC_ESPI 227 IRQ_TYPE_LEVEL_HIGH>;
 		dmas = <&slimbam 3>, <&slimbam 4>;
 		dma-names = "rx", "tx";
 		#address-cells = <1>;
