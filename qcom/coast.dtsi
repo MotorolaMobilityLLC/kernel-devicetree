@@ -494,6 +494,15 @@
 		qcom,skip-qos;
 	};
 
+	cache-controller@24800000 {
+		compatible = "qcom,coast-llcc";
+		reg = <0x0 0x24800000 0x0 0x200000>, <0x0 0x24c00000 0x0 0x200000>,
+			<0x0 0x26800000 0x0 0x200000>, <0x0 0x26c00000 0x0 0x200000>;
+		reg-names = "llcc0_base", "llcc2_base",
+			"llcc_broadcast_or_base", "llcc_broadcast_and_base";
+		interrupts = <GIC_SPI 266 IRQ_TYPE_LEVEL_HIGH>;
+	};
+
 	qcom,memshare {
 		compatible = "qcom,memshare";
 
