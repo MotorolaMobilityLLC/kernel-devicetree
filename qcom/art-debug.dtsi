@@ -140,7 +140,7 @@
 
 			scandump_gpu {
 				scandump_gpu {
-					qcom,dump-size = <0x300000>;
+					qcom,dump-size = <0x600000>;
 					qcom,dump-id = <0x221>;
 				};
 			};
