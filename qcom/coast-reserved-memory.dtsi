@@ -136,24 +136,24 @@
 		reg = <0x0 0x82f00000 0x0 0xc00000>;
 	};
 
-	dsm_partition_1_mem: dsm_partition_1_region@84a00000 {
+	mpss_crashdump_overlay_mem: mpss_crashdump_overlay_region@83b00000 {
 		no-map;
-		reg = <0x0 0x84a00000 0x0 0x5500000>;
+		reg = <0x0 0x83b00000 0x0 0xf00000>;
 	};
 
-	dsm_partition_2_mem: dsm_partition_2_region@89f00000 {
+	dsm_partition_1_mem: dsm_partition_1_region@84a00000 {
 		no-map;
-		reg = <0x0 0x89f00000 0x0 0xa80000>;
+		reg = <0x0 0x84a00000 0x0 0x3b00000>;
 	};
 
 	mpss_mem: mpss_region@8aa00000 {
 		no-map;
-		reg = <0x0 0x8aa00000 0x0 0xeb00000>;
+		reg = <0x0 0x8aa00000 0x0 0xc800000>;
 	};
 
-	q6_mpss_dtb_mem: q6_mpss_dtb_region@99500000 {
+	q6_mpss_dtb_mem: q6_mpss_dtb_region@97200000 {
 		no-map;
-		reg = <0x0 0x99500000 0x0 0x80000>;
+		reg = <0x0 0x97200000 0x0 0x80000>;
 	};
 
 	ipa_fw_mem: ipa_fw_region@99580000 {
