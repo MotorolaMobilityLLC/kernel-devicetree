@@ -57,6 +57,7 @@
 
 	aop_cmd_db_mem: aop_cmd_db_region@81c60000 {
 		no-map;
+		compatible = "qcom,cmd-db";
 		reg = <0x0 0x81c60000 0x0 0x20000>;
 	};
 
