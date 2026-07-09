@@ -15,3 +15,9 @@
 	qcom,msm-id = <761 0x10000>, <797 0x10000>;
 	qcom,board-id = <0x20108 0x0>;
 };
+
+&ufshc_mem {
+	vccq-max-microamp = <750000>;
+
+	qcom,vccq-proxy-vote-max-microamp = <750000>;
+};
