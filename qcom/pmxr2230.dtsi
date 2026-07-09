@@ -29,13 +29,11 @@ pmxr2230: pmxr2230@1 {
 		#interrupt-cells = <2>;
 	};
 
-	led-controller {
-		compatible = "qcom,pm8350c-pwm";
+	led_controller: led-controller {
+		compatible = "qcom,pmxr2230-pwm", "qcom,pm8350c-pwm";
 		#address-cells = <1>;
 		#size-cells = <0>;
-		#pwm-cells = <2>;
-		nvmem = <&pmk8550_sdam_21 &pmk8550_sdam_22>;
-		nvmem-names = "lpg_chan_sdam", "lut_sdam";
+		status = "disabled";
 
 		led@1 {
 			reg = <1>;
