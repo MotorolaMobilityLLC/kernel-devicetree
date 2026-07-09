@@ -29,7 +29,8 @@ ALOR_BASE_DTB += alor-blanc-base.dtb
 ALOR_BOARDS += alor-blanc-evb-overlay.dtbo \
 	       alor-blanc-dvt1b-overlay.dtbo \
 	       alor-blanc-mmw-overlay.dtbo \
-	       alor-blanc-jp-overlay.dtbo
+	       alor-blanc-jp-overlay.dtbo \
+		   alor-blanc-prc-overlay.dtbo
 endif
 
 ifeq ($(CONFIG_VANTAGE_DTB),y)
