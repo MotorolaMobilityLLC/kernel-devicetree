@@ -1005,15 +1005,12 @@
 		qcom,supported-modes = <RPMH_REGULATOR_MODE_LPM
 					RPMH_REGULATOR_MODE_AUTO>;
 		qcom,mode-threshold-currents = <0 30000>;
-		proxy-supply = <&L1G>;
 		L1G: L1G_E0:
 		pmh0110_g_l1: regulator-pmh0110-g-l1 {
 			regulator-name = "pmh0110_g_l1";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
 			regulator-min-microvolt = <1200000>;
 			regulator-max-microvolt = <1200000>;
-			qcom,proxy-consumer-enable;
-			qcom,proxy-consumer-current = <31000>;
 			qcom,init-voltage = <1200000>;
 			qcom,init-mode = <RPMH_REGULATOR_MODE_AUTO>;
 		};
@@ -1026,15 +1023,12 @@
 		qcom,supported-modes = <RPMH_REGULATOR_MODE_LPM
 					RPMH_REGULATOR_MODE_AUTO>;
 		qcom,mode-threshold-currents = <0 30000>;
-		proxy-supply = <&L2G>;
 		L2G: L2G_E0:
 		pmh0110_g_l2: regulator-pmh0110-g-l2 {
 			regulator-name = "pmh0110_g_l2";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
 			regulator-min-microvolt = <1200000>;
 			regulator-max-microvolt = <1200000>;
-			qcom,proxy-consumer-enable;
-			qcom,proxy-consumer-current = <31000>;
 			qcom,init-voltage = <1200000>;
 			qcom,init-mode = <RPMH_REGULATOR_MODE_AUTO>;
 			vin-supply = <&L1G>;
