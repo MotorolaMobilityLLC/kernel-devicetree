@@ -11,5 +11,5 @@
 / {
 	model = "Qualcomm Technologies, Inc. COAST OEMVM MTP";
 	compatible = "qcom,coast-mtp", "qcom,coast", "qcom,mtp";
-	qcom,board-id = <0x10008 0>;	//TODO
+	qcom,board-id = <0x10008 0>, <0x10108 0x0>, <0x20108 0x0>, <0x20008 0x0>, <0x30008 0x0>, <0x30108 0x0>;
 };
