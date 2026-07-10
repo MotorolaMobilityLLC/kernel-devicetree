@@ -304,7 +304,7 @@
 
 	tz_merged_mem: tz_merged_region@d8000000 {
 		no-map;
-		reg = <0x0 0xd8000000 0x0 0x7da0000>;
+		reg = <0x0 0xd8000000 0x0 0x800000>;
 	};
 
 	/* vm_kernel_memoem_configurable_mem was split into trust_ui_vm_mem & oem_vm_mem below */
