@@ -686,22 +686,21 @@
 		};
 	};
 
-	rpmh-regulator-l3d-e0 {
-		compatible = "qcom,rpmh-vrm-regulator";
-		qcom,resource-name = "L3D_E0";
-		qcom,regulator-type = "pmic5-ldo";
-		qcom,supported-modes = <RPMH_REGULATOR_MODE_LPM
-					RPMH_REGULATOR_MODE_HPM>;
-		qcom,mode-threshold-currents = <0 30000>;
+	rpmh-regulator-lcxlvl {
+		compatible = "qcom,rpmh-arc-regulator";
+		qcom,resource-name = "lcx.lvl";
 
-		L3D: L3D_E0:
-		pm_v6_d_l3: regulator-pm-v6-d-l3 {
-			regulator-name = "pm_v6_d_l3";
+		VDD_LPI_CX_LEVEL:
+		L3D_LEVEL: L3D_E0_LEVEL:
+		pm_v6_d_l3_level: regulator-pm-v6-d-l3-level {
+			regulator-name = "pm_v6_d_l3_level";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
-			regulator-min-microvolt = <352000>;
-			regulator-max-microvolt = <848000>;
-			qcom,init-voltage = <776000>;
-			qcom,init-mode = <RPMH_REGULATOR_MODE_HPM>;
+			regulator-min-microvolt =
+				<RPMH_REGULATOR_LEVEL_RETENTION>;
+			regulator-max-microvolt =
+				<RPMH_REGULATOR_LEVEL_MAX>;
+			qcom,init-voltage-level =
+				<RPMH_REGULATOR_LEVEL_RETENTION>;
 		};
 	};
 
