@@ -210,6 +210,11 @@
 		reg = <0x0 0x9d200000 0x0 0x80000>;
 	};
 
+	q6_wpss_dtb_mem: q6_wpss_dtb_region@9e680000 {
+		no-map;
+		reg = <0x0 0x9e680000 0x0 0x80000>;
+	};
+
 	wpss_mem: wpss_region@9e700000 {
 		no-map;
 		reg = <0x0 0x9e700000 0x0 0x1900000>;
