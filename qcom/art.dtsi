@@ -6942,6 +6942,21 @@
 			bits = <3 9>;
 		};
 
+		debugbus_en: debugbus_en@783 {
+			reg = <0x783 0x1>;
+			bits = <1 1>;
+		};
+
+		gpu_debug_bus_bin: gpu_debug_bus_bin@73 {
+			reg = <0x73 0x1>;
+			bits = <1 1>;
+		};
+
+		gpu_niden_en: gpu_niden_en@783 {
+			reg = <0x783 0x1>;
+			bits = <6 1>;
+		};
+
 		tz_dbg_en: tz_dbg_en@781 {
 			reg = <0x781 0x1>;
 			bits = <2 1>;
