@@ -37,6 +37,7 @@
 				"dm_hs_phy_irq", "ss_phy_irq";
 
 		qcom,use-pdc-interrupts;
+		qcom,use-eusb2-phy;
 
 		qcom,dis-sending-cm-l1-quirk;
 		qcom,core-clk-rate = <200000000>;
@@ -47,6 +48,8 @@
 		interconnects = <&aggre_noc MASTER_USB3_0 &mc_virt SLAVE_EBI1>,
 				<&aggre_noc MASTER_USB3_0 &cnoc_main SLAVE_IPA_CFG>,
 				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_USB3_0>;
+
+		qcom,pm-qos-latency = <2>;
 
 		qcom,num-gsi-evt-buffs = <0x3>;
 		qcom,gsi-reg-offset =
@@ -77,6 +80,7 @@
 			snps,dis-u1-entry-quirk;
 			snps,dis-u2-entry-quirk;
 			snps,dis_u2_susphy_quirk;
+			snps,dis_u3_susphy_quirk;
 			snps,ssp-u3-u0-quirk;
 			xhci-skip-phy-init-quirk;
 			tx-fifo-resize;
