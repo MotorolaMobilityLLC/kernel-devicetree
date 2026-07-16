@@ -451,6 +451,34 @@
 	qcom,vccq-parent-supply = <&pmh0104_c_s3>;
 	qcom,vccq-parent-max-microamp = <5680861>;
 
+	/*
+	 * qcom,txeq-settings-g6-<manufacturer-id>: Vendor-specific Golden
+	 * TX EQ settings for HS-G6. Indexed by UFS device manufacturer ID.
+	 *
+	 * 1. Host TX Lane 0 <Pre-Shoot De-Emphasis PrecodeEn>.
+	 * 2. Host TX Lane 1 <Pre-Shoot De-Emphasis PrecodeEn>.
+	 * 3. Device TX Lane 0 <Pre-Shoot De-Emphasis PrecodeEn>.
+	 * 4. Device TX Lane 1 <Pre-Shoot De-Emphasis PrecodeEn>.
+	 */
+
+	/* Golden TX EQ Presets for Samsung UFS device */
+	qcom,txeq-settings-g6-0x01CE = <2 0 0>,
+				       <2 0 0>,
+				       <2 0 0>,
+				       <2 0 0>;
+
+	/* Golden TX EQ Presets for SK Hynix UFS device */
+	qcom,txeq-settings-g6-0x01AD = <2 0 0>,
+				       <2 0 0>,
+				       <2 0 0>,
+				       <2 0 0>;
+
+	/* Golden TX EQ Presets for Kioxia UFS device */
+	qcom,txeq-settings-g6-0x0198 = <2 0 0>,
+				       <2 0 0>,
+				       <2 1 0>,
+				       <2 1 0>;
+
 	reset-gpios = <&tlmm 226 GPIO_ACTIVE_LOW>;
 
 	resets = <&gcc GCC_UFS_PHY_BCR>;
