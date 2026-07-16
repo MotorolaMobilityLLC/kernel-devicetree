@@ -8058,6 +8058,18 @@
 						 &mc_virt SLAVE_EBI1>;
 			};
 		};
+
+		qcom_l2_cls0_dcvs_hw: l2_cls0 {
+			compatible = "qcom,dcvs-hw";
+			qcom,dcvs-hw-type = <5>;
+			qcom,dummy-hw;
+		};
+
+		qcom_l2_cls1_dcvs_hw: l2_cls1 {
+			compatible = "qcom,dcvs-hw";
+			qcom,dcvs-hw-type = <6>;
+			qcom,dummy-hw;
+		};
 	};
 
 	qcom_memlat: qcom,memlat {
@@ -8254,6 +8266,18 @@
 						< 3552000 0 >,
 						< 4435200 1 >;
 			};
+		};
+
+		l2_cls0 {
+			compatible = "qcom,memlat-grp";
+			qcom,target-dev = <&qcom_l2_cls0_dcvs_hw>;
+			qcom,dummy-grp;
+		};
+
+		l2_cls1 {
+			compatible = "qcom,memlat-grp";
+			qcom,target-dev = <&qcom_l2_cls1_dcvs_hw>;
+			qcom,dummy-grp;
 		};
 	};
 
