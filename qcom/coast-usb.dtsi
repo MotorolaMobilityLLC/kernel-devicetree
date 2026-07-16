@@ -4,7 +4,7 @@
  */
 
 #include <dt-bindings/clock/qcom,coast-gcc.h>
-#include <dt-bindings/phy/qcom,usb3-3nm-qmp-combo.h>
+#include <dt-bindings/phy/phy-qcom-qmp.h>
 
 &soc {
 	usb0: ssusb@a600000 {
@@ -69,6 +69,7 @@
 			phys = <&usb2_phy>, <&usb3_phy QMP_USB43DP_USB3_PHY>;
 			phy-names = "usb2-phy", "usb3-phy";
 			interrupts = <GIC_SPI 133 IRQ_TYPE_LEVEL_HIGH>;
+
 			snps,disable-clk-gating;
 			snps,has-lpm-erratum;
 			snps,hird-threshold = /bits/ 8 <0x0>;
@@ -77,20 +78,21 @@
 			snps,dis-u2-entry-quirk;
 			snps,dis_u2_susphy_quirk;
 			snps,ssp-u3-u0-quirk;
+			xhci-skip-phy-init-quirk;
 			tx-fifo-resize;
 			dr_mode = "otg";
-			maximum-speed = "super-speed-plus";
+			maximum-speed = "super-speed";
 			usb-role-switch;
 		};
 	};
 
 	dwc3_mem_region: dwc3_mem_region {
-	iommu-addresses = <&dwc3_0 0x0 0x0 0x0 0x90000000>,
-				<&dwc3_0 0x0 0xf0000000 0xffffffff 0x10000000>;
+		iommu-addresses = <&dwc3_0 0x0 0x0 0x0 0x90000000>,
+			<&dwc3_0 0x0 0xf0000000 0xffffffff 0x10000000>;
 	};
 
 	/* Generic eUSB2 Phy */
-	usb2_phy: phy@fe3000 {
+	usb2_phy: phy@88e3000 {
 		compatible = "qcom,usb-snps-eusb2-phy";
 		reg = <0x0 0x88e3000 0x0 0x154>,
 			<0x0 0x088e2000 0x0 0x4>,
@@ -111,11 +113,12 @@
 		#phy-cells = <0>;
 		resets = <&gcc GCC_QUSB2PHY_PRIM_BCR>;
 		reset-names = "phy_reset";
+
 		status = "disabled";
 	};
 
 	/* Generic QMP Phy */
-	usb3_phy: phy@fe8000 {
+	usb3_phy: phy@88e8000 {
 		compatible = "qcom,sm8550-qmp-usb3-dp-phy";
 		reg = <0x0 0x88e8000 0x0 0x3000>;
 		reg-names = "qmp_phy_base";
@@ -146,6 +149,7 @@
 
 		vdda-phy-supply = <&L4B>;
 		vdda-pll-supply = <&L9B>;
+
 		status = "disabled";
 	};
 };
