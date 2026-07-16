@@ -1748,7 +1748,9 @@
 			qcom,vmid = <45>;
 			tlmm-vm-gpio-list = <&tlmm 28 0 &tlmm 29 0 &tlmm 30 0
 					     &tlmm 31 0 &tlmm 32 0 &tlmm 33 0
-					     &tlmm 34 0 &tlmm 35 0 &tlmm 36 0>;
+					     &tlmm 34 0 &tlmm 35 0 &tlmm 36 0
+					     &tlmm 41 0 &tlmm 42 0 &tlmm 43 0
+					     &tlmm 82 0 &tlmm 96 0 &tlmm 97 0>;
 		};
 	};
 

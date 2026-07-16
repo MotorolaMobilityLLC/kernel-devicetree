@@ -387,7 +387,7 @@
 		interrupt-controller;
 		#interrupt-cells = <2>;
 		/* Valid pins */
-		gpios = /bits/ 16 <28 29 30 31 32 33 34 35 36>;
+		gpios = /bits/ 16 <28 29 30 31 32 33 34 35 36 41 42 43 82 96 97>;
 	};
 
 	tlmm_vm_mem_access: tlmm-vm-mem-access {
