@@ -326,6 +326,7 @@
 			&qcom_mem_object
 			&qcom_gunyah_panic_notifier
 			&google_debug_kinfo
+			&qcom_dma_heaps
 			&sdei
 			&qcom_sdei
 			&gh_ssr_notifier
@@ -542,5 +543,6 @@
 	};
 };
 
+#include "coast-vm-dma-heaps-avf.dtsi"
 #include "msm-arm-smmu-coast-vm-avf.dtsi"
 #include "coast-vm-rm-info-avf.dtsi"

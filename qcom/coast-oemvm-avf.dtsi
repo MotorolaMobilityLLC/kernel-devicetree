@@ -194,6 +194,7 @@
 			&qrtr_gunyah
 			&google_debug_kinfo
 			&kinfo_mem
+			&qcom_dma_heaps
 			&md_mem
 			>;
 	};
@@ -288,4 +289,5 @@
 	};
 };
 
+#include "coast-vm-dma-heaps-avf.dtsi"
 #include "coast-oemvm-rm-info-avf.dtsi"
