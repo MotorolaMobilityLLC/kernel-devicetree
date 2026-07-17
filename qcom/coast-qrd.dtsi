@@ -5,6 +5,7 @@
 
 #include "coast-pmic-overlay.dtsi"
 #include "coast-pmiv010x.dtsi"
+#include "coast-thermal-overlay.dtsi"
 
 &pmiv010x_amoled {
 	status = "ok";

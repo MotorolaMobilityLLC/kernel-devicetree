@@ -1,0 +1,136 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+#include <dt-bindings/thermal/thermal_qti.h>
+
+&thermal_zones {
+	socd {
+		cooling-maps {
+			socd_map {
+				trip = <&socd_trip>;
+				cooling-device = <&APC0_MX_CX_PAUSE 0 1>,
+						 <&cdsp_sw 0 THERMAL_NO_LIMIT>,
+						 <&msm_gpu 0 THERMAL_NO_LIMIT>;
+			};
+		};
+	};
+
+	pmxr2230-bcl-lvl0 {
+		polling-delay-passive = <100>;
+		polling-delay = <0>;
+		thermal-sensors = <&pmxr2230_bcl 5>;
+
+		trips {
+			bcl_lvl0: bcl-lvl0 {
+				temperature = <1>;
+				hysteresis = <1>;
+				type = "passive";
+			};
+		};
+
+		cooling-maps {
+			vph_lvl0 {
+				trip = <&bcl_lvl0>;
+				cooling-device = <&modem_bcl 0 1>,
+						 <&msm_gpu 0 1>;
+			};
+		};
+	};
+
+	pmxr2230-bcl-lvl1 {
+		polling-delay-passive = <100>;
+		polling-delay = <0>;
+		thermal-sensors = <&pmxr2230_bcl 6>;
+
+		trips {
+			bcl_lvl1: bcl-lvl1 {
+				temperature = <1>;
+				hysteresis = <1>;
+				type = "passive";
+			};
+		};
+
+		cooling-maps {
+			vph_lvl1 {
+				trip = <&bcl_lvl1>;
+				cooling-device = <&modem_bcl 0 2>,
+						 <&msm_gpu 0 2>;
+			};
+		};
+	};
+
+	pmxr2230-bcl-lvl2 {
+		polling-delay-passive = <100>;
+		polling-delay = <0>;
+		thermal-sensors = <&pmxr2230_bcl 7>;
+
+		trips {
+			bcl_lvl2: bcl-lvl2 {
+				temperature = <1>;
+				hysteresis = <1>;
+				type = "passive";
+			};
+		};
+
+		cooling-maps {
+			vph_gpu2 {
+				trip = <&bcl_lvl2>;
+				cooling-device = <&msm_gpu 0 3>;
+			};
+		};
+	};
+
+	pmxr2230_tz {
+		cooling-maps {
+			pmxr2230_cdsp {
+				trip = <&pmxr2230_trip0>;
+				cooling-device = <&cdsp_sw 0 THERMAL_NO_LIMIT>;
+			};
+		};
+	};
+
+	/* XO_THERM */
+	sys-therm-0 {
+		cooling-maps {
+			display_cdev1 {
+				trip = <&display_test_config1>;
+				cooling-device = <&display_fps 1 1>;
+			};
+
+			display_cdev2 {
+				trip = <&display_test_config2>;
+				cooling-device = <&display_fps 2 2>;
+			};
+
+			display_cdev3 {
+				trip = <&display_test_config3>;
+				cooling-device = <&display_fps 3 3>;
+			};
+		};
+	};
+
+	pm8550vs_d_z {
+		cooling-maps {
+			pm8550vs_d_cdsp {
+				trip = <&pm8550vs_d_trip0>;
+				cooling-device = <&msm_gpu 0 THERMAL_NO_LIMIT>;
+			};
+		};
+	};
+
+	pm8550vs_g_tz {
+		cooling-maps {
+			pm8550vs_g_apc1 {
+				trip = <&pm8550vs_g_trip0>;
+				cooling-device = <&APC1_MX_CX_PAUSE 0 1>;
+			};
+
+			pm8550vs_g_apc0 {
+				trip = <&pm8550vs_g_trip0>;
+				cooling-device = <&APC0_MX_CX_PAUSE 0 1>;
+			};
+		};
+	};
+};
