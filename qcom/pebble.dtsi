@@ -507,7 +507,6 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
-		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 		dma-coherent;
 		status = "disabled";
@@ -1191,7 +1190,6 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
-		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 		dma-coherent;
 		status = "disabled";
@@ -1632,7 +1630,6 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
-		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 		dma-coherent;
 		status = "disabled";
@@ -2240,7 +2237,6 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
-		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 		dma-coherent;
 		status = "disabled";
