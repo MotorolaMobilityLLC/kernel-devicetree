@@ -507,7 +507,6 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
-		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 		dma-coherent;
 		status = "disabled";
@@ -1191,7 +1190,6 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
-		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 		dma-coherent;
 		status = "disabled";
@@ -1632,7 +1630,6 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
-		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 		dma-coherent;
 		status = "disabled";
@@ -2240,7 +2237,6 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
-		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 		dma-coherent;
 		status = "disabled";
@@ -8219,9 +8215,8 @@
 			qcom,label = <0x08>;
 			qcom,vmid = <45>;
 			tlmm-vm-gpio-list = <&tlmm 28 0 &tlmm 29 0 &tlmm 30 0 &tlmm 31 0 &tlmm 48 0
-					     &tlmm 49 0 &tlmm 50 0 &tlmm 51 0 &tlmm 209 0
-					     &tlmm 210 0 &tlmm 86 0 &tlmm 87 0 &tlmm 88 0
-					     &tlmm 122 0 &tlmm 158 0>;
+					     &tlmm 49 0 &tlmm 50 0 &tlmm 51 0 &tlmm 210 0 &tlmm 86 0
+					     &tlmm 88 0 &tlmm 122 0 &tlmm 158 0>;
 		};
 	};
 
