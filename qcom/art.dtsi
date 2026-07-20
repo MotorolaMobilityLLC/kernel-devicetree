@@ -8580,7 +8580,7 @@
 	/* vm_kernel_memoem_configurable_mem was split into trust_ui_vm_mem & oem_vm_mem below */
 	trust_ui_vm_mem: trust_ui_vm_region@f0000000 {
 		compatible = "shared-dma-pool";
-		reg = <0x0 0xf0000000 0x0 0x3e00000>;
+		reg = <0x0 0xf0000000 0x0 0x4000000>;
 		reusable;
 		alignment = <0x0 0x400000>;
 	};
