@@ -8367,6 +8367,7 @@
 		compatible = "qcom,wcd939x-i2c";
 		reg = <0xe>;
 		vdd-usb-cp-supply = <&L15B>;
+		wcd-usb-sbu-compliance;
 	};
 };
 
