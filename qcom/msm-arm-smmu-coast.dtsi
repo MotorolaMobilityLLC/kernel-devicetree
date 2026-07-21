@@ -17,6 +17,11 @@
 		ranges;
 		dma-coherent;
 
+		power-domains = <&gpucc GPU_CC_CX_SMMU_GDSC>;
+
+		clocks = <&gpucc GPU_CC_GPU_SMMU_VOTE_CLK>;
+		clock-names = "gpu_cc_gpu_smmu_vote_clk";
+
 		interrupts =	<GIC_SPI 673 IRQ_TYPE_LEVEL_HIGH>,
 				<GIC_SPI 677 IRQ_TYPE_LEVEL_HIGH>,
 				<GIC_SPI 678 IRQ_TYPE_LEVEL_HIGH>,

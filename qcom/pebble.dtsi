@@ -507,6 +507,7 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
+		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 		dma-coherent;
 		status = "disabled";
@@ -1190,6 +1191,7 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
+		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 		dma-coherent;
 		status = "disabled";
@@ -1630,6 +1632,7 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
+		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 		dma-coherent;
 		status = "disabled";
@@ -2237,6 +2240,7 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
+		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 		dma-coherent;
 		status = "disabled";
@@ -3529,9 +3533,9 @@
 
 	slimbam: bamdma@7404000 {
 		compatible = "qcom,bam-v1.7.0";
-		reg = <0x0 0x7404000 0x0 0x20000>, <0x0 0x8efb000 0x0 0x1000>;
+		reg = <0x0 0x7404000 0x0 0x20000>, <0x0 0x67ff000 0x0 0x1000>;
 		reg-names = "bam", "bam_remote_mem";
-		interrupts = <0 164 IRQ_TYPE_LEVEL_HIGH>;
+		interrupts = <GIC_ESPI 228 IRQ_TYPE_LEVEL_HIGH>;
 		num-channels  = <31>;
 		#dma-cells = <1>;
 		qcom,controlled-remotely;
@@ -3541,9 +3545,9 @@
 
 	slim_msm: slim@74440000 {
 		compatible = "qcom,slim-ngd-v1.5.0";
-		reg = <0x0 0x7440000 0x0 0x2c000>, <0x0 0x8efa000 0x0 0x1000>;
+		reg = <0x0 0x7440000 0x0 0x2c000>, <0x0 0x67fe000 0x0 0x1000>;
 		reg-names = "ctrl", "slimbus_remote_mem";
-		interrupts = <0 163 IRQ_TYPE_LEVEL_HIGH>;
+		interrupts = <GIC_ESPI 227 IRQ_TYPE_LEVEL_HIGH>;
 		dmas = <&slimbam 3>, <&slimbam 4>;
 		dma-names = "rx", "tx";
 		#address-cells = <1>;
@@ -7979,7 +7983,7 @@
 		phy-names = "ufsphy";
 		#reset-cells = <1>;
 
-		qcom,cluster-mask = <0x07 0x38 0xd0>;
+		qcom,cluster-mask = <0x07 0x38 0xc0>;
 
 		/* affine cpu for each CQ starting from CQ:0 to CQ:max_cqs */
 		qcom,esi-affinity-mask = <2 2 1 5 5 4 7 7>;
@@ -8024,6 +8028,7 @@
 		memory-region = <&ufshc_dma_resv>;
 		dma-coherent;
 
+		qcom,bypass-pbl-rst-wa;
 		qcom,max-cpus = <8>;
 
 		reset-gpios = <&tlmm 226 GPIO_ACTIVE_LOW>;
@@ -8187,6 +8192,13 @@
 		qcom,primary;
 	};
 
+	gh_ssr_notifier {
+		compatible = "qcom,gh-ssr-notif";
+		gunyah-label = <0x10a>;
+		qcom,ss-name = "cdsp";
+		qcom,primary-vm;
+	};
+
 	qcom,mem-buf {
 		compatible = "qcom,mem-buf";
 		qcom,mem-buf-capabilities = "supplier";
@@ -8215,8 +8227,9 @@
 			qcom,label = <0x08>;
 			qcom,vmid = <45>;
 			tlmm-vm-gpio-list = <&tlmm 28 0 &tlmm 29 0 &tlmm 30 0 &tlmm 31 0 &tlmm 48 0
-					     &tlmm 49 0 &tlmm 50 0 &tlmm 51 0 &tlmm 210 0 &tlmm 86 0
-					     &tlmm 88 0 &tlmm 122 0 &tlmm 158 0>;
+					     &tlmm 49 0 &tlmm 50 0 &tlmm 51 0 &tlmm 209 0
+					     &tlmm 210 0 &tlmm 86 0 &tlmm 87 0 &tlmm 88 0
+					     &tlmm 122 0 &tlmm 158 0>;
 		};
 	};
 

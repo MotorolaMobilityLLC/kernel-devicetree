@@ -4,6 +4,7 @@
  */
 
 #include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/arm/msm/qti-smmu-proxy-dt-ids.h>
 
 / {
 	#address-cells = <0x2>;
@@ -56,11 +57,17 @@
 		vm-uri = "vmuid/trusted-ui";
 		vm-guid = "598085da-c516-5b25-a9c1-927a02819770";
 
-		vm-attrs = "context-dump", "crash-restart", "no-vpm-aggregation";
+		vm-attrs = "context-dump", "crash-restart", "no-vpm-aggregation", "sdei", "guest-ram-dump";
 
 
-		/* vmmio is nominated dynamically */
-		vmmio-ranges;
+		vmmio-ranges = <0x00 0x2e8 0x00 0x08		/* Serial[3] */
+				0x00 0x2f8 0x00 0x08		/* Serial[1] */
+				0x00 0x3e8 0x00 0x08		/* Serial[2] */
+				0x00 0x3f8 0x00 0x08		/* Serial[0] */
+				0x00 0x2000 0x00 0x1000		/* RTC */
+				0x00 0x3000 0x00 0x1000		/* VMWDT */
+				0x00 0x2c000000 0x00 0x2000000	/* PCI BAR */
+				0x00 0x2e000000 0x00 0x1000000>;/* PCI CAM */
 
 		/*
 		 * gic-irq-ranges and iomemory-ranges be submitted along with users.
@@ -124,6 +131,20 @@
 				message-size = <0xf0>;
 				queue-depth = <0x8>;
 				qcom,label = <0x10d>;
+				peer-default;
+			};
+
+			gh-ssr-dbl {
+				vdevice-type = "doorbell";
+				generate = "/hypervisor/gh-ssr-dbl";
+				qcom,label = <0x10a>;
+				peer-default;
+			};
+
+			gh-ssr-dbl-source {
+				vdevice-type = "doorbell-source";
+				generate = "/hypervisor/gh-ssr-dbl-source";
+				qcom,label = <0x10a>;
 				peer-default;
 			};
 
@@ -201,6 +222,16 @@
 					base = <0x00 0x64015000>;
 				};
 			};
+
+			sdei-dbl {
+				vdevice-type = "doorbell";
+				generate = "/hypervisor/sdei-dbl";
+				push-compatible = "qcom,sdei-dbl";
+				peer-default;
+				qcom,label = <0x10F>;
+				sdei-event-number = <0x40000000>;
+			};
+
 		};
 	};
 };
@@ -254,6 +285,13 @@
 		size = <0x0 0x1000>;
 		no-map;
 	};
+
+	md_mem: md_region {
+		compatible = "qcom,minidump-shm-gen";
+		alloc-ranges = <0x0 0x84000000 0x00 0x84100000>;
+		size = <0x0 0x100000>;
+		no-map;
+	};
 };
 
 &soc {
@@ -273,6 +311,9 @@
 			&kinfo_mem
 			&tlmm_vm_mem_access
 			&tlmm_vm_test
+			&qti_smmu_proxy
+			&qti_smmu_proxy_camera_cb
+			&qti_smmu_proxy_display_cb
 			&qcom_test_dbl_tuivm
 			&qcom_test_msgq_tuivm
 			&qcom_test_large_dmabuf_tuivm
@@ -281,8 +322,15 @@
 			&qcom_mem_buf
 			&mem_buf_msgq
 			&virtio_mem_device
+			&qcom_smcinvoke
+			&qcom_mem_object
 			&qcom_gunyah_panic_notifier
 			&google_debug_kinfo
+			&qcom_dma_heaps
+			&sdei
+			&qcom_sdei
+			&gh_ssr_notifier
+			&md_mem
 			>;
 	};
 
@@ -442,7 +490,59 @@
 		compatible = "google,debug-kinfo";
 		memory-region = <&kinfo_mem>;
 	};
+
+	qti_smmu_proxy: qti,smmu-proxy {
+		compatible = "smmu-proxy-receiver";
+	};
+
+	qti_smmu_proxy_camera_cb: qti,smmu-proxy-camera-cb {
+		compatible = "smmu-proxy-cb";
+		qti,cb-id = <QTI_SMMU_PROXY_CAMERA_CB>;
+		qcom,iommu-defer-smr-config;
+		iommus = <&apps_smmu 0x1430 0x20>,
+			<&apps_smmu 0x1410 0x20>,
+			 <&apps_smmu 0x1810 0x0>,
+			 <&apps_smmu 0x14F0 0x0>;
+		dma-coherent;
+	};
+
+	qti_smmu_proxy_display_cb: qti,smmu-proxy-display-cb {
+		compatible = "smmu-proxy-cb";
+		qti,cb-id = <QTI_SMMU_PROXY_DISPLAY_CB>;
+		qcom,iommu-defer-smr-config;
+		memory-region = <&smmu_proxy_iommu_region>;
+		iommus = <&apps_smmu 0x401 0x0>;
+		dma-coherent;
+	};
+
+	smmu_proxy_iommu_region: qti,smmu-proxy-iommu-region {
+		iommu-addresses = <&qti_smmu_proxy_display_cb 0x0 0x0 0x0 0x20000>;
+	};
+
+	qcom_smcinvoke: qcom_smcinvoke {
+		compatible = "qcom,smcinvoke";
+	};
+
+	qcom_mem_object: qcom_mem_object {
+		compatible = "qcom,mem-object";
+	};
+
+	gh_ssr_notifier: gh_ssr_notifier {
+		compatible = "qcom,gh-ssr-notif";
+		qcom,ss-name = "cdsp";
+		gunyah-label = <0x10a>;
+	};
+
+	sdei: sdei {
+		compatible = "arm,sdei-1.0";
+		method = "smc";
+	};
+
+	qcom_sdei: qcom,sdei {
+		compatible = "qcom,sdei";
+	};
 };
 
+#include "coast-vm-dma-heaps-avf.dtsi"
 #include "msm-arm-smmu-coast-vm-avf.dtsi"
 #include "coast-vm-rm-info-avf.dtsi"

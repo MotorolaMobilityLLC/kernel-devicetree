@@ -4,3 +4,45 @@
  */
 
 #include "art-qrd-fig-harmonium.dtsi"
+
+&spi19 {
+		#address-cells = <1>;
+		#size-cells = <0>;
+		status = "ok";
+		qcom,touch-active = "goodix,atb";
+
+		synaptics_tcm@0 {
+				status = "disabled";
+		};
+
+		goodix-berlin@0 {
+				compatible = "goodix,atb";
+				reg = <0>;
+
+				spi-max-frequency = <1000000>;
+
+				goodix,avdd-name = "avdd";
+				avdd-supply = <&L14B>;
+				goodix,iovdd-name = "iovdd";
+				iovdd-supply = <&L4B>;
+
+				interrupt-parent = <&tlmm>;
+				interrupts = <158 0x2008>;
+				goodix,reset-gpio = <&tlmm 66 0x00>;
+				goodix,irq-gpio = <&tlmm 158 0x2008>;
+				goodix,irq-flags = <2>;
+				goodix,panel-max-x = <20351>;
+				goodix,panel-max-y = <44351>;
+				goodix,panel-max-w = <20352>;
+				goodix,panel-max-p = <4096>;
+				goodix,firmware-name = "goodix_firmware.bin";
+				goodix,config-name = "goodix_cfg_group.bin";
+
+				pinctrl-names = "pmx_ts_active", "pmx_ts_suspend", "pmx_ts_release";
+				pinctrl-0 = <&ts0_active>;
+				pinctrl-1 = <&ts0_int_suspend &ts0_reset_suspend>;
+				pinctrl-2 = <&ts0_release>;
+
+				goodix,touch-type = "primary";
+		};
+};

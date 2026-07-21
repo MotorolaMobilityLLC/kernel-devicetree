@@ -22,6 +22,7 @@ ART_BOARDS += \
 		art-atp-overlay.dtbo \
 		art-cdp-overlay.dtbo \
 		art-cdp-peach-overlay.dtbo \
+		art-cdp-firewheel-overlay.dtbo \
 		art-mtp-fig-bt-st54l-overlay.dtbo \
 		art-mtp-fig-st54l-overlay.dtbo \
 		art-mtp-fig-qmp1000-3.5mm-overlay.dtbo \
@@ -30,10 +31,12 @@ ART_BOARDS += \
 		art-mtp-peach-st54l-overlay.dtbo \
 		art-omtp-overlay.dtbo \
 		art-qrd-fig-qmp1000-overlay.dtbo \
+		art-qrd-fig-qmp1000-firewheel-overlay.dtbo \
 		art-qrd-fig-harmonium-overlay.dtbo \
 		art-qrd-fig-harmonium-165hz-overlay.dtbo \
 		art-qrd-fig-harmonium-185hz-overlay.dtbo \
 		art-rcm-fig-overlay.dtbo \
+		art-rcm-fig-firewheel-overlay.dtbo \
 		art-rcm-peach-sn300u-overlay.dtbo \
 		artl-qrd-fig-qmp1000-overlay.dtbo \
 		artl-qrd-fig-harmonium-overlay.dtbo \
@@ -125,6 +128,22 @@ art-dtb-$(CONFIG_ARCH_PEBBLE) += \
 art-overlays-dtb-$(CONFIG_ARCH_PEBBLE) += $(PEBBLE_BOARDS) $(NOAPQ_PEBBLE_BOARDS) $(PEBBLE_BASE_DTB) $(PEBBLE_APQ_BASE_DTB)
 
 COAST_BASE_DTB += coast.dtb
+
+COAST_BOARDS += \
+		coast-atp-overlay.dtbo \
+		coast-cdp-overlay.dtbo \
+		coast-mtp-overlay.dtbo \
+		coast-mtp-st33j-overlay.dtbo \
+		coast-mtp-lp5-ufs3-overlay.dtbo \
+		coast-mtp-lp5-ufs3-st33j-overlay.dtbo \
+		coast-mtp-wcd9395dmic-overlay.dtbo \
+		coast-mtp-wcd9395dmic-st33j-overlay.dtbo \
+		coast-qrd-overlay.dtbo \
+		coast-qrd-qca6750-overlay.dtbo \
+		coast-rcm-overlay.dtbo \
+		coast-rcm-lp5-qca6750-overlay.dtbo \
+		coast-rcm-lp4-qca6750-overlay.dtbo \
+		coast-rcm-lp4-overlay.dtbo
 
 NOAPQ_COAST_BOARDS += \
 		coast-rumi-overlay.dtbo

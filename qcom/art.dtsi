@@ -49,6 +49,8 @@
 		hsuart0 = &uart18;
 		spi2 = &spi2;
 		spi4 = &spi4;
+		spi17 = &spi17;
+		spi18 = &spi18;
 		i2c3 = &i2c3;
 		i2c5 = &i2c5;
 		i2c9 = &i2c9;
@@ -6245,11 +6247,19 @@
 
 		qos0 {
 			vote = <44>;
-			perf;
+			cluster-id = <0>;
 		};
 
 		qos1 {
 			vote = <44>;
+			cluster-id = <1>;
+			perf;
+		};
+
+		qos2 {
+			vote = <44>;
+			cluster-id = <2>;
+			perf;
 		};
 	};
 
@@ -7599,6 +7609,16 @@
 			iommus = <&apps_smmu 0x0c09 0x0>;
 			label = "adsp";
 		};
+
+		qcom,client_dsm_harq {
+			compatible = "qcom,memshare-peripheral";
+			client_name = "md_op1";
+			qcom,peripheral-size = <0x100000>;
+			qcom,client-id = <9>;
+			label = "modem";
+			qcom,dynamic-size-feature;
+			qcom,dynamic-size-max = <0x100000>;
+		};
 	};
 
 	qcom,glinkpkt {
@@ -8580,7 +8600,7 @@
 	/* vm_kernel_memoem_configurable_mem was split into trust_ui_vm_mem & oem_vm_mem below */
 	trust_ui_vm_mem: trust_ui_vm_region@f0000000 {
 		compatible = "shared-dma-pool";
-		reg = <0x0 0xf0000000 0x0 0x4000000>;
+		reg = <0x0 0xf0000000 0x0 0x3c00000>;
 		reusable;
 		alignment = <0x0 0x400000>;
 	};

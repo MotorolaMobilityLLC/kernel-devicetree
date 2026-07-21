@@ -47,10 +47,17 @@
 		vm-uri = "vmuid/oemvm";
 		vm-guid = "847bfe26-0b12-5728-812a-06103f6bdec0";
 
-		vm-attrs = "context-dump", "crash-restart", "no-vpm-aggregation";
+		vm-attrs = "context-dump", "crash-restart", "no-vpm-aggregation", "guest-ram-dump";
 
 		/* vmmio is nominated dynamically */
-		vmmio-ranges;	//TODO
+		vmmio-ranges = <0x00 0x2e8 0x00 0x08		/* Serial[3] */
+				0x00 0x2f8 0x00 0x08		/* Serial[1] */
+				0x00 0x3e8 0x00 0x08		/* Serial[2] */
+				0x00 0x3f8 0x00 0x08		/* Serial[0] */
+				0x00 0x2000 0x00 0x1000		/* RTC */
+				0x00 0x3000 0x00 0x1000		/* VMWDT */
+				0x00 0x2c000000 0x00 0x2000000	/* PCI BAR */
+				0x00 0x2e000000 0x00 0x1000000>;/* PCI CAM */
 
 		segments {
 			fallback-dtb = <2>;
@@ -157,6 +164,13 @@
 		size = <0x0 0x1000>;
 		no-map;
 	};
+
+	md_mem: md_region {
+		compatible = "qcom,minidump-shm-gen";
+		alloc-ranges = <0x0 0x84000000 0x00 0x84100000>;
+		size = <0x0 0x100000>;
+		no-map;
+	};
 };
 
 &soc {
@@ -168,6 +182,8 @@
 	non_devices_common: non-devices-common {
 		reg = <0x0 0x0 0x0 0x0>;
 		required-subnodes = <&qcom_scm
+			&qcom_smcinvoke
+			&qcom_mem_object
 			&qcom_mem_buf
 			&virtio_mem_device
 			&qcom_test_dbl_oemvm
@@ -178,7 +194,17 @@
 			&qrtr_gunyah
 			&google_debug_kinfo
 			&kinfo_mem
+			&qcom_dma_heaps
+			&md_mem
 			>;
+	};
+
+	qcom_smcinvoke: qcom_smcinvoke {
+		compatible = "qcom,smcinvoke";
+	};
+
+	qcom_mem_object: qcom_mem_object {
+		compatible = "qcom,mem-object";
 	};
 
 	qcom_mem_buf: qcom,mem-buf {
@@ -263,4 +289,5 @@
 	};
 };
 
+#include "coast-vm-dma-heaps-avf.dtsi"
 #include "coast-oemvm-rm-info-avf.dtsi"

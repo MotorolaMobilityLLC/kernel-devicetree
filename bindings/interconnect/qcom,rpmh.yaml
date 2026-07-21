@@ -312,6 +312,7 @@ properties:
       - qcom,coast-cnoc_cfg
       - qcom,coast-cnoc_main
       - qcom,coast-gem_noc
+      - qcom,coast-lpass_ag_noc
       - qcom,coast-mc_virt
       - qcom,coast-mmss_noc
       - qcom,coast-nsp_noc
