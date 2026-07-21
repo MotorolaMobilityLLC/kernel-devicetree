@@ -7,7 +7,7 @@
 /plugin/;
 
 #include "alor-blanc-products-common-overlay.dtsi"
-
+#include "alor-blanc-sensors-mmw-overlay.dtsi"
 / {
 	model = "blanc";
 	compatible = "qcom,alor-qrd", "qcom,alor", "qcom,qrd";
