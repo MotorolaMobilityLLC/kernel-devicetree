@@ -2,6 +2,8 @@
 /*
  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
+
+#include <dt-bindings/clock/qcom,art-camcc.h>
 &soc {
 	qmi_connections {
 		compatible = "qcom,coresight-qmi";
@@ -122,11 +124,15 @@
 	tpdm_titan: tpdm@11204000 {
 		compatible = "qcom,coresight-tpdm-qdcp";
 		qcom,trace-source-id = <0x0 0x11204000>;
-		clocks = <&aoss_qmp>;
-		clock-names = "apb_pclk";
+		clocks = <&aoss_qmp>,
+				<&camcc CAM_CC_QDSS_DEBUG_CLK>,
+				<&camcc CAM_CC_CAM_TOP_AHB_CLK>;
 
-		device-name = "tpdm_titan";
-		status = "disabled";
+		clock-names = "apb_pclk", "atclk", "atclk1";
+		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+		qcom,ctrl-reg = <0x900b108 0x4>;
+
+		device-name = "tpdm_titan_dsb";
 
 		out-ports {
 			port {
@@ -142,11 +148,15 @@
 		compatible = "qcom,coresight-tpdm-qdcp";
 		qcom,trace-source-id = <0x0 0x11205000>;
 
-		clocks = <&aoss_qmp>;
-		clock-names = "apb_pclk";
+		clocks = <&aoss_qmp>,
+				<&camcc CAM_CC_QDSS_DEBUG_CLK>,
+				<&camcc CAM_CC_CAM_TOP_AHB_CLK>;
+
+		clock-names = "apb_pclk", "atclk", "atclk1";
+		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+		qcom,ctrl-reg = <0x900b108 0x4>;
 
 		device-name = "tpdm_titan_rscc";
-		status = "disabled";
 
 		out-ports {
 			port {
@@ -162,11 +172,14 @@
 		compatible = "qcom,coresight-tpdm-qdcp";
 		qcom,trace-source-id = <0x0 0x11206000>;
 
-		clocks = <&aoss_qmp>;
-		clock-names = "apb_pclk";
+		clocks = <&aoss_qmp>,
+				<&camcc CAM_CC_QDSS_DEBUG_CLK>,
+				<&camcc CAM_CC_CAM_TOP_AHB_CLK>;
 
+		clock-names = "apb_pclk", "atclk", "atclk1";
+		power-domains = <&camcc CAM_CC_TITAN_TOP_GDSC>;
+		qcom,ctrl-reg = <0x900b108 0x4>;
 		device-name = "tpdm_titan_cmsr";
-		status = "disabled";
 
 		out-ports {
 			port {
