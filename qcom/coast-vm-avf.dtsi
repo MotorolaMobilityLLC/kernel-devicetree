@@ -51,6 +51,11 @@
 			reg = <0x0 0x8c0000 0x0 0x2000>;
 			android,pvmfw,target = <&qupv3_id_2>;
 		};
+
+		qcom,ipcc@407000 {
+			reg = <0x0 0x407000 0x0 0x1000>;
+			android,pvmfw,target =<&ipcc_mproc_ns1>;
+		};
 	};
 
 	qcom,vm-config {
@@ -87,10 +92,12 @@
 		 * iomemory-ranges = <src_l src_h dst_l dst_h sz_l sz_h perm>;
 		 */
 
-		iomemory-ranges = <0x0 0x824000 0x0 0x824000 0x0 0x4000 0x0
+		iomemory-ranges = <0x0 0x407000 0x0 0x407000 0x0 0x1000 0x0
+				   0x0 0x824000 0x0 0x824000 0x0 0x4000 0x0
 				   0x0 0x828000 0x0 0x828000 0x0 0x4000 0x0>;
 
-		gic-irq-ranges = <625 625
+		gic-irq-ranges = <279 279
+				  625 625
 				  626 626>;
 
 		segments {
@@ -581,6 +588,15 @@
 			qcom,le-vm;
 			status = "disabled";
 		};
+	};
+
+	ipcc_mproc_ns1: qcom,ipcc@407000 {
+		compatible = "qcom,ipcc";
+		reg = <0x0 0x407000 0x0 0x1000>;
+		interrupts = <GIC_ESPI 247 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-controller;
+		#interrupt-cells = <3>;
+		#mbox-cells = <2>;
 	};
 
 	qcom_mem_buf: qcom,mem-buf {
