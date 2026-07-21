@@ -2044,3 +2044,4 @@
 #include "msm-arm-smmu-coast.dtsi"
 #include "coast-dma-heaps.dtsi"
 #include "coast-usb.dtsi"
+#include "coast-walt.dtsi"
