@@ -123,7 +123,7 @@
 
 	/* Generic QMP Phy */
 	usb3_phy: phy@88e8000 {
-		compatible = "qcom,sm8550-qmp-usb3-dp-phy";
+		compatible = "qcom,coast-qmp-usb3-dp-phy";
 		reg = <0x0 0x88e8000 0x0 0x3000>;
 		reg-names = "qmp_phy_base";
 
