@@ -6,6 +6,7 @@
 #include "coast-pmic-overlay.dtsi"
 #include "coast-thermal-overlay.dtsi"
 #include <dt-bindings/gpio/gpio.h>
+#include "coast-pmiv010x.dtsi"
 
 &ufsphy_mem {
 	compatible = "qcom,ufs-phy-qmp-v4-niobe";
@@ -1216,5 +1217,14 @@
 };
 
 &uart13 {
+	status = "okay";
+};
+
+&usb2_phy {
+	status = "okay";
+	phys = <&pmiv010x_eusb2_repeater>;
+};
+
+&usb3_phy {
 	status = "okay";
 };

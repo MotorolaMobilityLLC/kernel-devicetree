@@ -3,6 +3,9 @@
  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
+#ifndef __COAST_PM7550BA_DTSI
+#define __COAST_PM7550BA_DTSI
+
 #include <dt-bindings/spmi/spmi.h>
 #include <dt-bindings/iio/qcom,spmi-vadc.h>
 #include <dt-bindings/iio/qcom,spmi-adc5-gen3-pm7550ba.h>
@@ -386,3 +389,17 @@
 		};
 	};
 };
+
+&pm7550ba_eusb2_repeater {
+	compatible = "qcom,pm7550ba-eusb2-repeater";
+	#phy-cells = <0>;
+	vdd18-supply = <&L7B>;
+	vdd3-supply = <&L17B>;
+	status = "ok";
+};
+
+&usb2_phy {
+	phys = <&pm7550ba_eusb2_repeater>;
+};
+
+#endif /* __COAST_PM7550BA_DTSI */
