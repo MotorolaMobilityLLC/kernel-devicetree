@@ -10,7 +10,7 @@
 
 / {
 	model = "Qualcomm Technologies, Inc. Coast QRD + LP5 + WCN7750 + UFS4.1";
-	compatible = "qcom,coast-qrd", "qcom,qrd", "qcom,coast";
-	qcom,msm-id = <761 0x10000>;
+	compatible = "qcom,coast-qrd", "qcom,coastp-qrd", "qcom,qrd", "qcom,coast", "qcom,coastp";
+	qcom,msm-id = <761 0x10000>, <797 0x10000>;
 	qcom,board-id = <0x1000b 0x0>;
 };

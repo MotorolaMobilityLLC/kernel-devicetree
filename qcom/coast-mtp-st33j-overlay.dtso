@@ -10,7 +10,7 @@
 
 / {
 	model = "Qualcomm Technologies, Inc. Coast MTP + LP4 + WCN7750 + UFS2.2 + WCD9395 QMP + ST33j";
-	compatible = "qcom,coast-mtp", "qcom,mtp", "qcom,coast";
-	qcom,msm-id = <761 0x10000>;
+	compatible = "qcom,coast-mtp", "qcom,coastp-mtp", "qcom,mtp", "qcom,coast", "qcom,coastp";
+	qcom,msm-id = <761 0x10000>, <797 0x10000>;
 	qcom,board-id = <0x20008 0x0>;
 };

@@ -272,6 +272,10 @@ _platform_map = {
         "dtb_list": [
             # keep sorted
             {"name": "coast.dtb"},
+            {
+                "name": "coastp.dtb",
+                "apq": True,
+            },
         ],
         "dtbo_list": [
             # keep sorted

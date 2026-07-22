@@ -426,6 +426,22 @@ properties:
                 - qcom,rumi
             - const: qcom,coast
 
+      - description: Qualcomm Technologies, Inc. COASTP
+        items:
+          oneOf:
+            - enum:
+                - qcom,coastp-atp
+                - qcom,atp
+                - qcom,coastp-cdp
+                - qcom,cdp
+                - qcom,coastp-mtp
+                - qcom,mtp
+                - qcom,coastp-qrd
+                - qcom,qrd
+                - qcom,coastp-rcm
+                - qcom,rcm
+            - const: qcom,coastp
+
       - description: Qualcomm Technologies, Inc. PEBBLE
         items:
           oneOf:
