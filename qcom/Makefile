@@ -20,7 +20,9 @@ ifeq ($(CONFIG_MMI_DEVICE_DTBS),y)
 ifeq ($(CONFIG_WUKONG_DTB),y)
 ART_BASE_DTB += art-wukong-base.dtb art-v2-wukong-base.dtb
 ART_BOARDS += art-wukong-evb-overlay.dtbo \
-              art-wukong-evb-na-overlay.dtbo
+              art-wukong-evb-na-overlay.dtbo \
+              art-wukong-dvt2-overlay.dtbo \
+              art-wukong-dvt2-na-overlay.dtbo
 endif
 
 art-dtb-$(CONFIG_ARCH_ART) += \
