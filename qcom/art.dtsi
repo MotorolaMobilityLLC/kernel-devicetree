@@ -6813,6 +6813,17 @@
 		cap-based-alloc-and-pwr-collapse;
 		qcom,sct-initialized;
 		ranges;
+
+		scid_heuristics {
+			compatible = "qcom,scid-heuristics";
+			qcom,heuristics-scid = <28>;
+			/* Need to update different value for V2 device */
+			qcom,freq-threshold-idx = <1123200>, <1123200>, <1123200>, <1140480>,
+					<1140480>, <1140480>, <1416960>, <1416960>;
+			qcom,frequency-threshold-residency = <1500>, <1500>, <1500>, <1500>,
+					<1500>, <1500>, <1500>, <1500>;
+			qcom,scid-heuristics-enabled;
+		};
 	};
 
 	slc_perfmon: qcom,slc_perfmon {
