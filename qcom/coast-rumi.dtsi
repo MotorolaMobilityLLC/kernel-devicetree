@@ -117,3 +117,9 @@
 &uart13 {
 	status = "okay";
 };
+
+&rpmhcc {
+	compatible = "fixed-clock";
+	clock-output-names = "rpmh_clocks";
+	clock-frequency = <19200000>;
+};
