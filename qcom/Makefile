@@ -96,6 +96,7 @@ PEBBLE_BOARDS += \
 		pebble-cdp-overlay.dtbo \
 		pebble-cdp-ufs5-overlay.dtbo \
 		pebble-cdp-wcn7750-overlay.dtbo \
+		pebble-hdk-overlay.dtbo \
 		pebble-mtp-fig-overlay.dtbo \
 		pebble-mtp-harmonium-overlay.dtbo \
 		pebble-mtp-overlay.dtbo \
