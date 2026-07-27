@@ -2375,6 +2375,7 @@
 			pinctrl-0 = <&qup_i3c21_data_clk>;
 			pinctrl-1 = <&qup_i3c21_sleep>;
 			pinctrl-names = "default", "sleep";
+			qcom,shared-se;
 			#address-cells = <3>;
 			#size-cells = <0>;
 			status = "disabled";
