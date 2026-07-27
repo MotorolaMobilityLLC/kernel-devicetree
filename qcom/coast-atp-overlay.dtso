@@ -7,6 +7,7 @@
 /plugin/;
 
 #include "coast-atp.dtsi"
+#include "coast-pm7550ba.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. Coast ATP + LP5 + WCN7750 + UFS4.1";
