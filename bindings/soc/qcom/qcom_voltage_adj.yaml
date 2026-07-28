@@ -21,6 +21,7 @@ properties:
           - qcom,vadj-art
           - qcom,vadj-canoe
           - qcom,vadj-chora
+          - qcom,vadj-pebble
       - const: qcom,vadj
 
   qcom,qmp:
