@@ -8010,7 +8010,7 @@
 		qcom,cluster-mask = <0x07 0x38 0xc0>;
 
 		/* affine cpu for each CQ starting from CQ:0 to CQ:max_cqs */
-		qcom,esi-affinity-mask = <2 2 1 5 5 4 7 7>;
+		qcom,esi-affinity-mask = <2 2 2 5 5 5 7 7>;
 
 		power-domains = <&gcc GCC_UFS_PHY_GDSC>;
 		lanes-per-direction = <2>;
@@ -8054,6 +8054,8 @@
 
 		qcom,bypass-pbl-rst-wa;
 		qcom,max-cpus = <8>;
+
+		qcom,enforce-high-irq-cpus;
 
 		reset-gpios = <&tlmm 226 GPIO_ACTIVE_LOW>;
 		resets = <&gcc GCC_UFS_PHY_BCR>;
