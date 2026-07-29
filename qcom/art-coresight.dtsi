@@ -181,6 +181,7 @@
 		qcom,ctrl-reg = <0x900b108 0x4>;
 		device-name = "tpdm_titan_cmsr";
 
+		status = "disabled";
 		out-ports {
 			port {
 				tpdm_titan_cmsr_out_funnel_camera: endpoint {
