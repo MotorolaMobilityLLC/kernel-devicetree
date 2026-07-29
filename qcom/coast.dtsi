@@ -5303,3 +5303,5 @@
 	};
 };
 #include "coast-thermal.dtsi"
+#include "coast-coresight.dtsi"
+#include "coast-debug.dtsi"
