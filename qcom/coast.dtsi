@@ -34,6 +34,7 @@
 	aliases {
 		ufshc1 = &ufshc_mem; /* Embedded UFS Slot */
 		mmc1 = &sdhc_2; /* SDC2 SD card slot */
+		serial0 = &uart13;
 	};
 
 	chosen: chosen {
@@ -2741,6 +2742,31 @@
 		memory-region = <&adsp_mem_heap>;
 		restrict-access;
 	};
+
+	qupv3_id_2: geniqup@8c0000 {
+		compatible = "qcom,geni-se-qup";
+		reg = <0x0 0x8c0000 0x0 0x2000>;
+		#address-cells = <1>;
+		#size-cells = <1>;
+		clocks = <&gcc GCC_QUPV3_WRAP_2_M_AHB_CLK>,
+			 <&gcc GCC_QUPV3_WRAP_2_S_AHB_CLK>;
+		clock-names = "m-ahb",
+			      "s-ahb";
+		ranges;
+		status = "disabled";
+
+		uart13: serial@898000 {
+			compatible = "qcom,geni-debug-uart";
+			reg = <0x898000 0x4000>;
+			reg-names = "se_phys";
+			interrupts = <GIC_SPI 461 IRQ_TYPE_LEVEL_HIGH>;
+			clock-names = "se";
+			clocks = <&gcc GCC_QUPV3_WRAP2_S6_CLK>;
+			pinctrl-0 = <&qup_uart13_tx>, <&qup_uart13_rx>;
+			pinctrl-names = "default";
+			status = "disabled";
+		};
+	};
 };
 
 &firmware {
@@ -2766,3 +2792,15 @@
 #include "coast-dma-heaps.dtsi"
 #include "coast-usb.dtsi"
 #include "coast-walt.dtsi"
+
+&tlmm {
+	qup_uart13_tx: qup-uart13-tx-state {
+		pins = "gpio56";
+		function = "qup2_se6_l2";
+	};
+
+	qup_uart13_rx: qup-uart13-rx-state {
+		pins = "gpio57";
+		function = "qup2_se6_l3";
+	};
+};
