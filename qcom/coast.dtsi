@@ -2117,8 +2117,10 @@
 
 	ufshc_mem: ufshc@1d84000 {
 		compatible = "qcom,ufshc";
-		reg = <0x0 0x1d84000 0x0 0x3000>;
-		reg-names = "ufs_mem";
+		reg = <0x0 0x1d84000 0x0 0x3000>,
+		      <0x0 0x1da0000 0x0 0x15000>,
+		      <0x0 0x1d88000 0x0 0x18000>;
+		reg-names = "std", "mcq", "ice";
 
 		interrupts = <GIC_SPI 265 IRQ_TYPE_LEVEL_HIGH>;
 		phys = <&ufsphy_mem>;
