@@ -8500,22 +8500,32 @@
 
 	qecp_mem: qecp_region@82b00000 {
 		no-map;
-		reg = <0x0 0x82b00000 0x0 0x360000>;
+		reg = <0x0 0x82b00000 0x0 0x300000>;
 	};
 
-	mpss_crashdump_overlay_mem: mpss_crashdump_overlay_region@82f00000 {
+	qecp_tags_mem: qecp_tags_region@82e00000 {
 		no-map;
-		reg = <0x0 0x82f00000 0x0 0xf00000>;
+		reg = <0x0 0x82e00000 0x0 0x60000>;
 	};
 
-	mpss_mem: mpss_region@87600000 {
+	dsm_partition_1_mem: dsm_partition_1_region@83500000 {
 		no-map;
-		reg = <0x0 0x87600000 0x0 0x10400000>;
+		reg = <0x0 0x83500000 0x0 0x5180000>;
 	};
 
-	q6_mpss_dtb_mem: q6_mpss_dtb_region@97a00000 {
+	dsm_partition_2_mem: dsm_partition_2_region@88680000 {
 		no-map;
-		reg = <0x0 0x97a00000 0x0 0x80000>;
+		reg = <0x0 0x88680000 0x0 0x1700000>;
+	};
+
+	mpss_mem: mpss_region@89e00000 {
+		no-map;
+		reg = <0x0 0x89e00000 0x0 0xe600000>;
+	};
+
+	q6_mpss_dtb_mem: q6_mpss_dtb_region@98400000 {
+		no-map;
+		reg = <0x0 0x98400000 0x0 0x80000>;
 	};
 
 	ipa_fw_mem: ipa_fw_region@99580000 {
@@ -8598,19 +8608,14 @@
 		reg = <0x0 0xbd400000 0x0 0x100000>;
 	};
 
-	dsm_partition_1_mem: dsm_partition_1_region@bd500000 {
-		no-map;
-		reg = <0x0 0xbd500000 0x0 0x5180000>;
-	};
-
-	dsm_partition_2_mem: dsm_partition_2_region@c2680000 {
-		no-map;
-		reg = <0x0 0xc2680000 0x0 0x1700000>;
-	};
-
 	hypervisor_extended_heap_mem: hypervisor_extended_heap_region@c42e0000 {
 		no-map;
 		reg = <0x0 0xc42e0000 0x0 0x400000>;
+	};
+
+	mpss_crashdump_overlay_mem: mpss_crashdump_overlay_region@bd500000 {
+		no-map;
+		reg = <0x0 0xbd500000 0x0 0xf00000>;
 	};
 
 	/* UEFI region at 0xC4800000 is reclaimed by Linux */
