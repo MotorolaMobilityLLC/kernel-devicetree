@@ -79,6 +79,7 @@
 	rpmh-regulator-cxlvl {
 		compatible = "qcom,rpmh-arc-regulator";
 		qcom,resource-name = "cx.lvl";
+		proxy-supply = <&VDD_CX_LEVEL>;
 
 		VDD_CX_LEVEL:
 		S4D_LEVEL: S4D_E0_LEVEL:
@@ -90,7 +91,11 @@
 			regulator-max-microvolt =
 				<RPMH_REGULATOR_LEVEL_MAX>;
 			qcom,init-voltage-level =
-				<RPMH_REGULATOR_LEVEL_RETENTION>;
+				<RPMH_REGULATOR_LEVEL_TURBO>;
+			qcom,proxy-consumer-enable;
+			qcom,proxy-consumer-voltage =
+				<RPMH_REGULATOR_LEVEL_TURBO
+				RPMH_REGULATOR_LEVEL_MAX>;
 		};
 
 		VDD_CX_LEVEL_AO:
@@ -1028,7 +1033,7 @@
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
 			regulator-min-microvolt = <516000>;
 			regulator-max-microvolt = <1352000>;
-			qcom,init-voltage = <700000>;
+			qcom,init-voltage = <516000>;
 		};
 	};
 
