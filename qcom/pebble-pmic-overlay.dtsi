@@ -733,3 +733,8 @@
 		};
 	};
 };
+
+&pmk8850_qvadj {
+	compatible = "qcom,vadj-pebble", "qcom,vadj";
+	qcom,qmp = <&aoss_qmp>;
+};
