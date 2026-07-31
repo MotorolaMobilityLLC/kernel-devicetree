@@ -2990,12 +2990,12 @@
 		};
 	};
 
-	cpucp_sram: cpucp-sram@0x1d838000 {
+	cpucp_sram: cpucp-sram@0x18b4e000 {
 		#address-cells = <1>;
 		#size-cells = <1>;
 		compatible = "mmio-sram";
-		reg = <0x0 0x1d838000 0x0 0x400>;
-		ranges = <0 0x0 0x1d838000 0x400>;
+		reg = <0x0 0x18b4e000 0x0 0x400>;
+		ranges = <0 0x0 0x18b4e000 0x400>;
 
 		cpucp_tx: scmi-shmem@0 {
 			compatible = "arm,scmi-shmem";
@@ -3099,7 +3099,7 @@
 
 	cpu_mpam: qcom,cpu_mpam {
 		compatible = "qcom,cpu-mpam";
-		reg = <0x0 0x1d83a000 0x0 0x400>;
+		reg = <0x0 0x18b6e800 0x0 0x400>;
 		reg-names = "mon-base";
 
 		L2 {
@@ -3110,7 +3110,7 @@
 
 	noc_bw_mpam: qcom,noc_bw_mpam {
 		compatible = "qcom,platform-mpam";
-		reg = <0x0 0x1d83a400 0x0 0x400>;
+		reg = <0x0 0x18b6ec00 0x0 0x400>;
 		reg-names = "mon-base";
 		qcom,msc-id = <2>;
 		qcom,msc-name = "noc_bw";
@@ -3145,7 +3145,7 @@
 
 		qcom-slc-mpam@1d83a800 {
 			compatible = "qcom,slc-mpam";
-			reg = <0x1d83a800 0x800>;
+			reg = <0x18b6f000 0x800>;
 			reg-names = "mon-base";
 			qcom,msc-id = <2>;
 			qcom,msc-name = "slc";
