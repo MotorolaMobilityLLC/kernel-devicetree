@@ -1218,3 +1218,11 @@
 &uart13 {
 	status = "okay";
 };
+
+&usb2_phy {
+	status = "okay";
+};
+
+&usb3_phy {
+	status = "okay";
+};

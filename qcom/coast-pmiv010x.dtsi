@@ -3,6 +3,9 @@
  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
+#ifndef __COAST_PMIV010X_DTSI
+#define __COAST_PMIV010X_DTSI
+
 #include <dt-bindings/iio/qcom,spmi-vadc.h>
 #include <dt-bindings/iio/qcom,spmi-adc5-gen3-pmiv010x.h>
 
@@ -385,3 +388,17 @@
 		};
 	};
 };
+
+&pmiv010x_eusb2_repeater {
+	compatible = "qcom,pmiv010x-eusb2-repeater";
+	#phy-cells = <0>;
+	vdd18-supply = <&L7B>;
+	vdd3-supply = <&L17B>;
+	status = "ok";
+};
+
+&usb2_phy {
+	phys = <&pmiv010x_eusb2_repeater>;
+};
+
+#endif /* __COAST_PMIV010X_DTSI */
