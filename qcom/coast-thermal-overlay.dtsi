@@ -10,7 +10,7 @@
 		cooling-maps {
 			socd_map {
 				trip = <&socd_trip>;
-				cooling-device = <&APC0_MX_CX_PAUSE 0 1>,
+				cooling-device = <&APC0_pause 0 1>,
 						 <&cdsp_sw 0 THERMAL_NO_LIMIT>,
 						 <&msm_gpu 0 THERMAL_NO_LIMIT>;
 			};
@@ -124,12 +124,12 @@
 		cooling-maps {
 			pm8550vs_g_apc1 {
 				trip = <&pm8550vs_g_trip0>;
-				cooling-device = <&APC1_MX_CX_PAUSE 0 1>;
+				cooling-device = <&APC1_pause 0 1>;
 			};
 
 			pm8550vs_g_apc0 {
 				trip = <&pm8550vs_g_trip0>;
-				cooling-device = <&APC0_MX_CX_PAUSE 0 1>;
+				cooling-device = <&APC0_pause 0 1>;
 			};
 		};
 	};
