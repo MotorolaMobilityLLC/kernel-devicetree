@@ -1265,9 +1265,9 @@
 		pmr735d_l6: regulator-pmr735d-l6 {
 			regulator-name = "pmr735d_l6";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
-			regulator-min-microvolt = <1050000>;
+			regulator-min-microvolt = <1696000>;
 			regulator-max-microvolt = <2000000>;
-			qcom,init-voltage = <1050000>;
+			qcom,init-voltage = <1776000>;
 			qcom,init-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};
 	};
