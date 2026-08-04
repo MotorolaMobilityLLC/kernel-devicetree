@@ -1243,6 +1243,14 @@
 	status = "okay";
 };
 
+&wcd_usbss {
+	interrupt-parent = <&spmi0_bus>;
+	interrupts = <0x0 0xb6 0x1 IRQ_TYPE_EDGE_BOTH>;
+	interrupt-names = "usb_wcd";
+	nvmem-cells = <&usb_mode>;
+	nvmem-cell-names = "usb_mode";
+};
+
 &spi7 {
 	#address-cells = <1>;
 	#size-cells = <0>;
@@ -1287,4 +1295,3 @@
 						&tlmm 32 0 &tlmm 42 0 &tlmm 41 0x2008>;
 	};
 };
-
