@@ -5,6 +5,8 @@
 
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/arm/msm/qti-smmu-proxy-dt-ids.h>
+#include <dt-bindings/dma/qcom-gpi.h>
+#include <dt-bindings/clock/qcom,coast-gcc.h>
 
 / {
 	#address-cells = <0x2>;
@@ -38,6 +40,16 @@
 		qcom,gh-qtimer@1742b000 {
 			reg = <0x0 0x1742b000 0x0 0x1000>;
 			android,pvmfw,target = <&qcom_gh_qtimer>;
+		};
+
+		qcom,gpi-dma@800000 {
+			reg = <0x0 0x800000 0x0 0x60000>;
+			android,pvmfw,target = <&gpi_dma2>;
+		};
+
+		geniqup@8c0000 {
+			reg = <0x0 0x8c0000 0x0 0x2000>;
+			android,pvmfw,target = <&qupv3_id_2>;
 		};
 	};
 
@@ -74,6 +86,12 @@
 		 * gic-irq-ranges = <src_irq dst_irq>;
 		 * iomemory-ranges = <src_l src_h dst_l dst_h sz_l sz_h perm>;
 		 */
+
+		iomemory-ranges = <0x0 0x824000 0x0 0x824000 0x0 0x4000 0x0
+				   0x0 0x828000 0x0 0x828000 0x0 0x4000 0x0>;
+
+		gic-irq-ranges = <625 625
+				  626 626>;
 
 		segments {
 			ramdisk = <3>;
@@ -372,7 +390,7 @@
 		interrupt-controller;
 		#interrupt-cells = <2>;
 		/* Valid pins */
-		gpios = /bits/ 16 <28>;
+		gpios = /bits/ 16 <28 29 30 31 32 33 34 35 36>;
 	};
 
 	tlmm_vm_mem_access: tlmm-vm-mem-access {
@@ -460,6 +478,112 @@
 		interrupts = <GIC_SPI 13 IRQ_TYPE_LEVEL_HIGH>;
 		interrupt-names = "qcom,qtmr-intr";
 		qcom,secondary;
+	};
+
+	qup2_iommu_group: qup2_common_iommu_group {
+		iommu-addresses = <&gpi_dma2 0x0 0x00000000 0x0 0x00020000>,
+				   <&qupv3_id_2 0x0 0x00000000 0x0 0x00020000>;
+	};
+
+	gpi_dma2: qcom,gpi-dma@800000 {
+		compatible = "qcom,gpi-dma";
+		#dma-cells = <5>;
+		reg = <0x0 0x800000 0x0 0x60000>;
+		reg-names = "gpi-top";
+		iommus = <&apps_smmu 0x38 0x0>;
+		qcom,max-num-gpii = <12>;
+		interrupts = <GIC_SPI 588 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI 589 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI 590 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI 591 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI 592 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI 593 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI 594 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI 595 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI 596 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI 597 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI 598 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI 599 IRQ_TYPE_LEVEL_HIGH>;
+		qcom,static-gpii-mask = <0x60>;
+		qcom,gpii-mask = <0x0>;
+		qcom,ev-factor = <1>;
+		qcom,iommu-group = <&qup2_iommu_group>;
+		memory-region = <&qup2_iommu_group>;
+		qcom,gpi-ee-offset = <0x10000>;
+		dma-coherent;
+		qcom,le-vm;
+		status = "okay";
+	};
+
+	qupv3_id_2: geniqup@8c0000 {
+		compatible = "qcom,geni-se-qup";
+		reg = <0x0 0x8c0000 0x0 0x2000>;
+		#address-cells = <1>;
+		#size-cells = <1>;
+		clock-names = "m-ahb", "s-ahb";
+		clocks = <&gcc GCC_QUPV3_WRAP_2_M_AHB_CLK>,
+			 <&gcc GCC_QUPV3_WRAP_2_S_AHB_CLK>;
+		iommus = <&apps_smmu 0x38 0x0>;
+		qcom,iommu-group = <&qup2_iommu_group>;
+		memory-region = <&qup2_iommu_group>;
+		qcom,iommu-dma = "fastmap";
+		ranges;
+		dma-coherent;
+		qcom,le-vm;
+		status = "okay";
+		required-subnodes = <&i2c7 &spi7 &i2c8 &spi8>;
+
+		i2c7: i2c@880000 {
+			compatible = "qcom,i2c-geni";
+			reg = <0x880000 0x4000>;
+			dmas = <&gpi_dma2 0 0 QCOM_GPI_I2C 64 0xc>,
+			       <&gpi_dma2 1 0 QCOM_GPI_I2C 64 0xc>;
+			dma-names = "tx", "rx";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			qcom,le-vm;
+			status = "disabled";
+		};
+
+		spi7: spi@880000 {
+			compatible = "qcom,spi-geni";
+			reg = <0x880000 0x4000>;
+			reg-names = "se_phys";
+			dmas = <&gpi_dma2 0 0 QCOM_GPI_SPI 64 0xc>,
+			       <&gpi_dma2 1 0 QCOM_GPI_SPI 64 0xc>;
+			dma-names = "tx", "rx";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			spi-max-frequency = <50000000>;
+			qcom,le-vm;
+			status = "disabled";
+		};
+
+		i2c8: i2c@884000 {
+			compatible = "qcom,i2c-geni";
+			reg = <0x884000 0x4000>;
+			dmas = <&gpi_dma2 0 1 QCOM_GPI_I2C 64 0xe>,
+			       <&gpi_dma2 1 1 QCOM_GPI_I2C 64 0xe>;
+			dma-names = "tx", "rx";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			qcom,le-vm;
+			status = "disabled";
+		};
+
+		spi8: spi@884000 {
+			compatible = "qcom,spi-geni";
+			reg = <0x884000 0x4000>;
+			reg-names = "se_phys";
+			dmas = <&gpi_dma2 0 1 QCOM_GPI_SPI 64 0xe>,
+			       <&gpi_dma2 1 1 QCOM_GPI_SPI 64 0xe>;
+			dma-names = "tx", "rx";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			spi-max-frequency = <50000000>;
+			qcom,le-vm;
+			status = "disabled";
+		};
 	};
 
 	qcom_mem_buf: qcom,mem-buf {
