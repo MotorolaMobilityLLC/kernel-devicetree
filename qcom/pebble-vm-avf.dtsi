@@ -489,7 +489,7 @@
 	};
 
 	gpi_dma4: dma-controller@1a00000 {
-		compatible = "qcom,sm6350-gpi-dma", "qcom,art-gpi-dma";
+		compatible = "qcom,sm6350-gpi-dma-vm", "qcom,art-gpi-dma";
 		reg = <0x0 0x1a00000 0x0 0x60000>;
 		interrupts = <GIC_ESPI 568 IRQ_TYPE_LEVEL_HIGH>,
 			<GIC_ESPI 569 IRQ_TYPE_LEVEL_HIGH>,
