@@ -7127,7 +7127,7 @@
 		mx-supply = <&VDD_MXC_LEVEL>;
 		mx-uV-uA = <RPMH_REGULATOR_LEVEL_TURBO 100000>;
 		nsp-supply = <&VDD_NSP1_LEVEL>;
-		nsp-uV-uA = <RPMH_REGULATOR_LEVEL_NOM 100000>;
+		nsp-uV-uA = <RPMH_REGULATOR_LEVEL_TURBO 100000>;
 		reg-names = "cx","mx","nsp";
 
 		firmware-name = "cdsp.mdt", "cdsp_dtb.mdt";
