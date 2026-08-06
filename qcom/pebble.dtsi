@@ -5624,12 +5624,12 @@
 		i2s0_sck {
 			i2s0_sck_sleep: i2s0_sck_sleep {
 				mux {
-					pins = "gpio84";
+					pins = "gpio122";
 					function = "gpio";
 				};
 
 				config {
-					pins = "gpio84";
+					pins = "gpio122";
 					drive-strength = <2>;   /* 2 mA */
 					bias-pull-down;         /* PULL DOWN */
 					input-enable;
@@ -5638,12 +5638,12 @@
 
 			i2s0_sck_active: i2s0_sck_active {
 				mux {
-					pins = "gpio84";
+					pins = "gpio122";
 					function = "i2s0_sck";
 				};
 
 				config {
-					pins = "gpio84";
+					pins = "gpio122";
 					drive-strength = <8>;   /* 8 mA */
 					bias-disable;           /* NO PULL */
 				};
@@ -5653,12 +5653,12 @@
 		i2s0_ws {
 			i2s0_ws_sleep: i2s0_ws_sleep {
 				mux {
-					pins = "gpio46";
+					pins = "gpio125";
 					function = "gpio";
 				};
 
 				config {
-					pins = "gpio46";
+					pins = "gpio125";
 					drive-strength = <2>;   /* 2 mA */
 					bias-pull-down;         /* PULL DOWN */
 					input-enable;
@@ -5667,12 +5667,12 @@
 
 			i2s0_ws_active: i2s0_ws_active {
 				mux {
-					pins = "gpio46";
+					pins = "gpio125";
 					function = "i2s0_ws";
 				};
 
 				config {
-					pins = "gpio46";
+					pins = "gpio125";
 					drive-strength = <8>;   /* 8 mA */
 					bias-disable;           /* NO PULL */
 				};
@@ -5682,12 +5682,12 @@
 		i2s0_sd0 {
 			i2s0_sd0_sleep: i2s0_sd0_sleep {
 				mux {
-					pins = "gpio161";
+					pins = "gpio123";
 					function = "gpio";
 				};
 
 				config {
-					pins = "gpio161";
+					pins = "gpio123";
 					drive-strength = <2>;   /* 2 mA */
 					bias-pull-down;         /* PULL DOWN */
 					input-enable;
@@ -5696,12 +5696,12 @@
 
 			i2s0_sd0_active: i2s0_sd0_active {
 				mux {
-					pins = "gpio161";
+					pins = "gpio123";
 					function = "i2s0_data0";
 				};
 
 				config {
-					pins = "gpio161";
+					pins = "gpio123";
 					drive-strength = <8>;   /* 8 mA */
 					bias-disable;           /* NO PULL */
 				};
@@ -5711,12 +5711,12 @@
 		i2s0_sd1 {
 			i2s0_sd1_sleep: i2s0_sd1_sleep {
 				mux {
-					pins = "gpio162";
+					pins = "gpio124";
 					function = "gpio";
 				};
 
 				config {
-					pins = "gpio162";
+					pins = "gpio124";
 					drive-strength = <2>;   /* 2 mA */
 					bias-pull-down;         /* PULL DOWN */
 					input-enable;
@@ -5725,12 +5725,12 @@
 
 			i2s0_sd1_active: i2s0_sd1_active {
 				mux {
-					pins = "gpio162";
+					pins = "gpio124";
 					function = "i2s0_data1";
 				};
 
 				config {
-					pins = "gpio162";
+					pins = "gpio124";
 					drive-strength = <8>;   /* 8 mA */
 					bias-disable;           /* NO PULL */
 				};
@@ -5740,12 +5740,12 @@
 		i2s1_sck {
 			i2s1_sck_sleep: i2s1_sck_sleep {
 				mux {
-					pins = "gpio224";
+					pins = "gpio117";
 					function = "gpio";
 				};
 
 				config {
-					pins = "gpio224";
+					pins = "gpio117";
 					drive-strength = <2>;   /* 2 mA */
 					bias-pull-down;         /* PULL DOWN */
 					input-enable;
@@ -5754,12 +5754,12 @@
 
 			i2s1_sck_active: i2s1_sck_active {
 				mux {
-					pins = "gpio224";
+					pins = "gpio117";
 					function = "i2s1_sck";
 				};
 
 				config {
-					pins = "gpio224";
+					pins = "gpio117";
 					drive-strength = <8>;   /* 8 mA */
 					bias-disable;           /* NO PULL */
 				};
@@ -5769,12 +5769,12 @@
 		i2s1_ws {
 			i2s1_ws_sleep: i2s1_ws_sleep {
 				mux {
-					pins = "gpio222";
+					pins = "gpio119";
 					function = "gpio";
 				};
 
 				config {
-					pins = "gpio222";
+					pins = "gpio119";
 					drive-strength = <2>;   /* 2 mA */
 					bias-pull-down;         /* PULL DOWN */
 					input-enable;
@@ -5783,12 +5783,12 @@
 
 			i2s1_ws_active: i2s1_ws_active {
 				mux {
-					pins = "gpio222";
+					pins = "gpio119";
 					function = "i2s1_ws";
 				};
 
 				config {
-					pins = "gpio222";
+					pins = "gpio119";
 					drive-strength = <8>;   /* 8 mA */
 					bias-disable;           /* NO PULL */
 				};
@@ -5798,12 +5798,12 @@
 		i2s1_sd0 {
 			i2s1_sd0_sleep: i2s1_sd0_sleep {
 				mux {
-					pins = "gpio223";
+					pins = "gpio118";
 					function = "gpio";
 				};
 
 				config {
-					pins = "gpio223";
+					pins = "gpio118";
 					drive-strength = <2>;   /* 2 mA */
 					bias-pull-down;         /* PULL DOWN */
 					input-enable;
@@ -5812,12 +5812,12 @@
 
 			i2s1_sd0_active: i2s1_sd0_active {
 				mux {
-					pins = "gpio223";
+					pins = "gpio118";
 					function = "i2s1_data0";
 				};
 
 				config {
-					pins = "gpio223";
+					pins = "gpio118";
 					drive-strength = <8>;   /* 8 mA */
 					bias-disable;           /* NO PULL */
 				};
@@ -5827,12 +5827,12 @@
 		i2s1_sd1 {
 			i2s1_sd1_sleep: i2s1_sd1_sleep {
 				mux {
-					pins = "gpio225";
+					pins = "gpio120";
 					function = "gpio";
 				};
 
 				config {
-					pins = "gpio225";
+					pins = "gpio120";
 					drive-strength = <2>;   /* 2 mA */
 					bias-pull-down;         /* PULL DOWN */
 					input-enable;
@@ -5841,12 +5841,12 @@
 
 			i2s1_sd1_active: i2s1_sd1_active {
 				mux {
-					pins = "gpio225";
+					pins = "gpio120";
 					function = "i2s1_data1";
 				};
 
 				config {
-					pins = "gpio225";
+					pins = "gpio120";
 					drive-strength = <8>;   /* 8 mA */
 					bias-disable;           /* NO PULL */
 				};
@@ -5856,12 +5856,12 @@
 		tdm0_clk {
 			tdm0_clk_sleep: tdm0_clk_sleep {
 				mux {
-					pins = "gpio84";
+					pins = "gpio122";
 					function = "gpio";
 				};
 
 				config {
-					pins = "gpio84";
+					pins = "gpio122";
 					drive-strength = <2>;   /* 2 mA */
 					bias-pull-down;         /* PULL DOWN */
 					input-enable;
@@ -5870,12 +5870,12 @@
 
 			tdm0_clk_active: tdm0_clk_active {
 				mux {
-					pins = "gpio84";
+					pins = "gpio122";
 					function = "i2s0_sck";
 				};
 
 				config {
-					pins = "gpio84";
+					pins = "gpio122";
 					drive-strength = <8>;   /* 8 mA */
 					bias-disable;           /* NO PULL */
 				};
@@ -5885,12 +5885,12 @@
 		tdm0_ws {
 			tdm0_ws_sleep: tdm0_ws_sleep {
 				mux {
-					pins = "gpio46";
+					pins = "gpio125";
 					function = "gpio";
 				};
 
 				config {
-					pins = "gpio46";
+					pins = "gpio125";
 					drive-strength = <2>;   /* 2 mA */
 					bias-pull-down;         /* PULL DOWN */
 					input-enable;
@@ -5899,12 +5899,12 @@
 
 			tdm0_ws_active: tdm0_ws_active {
 				mux {
-					pins = "gpio46";
+					pins = "gpio125";
 					function = "i2s0_ws";
 				};
 
 				config {
-					pins = "gpio46";
+					pins = "gpio125";
 					drive-strength = <8>;   /* 8 mA */
 					bias-disable;           /* NO PULL */
 				};
@@ -5914,12 +5914,12 @@
 		tdm0_sd0 {
 			tdm0_sd0_sleep: tdm0_sd0_sleep {
 				mux {
-					pins = "gpio161";
+					pins = "gpio123";
 					function = "gpio";
 				};
 
 				config {
-					pins = "gpio161";
+					pins = "gpio123";
 					drive-strength = <2>;   /* 2 mA */
 					bias-pull-down;         /* PULL DOWN */
 					input-enable;
@@ -5928,12 +5928,12 @@
 
 			tdm0_sd0_active: tdm0_sd0_active {
 				mux {
-					pins = "gpio161";
+					pins = "gpio123";
 					function = "i2s0_data0";
 				};
 
 				config {
-					pins = "gpio161";
+					pins = "gpio123";
 					drive-strength = <8>;   /* 8 mA */
 					bias-disable;           /* NO PULL */
 				};
@@ -5943,12 +5943,12 @@
 		tdm0_sd1 {
 			tdm0_sd1_sleep: tdm0_sd1_sleep {
 				mux {
-					pins = "gpio162";
+					pins = "gpio124";
 					function = "gpio";
 				};
 
 				config {
-					pins = "gpio162";
+					pins = "gpio124";
 					drive-strength = <2>;   /* 2 mA */
 					bias-pull-down;         /* PULL DOWN */
 					input-enable;
@@ -5957,12 +5957,12 @@
 
 			tdm0_sd1_active: tdm0_sd1_active {
 				mux {
-					pins = "gpio162";
+					pins = "gpio124";
 					function = "i2s0_data1";
 				};
 
 				config {
-					pins = "gpio162";
+					pins = "gpio124";
 					drive-strength = <8>;   /* 8 mA */
 					bias-disable;           /* NO PULL */
 				};
@@ -5972,12 +5972,12 @@
 		tdm1_clk {
 			tdm1_clk_sleep: tdm1_clk_sleep {
 				mux {
-					pins = "gpio224";
+					pins = "gpio117";
 					function = "gpio";
 				};
 
 				config {
-					pins = "gpio224";
+					pins = "gpio117";
 					drive-strength = <2>;   /* 2 mA */
 					bias-pull-down;         /* PULL DOWN */
 					input-enable;
@@ -5986,12 +5986,12 @@
 
 			tdm1_clk_active: tdm1_clk_active {
 				mux {
-					pins = "gpio224";
+					pins = "gpio117";
 					function = "i2s1_sck";
 				};
 
 				config {
-					pins = "gpio224";
+					pins = "gpio117";
 					drive-strength = <8>;   /* 8 mA */
 					bias-disable;           /* NO PULL */
 				};
@@ -6001,12 +6001,12 @@
 		tdm1_ws {
 			tdm1_ws_sleep: tdm1_ws_sleep {
 				mux {
-					pins = "gpio222";
+					pins = "gpio119";
 					function = "gpio";
 				};
 
 				config {
-					pins = "gpio222";
+					pins = "gpio119";
 					drive-strength = <2>;   /* 2 mA */
 					bias-pull-down;         /* PULL DOWN */
 					input-enable;
@@ -6015,12 +6015,12 @@
 
 			tdm1_ws_active: tdm1_ws_active {
 				mux {
-					pins = "gpio222";
+					pins = "gpio119";
 					function = "i2s1_ws";
 				};
 
 				config {
-					pins = "gpio222";
+					pins = "gpio119";
 					drive-strength = <8>;   /* 8 mA */
 					bias-disable;           /* NO PULL */
 				};
@@ -6030,12 +6030,12 @@
 		tdm1_sd0 {
 			tdm1_sd0_sleep: tdm1_sd0_sleep {
 				mux {
-					pins = "gpio223";
+					pins = "gpio118";
 					function = "gpio";
 				};
 
 				config {
-					pins = "gpio223";
+					pins = "gpio118";
 					drive-strength = <2>;   /* 2 mA */
 					bias-pull-down;         /* PULL DOWN */
 					input-enable;
@@ -6044,12 +6044,12 @@
 
 			tdm1_sd0_active: tdm1_sd0_active {
 				mux {
-					pins = "gpio223";
+					pins = "gpio118";
 					function = "i2s1_data0";
 				};
 
 				config {
-					pins = "gpio223";
+					pins = "gpio118";
 					drive-strength = <8>;   /* 8 mA */
 					bias-disable;           /* NO PULL */
 				};
@@ -6059,12 +6059,12 @@
 		tdm1_sd1 {
 			tdm1_sd1_sleep: tdm1_sd1_sleep {
 				mux {
-					pins = "gpio225";
+					pins = "gpio120";
 					function = "gpio";
 				};
 
 				config {
-					pins = "gpio225";
+					pins = "gpio120";
 					drive-strength = <2>;   /* 2 mA */
 					bias-pull-down;         /* PULL DOWN */
 					input-enable;
@@ -6073,12 +6073,12 @@
 
 			tdm1_sd1_active: tdm1_sd1_active {
 				mux {
-					pins = "gpio225";
+					pins = "gpio120";
 					function = "i2s1_data1";
 				};
 
 				config {
-					pins = "gpio225";
+					pins = "gpio120";
 					drive-strength = <8>;   /* 8 mA */
 					bias-disable;           /* NO PULL */
 				};
