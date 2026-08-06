@@ -109,6 +109,7 @@ _platform_map = {
             {"name": "pebble-cdp-overlay.dtbo"},
             {"name": "pebble-cdp-ufs5-overlay.dtbo"},
             {"name": "pebble-cdp-wcn7750-overlay.dtbo"},
+            {"name": "pebble-cdp-fig-firewheel-overlay.dtbo"},
             {"name": "pebble-hdk-overlay.dtbo"},
             {"name": "pebble-mtp-fig-overlay.dtbo"},
             {"name": "pebble-mtp-harmonium-overlay.dtbo"},
