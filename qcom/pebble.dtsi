@@ -8380,6 +8380,11 @@
 		qcom,cluster-num = <1>;
 		qcom,slc-size-kb = <6144>;
 	};
+
+	aiff_perf: aiff-perf {
+		compatible = "qcom,aiff-perf";
+		status = "okay";
+	};
 };
 
 #include "pebble-pinctrl.dtsi"
