@@ -382,7 +382,7 @@
 
 		trips {
 			pmh0104_c_trip0: trip0 {
-				temperature = <105000>;
+				temperature = <95000>;
 				hysteresis = <0>;
 				type = "passive";
 			};
@@ -390,7 +390,7 @@
 			pmh0104_c_trip1: trip1 {
 				temperature = <115000>;
 				hysteresis = <0>;
-				type = "passive";
+				type = "hot";
 			};
 
 			pmh0104_c_trip2: trip2 {
@@ -407,7 +407,7 @@
 
 		trips {
 			pmh0110_d_trip0: trip0 {
-				temperature = <105000>;
+				temperature = <95000>;
 				hysteresis = <0>;
 				type = "passive";
 			};
@@ -415,7 +415,7 @@
 			pmh0110_d_trip1: trip1 {
 				temperature = <115000>;
 				hysteresis = <0>;
-				type = "passive";
+				type = "hot";
 			};
 
 			pmh0110_d_trip2: trip2 {
@@ -432,7 +432,7 @@
 
 		trips {
 			pmh0110_f_trip0: trip0 {
-				temperature = <105000>;
+				temperature = <95000>;
 				hysteresis = <0>;
 				type = "passive";
 			};
@@ -440,7 +440,7 @@
 			pmh0110_f_trip1: trip1 {
 				temperature = <115000>;
 				hysteresis = <0>;
-				type = "passive";
+				type = "hot";
 			};
 
 			pmh0110_f_trip2: trip2 {
@@ -457,7 +457,7 @@
 
 		trips {
 			pmh0110_g_trip0: trip0 {
-				temperature = <105000>;
+				temperature = <95000>;
 				hysteresis = <0>;
 				type = "passive";
 			};
@@ -465,7 +465,7 @@
 			pmh0110_g_trip1: trip1 {
 				temperature = <115000>;
 				hysteresis = <0>;
-				type = "passive";
+				type = "hot";
 			};
 
 			pmh0110_g_trip2: trip2 {
@@ -482,7 +482,7 @@
 
 		trips {
 			pmh0110_i_trip0: trip0 {
-				temperature = <105000>;
+				temperature = <95000>;
 				hysteresis = <0>;
 				type = "passive";
 			};
@@ -490,7 +490,7 @@
 			pmh0110_i_trip1: trip1 {
 				temperature = <115000>;
 				hysteresis = <0>;
-				type = "passive";
+				type = "hot";
 			};
 
 			pmh0110_i_trip2: trip2 {

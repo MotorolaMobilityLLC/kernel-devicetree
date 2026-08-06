@@ -146,7 +146,7 @@
 		};
 
 		APC0_MX_CX_PAUSE: apc0-mx-cx-pause {
-			qcom,cpus = <&CPU6 &CPU7>;
+			qcom,cpus = <&CPU2>;
 			qcom,cdev-alias = "thermal-pause-4";
 			#cooling-cells = <2>;
 		};
@@ -158,7 +158,7 @@
 		};
 
 		APC2_MX_CX_PAUSE: apc2-mx-cx-pause {
-			qcom,cpus = <&CPU2>;
+			qcom,cpus = <&CPU6 &CPU7>;
 			qcom,cdev-alias = "thermal-pause-C0";
 			#cooling-cells = <2>;
 		};
