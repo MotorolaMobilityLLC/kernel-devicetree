@@ -2909,7 +2909,7 @@
 		qcom,hw-channel;
 		interrupts = <GIC_ESPI 432 IRQ_TYPE_LEVEL_HIGH>,
 			     <GIC_ESPI 433 IRQ_TYPE_LEVEL_HIGH>,
-			     <GIC_ESPI 444 IRQ_TYPE_LEVEL_HIGH>;
+			     <GIC_ESPI 434 IRQ_TYPE_LEVEL_HIGH>;
 
 		cam_rsc_drv0: drv@0 {
 			qcom,drv-id = <0>;
