@@ -86,6 +86,9 @@
 };
 
 &ufshc_mem {
+	limit-tx-hs-gear = <5>;
+	limit-rx-hs-gear = <5>;
+
 	vcc-supply = <&pmh0101_l9>;
 	vcc-max-microamp = <1200000>;
 
@@ -1095,8 +1098,11 @@
 };
 
 &qup_spi17_cs_sleep {
+	input-disable;
+	output-enable;
+	output-high;
 	drive-strength = <6>;
-	bias-disable;
+	bias-pull-up;
 };
 
 &qup_spi17_sleep {
@@ -1135,8 +1141,11 @@
 };
 
 &qup_spi18_cs_sleep {
+	input-disable;
+	output-enable;
+	output-high;
 	drive-strength = <6>;
-	bias-disable;
+	bias-pull-up;
 };
 
 &qup_spi18_sleep {
