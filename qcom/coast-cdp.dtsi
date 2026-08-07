@@ -2,3 +2,1229 @@
 /*
  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
+
+#include "coast-pmic-overlay.dtsi"
+#include "coast-thermal-overlay.dtsi"
+#include <dt-bindings/gpio/gpio.h>
+#include "coast-pmiv010x.dtsi"
+
+&ufsphy_mem {
+	compatible = "qcom,ufs-phy-qmp-v4-niobe";
+
+	/* VDDA_UFS_CORE */
+	vdda-phy-supply = <&L10B_E0>;
+	vdda-phy-max-microamp = <2135000>;
+	/*
+	 * Platforms supporting Gear 5 && Rate B require a different
+	 * voltage supply. Check the Power Grid document.
+	 */
+	vdda-phy-min-microvolt = <912000>;
+
+	/* VDDA_UFS_0_1P2 */
+	vdda-pll-supply = <&L4B_E0>;
+	vdda-pll-max-microamp = <18340>;
+
+	/* Phy GDSC for VDD_MX, always on */
+	vdd-phy-gdsc-supply = <&gcc_ufs_mem_phy_gdsc>;
+
+	/* Qref power supply, Refer Qref diagram */
+	vdda-qref-supply = <&L2B_E0>;
+	vdda-qref-max-microamp = <27000>;
+
+	status = "ok";
+};
+
+&ufshc_mem {
+	vcc-supply = <&L12B_E0>;
+	vcc-max-microamp = <1200000>;
+
+	vccq-supply = <&L3G_E0>;
+	vccq-max-microamp = <1200000>;
+
+	/* VDD_PX10 is voted for the ufs_reset_n */
+	qcom,vddp-ref-clk-supply = <&L1D_E0>;
+	qcom,vddp-ref-clk-max-microamp = <100>;
+
+	qcom,vccq-parent-supply = <&S2B_E0>;
+	qcom,vccq-parent-max-microamp = <210000>;
+
+	qcom,vccq-proxy-vote-supply = <&L3G_E0>;
+	qcom,vccq-proxy-vote-max-microamp = <1200000>;
+
+	status = "ok";
+};
+
+&sdhc_2 {
+	vdd-supply = <&L13B_E0>;
+	qcom,vdd-voltage-level = <2950000 2960000>;
+	qcom,vdd-current-level = <0 976310>;
+
+	vdd-io-supply = <&L23B_E0>;
+	qcom,vdd-io-voltage-level = <1800000 2960000>;
+	qcom,vdd-io-current-level = <0 5830>;
+
+	pinctrl-0 = <&sdc2_default>;
+	pinctrl-1 = <&sdc2_sleep>;
+	pinctrl-names = "default", "sleep";
+
+	status = "ok";
+};
+
+&gpi_dma1 {
+	status = "okay";
+};
+
+&qupv3_id_1 {
+	status = "okay";
+};
+
+&gpi_dma2 {
+	status = "okay";
+};
+
+&qupv3_id_2 {
+	status = "okay";
+};
+
+&qup_i2c0_data {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c0_clk {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c0_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_i2c1_data {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c1_clk {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c1_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_i2c2_data {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c2_clk {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c2_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_i2c3_data {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c3_clk {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c3_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_i2c4_data {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c4_clk {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c4_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_i2c5_data {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c5_clk {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c5_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_i2c6_data {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c6_clk {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c6_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_i2c7_data {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c7_clk {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c7_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_i2c8_data {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c8_clk {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c8_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_i2c9_data {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c9_clk {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c9_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_i2c10_data {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c10_clk {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c10_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_i2c11_data {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c11_clk {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c11_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_i2c12_data {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c12_clk {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c12_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_i2c13_data {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c13_clk {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_i2c13_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_spi0_miso {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi0_mosi {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi0_clk {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi0_cs {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi0_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_spi1_miso {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi1_mosi {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi1_clk {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi1_cs {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi1_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_spi2_miso {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi2_mosi {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi2_clk {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi2_cs {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi2_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_spi3_miso {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi3_mosi {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi3_clk {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi3_cs {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi3_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_spi4_miso {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi4_mosi {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi4_clk {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi4_cs {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi4_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_spi5_miso {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi5_mosi {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi5_clk {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi5_cs {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi5_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_spi6_miso {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi6_mosi {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi6_clk {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi6_cs {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi6_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_spi7_miso {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi7_mosi {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi7_clk {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi7_cs {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi7_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_spi8_miso {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi8_mosi {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi8_clk {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi8_cs {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi8_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_spi9_miso {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi9_mosi {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi9_clk {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi9_cs {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi9_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_spi10_miso {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi10_mosi {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi10_clk {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi10_cs {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi10_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_spi11_miso {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi11_mosi {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi11_clk {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi11_cs {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi11_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_spi12_miso {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi12_mosi {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi12_clk {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi12_cs {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi12_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_spi13_miso {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi13_mosi {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi13_clk {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi13_cs {
+	drive-strength = <6>;
+	bias-disable;
+};
+
+&qup_spi13_sleep {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart0_default_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart0_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart0_default_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart0_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart0_default_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart0_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart0_default_rx {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart0_rx_active {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart0_rx_wake {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart1_default_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart1_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart1_default_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart1_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart1_default_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart1_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart1_default_rx {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart1_rx_active {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart1_rx_wake {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart2_default_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart2_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart2_default_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart2_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart2_default_rx {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart2_rx_active {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart2_default_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart2_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart2_rx_wake {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart3_rx {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart3_sleep {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart3_tx {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart4_default_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart4_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart4_default_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart4_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart4_default_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart4_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart4_default_rx {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart4_rx_active {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart4_rx_wake {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart5_default_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart5_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart5_default_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart5_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart5_default_rx {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart5_rx_active {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart5_default_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart5_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart5_rx_wake {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart6_default_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart6_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart6_default_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart6_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart6_default_rx {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart6_rx_active {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart6_default_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart6_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart6_rx_wake {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart7_default_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart7_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart7_default_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart7_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart7_default_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart7_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart7_default_rx {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart7_rx_active {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart7_rx_wake {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart8_default_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart8_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart8_default_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart8_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart8_default_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart8_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart8_default_rx {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart8_rx_active {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart8_rx_wake {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart9_default_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart9_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart9_default_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart9_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart9_default_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart9_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart9_default_rx {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart9_rx_active {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart9_rx_wake {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart10_default_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart10_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart10_default_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart10_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart10_default_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart10_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart10_default_rx {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart10_rx_active {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart10_rx_wake {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart11_default_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart11_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart11_default_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart11_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart11_default_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart11_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart11_default_rx {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart11_rx_active {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart11_rx_wake {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart12_default_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart12_cts {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart12_default_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart12_rts {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart12_default_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart12_tx {
+	drive-strength = <2>;
+	bias-pull-up;
+};
+
+&qup_uart12_default_rx {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&qup_uart12_rx_active {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart12_rx_wake {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart13_tx {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart13_rx {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart13_sleep {
+	drive-strength = <2>;
+	bias-pull-down;
+};
+
+&uart13 {
+	status = "okay";
+};
+
+&usb2_phy {
+	status = "okay";
+	phys = <&pmiv010x_eusb2_repeater>;
+};
+
+&usb3_phy {
+	status = "okay";
+};

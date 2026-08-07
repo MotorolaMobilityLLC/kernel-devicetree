@@ -10,7 +10,7 @@
 
 / {
 	model = "Qualcomm Technologies, Inc. Coast RCM + LP5 + QCA6750 + UFS4.1";
-	compatible = "qcom,coast-rcm", "qcom,rcm", "qcom,coast";
-	qcom,msm-id = <761 0x10000>;
+	compatible = "qcom,coast-rcm", "qcom,coastp-rcm", "qcom,rcm", "qcom,coast", "qcom,coastp";
+	qcom,msm-id = <761 0x10000>, <797 0x10000>;
 	qcom,board-id = <0x20015 0x0>;
 };

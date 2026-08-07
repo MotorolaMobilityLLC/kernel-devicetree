@@ -4,7 +4,7 @@
  */
 
 #include <dt-bindings/clock/qcom,coast-gcc.h>
-#include <dt-bindings/phy/qcom,usb3-3nm-qmp-combo.h>
+#include <dt-bindings/phy/phy-qcom-qmp.h>
 
 &soc {
 	usb0: ssusb@a600000 {
@@ -37,6 +37,7 @@
 				"dm_hs_phy_irq", "ss_phy_irq";
 
 		qcom,use-pdc-interrupts;
+		qcom,use-eusb2-phy;
 
 		qcom,dis-sending-cm-l1-quirk;
 		qcom,core-clk-rate = <200000000>;
@@ -47,6 +48,8 @@
 		interconnects = <&aggre_noc MASTER_USB3_0 &mc_virt SLAVE_EBI1>,
 				<&aggre_noc MASTER_USB3_0 &cnoc_main SLAVE_IPA_CFG>,
 				<&gem_noc MASTER_APPSS_PROC &config_noc SLAVE_USB3_0>;
+
+		qcom,pm-qos-latency = <2>;
 
 		qcom,num-gsi-evt-buffs = <0x3>;
 		qcom,gsi-reg-offset =
@@ -69,6 +72,7 @@
 			phys = <&usb2_phy>, <&usb3_phy QMP_USB43DP_USB3_PHY>;
 			phy-names = "usb2-phy", "usb3-phy";
 			interrupts = <GIC_SPI 133 IRQ_TYPE_LEVEL_HIGH>;
+
 			snps,disable-clk-gating;
 			snps,has-lpm-erratum;
 			snps,hird-threshold = /bits/ 8 <0x0>;
@@ -76,21 +80,23 @@
 			snps,dis-u1-entry-quirk;
 			snps,dis-u2-entry-quirk;
 			snps,dis_u2_susphy_quirk;
+			snps,dis_u3_susphy_quirk;
 			snps,ssp-u3-u0-quirk;
+			xhci-skip-phy-init-quirk;
 			tx-fifo-resize;
 			dr_mode = "otg";
-			maximum-speed = "super-speed-plus";
+			maximum-speed = "super-speed";
 			usb-role-switch;
 		};
 	};
 
 	dwc3_mem_region: dwc3_mem_region {
-	iommu-addresses = <&dwc3_0 0x0 0x0 0x0 0x90000000>,
-				<&dwc3_0 0x0 0xf0000000 0xffffffff 0x10000000>;
+		iommu-addresses = <&dwc3_0 0x0 0x0 0x0 0x90000000>,
+			<&dwc3_0 0x0 0xf0000000 0xffffffff 0x10000000>;
 	};
 
 	/* Generic eUSB2 Phy */
-	usb2_phy: phy@fe3000 {
+	usb2_phy: phy@88e3000 {
 		compatible = "qcom,usb-snps-eusb2-phy";
 		reg = <0x0 0x88e3000 0x0 0x154>,
 			<0x0 0x088e2000 0x0 0x4>,
@@ -111,12 +117,13 @@
 		#phy-cells = <0>;
 		resets = <&gcc GCC_QUSB2PHY_PRIM_BCR>;
 		reset-names = "phy_reset";
+
 		status = "disabled";
 	};
 
 	/* Generic QMP Phy */
-	usb3_phy: phy@fe8000 {
-		compatible = "qcom,sm8550-qmp-usb3-dp-phy";
+	usb3_phy: phy@88e8000 {
+		compatible = "qcom,coast-qmp-usb3-dp-phy";
 		reg = <0x0 0x88e8000 0x0 0x3000>;
 		reg-names = "qmp_phy_base";
 
@@ -146,6 +153,7 @@
 
 		vdda-phy-supply = <&L4B>;
 		vdda-pll-supply = <&L9B>;
+
 		status = "disabled";
 	};
 };

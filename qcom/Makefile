@@ -96,6 +96,7 @@ PEBBLE_BOARDS += \
 		pebble-cdp-overlay.dtbo \
 		pebble-cdp-ufs5-overlay.dtbo \
 		pebble-cdp-wcn7750-overlay.dtbo \
+		pebble-hdk-overlay.dtbo \
 		pebble-mtp-fig-overlay.dtbo \
 		pebble-mtp-harmonium-overlay.dtbo \
 		pebble-mtp-overlay.dtbo \
@@ -128,6 +129,7 @@ art-dtb-$(CONFIG_ARCH_PEBBLE) += \
 art-overlays-dtb-$(CONFIG_ARCH_PEBBLE) += $(PEBBLE_BOARDS) $(NOAPQ_PEBBLE_BOARDS) $(PEBBLE_BASE_DTB) $(PEBBLE_APQ_BASE_DTB)
 
 COAST_BASE_DTB += coast.dtb
+COAST_APQ_BASE_DTB += coastp.dtb
 
 COAST_BOARDS += \
 		coast-atp-overlay.dtbo \
@@ -149,8 +151,9 @@ NOAPQ_COAST_BOARDS += \
 		coast-rumi-overlay.dtbo
 
 art-dtb-$(CONFIG_ARCH_COAST) += \
-	$(call add-overlays, $(NOAPQ_COAST_BOARDS),$(COAST_BASE_DTB))
-art-overlays-dtb-$(CONFIG_ARCH_COAST) += $(NOAPQ_COAST_BOARDS) $(COAST_BASE_DTB)
+	$(call add-overlays, $(COAST_BOARDS) $(NOAPQ_COAST_BOARDS),$(COAST_BASE_DTB)) \
+	$(call add-overlays, $(COAST_BOARDS) $(APQ_COAST_BOARDS),$(COAST_APQ_BASE_DTB))
+art-overlays-dtb-$(CONFIG_ARCH_COAST) += $(COAST_BOARDS) $(NOAPQ_COAST_BOARDS) $(COAST_BASE_DTB) $(COAST_APQ_BASE_DTB)
 
 dtb-y += $(art-dtb-y) $(art-overlays-dtb-y)
 

@@ -95,3 +95,21 @@
 
 	status = "ok";
 };
+
+&qupv3_id_2 {
+	status = "okay";
+};
+
+&qup_uart13_tx {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&qup_uart13_rx {
+	drive-strength = <2>;
+	bias-disable;
+};
+
+&uart13 {
+	status = "okay";
+};
