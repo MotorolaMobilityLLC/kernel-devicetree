@@ -4118,6 +4118,7 @@
 #include "coast-dma-heaps.dtsi"
 #include "coast-usb.dtsi"
 #include "coast-walt.dtsi"
+#include "msm-rdbg.dtsi"
 
 &tlmm {
 	qup_i2c0_clk: qup_i2c0_clk-state {
