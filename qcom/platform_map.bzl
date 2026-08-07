@@ -18,6 +18,7 @@ _platform_map = {
         "dtbo_list": [
             # keep sorted
             {"name": "art-atp-overlay.dtbo"},
+            {"name": "art-atp-firewheel-overlay.dtbo"},
             {"name": "art-cdp-overlay.dtbo"},
             {"name": "art-cdp-peach-overlay.dtbo"},
             {"name": "art-cdp-firewheel-overlay.dtbo"},

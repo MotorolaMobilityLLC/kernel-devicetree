@@ -20,6 +20,7 @@ ART_APQ_BASE_DTB += artp.dtb artp-v2.dtb
 
 ART_BOARDS += \
 		art-atp-overlay.dtbo \
+		art-atp-firewheel-overlay.dtbo \
 		art-cdp-overlay.dtbo \
 		art-cdp-peach-overlay.dtbo \
 		art-cdp-firewheel-overlay.dtbo \

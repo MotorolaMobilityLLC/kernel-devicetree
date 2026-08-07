@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "art-atp-firewheel.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Art ATP + Firewheel";
+	compatible = "qcom,art-atp", "qcom,art", "qcom,artp-atp", "qcom,artp",
+			   "qcom,atp";
+	qcom,msm-id = <707 0x10000>, <707 0x20000>, <708 0x10000>, <708 0x20000>;
+	qcom,board-id = <0x20021 0x0>;
+};
