@@ -427,13 +427,54 @@
 	vdda-qref-supply = <&pmh0110_d_l4>;
 	vdda-qref-max-microamp = <277000>;
 
+	/*
+	 * CDP board-specific PHY tuning overrides.
+	 * Format: <device_id reg_offset tuning_val>
+	 * device_id = 0: apply for all UFS device vendors.
+	 */
+	qcom,ufs-phy-bsp-tuning =
+		/*  Enable broadcast to write both lanes */
+		<0 0x05C0 0x0A>, /* UFS_PHY_MULTI_LANE_CTRL1 */
+		<0 0x0100 0x28>, /* QSERDES_COM_CMN_IPTRIM */
+		<0 0x23F0 0x46>, /* QSERDES_L0_RX_MODE_RATE5_SA_B0 */
+		<0 0x23F4 0x0F>, /* QSERDES_L0_RX_MODE_RATE5_SA_B1 */
+		<0 0x2404 0x89>, /* QSERDES_L0_RX_MODE_RATE5_SA_B5 */
+		<0 0x241C 0x46>, /* QSERDES_L0_RX_MODE_RATE5_SB_B0 */
+		<0 0x2420 0x0F>, /* QSERDES_L0_RX_MODE_RATE5_SB_B1 */
+		<0 0x2430 0x89>, /* QSERDES_L0_RX_MODE_RATE5_SB_B5 */
+		<0 0x2444 0x98>, /* QSERDES_L0_RX_MODE_RATE5_SB_B10 */
+		<0 0x2544 0x27>, /* QSERDES_L0_EQ_RCF_CTRL_RATE5 */
+		<0 0x2578 0x03>, /* QSERDES_L0_IDATA_VTH_CAL_EOM_ERR_THRESH */
+		<0 0x257C 0xCD>, /* QSERDES_L0_IDATA_VTH_STAT_CAL_L3_THRESH1 */
+		<0 0x2580 0x0C>, /* QSERDES_L0_IDATA_VTH_STAT_CAL_L3_THRESH2 */
+		<0 0x2584 0x33>, /* QSERDES_L0_IDATA_VTH_STAT_CAL_L2_THRESH1 */
+		<0 0x2588 0x13>, /* QSERDES_L0_IDATA_VTH_STAT_CAL_L2_THRESH2 */
+		<0 0x258C 0xCD>, /* QSERDES_L0_IDATA_VTH_STAT_CAL_L1_THRESH1 */
+		<0 0x2590 0x2C>, /* QSERDES_L0_IDATA_VTH_STAT_CAL_L1_THRESH2 */
+		<0 0x2594 0x33>, /* QSERDES_L0_IDATA_VTH_STAT_CAL_L0_THRESH1 */
+		<0 0x2598 0x33>, /* QSERDES_L0_IDATA_VTH_STAT_CAL_L0_THRESH2 */
+		<0 0x2454 0x00>, /* QSERDES_L0_CTLE_POST_CAL_OFFSET_RATE_4_5 */
+		<0 0x3430 0x89>, /* QSERDES_L1_RX_MODE_RATE5_SB_B5 */
+		<0 0x3444 0x98>, /* QSERDES_L1_RX_MODE_RATE5_SB_B10 */
+		<0 0x3544 0x27>, /* QSERDES_L1_EQ_RCF_CTRL_RATE5 */
+		<0 0x05F4 0x0F>, /* UFS_PHY_TX_LARGE_AMP_DRV_LVL_HSG6 */
+		<0 0x0674 0x0B>, /* UFS_PHY_RX_HS_G6_SYNC_L0_L3_LENGTH_CAPABILITY */
+		<0 0x0678 0x0B>, /* UFS_PHY_RX_HS_G6_SYNC_L0_L1_L2_L3_LENGTH_CAPABILITY */
+		<0 0x0688 0x86>, /* UFS_PHY_RX_HS_G6_ADAPT_LENGTH_REFRESH_L0_L1_L2_L3_CAPABILITY */
+		<0 0x068C 0x86>, /* UFS_PHY_RX_HS_G6_ADAPT_LENGTH_INITIAL_L0_L1_L2_L3_CAPABILITY */
+
+		/*  Disable broadcast to write lane 1 only */
+		<0 0x05C0 0x02>, /* UFS_PHY_MULTI_LANE_CTRL1 */
+		<0 0x33F0 0x46>, /* QSERDES_L1_RX_MODE_RATE5_SA_B0 */
+		<0 0x33F4 0x0F>, /* QSERDES_L1_RX_MODE_RATE5_SA_B1 */
+		<0 0x341C 0x46>, /* QSERDES_L1_RX_MODE_RATE5_SB_B0 */
+		<0 0x3420 0x0F>, /* QSERDES_L1_RX_MODE_RATE5_SB_B1 */
+		<0 0x3454 0x00>; /* QSERDES_L1_CTLE_POST_CAL_OFFSET_RATE_4_5 */
+
 	status = "ok";
 };
 
 &ufshc_mem {
-	limit-tx-hs-gear = <5>;
-	limit-rx-hs-gear = <5>;
-
 	/* Initial HSG5 support for VCC/VCCQ */
 	vcc-supply = <&pmh0101_l9>;
 	vcc-max-microamp = <1200000>;

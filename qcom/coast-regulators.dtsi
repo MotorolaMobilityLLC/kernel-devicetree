@@ -169,7 +169,7 @@
 			regulator-name = "pmxr2230_bob1";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
 			regulator-min-microvolt = <2500000>;
-			regulator-max-microvolt = <4500000>;
+			regulator-max-microvolt = <4224000>;
 			qcom,init-voltage = <3296000>;
 		};
 	};
@@ -182,8 +182,8 @@
 		pmxr2230_s1: regulator-pmxr2230-s1 {
 			regulator-name = "pmxr2230_s1";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
-			regulator-min-microvolt = <1850000>;
-			regulator-max-microvolt = <2100000>;
+			regulator-min-microvolt = <1840000>;
+			regulator-max-microvolt = <2044000>;
 			qcom,init-voltage = <1856000>;
 		};
 	};
@@ -196,8 +196,8 @@
 		pmxr2230_s2: regulator-pmxr2230-s2 {
 			regulator-name = "pmxr2230_s2";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
-			regulator-min-microvolt = <975000>;
-			regulator-max-microvolt = <2100000>;
+			regulator-min-microvolt = <1240000>;
+			regulator-max-microvolt = <1408000>;
 			qcom,init-voltage = <1256000>;
 		};
 	};
@@ -210,8 +210,8 @@
 		pmxr2230_s3: regulator-pmxr2230-s3 {
 			regulator-name = "pmxr2230_s3";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
-			regulator-min-microvolt = <375000>;
-			regulator-max-microvolt = <2744000>;
+			regulator-min-microvolt = <936000>;
+			regulator-max-microvolt = <1040000>;
 			qcom,init-voltage = <952000>;
 		};
 	};
@@ -225,7 +225,7 @@
 			regulator-name = "pmxr2230_s4";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
 			regulator-min-microvolt = <2156000>;
-			regulator-max-microvolt = <2700000>;
+			regulator-max-microvolt = <2608000>;
 			qcom,init-voltage = <2156000>;
 		};
 	};
@@ -337,7 +337,7 @@
 		pmxr2230_l7: regulator-pmxr2230-l7 {
 			regulator-name = "pmxr2230_l7";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
-			regulator-min-microvolt = <1050000>;
+			regulator-min-microvolt = <1800000>;
 			regulator-max-microvolt = <2000000>;
 			qcom,init-voltage = <1800000>;
 			qcom,init-mode = <RPMH_REGULATOR_MODE_HPM>;
@@ -660,7 +660,7 @@
 		pm_v6_d_l1: regulator-pm-v6-d-l1 {
 			regulator-name = "pm_v6_d_l1";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
-			regulator-min-microvolt = <1000000>;
+			regulator-min-microvolt = <1200000>;
 			regulator-max-microvolt = <1980000>;
 			qcom,init-voltage = <1200000>;
 			qcom,init-mode = <RPMH_REGULATOR_MODE_HPM>;
@@ -679,9 +679,9 @@
 		pm_v6_d_l2: regulator-pm-v6-d-l2 {
 			regulator-name = "pm_v6_d_l2";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
-			regulator-min-microvolt = <712000>;
+			regulator-min-microvolt = <400000>;
 			regulator-max-microvolt = <868000>;
-			qcom,init-voltage = <712000>;
+			qcom,init-voltage = <400000>;
 			qcom,init-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};
 	};
@@ -716,9 +716,9 @@
 		pmr735b_l1: regulator-pmr735b-l1 {
 			regulator-name = "pmr735b_l1";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
-			regulator-min-microvolt = <806000>;
+			regulator-min-microvolt = <488000>;
 			regulator-max-microvolt = <912000>;
-			qcom,init-voltage = <806000>;
+			qcom,init-voltage = <488000>;
 			qcom,init-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};
 	};
@@ -806,6 +806,7 @@
 		qcom,supported-modes = <RPMH_REGULATOR_MODE_LPM
 					RPMH_REGULATOR_MODE_HPM>;
 		qcom,mode-threshold-currents = <0 30000>;
+		status = "disabled";
 
 		L6F: L6F_E0:
 		pmr735b_l6: regulator-pmr735b-l6 {
@@ -830,9 +831,9 @@
 		pmr735b_l7: regulator-pmr735b-l7 {
 			regulator-name = "pmr735b_l7";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
-			regulator-min-microvolt = <866000>;
+			regulator-min-microvolt = <831000>;
 			regulator-max-microvolt = <931000>;
-			qcom,init-voltage = <866000>;
+			qcom,init-voltage = <831000>;
 			qcom,init-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};
 	};
@@ -849,9 +850,9 @@
 		pmr735b_l8: regulator-pmr735b-l8 {
 			regulator-name = "pmr735b_l8";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
-			regulator-min-microvolt = <751000>;
+			regulator-min-microvolt = <713000>;
 			regulator-max-microvolt = <824000>;
-			qcom,init-voltage = <751000>;
+			qcom,init-voltage = <713000>;
 			qcom,init-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};
 	};
@@ -926,7 +927,7 @@
 			regulator-name = "pmr735b_l12";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
 			regulator-min-microvolt = <1100000>;
-			regulator-max-microvolt = <1304000>;
+			regulator-max-microvolt = <1200000>;
 			qcom,init-voltage = <1200000>;
 			qcom,init-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};
@@ -991,9 +992,9 @@
 		pm_v6_g_l2: regulator-pm-v6-g-l2 {
 			regulator-name = "pm_v6_g_l2";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
-			regulator-min-microvolt = <1620000>;
+			regulator-min-microvolt = <1080000>;
 			regulator-max-microvolt = <2000000>;
-			qcom,init-voltage = <1620000>;
+			qcom,init-voltage = <1080000>;
 			qcom,init-mode = <RPMH_REGULATOR_MODE_HPM>;
 		};
 	};
@@ -1017,13 +1018,27 @@
 		};
 	};
 
+	rpmh-regulator-s1i-e0 {
+		compatible = "qcom,rpmh-vrm-regulator";
+		qcom,resource-name = "S1I_E0";
+
+		S1I: S1I_E0:
+			pmg1110_i_s1: regulator-pmg1110-i-s1 {
+			regulator-name = "pmg1110_i_s1";
+			qcom,set = <RPMH_REGULATOR_SET_ALL>;
+			regulator-min-microvolt = <516000>;
+			regulator-max-microvolt = <1352000>;
+			qcom,init-voltage = <700000>;
+		};
+	};
+
 	rpmh-regulator-s1j-e0 {
 		compatible = "qcom,rpmh-vrm-regulator";
 		qcom,resource-name = "S1J_E0";
 
 		S1J: S1J_E0:
-		pmg1110_s1: regulator-pmg1110-s1 {
-			regulator-name = "pmg1110_s1";
+		pmg1110_j_s1: regulator-pmg1110-j-s1 {
+			regulator-name = "pmg1110_j_s1";
 			qcom,set = <RPMH_REGULATOR_SET_ALL>;
 			regulator-min-microvolt = <700000>;
 			regulator-max-microvolt = <1352000>;

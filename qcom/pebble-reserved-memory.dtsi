@@ -155,19 +155,24 @@
 		reg = <0x0 0x82b00000 0x0 0x360000>;
 	};
 
-	mpss_crashdump_overlay_mem: mpss_crashdump_overlay_region@82f00000 {
+	dsm_partition_1_mem: dsm_partition_1_region@83500000 {
 		no-map;
-		reg = <0x0 0x82f00000 0x0 0xf00000>;
+		reg = <0x0 0x83500000 0x0 0x5180000>;
 	};
 
-	mpss_mem: mpss_region@87600000 {
+	dsm_partition_2_mem: dsm_partition_2_region@88680000 {
 		no-map;
-		reg = <0x0 0x87600000 0x0 0x10400000>;
+		reg = <0x0 0x88680000 0x0 0x1700000>;
 	};
 
-	q6_mpss_dtb_mem: q6_mpss_dtb_region@97a00000 {
+	mpss_mem: mpss_region@89e00000 {
 		no-map;
-		reg = <0x0 0x97a00000 0x0 0x80000>;
+		reg = <0x0 0x89e00000 0x0 0xe600000>;
+	};
+
+	q6_mpss_dtb_mem: q6_mpss_dtb_region@98400000 {
+		no-map;
+		reg = <0x0 0x98400000 0x0 0x80000>;
 	};
 
 	ipa_fw_mem: ipa_fw_region@99580000 {
@@ -268,14 +273,9 @@
 		reg = <0x0 0xb8600000 0x0 0xc00000>;
 	};
 
-	dsm_partition_1_mem: dsm_partition_1_region@bd500000 {
+	mpss_crashdump_overlay_mem: mpss_crashdump_overlay_region@bd500000 {
 		no-map;
-		reg = <0x0 0xbd500000 0x0 0x5180000>;
-	};
-
-	dsm_partition_2_mem: dsm_partition_2_region@c2680000 {
-		no-map;
-		reg = <0x0 0xc2680000 0x0 0x1700000>;
+		reg = <0x0 0xbd500000 0x0 0xf00000>;
 	};
 
 	hypervisor_extended_heap_mem: hypervisor_extended_heap_region@c3dd0000 {
@@ -295,11 +295,6 @@
 	global_sync_mem: global_sync_region@d7a00000 {
 		no-map;
 		reg = <0x0 0xd7a00000 0x0 0x200000>;
-	};
-
-	fastrpc_ipcmem_mem: fastrpc_ipcmem_region@d7c00000 {
-		no-map;
-		reg = <0x0 0xd7c00000 0x0 0x100000>;
 	};
 
 	tz_merged_mem: tz_merged_region@d8000000 {
@@ -330,6 +325,10 @@
 		size = <0x0 0x800000>;
 	};
 
+	/* remove display_buffer_region carveout from memory map
+	 * This is not consistent with specified regions but need to update
+	 * to allow display team to use splash region as below
+	 */
 	splash_memory: splash_region {
 		reg = <0x0 0xF8C60000 0x0 0x02B00000>;
 		label = "cont_splash_region";

@@ -101,6 +101,8 @@ properties:
       - qcom,coast-cdsp-pas
       - qcom,coast-modem-pas
       - qcom,coast-soccp-pas
+      - qcom,coast-qca6750-wpss-pas
+      - qcom,coast-wcn7750-wpss-pas
 
   reg:
     maxItems: 1

@@ -38,7 +38,7 @@
 	memory@38000000 { device_type = "memory"; reg = <0x0 0x38000000 0x0 0x200000>; };
 
 	chosen: chosen {
-		bootargs = "android_arch_task_struct_size=512 loglevel=6 log_buf_len=512K cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc kpti=0 swiotlb=0 loop.max_part=7 fw_devlink.strict=1 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 disable_dma32=on cgroup_disable=pressure printk.console_no_auto_verbose=1 sysctl.kernel.panic_on_rcu_stall=1 ftrace_dump_on_oops restrict_cma_redirect=false pcie_ports=compat pci-msm-drv.pcie_sm_regs=0x1d07000,0x1040,0x1048,0x3000,0x2 irqaffinity=0-1 can.stats_timer=0 qcom_ice.use_wrapped_keys=1";
+		bootargs = "android_arch_task_struct_size=512 loglevel=6 log_buf_len=512K cpufreq.default_governor=performance sysctl.kernel.sched_pelt_multiplier=4 no-steal-acc kpti=0 swiotlb=0 loop.max_part=7 fw_devlink.strict=1 kasan=off rcupdate.rcu_expedited=1 rcu_nocbs=0-7 disable_dma32=on cgroup_disable=pressure printk.console_no_auto_verbose=1 sysctl.kernel.panic_on_rcu_stall=1 ftrace_dump_on_oops restrict_cma_redirect=false pcie_ports=compat pci-msm-drv.pcie_sm_regs=0x1d07000,0x1040,0x1048,0x3000,0x2 irqaffinity=0-1 can.stats_timer=0 qcom_ice.use_wrapped_keys=1 memblock_memsize=procfs";
 		stdout-path = "/soc/geniqup@ac0000/serial@a9c000:115200n8";
 	};
 
@@ -365,6 +365,30 @@
 			#power-domain-cells = <0>;
 			domain-idle-states = <&CLUSTER_PWR_DN &APSS_OFF>;
 		};
+	};
+
+	slimbam: bamdma@7404000 {
+		compatible = "qcom,bam-v1.7.0";
+		reg = <0x0 0x7404000 0x0 0x20000>, <0x0 0x68ff000 0x0 0x1000>;
+		reg-names = "bam", "bam_remote_mem";
+		interrupts = <GIC_ESPI 228 IRQ_TYPE_LEVEL_HIGH>;
+		num-channels  = <31>;
+		#dma-cells = <1>;
+		qcom,controlled-remotely;
+		qcom,ee = <1>;
+		qcom,num-ees = <2>;
+	};
+
+	slim_msm: slim@7440000 {
+		compatible = "qcom,slim-ngd-v1.5.0";
+		reg = <0x0 0x7440000 0x0 0x2c000>, <0x0 0x68fe000 0x0 0x1000>;
+		reg-names = "ctrl", "slimbus_remote_mem";
+		interrupts = <GIC_ESPI 227 IRQ_TYPE_LEVEL_HIGH>;
+		dmas = <&slimbam 3>, <&slimbam 4>;
+		dma-names = "rx", "tx";
+		#address-cells = <1>;
+		#size-cells = <0>;
+		status = "disabled";
 	};
 
 	gpi_dma1: dma-controller@a00000 {
@@ -6159,7 +6183,7 @@
 				 /bits/ 64 <0>,
 				 /bits/ 64 <0>,
 				 /bits/ 64 <403000000>,
-				 /bits/ 64 <403000000>,
+				 /bits/ 64 <450000000>,
 				 /bits/ 64 <0>,
 				 /bits/ 64 <0>,
 				 /bits/ 64 <0>,
@@ -6813,12 +6837,23 @@
 		cap-based-alloc-and-pwr-collapse;
 		qcom,sct-initialized;
 		ranges;
+
+		scid_heuristics {
+			compatible = "qcom,scid-heuristics";
+			qcom,heuristics-scid = <28>;
+			/* Need to update different value for V2 device */
+			qcom,freq-threshold-idx = <1123200>, <1123200>, <1123200>, <1140480>,
+					<1140480>, <1140480>, <1416960>, <1416960>;
+			qcom,frequency-threshold-residency = <1500>, <1500>, <1500>, <1500>,
+					<1500>, <1500>, <1500>, <1500>;
+			qcom,scid-heuristics-enabled;
+		};
 	};
 
 	slc_perfmon: qcom,slc_perfmon {
 		compatible = "qcom,slc-perfmon";
 		/* Use mpam memory with the offset of 512B and size of 512B */
-		reg = <0x0 0x1d83a800 0x0 0x800>,
+		reg = <0x0 0x18b6f000 0x0 0x800>,
 			<0x0 0x31800000 0x0 0x60000>, <0x0 0x32800000 0x0 0x60000>,
 			<0x0 0x31C00000 0x0 0x60000>, <0x0 0x32C00000 0x0 0x60000>,
 			<0x0 0x34800000 0x0 0x60000>;
@@ -7163,7 +7198,6 @@
 		power-domains = <&CLUSTER_PD>;
 		qcom,pred-prem-cnt = <2>;
 		qcom,sample-invalid-time = <40000000>;
-		qcom,use-cluster-bias-timer;
 	};
 
 	sram@c30f000 {
@@ -7760,12 +7794,12 @@
 	thermal_zones: thermal-zones {
 	};
 
-	cpucp_sram: cpucp-sram@0x1d838000 {
+	cpucp_sram: cpucp-sram@0x18b4e000 {
 		#address-cells = <1>;
 		#size-cells = <1>;
 		compatible = "mmio-sram";
-		reg = <0x0 0x1d838000 0x0 0x400>;
-		ranges = <0 0x0 0x1d838000 0x400>;
+		reg = <0x0 0x18b4e000 0x0 0x400>;
+		ranges = <0 0x0 0x18b4e000 0x400>;
 
 		cpucp_tx: scmi-shmem@0 {
 			compatible = "arm,scmi-shmem";
@@ -7879,7 +7913,7 @@
 
 	cpu_mpam: qcom,cpu_mpam {
 		compatible = "qcom,cpu-mpam";
-		reg = <0x0 0x1d83a000 0x0 0x400>;
+		reg = <0x0 0x18b6e800 0x0 0x400>;
 		reg-names = "mon-base";
 
 		L2 {
@@ -7890,7 +7924,7 @@
 
 	noc_bw_mpam: qcom,noc_bw_mpam {
 		compatible = "qcom,platform-mpam";
-		reg = <0x0 0x1d83a400 0x0 0x400>;
+		reg = <0x0 0x18b6ec00 0x0 0x400>;
 		reg-names = "mon-base";
 		qcom,msc-id = <2>;
 		qcom,msc-name = "noc_bw";
@@ -7925,7 +7959,7 @@
 
 		qcom-slc-mpam@1d83a800 {
 			compatible = "qcom,slc-mpam";
-			reg = <0x1d83a800 0x800>;
+			reg = <0x18b6f000 0x800>;
 			reg-names = "mon-base";
 			qcom,msc-id = <2>;
 			qcom,msc-name = "slc";
@@ -8059,6 +8093,18 @@
 				interconnects = <&mc_virt MASTER_LLCC
 						 &mc_virt SLAVE_EBI1>;
 			};
+		};
+
+		qcom_l2_cls0_dcvs_hw: l2_cls0 {
+			compatible = "qcom,dcvs-hw";
+			qcom,dcvs-hw-type = <5>;
+			qcom,dummy-hw;
+		};
+
+		qcom_l2_cls1_dcvs_hw: l2_cls1 {
+			compatible = "qcom,dcvs-hw";
+			qcom,dcvs-hw-type = <6>;
+			qcom,dummy-hw;
 		};
 	};
 
@@ -8257,6 +8303,18 @@
 						< 4435200 1 >;
 			};
 		};
+
+		l2_cls0 {
+			compatible = "qcom,memlat-grp";
+			qcom,target-dev = <&qcom_l2_cls0_dcvs_hw>;
+			qcom,dummy-grp;
+		};
+
+		l2_cls1 {
+			compatible = "qcom,memlat-grp";
+			qcom,target-dev = <&qcom_l2_cls1_dcvs_hw>;
+			qcom,dummy-grp;
+		};
 	};
 
 	bwmon_llcc: qcom,bwmon-llcc@310B7400 {
@@ -8442,22 +8500,32 @@
 
 	qecp_mem: qecp_region@82b00000 {
 		no-map;
-		reg = <0x0 0x82b00000 0x0 0x360000>;
+		reg = <0x0 0x82b00000 0x0 0x300000>;
 	};
 
-	mpss_crashdump_overlay_mem: mpss_crashdump_overlay_region@82f00000 {
+	qecp_tags_mem: qecp_tags_region@82e00000 {
 		no-map;
-		reg = <0x0 0x82f00000 0x0 0xf00000>;
+		reg = <0x0 0x82e00000 0x0 0x60000>;
 	};
 
-	mpss_mem: mpss_region@87600000 {
+	dsm_partition_1_mem: dsm_partition_1_region@83500000 {
 		no-map;
-		reg = <0x0 0x87600000 0x0 0x10400000>;
+		reg = <0x0 0x83500000 0x0 0x5180000>;
 	};
 
-	q6_mpss_dtb_mem: q6_mpss_dtb_region@97a00000 {
+	dsm_partition_2_mem: dsm_partition_2_region@88680000 {
 		no-map;
-		reg = <0x0 0x97a00000 0x0 0x80000>;
+		reg = <0x0 0x88680000 0x0 0x1700000>;
+	};
+
+	mpss_mem: mpss_region@89e00000 {
+		no-map;
+		reg = <0x0 0x89e00000 0x0 0xe600000>;
+	};
+
+	q6_mpss_dtb_mem: q6_mpss_dtb_region@98400000 {
+		no-map;
+		reg = <0x0 0x98400000 0x0 0x80000>;
 	};
 
 	ipa_fw_mem: ipa_fw_region@99580000 {
@@ -8540,19 +8608,14 @@
 		reg = <0x0 0xbd400000 0x0 0x100000>;
 	};
 
-	dsm_partition_1_mem: dsm_partition_1_region@bd500000 {
-		no-map;
-		reg = <0x0 0xbd500000 0x0 0x5180000>;
-	};
-
-	dsm_partition_2_mem: dsm_partition_2_region@c2680000 {
-		no-map;
-		reg = <0x0 0xc2680000 0x0 0x1700000>;
-	};
-
 	hypervisor_extended_heap_mem: hypervisor_extended_heap_region@c42e0000 {
 		no-map;
 		reg = <0x0 0xc42e0000 0x0 0x400000>;
+	};
+
+	mpss_crashdump_overlay_mem: mpss_crashdump_overlay_region@bd500000 {
+		no-map;
+		reg = <0x0 0xbd500000 0x0 0xf00000>;
 	};
 
 	/* UEFI region at 0xC4800000 is reclaimed by Linux */
@@ -8727,6 +8790,7 @@
 		compatible = "qcom,wcd939x-i2c";
 		reg = <0xe>;
 		vdd-usb-cp-supply = <&L15B>;
+		wcd-usb-sbu-compliance;
 	};
 };
 

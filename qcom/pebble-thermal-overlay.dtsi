@@ -115,9 +115,15 @@
 		cooling-maps {
 			pmh0110_cpu-1 {
 				trip = <&pmh0110_g_trip0>;
-				cooling-device = <&cpu1_pause 0 1>,
-					<&cpu2_pause 0 1>,
-					<&APC2_MX_CX_PAUSE 0 1>;
+				cooling-device = <&cpu3_pause 0 1>;
+			};
+
+			pmh0110_cpu-2 {
+				trip = <&pmh0110_g_trip1>;
+				cooling-device = <&cpu4_pause 0 1>,
+					<&cpu5_pause 0 1>,
+					<&CPU0 0 THERMAL_NO_LIMIT>,
+					<&cpu2_pause 0 1>;
 			};
 		};
 	};
@@ -141,13 +147,13 @@
 			};
 
 			trip_config0: trip-config0 {
-				temperature = <78000>;
+				temperature = <85000>;
 				hysteresis = <8000>;
 				type = "passive";
 			};
 
 			trip_config1: trip-config1 {
-				temperature = <80000>;
+				temperature = <95000>;
 				hysteresis = <10000>;
 				type = "passive";
 			};
@@ -174,8 +180,10 @@
 		cooling-maps {
 			therm_cdev0 {
 				trip = <&trip_config0>;
-				cooling-device = <&APC1_MX_CX_PAUSE 1 1
-					&APC0_MX_CX_PAUSE 1 1
+				cooling-device = <&CPU0 0 THERMAL_NO_LIMIT
+					&CPU3 0 THERMAL_NO_LIMIT
+					&CPU6 0 THERMAL_NO_LIMIT
+					&cpu7_pause 0 1
 					&cdsp_sw 5 THERMAL_NO_LIMIT
 					&msm_gpu 5 THERMAL_NO_LIMIT>;
 			};
