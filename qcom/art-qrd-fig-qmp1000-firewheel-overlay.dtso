@@ -7,6 +7,7 @@
 /plugin/;
 
 #include "art-qrd-fig-qmp1000-firewheel.dtsi"
+#include "art-pcie-firewheel.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. Art QRD + Fig + ST54L + QMP1000 + Pandeiro + 2s battery + Pictor - uWIDE - FPS + Firewheel";
