@@ -67,3 +67,30 @@
 	qcom,wireless-fw-name = "cps4059.bin";
 };
 
+&spmi1_bus {
+	qcom,pmd802x@4 {
+		status = "disabled";
+	};
+
+	qcom,pm8010@c {
+		status = "disabled";
+	};
+
+	qcom,pm8010@d {
+		status = "disabled";
+	};
+};
+
+&spmi_debug_bus_1 {
+	pmd802x@4 {
+		status = "disabled";
+	};
+
+	pm8010@c {
+		status = "disabled";
+	};
+
+	pm8010@d {
+		status = "disabled";
+	};
+};
