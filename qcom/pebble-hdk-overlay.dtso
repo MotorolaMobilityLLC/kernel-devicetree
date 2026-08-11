@@ -14,3 +14,77 @@
 	qcom,msm-id = <735 0x10000>, <735 0x10001>, <741 0x10000>, <741 0x10001>, <793 0x10000>, <794 0x10000>;
 	qcom,board-id = <0x1001f 0x0>;
 };
+
+/* ===== SE2 QSPI pinctrl: GPIO40/41/42/43/130/131 ===== */
+&tlmm {
+	/* Data / clk / CS lines for QSPI on SE2 */
+	qup_qspi2_io0: qup_qspi2-io0-state {		/* IO0 */
+		pins = "gpio41";
+		function = "qup1_se2_l1";
+		drive-strength = <6>;
+		bias-disable;
+	};
+
+	qup_qspi2_io1: qup_qspi2-io1-state {		/* IO1 */
+		pins = "gpio40";
+		function = "qup1_se2_l0";
+		drive-strength = <6>;
+		bias-disable;
+	};
+
+	qup_qspi2_clk: qup_qspi2-clk-state {		/* CLK */
+		pins = "gpio42";
+		function = "qup1_se2_l2";
+		drive-strength = <6>;
+		bias-disable;
+	};
+
+	qup_qspi2_cs0: qup_qspi2-cs0-state {		/* CS0 */
+		pins = "gpio43";
+		function = "qup1_se2_l3";
+		drive-strength = <6>;
+		bias-disable;
+	};
+
+	qup_qspi2_io2: qup_qspi2-io2-state {		/* IO2 */
+		pins = "gpio130";
+		function = "qup1_se2_l4";
+		drive-strength = <6>;
+		bias-disable;
+	};
+
+	qup_qspi2_io3: qup_qspi2-io3-state {		/* IO3 */
+		pins = "gpio131";
+		function = "qup1_se2_l5";
+		drive-strength = <6>;
+		bias-disable;
+	};
+
+	qup_qspi2_sleep: qup_qspi2-sleep-state {
+		pins = "gpio40", "gpio41", "gpio42", "gpio43",
+		       "gpio130", "gpio131";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-disable;
+	};
+};
+
+/* ===== SE2 controller: switch to QSPI + enable ===== */
+&spi2 {
+	compatible = "qcom,geni-qspi";		/* switch from geni-spi to geni-qspi */
+	pinctrl-names = "default", "sleep";
+	pinctrl-0 = <&qup_qspi2_io0>, <&qup_qspi2_io1>,
+		    <&qup_qspi2_clk>, <&qup_qspi2_cs0>,
+		    <&qup_qspi2_io2>, <&qup_qspi2_io3>;
+	pinctrl-1 = <&qup_qspi2_sleep>;
+	status = "okay";
+
+	/* flash: CS0 */
+	flash@0 {
+		compatible = "jedec,spi-nor";
+		reg = <0>;
+		spi-max-frequency = <50000000>;
+		spi-tx-bus-width = <4>;
+		spi-rx-bus-width = <4>;
+	};
+};
