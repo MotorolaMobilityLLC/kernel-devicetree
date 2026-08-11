@@ -39,11 +39,10 @@
 		size = <0x0 0x1400000>;
 	};
 
-	/*
-	 * hyp_tags_mem is dynamically removed from the RAM
-	 * partition tables before boot occurs. Size of region
-	 * varies.
-	 */
+	tags_81480000_mem: tags@81480000 {
+		reg = <0x0 0x81480000 0x0 0x580000>;
+		no-map;
+	};
 
 	xbl_dtlog_mem: xbl_dtlog_region@81a00000 {
 		no-map;
@@ -76,7 +75,10 @@
 		reg = <0x0 0x81ce0000 0x0 0x4000>;
 	};
 
-	/* UEFI region at 0x81ce4000 is reclaimed by Linux */
+	uefi_log_mem: uefi_log@81ce4000 {
+		reg = <0x0 0x81ce4000 0x0 0x10000>;
+		no-map;
+	};
 
 	/* secdata region at 0x81cf4000 can be reused by apps */
 
@@ -261,7 +263,10 @@
 		reg = <0x0 0xc3dd0000 0x0 0x800000>;
 	};
 
-	/* UEFI region at 0xc4800000 is reclaimed by Linux */
+	tags_c45d0000_mem: tags@c45d0000 {
+		reg = <0x0 0xc45d0000 0x0 0x230000>;
+		no-map;
+	};
 
 	/* Linux kernel image is loaded at 0xc7800000 */
 
@@ -308,6 +313,11 @@
 	qtee_mem: qtee_region@d825d000 {
 		no-map;
 		reg = <0x0 0xd825d000 0x0 0x5a3000>;
+	};
+
+	tatags_mem: tatags@d8800000 {
+		reg = <0x0 0xd8800000 0x0 0x75a0000>;
+		no-map;
 	};
 
 	/* vm_kernel_memoem_configurable_mem was split into trust_ui_vm_mem & oem_vm_mem below */
