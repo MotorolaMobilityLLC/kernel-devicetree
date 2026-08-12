@@ -15,3 +15,29 @@
 	qcom,msm-id = <761 0x10000>, <797 0x10000>;
 	qcom,board-id = <0x30108 0x0>;
 };
+
+&ufshc_mem {
+	vcc-supply = <&L12B_E0>;
+	vcc-max-microamp = <800000>;
+
+	vccq2-supply = <&L3G_E0>;
+	vccq2-max-microamp = <750000>;
+
+	qcom,vccq2-parent-supply = <&S2B_E0>;
+	qcom,vccq2-parent-max-microamp = <750000>;
+
+	qcom,vccq2-proxy-vote-supply = <&L3G_E0>;
+	qcom,vccq2-proxy-vote-max-microamp = <750000>;
+};
+
+&L3G {
+	regulator-min-microvolt = <1700000>;
+	regulator-max-microvolt = <1950000>;
+	qcom,init-voltage = <1800000>;
+};
+
+&L12B_E0 {
+	regulator-min-microvolt = <2400000>;
+	regulator-max-microvolt = <3300000>;
+	qcom,init-voltage = <2952000>;
+};
