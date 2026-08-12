@@ -7004,6 +7004,11 @@
 			compatible = "qcom,msm-imem-reset-trigger-id";
 			reg = <0xbe4 0x4>;
 		};
+
+		edl-cookie@ff0 {
+			compatible = "qcom,msm-imem-edl-cookie";
+			reg = <0xff0 0x4>;
+		};
 	};
 
 	cpu_pmu: cpu-pmu {
