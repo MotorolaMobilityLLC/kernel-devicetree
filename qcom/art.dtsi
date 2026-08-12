@@ -418,6 +418,16 @@
 		status = "disabled";
 	};
 
+	/*
+	 * Restrict QUP1 SE DMA IOVA to the 256MB window [0x40000000, 0x4fffffff],
+	 * Without memory-region, missing iommu-addresses defaults to full 4GB and
+	 * fastmap prepopulates ~8MB SecPageTables per QUP.
+	 */
+	qup1_se_iommu_region: qup1_se_iommu_region {
+		iommu-addresses = <&qupv3_id_1 0x0 0x0 0x0 0x40000000>,
+				   <&qupv3_id_1 0x0 0x50000000 0xffffffff 0xb0000000>;
+	};
+
 	qupv3_id_1: geniqup@ac0000 {
 		compatible = "qcom,geni-se-qup";
 		reg = <0x0 0xac0000 0x0 0x2000>;
@@ -429,6 +439,7 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
+		memory-region = <&qup1_se_iommu_region>;
 		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 		dma-coherent;
@@ -1108,6 +1119,14 @@
 		status = "disabled";
 	};
 
+	/*
+	 * Restrict QUP2 SE DMA IOVA to [0x40000000, 0x4fffffff].
+	 */
+	qup2_se_iommu_region: qup2_se_iommu_region {
+		iommu-addresses = <&qupv3_id_2 0x0 0x0 0x0 0x40000000>,
+				   <&qupv3_id_2 0x0 0x50000000 0xffffffff 0xb0000000>;
+	};
+
 	qupv3_id_2: geniqup@8c0000 {
 		compatible = "qcom,geni-se-qup";
 		reg = <0x0 0x8c0000 0x0 0x2000>;
@@ -1119,6 +1138,7 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
+		memory-region = <&qup2_se_iommu_region>;
 		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 		dma-coherent;
@@ -1546,6 +1566,14 @@
 		status = "disabled";
 	};
 
+	/*
+	 * Restrict QUP3 SE DMA IOVA to [0x40000000, 0x4fffffff].
+	 */
+	qup3_se_iommu_region: qup3_se_iommu_region {
+		iommu-addresses = <&qupv3_id_3 0x0 0x0 0x0 0x40000000>,
+				   <&qupv3_id_3 0x0 0x50000000 0xffffffff 0xb0000000>;
+	};
+
 	qupv3_id_3: geniqup@19c0000 {
 		compatible = "qcom,geni-se-qup";
 		reg = <0x0 0x19c0000 0x0 0x2000>;
@@ -1557,6 +1585,7 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
+		memory-region = <&qup3_se_iommu_region>;
 		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 		dma-coherent;
@@ -2092,6 +2121,14 @@
 		status = "disabled";
 	};
 
+	/*
+	 * Restrict QUP4 SE DMA IOVA to [0x40000000, 0x4fffffff].
+	 */
+	qup4_se_iommu_region: qup4_se_iommu_region {
+		iommu-addresses = <&qupv3_id_4 0x0 0x0 0x0 0x40000000>,
+				   <&qupv3_id_4 0x0 0x50000000 0xffffffff 0xb0000000>;
+	};
+
 	qupv3_id_4: geniqup@1ac0000 {
 		compatible = "qcom,geni-se-qup";
 		reg = <0x0 0x1ac0000 0x0 0x2000>;
@@ -2103,6 +2140,7 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
+		memory-region = <&qup4_se_iommu_region>;
 		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 		dma-coherent;
