@@ -8362,10 +8362,10 @@
 		qcom,target-dev = <&qcom_ddr_dcvs_hw>;
 	};
 
-	qcom,cache-allocation@1d83a400 {
+	qcom,cache-allocation {
 		compatible = "qcom,cache-allocation-art";
-		reg = <0x0 0x1d83a400 0x0 0x400>, <0x0 0x1d83a000 0x0 0x400>;
-		reg-names = "mon-base", "cpu-mon-base";
+		reg = <0x0 0x18b6e800 0x0 0x400>;
+		reg-names = "cpu-mon-base";
 		qcom,cluster-num = <1>;
 		qcom,slc-size-kb = <8192>;
 		qcom,devfreq = <&msm_gpu>;
