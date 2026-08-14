@@ -7,6 +7,7 @@
 /plugin/;
 
 #include "pebble-cdp-firewheel.dtsi"
+#include "pebble-pcie-firewheel.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. Pebble CDP + Fig + Firewheel";
