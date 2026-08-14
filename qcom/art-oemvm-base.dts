@@ -23,7 +23,7 @@
 
 	memory {
 		device_type = "memory";
-		reg = <0x00 0x80000000 0x00 0x4e00000>;
+		reg = <0x00 0x80000000 0x00 0x4400000>;
 	};
 
 	reserved-memory {
@@ -31,8 +31,8 @@
 		#size-cells = <0x02>;
 		ranges;
 
-		restricted_dma_reserved@84c00000 {
-			reg = <0x00 0x84c00000 0x00 0x200000>;
+		restricted_dma_reserved@84000000 {
+			reg = <0x00 0x84000000 0x00 0x400000>;
 			phandle = <0x02>;
 			compatible = "restricted-dma-pool";
 			alignment = <0x00 0x1000>;
@@ -133,6 +133,19 @@
 		};
 
 		vdevices {
+			shm-1 {
+				vdevice-type = "shm";
+				peer-default;
+				dma_base = <0x00 0x00>;
+
+				memory {
+					optional;
+					label = <0x01>;
+					#address-cells = <0x02>;
+					base = <0x00 0x84000000>;
+				};
+			};
+
 			bell-f {
 				vdevice-type = "doorbell";
 				generate = "/hypervisor/bell-f";
