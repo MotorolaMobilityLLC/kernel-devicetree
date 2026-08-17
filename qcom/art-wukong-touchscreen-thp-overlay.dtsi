@@ -42,6 +42,31 @@
 	};
 };
 
+&qup_spi19_miso {
+	drive-strength = <6>; // 6mA drive strength to support high-speed SPI transfer
+	bias-disable; // Disable pull-up/pull-down resistors
+};
+
+&qup_spi19_mosi {
+	drive-strength = <6>; // 6mA drive strength to support high-speed SPI transfer
+	bias-disable; // Disable pull-up/pull-down resistors
+};
+
+&qup_spi19_clk {
+	drive-strength = <6>; // 6mA drive strength to support high-speed SPI transfer
+	bias-disable; // Disable pull-up/pull-down resistors
+};
+
+&qup_spi19_cs {
+	drive-strength = <6>; // 6mA drive strength to support high-speed SPI transfer
+	bias-disable; // Disable pull-up/pull-down resistors
+};
+
+&qup_spi19_sleep {
+	drive-strength = <2>; // 2mA drive strength for lower power in sleep state
+	bias-disable; // Disable pull-up/pull-down resistors
+};
+
 &spi19 {
 	#address-cells = <1>;
 	#size-cells = <0>;
@@ -55,7 +80,7 @@
 
 		spi-mode = <0>;
 		bits-per-word = <8>;
-		spi-max-frequency = <30000000>;
+		spi-max-frequency = <20000000>; // Max 20MHz clock frequency when SPI I/O voltage is 1.2V for stability
 		chip-type = <2>; // 1: 9897 2: 9916 3: 9966
 		specified-chip-name = "GT9926";
 
