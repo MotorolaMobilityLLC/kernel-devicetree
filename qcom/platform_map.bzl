@@ -99,6 +99,14 @@ _platform_map = {
                 "name": "pebblep-v1_1.dtb",
                 "apq": True,
             },
+            {
+                "name": "pebble-cqs-hexacore.dtb",
+                "apq": True,
+            },
+            {
+                "name": "pebble-cqs-quadcore.dtb",
+                "apq": True,
+            },
         ],
         "dtbo_list": [
             # keep sorted
