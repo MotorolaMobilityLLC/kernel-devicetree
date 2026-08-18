@@ -17,6 +17,24 @@
 };
 
 &soc {
+	qmi_connections {
+		compatible = "qcom,coresight-qmi";
+		conn-0 {
+			qmi-id = <0x2>;
+			service-id = <0x33>;
+		};
+
+		conn-1 {
+			qmi-id = <0x5>;
+			service-id = <0x33>;
+		};
+
+		conn-2 {
+			qmi-id = <0xd>;
+			service-id = <0x33>;
+		};
+	};
+
 	ipcb_tgu: tgu@1130E000 {
 		compatible = "arm,primecell";
 		arm,primecell-periphid = <0x000bb999>;
@@ -104,6 +122,7 @@
 		qcom,atid-num = <2>;
 		trace-name = "audio-etm0";
 		atid = <40 41>;
+		qcom,qmi-id = <5>;
 
 		out-ports {
 			port@0 {
@@ -111,14 +130,6 @@
 				audio_etm0_out_funnel_lpass_lpi: endpoint {
 					remote-endpoint =
 					<&funnel_lpass_lpi_in_audio_etm0>;
-				};
-			};
-
-			port@1 {
-				reg = <1>;
-				audio_etm0_out_qmi: endpoint {
-					remote-endpoint =
-					<&qmi_in_audio_etm0>;
 				};
 			};
 		};
@@ -129,6 +140,7 @@
 		device-name = "lpass_stm";
 		trace-name = "lpass-stm";
 		atid = <25>;
+		qcom,qmi-id = <5>;
 
 		out-ports {
 			port@0 {
@@ -138,15 +150,6 @@
 					<&funnel_lpass_lpi_1_in_lpass_stm>;
 				};
 			};
-
-			port@1 {
-				reg = <1>;
-				lpass_stm_out_qmi: endpoint {
-					remote-endpoint =
-					<&qmi_in_lpass_stm>;
-				};
-			};
-
 		};
 	};
 
@@ -155,6 +158,7 @@
 		device-name = "tpdm_lpass_lpi";
 
 		trace-name = "tpda-lpass-lpi";
+		qcom,qmi-id = <5>;
 
 		out-ports {
 			port@0 {
@@ -162,14 +166,6 @@
 				tpdm_lpass_lpi_out_funnel_lpass_lpi_1: endpoint {
 					remote-endpoint =
 					<&funnel_lpass_lpi_1_in_tpdm_lpass_lpi>;
-				};
-			};
-
-			port@1 {
-				reg = <1>;
-				lpass_lpi_out_qmi: endpoint {
-					remote-endpoint =
-					<&qmi_in_lpass_lpi>;
 				};
 			};
 		};
@@ -180,6 +176,7 @@
 		device-name = "tpdm_lpass_rscc";
 
 		trace-name = "tpda-lpass-rscc";
+		qcom,qmi-id = <5>;
 
 		out-ports {
 			port@0 {
@@ -187,14 +184,6 @@
 				tpdm_lpass_rscc_out_funnel_lpass_lpi_1: endpoint {
 					remote-endpoint =
 					<&funnel_lpass_lpi_1_in_tpdm_lpass_rscc>;
-				};
-			};
-
-			port@1 {
-				reg = <1>;
-				lpass_rscc_out_qmi: endpoint {
-					remote-endpoint =
-					<&qmi_in_lpass_rscc>;
 				};
 			};
 		};
@@ -205,6 +194,7 @@
 		device-name = "tpdm_lpass_audio";
 
 		trace-name = "tpda-lpass-audio";
+		qcom,qmi-id = <5>;
 		status = "disabled";
 
 		out-ports {
@@ -213,14 +203,6 @@
 				tpdm_lpass_audio_out_funnel_lpass_lpi_1: endpoint {
 					remote-endpoint =
 					<&funnel_lpass_lpi_1_in_tpdm_lpass_audio>;
-				};
-			};
-
-			port@1 {
-				reg = <1>;
-				lpass_audio_out_qmi: endpoint {
-					remote-endpoint =
-					<&qmi_in_lpass_audio>;
 				};
 			};
 		};
@@ -1447,6 +1429,7 @@
 		atid = <36>;
 		trace-name = "modem-etm";
 		qcom,secure-component;
+		qcom,qmi-id = <2>;
 
 		out-ports {
 			port@0 {
@@ -1454,14 +1437,6 @@
 				modem_etm_out_funnel_modem_dl: endpoint {
 					remote-endpoint =
 						<&funnel_modem_dl_in_modem_etm>;
-				};
-			};
-
-			port@1 {
-				reg = <1>;
-				modem_etm_out_qmi: endpoint {
-					remote-endpoint =
-						<&qmi_in_modem_etm>;
 				};
 			};
 		};
@@ -1761,7 +1736,7 @@
 		qcom,atid-num = <2>;
 		atid = <38 39>;
 		trace-name = "turing-etm0";
-
+		qcom,qmi-id = <13>;
 
 		out-ports {
 			port@0 {
@@ -1769,14 +1744,6 @@
 				turing_etm0_out_funnel_turing_dup: endpoint {
 					remote-endpoint =
 						<&funnel_turing_dup_in_turing_etm0>;
-				};
-			};
-
-			port@1 {
-				reg = <1>;
-				turing_etm0_out_qmi: endpoint {
-					remote-endpoint =
-						<&qmi_in_turing_etm0>;
 				};
 			};
 		};
@@ -3461,87 +3428,6 @@
 				tmc_etr1_in_replicator_etr: endpoint {
 					remote-endpoint =
 					<&replicator_etr_out_tmc_etr1>;
-				};
-			};
-		};
-	};
-
-	audio-qmi {
-		compatible = "qcom,coresight-qmi";
-
-		device-name = "qmi_auido";
-		qcom,inst-id = <5>;
-
-		in-ports {
-			port@0 {
-				reg = <0>;
-				qmi_in_audio_etm0: endpoint {
-					remote-endpoint =
-						<&audio_etm0_out_qmi>;
-				};
-			};
-
-			port@1 {
-				reg = <1>;
-				qmi_in_lpass_stm: endpoint {
-					remote-endpoint =
-						<&lpass_stm_out_qmi>;
-				};
-			};
-
-			port@2 {
-				reg = <2>;
-				qmi_in_lpass_lpi: endpoint {
-					remote-endpoint =
-						<&lpass_lpi_out_qmi>;
-				};
-			};
-
-			port@3 {
-				reg = <3>;
-				qmi_in_lpass_rscc: endpoint {
-					remote-endpoint =
-						<&lpass_rscc_out_qmi>;
-				};
-			};
-
-			port@4 {
-				reg = <4>;
-				qmi_in_lpass_audio: endpoint {
-					remote-endpoint =
-						<&lpass_audio_out_qmi>;
-				};
-			};
-		};
-	};
-
-	modem-qmi {
-		compatible = "qcom,coresight-qmi";
-
-		device-name = "qmi_modem";
-		qcom,inst-id = <2>;
-
-		in-ports {
-			port {
-				qmi_in_modem_etm: endpoint {
-					remote-endpoint =
-						<&modem_etm_out_qmi>;
-				};
-			};
-		};
-	};
-
-	turing-qmi {
-		compatible = "qcom,coresight-qmi";
-
-		device-name = "qmi_turing";
-		qcom,inst-id = <13>;
-
-		in-ports {
-			port {
-				qmi_in_turing_etm0: endpoint {
-					remote-endpoint =
-						<&turing_etm0_out_qmi>;
 				};
 			};
 		};
