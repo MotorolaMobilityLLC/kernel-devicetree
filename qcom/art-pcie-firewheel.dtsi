@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+&pcie1 {
+	qcom,target-link-speed = <0x4>;
+	qcom,link-check-max-count = <60000>; /* 5 min */
+	qcom,boot-option = <0x3>;
+	qcom,no-client-based-bw-voting;
+};
+
+&pcie1_rp {
+	/* DMA/IOMMU mappings are performed from atomic context; use non-sleeping map paths. */
+	qcom,iommu-dma = "atomic";
+};

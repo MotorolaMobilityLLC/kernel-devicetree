@@ -85,6 +85,10 @@
 				bits = <1 7>;
 			};
 
+			xo_calib_data: xo_calib-data@59 {
+				reg = <0x59 0x1>;
+			};
+
 			fmd_set: fmd-set@9a {
 				reg = <0x9a 0x1>;
 			};
@@ -96,6 +100,11 @@
 			fmd_chg_pon: fmd-chg-pon@9f {
 				reg = <0x9f 0x1>;
 			};
+
+			logo_orientation: logo-orientation@63 {
+				reg = <0x63 0x1>;
+			};
+
 		};
 
 		pmic_lpm: qti,pmic-lpm@7200 {
@@ -131,7 +140,8 @@
 			qcom,param-override-seq =
 				/* <value reg_offset> */
 				/* Adjust HS trasmit amplitude */
-				<0xa 0x51
+				<0x9 0x51
+				0x5 0x54
 				/* Tx pre-emphasis tuning */
 				0x3 0x57>;
 		};
@@ -168,13 +178,14 @@
 			pmw6100_usb_in_i {
 				reg = <PMW6100_ADC5_GEN4_IIN(0, PMW6100_SID)>;
 				label = "pmw6100_usb_in_i";
-				qcom,pre-scaling = <1 1>;
+				qcom,pre-scaling = <10 25>;
 			};
 
 			pmw6100_chg_temp {
 				reg = <PMW6100_ADC5_GEN4_CHG_TEMP(0, PMW6100_SID)>;
 				label = "pmw6100_chg_temp";
 				qcom,pre-scaling = <1 1>;
+				qcom,scale-fn-type = <ADC_SCALE_HW_CALIB_PMW6100_CHG_TEMP>;
 			};
 
 			pmw6100_vusb {

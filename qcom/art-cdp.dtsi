@@ -1140,11 +1140,8 @@
 };
 
 &qup_spi17_cs_sleep {
-	input-disable;
-	output-enable;
-	output-high;
 	drive-strength = <6>;
-	bias-pull-up;
+	bias-disable;
 };
 
 &qup_spi17_sleep {
@@ -1183,11 +1180,8 @@
 };
 
 &qup_spi18_cs_sleep {
-	input-disable;
-	output-enable;
-	output-high;
 	drive-strength = <6>;
-	bias-pull-up;
+	bias-disable;
 };
 
 &qup_spi18_sleep {

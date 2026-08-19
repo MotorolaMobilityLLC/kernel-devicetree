@@ -17,6 +17,7 @@
 };
 
 &ufshc_mem {
+	vcc-max-microamp = <800000>;
 	vccq-max-microamp = <750000>;
 
 	qcom,vccq-proxy-vote-max-microamp = <750000>;

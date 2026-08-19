@@ -22,6 +22,11 @@
 			android,pvmfw,target = <&ddump_buff>;
 		};
 
+		buffer@810017000 {
+			reg = <0x08 0x10017000 0x00 0x2000>;
+			android,pvmfw,target = <&md_buff>;
+		};
+
 		apps-smmu {
 			reg = <0x08 0x200000 0x0 0x100000>;
 			android,pvmfw,target = <&apps_smmu>;
@@ -58,6 +63,12 @@
 		qcom,label = <0x107>;
 	};
 
+	md_buff: buffer@810017000 {
+		compatible = "qcom,minidump-shm-gen";
+		reg = <0x08 0x10017000 0x00 0x2000>;
+		no-map;
+		qcom,label = <0x110>;
+	};
 };
 
 &{/}  {
@@ -79,8 +90,15 @@
 		qcom,label = <0x103>;
 	};
 
+	md_shm: md-shm {
+		compatible = "qcom,minidump-shm-gen";
+		memory-region = <&md_buff>;
+		qcom,label = <0x110>;
+	};
+
 	minidump: minidump {
 		compatible = "qcom,minidump_rm", "qcom,minidump-rm";
+		qcom,label = <0x110>;
 	};
 
 	qcom_gunyah_vm: qcom,gunyah-vm {
@@ -100,6 +118,7 @@
 		required-subnodes-rm = <&ddump_shm
 				&gpn_shm
 				&qrtr_shm
+				&md_shm
 				&minidump
 				&qcom_gunyah_vm>;
 };
