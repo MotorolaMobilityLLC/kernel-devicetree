@@ -272,19 +272,19 @@
 			};
 
 			trip_config0: trip-config0 {
-				temperature = <80000>;
+				temperature = <78000>;
 				hysteresis = <8000>;
 				type = "passive";
 			};
 
 			trip_config1: trip-config1 {
-				temperature = <90000>;
+				temperature = <80000>;
 				hysteresis = <10000>;
 				type = "passive";
 			};
 
 			shutdown-trip {
-				temperature = <100000>;
+				temperature = <90000>;
 				hysteresis = <0>;
 				type = "hot";
 			};
