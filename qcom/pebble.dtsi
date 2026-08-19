@@ -259,18 +259,18 @@
 			CLUSTER_PWR_DN: cluster-cl5 { /* CL5 */
 				compatible = "domain-idle-state";
 				idle-state-name = "ret-pll-off";
-				entry-latency-us = <1440>;
-				exit-latency-us = <2290>;
-				min-residency-us = <8543>;
+				entry-latency-us = <2150>;
+				exit-latency-us = <1983>;
+				min-residency-us = <17845>;
 				arm,psci-suspend-param = <0x01000054>;
 			};
 
 			APSS_OFF: cluster-ss3 { /* SS3 */
 				compatible = "domain-idle-state";
 				idle-state-name = "apps-pc";
-				entry-latency-us = <3130>;
-				exit-latency-us = <3690>;
-				min-residency-us = <9014>;
+				entry-latency-us = <2800>;
+				exit-latency-us = <4400>;
+				min-residency-us = <19012>;
 				arm,psci-suspend-param = <0x0200C354>;
 			};
 		};
@@ -6158,6 +6158,7 @@
 		power-domains = <&CLUSTER_PD>;
 		qcom,pred-prem-cnt = <2>;
 		qcom,sample-invalid-time = <40000000>;
+		qcom,use-cluster-bias-timer;
 	};
 
 	wdog: qcom,wdt@17600000 {
@@ -8009,7 +8010,7 @@
 		qcom,cluster-mask = <0x07 0x38 0xc0>;
 
 		/* affine cpu for each CQ starting from CQ:0 to CQ:max_cqs */
-		qcom,esi-affinity-mask = <2 2 2 5 5 5 7 7>;
+		qcom,esi-affinity-mask = <2 2 1 5 5 4 7 7>;
 
 		power-domains = <&gcc GCC_UFS_PHY_GDSC>;
 		lanes-per-direction = <2>;
@@ -8054,8 +8055,6 @@
 		qcom,bypass-pbl-rst-wa;
 		qcom,max-cpus = <8>;
 
-		qcom,enforce-high-irq-cpus;
-
 		reset-gpios = <&tlmm 226 GPIO_ACTIVE_LOW>;
 		resets = <&gcc GCC_UFS_PHY_BCR>;
 		reset-names = "rst";
@@ -8063,20 +8062,12 @@
 		status = "disabled";
 
 		qos0 {
-			cluster-id = <0>;
 			vote = <44>;
+			perf;
 		};
 
 		qos1 {
-			cluster-id = <1>;
 			vote = <44>;
-			perf;
-		};
-
-		qos2 {
-			vote = <44>;
-			cluster-id = <2>;
-			perf;
 		};
 	};
 
