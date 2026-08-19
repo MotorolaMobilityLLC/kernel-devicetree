@@ -8063,20 +8063,12 @@
 		status = "disabled";
 
 		qos0 {
-			cluster-id = <0>;
 			vote = <44>;
+			perf;
 		};
 
 		qos1 {
-			cluster-id = <1>;
 			vote = <44>;
-			perf;
-		};
-
-		qos2 {
-			vote = <44>;
-			cluster-id = <2>;
-			perf;
 		};
 	};
 
