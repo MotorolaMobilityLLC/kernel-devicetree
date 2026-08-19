@@ -259,18 +259,18 @@
 			CLUSTER_PWR_DN: cluster-cl5 { /* CL5 */
 				compatible = "domain-idle-state";
 				idle-state-name = "ret-pll-off";
-				entry-latency-us = <1440>;
-				exit-latency-us = <2290>;
-				min-residency-us = <8543>;
+				entry-latency-us = <2150>;
+				exit-latency-us = <1983>;
+				min-residency-us = <17845>;
 				arm,psci-suspend-param = <0x01000054>;
 			};
 
 			APSS_OFF: cluster-ss3 { /* SS3 */
 				compatible = "domain-idle-state";
 				idle-state-name = "apps-pc";
-				entry-latency-us = <3130>;
-				exit-latency-us = <3690>;
-				min-residency-us = <9014>;
+				entry-latency-us = <2800>;
+				exit-latency-us = <4400>;
+				min-residency-us = <19012>;
 				arm,psci-suspend-param = <0x0200C354>;
 			};
 		};
