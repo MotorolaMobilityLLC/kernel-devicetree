@@ -10,10 +10,10 @@
 		cooling-maps {
 			socd_map {
 				trip = <&socd_trip>;
-				cooling-device = <&APC1_MX_CX_PAUSE 0 1>,
+				cooling-device = <&APC2_MX_CX_PAUSE 0 1>,
 						 <&APC0_MX_CX_PAUSE 0 1>,
-						 <&cdsp_sw 14 THERMAL_NO_LIMIT>,
-						 <&msm_gpu 29 THERMAL_NO_LIMIT>;
+						 <&cdsp_sw 0 THERMAL_NO_LIMIT>,
+						 <&msm_gpu 0 THERMAL_NO_LIMIT>;
 			};
 		};
 	};
