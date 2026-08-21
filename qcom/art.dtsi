@@ -501,6 +501,7 @@
 			pinctrl-1 = <&qup_uart0_sleep_cts>, <&qup_uart0_sleep_rts>,
 				    <&qup_uart0_sleep_tx>, <&qup_uart0_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -573,6 +574,7 @@
 			pinctrl-1 = <&qup_uart1_sleep_cts>, <&qup_uart1_sleep_rts>,
 				    <&qup_uart1_sleep_tx>, <&qup_uart1_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -649,6 +651,7 @@
 			pinctrl-1 = <&qup_uart2_sleep_cts>, <&qup_uart2_sleep_rts>,
 				    <&qup_uart2_sleep_tx>, <&qup_uart2_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -722,6 +725,7 @@
 			pinctrl-1 = <&qup_uart3_sleep_cts>, <&qup_uart3_sleep_rts>,
 				    <&qup_uart3_sleep_tx>, <&qup_uart3_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -794,6 +798,7 @@
 			pinctrl-1 = <&qup_uart4_sleep_cts>, <&qup_uart4_sleep_rts>,
 				    <&qup_uart4_sleep_tx>, <&qup_uart4_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -899,6 +904,7 @@
 			pinctrl-1 = <&qup_uart5_sleep_cts>, <&qup_uart5_sleep_rts>,
 				    <&qup_uart5_sleep_tx>, <&qup_uart5_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -969,6 +975,7 @@
 			pinctrl-1 = <&qup_uart6_sleep_cts>, <&qup_uart6_sleep_rts>,
 				    <&qup_uart6_sleep_tx>, <&qup_uart6_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1186,6 +1193,7 @@
 			pinctrl-1 = <&qup_uart8_sleep_cts>, <&qup_uart8_sleep_rts>,
 				    <&qup_uart8_sleep_tx>, <&qup_uart8_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1322,6 +1330,7 @@
 			pinctrl-1 = <&qup_uart9_sleep_cts>, <&qup_uart9_sleep_rts>,
 				    <&qup_uart9_sleep_tx>, <&qup_uart9_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1394,6 +1403,7 @@
 			pinctrl-1 = <&qup_uart10_sleep_cts>, <&qup_uart10_sleep_rts>,
 				    <&qup_uart10_sleep_tx>, <&qup_uart10_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1466,6 +1476,7 @@
 			pinctrl-1 = <&qup_uart11_sleep_cts>, <&qup_uart11_sleep_rts>,
 				    <&qup_uart11_sleep_tx>, <&qup_uart11_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1662,6 +1673,7 @@
 			pinctrl-1 = <&qup_uart14_sleep_cts>, <&qup_uart14_sleep_rts>,
 				    <&qup_uart14_sleep_tx>, <&qup_uart14_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1766,6 +1778,7 @@
 			pinctrl-1 = <&qup_uart15_sleep_cts>, <&qup_uart15_sleep_rts>,
 				    <&qup_uart15_sleep_tx>, <&qup_uart15_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1870,6 +1883,7 @@
 			pinctrl-1 = <&qup_uart16_sleep_cts>, <&qup_uart16_sleep_rts>,
 				    <&qup_uart16_sleep_tx>, <&qup_uart16_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1943,6 +1957,7 @@
 			pinctrl-1 = <&qup_uart17_sleep_cts>, <&qup_uart17_sleep_rts>,
 				    <&qup_uart17_sleep_tx>, <&qup_uart17_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -2017,6 +2032,7 @@
 			pinctrl-1 = <&qup_uart18_sleep_cts>, <&qup_uart18_sleep_rts>,
 				    <&qup_uart18_sleep_tx>, <&qup_uart18_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -2161,6 +2177,7 @@
 			pinctrl-1 = <&qup_uart19_sleep_cts>, <&qup_uart19_sleep_rts>,
 				    <&qup_uart19_sleep_tx>, <&qup_uart19_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -2265,6 +2282,7 @@
 			pinctrl-1 = <&qup_uart20_sleep_cts>, <&qup_uart20_sleep_rts>,
 				    <&qup_uart20_sleep_tx>, <&qup_uart20_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -2369,6 +2387,7 @@
 			pinctrl-1 = <&qup_uart21_sleep_cts>, <&qup_uart21_sleep_rts>,
 				    <&qup_uart21_sleep_tx>, <&qup_uart21_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
