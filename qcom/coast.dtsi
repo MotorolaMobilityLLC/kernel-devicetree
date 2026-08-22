@@ -2653,7 +2653,7 @@
 		power-domains = <&gcc GCC_UFS_PHY_GDSC>;
 		lanes-per-direction = <2>;
 
-		qcom,cluster-mask = <0x3f 0xc0>;
+		qcom,cluster-mask = <0x07 0x78 0x80>;
 
 		clock-names =
 			"core_clk",
@@ -2701,6 +2701,23 @@
 		reset-names = "rst";
 
 		status = "disabled";
+
+		qos0 {
+			vote = <44>;
+			cluster-id = <0>;
+		};
+
+		qos1 {
+			vote = <44>;
+			cluster-id = <1>;
+			perf;
+		};
+
+		qos2 {
+			vote = <44>;
+			cluster-id = <2>;
+			perf;
+		};
 	};
 
 	sdhc_2_dma_resv: sdhc_2_dma_resv_region {
