@@ -2780,7 +2780,7 @@
 		};
 	};
 
-	thermal_zones: thermal_zones {};
+	thermal_zones: thermal-zones {};
 
 	qcom,msm-adsprpc-mem {
 		compatible = "qcom,msm-adsprpc-mem-region";
