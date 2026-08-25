@@ -2712,22 +2712,6 @@
 				  <&sdhc_2 0x0 0x50000000 0xffffffff 0xb0000000>;
 	};
 
-	sdhc2_opp_table: sdhc2-opp-table {
-		compatible = "operating-points-v2";
-
-		opp-100000000 {
-			opp-hz = /bits/ 64 <100000000>;
-			opp-peak-kBps = <160000 100000>;
-			opp-avg-kBps = <50000 0>;
-		};
-
-		opp-202000000 {
-			opp-hz = /bits/ 64 <202000000>;
-			opp-peak-kBps = <200000 120000>;
-			opp-avg-kBps = <104000 0>;
-		};
-	};
-
 	sdhc_2: sdhci@8804000 {
 		compatible = "qcom,sdhci-msm-v5";
 		#address-cells = <2>;
@@ -2740,10 +2724,9 @@
 		interrupt-names = "hc_irq", "pwr_irq";
 
 		bus-width = <4>;
-		no-sdio;
-		no-mmc;
-		qcom,restore-after-cx-collapse;
-		qcom,uses_level_shifter;
+		max-sd-hs-hz = <37500000>;
+
+		sdhci-caps-mask = <0x3 0>;
 
 		clocks = <&gcc GCC_SDCC2_AHB_CLK>,
 			 <&gcc GCC_SDCC2_APPS_CLK>;
@@ -2769,14 +2752,20 @@
 
 		status = "disabled";
 
-		qos0 {
-			mask = <0xf0>;
-			vote = <44>;
-		};
+		sdhc2_opp_table: opp-table {
+			compatible = "operating-points-v2";
 
-		qos1 {
-			mask = <0x0f>;
-			vote = <44>;
+			opp-100000000 {
+				opp-hz = /bits/ 64 <100000000>;
+				opp-peak-kBps = <160000 100000>;
+				opp-avg-kBps = <50000 0>;
+			};
+
+			opp-202000000 {
+				opp-hz = /bits/ 64 <202000000>;
+				opp-peak-kBps = <200000 120000>;
+				opp-avg-kBps = <104000 0>;
+			};
 		};
 	};
 
