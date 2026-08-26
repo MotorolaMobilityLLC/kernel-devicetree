@@ -221,6 +221,7 @@
 			qcom,stream-id-range = <0x0 0x400>;
 			qcom,iova-width = <36>;
 			qcom,num-qtb-ports = <1>;
+			interconnects = <&system_noc MASTER_A1NOC_SNOC &mc_virt SLAVE_EBI1>;
 		};
 
 		mdp_hf_qtb: mdp_hf_qtb@17f6000 {
@@ -229,6 +230,7 @@
 			qcom,stream-id-range = <0x400 0x400>;
 			qcom,iova-width = <32>;
 			qcom,num-qtb-ports = <1>;
+			interconnects = <&mmss_noc MASTER_MDP &mc_virt SLAVE_EBI1>;
 		};
 
 		nsp_qtb: nsp_qtb@7d3000 {
@@ -237,6 +239,7 @@
 			qcom,stream-id-range = <0x800 0x400>;
 			qcom,iova-width = <36>;
 			qcom,num-qtb-ports = <1>;
+			interconnects = <&nsp_noc MASTER_CDSP_PROC &mc_virt SLAVE_EBI1>;
 		};
 
 		lpass_qtb: lpass_qtb@7b3000 {
@@ -245,6 +248,7 @@
 			qcom,stream-id-range = <0xc00 0x400>;
 			qcom,iova-width = <32>;
 			qcom,num-qtb-ports = <1>;
+			interconnects = <&lpass_ag_noc MASTER_LPASS_PROC &mc_virt SLAVE_EBI1>;
 		};
 
 		anoc_pcie: anoc_pcie@16cd000 {
@@ -254,6 +258,7 @@
 			qcom,iova-width = <36>;
 			qcom,num-qtb-ports = <1>;
 			qcom,opt-out-tbu-halting;
+			interconnects = <&pcie_noc MASTER_PCIE_0 &mc_virt SLAVE_EBI1>;
 		};
 
 		sf_qtb: sf_qtb@17b7000 {
@@ -262,6 +267,7 @@
 			qcom,stream-id-range = <0x1400 0x400>;
 			qcom,iova-width = <36>;
 			qcom,num-qtb-ports = <2>;
+			interconnects = <&mmss_noc MASTER_VIDEO_MVP &mc_virt SLAVE_EBI1>;
 		};
 
 		cam_hf_qtb: cam_hf_qtb@17f7000 {
@@ -270,6 +276,7 @@
 			qcom,stream-id-range = <0x1800 0x400>;
 			qcom,iova-width = <36>;
 			qcom,num-qtb-ports = <2>;
+			interconnects = <&mmss_noc MASTER_CAMNOC_HF &mc_virt SLAVE_EBI1>;
 		};
 	};
 
