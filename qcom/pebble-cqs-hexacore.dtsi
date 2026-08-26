@@ -1,0 +1,34 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+#include "pebblep.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. PebbleP CQ8950S HexaCore SoC";
+	compatible = "qcom,pebblep";
+	qcom,msm-id = <794 0x10000>, <794 0x10001>;
+
+	cpus {
+		cpu-map {
+			cluster1 {
+				/delete-node/ core2;
+			};
+
+			cluster2 {
+				/delete-node/ core1;
+			};
+		};
+	};
+};
+
+&CPU5 {
+	enable-method = "none";
+	status = "fail";
+};
+
+&CPU7 {
+	enable-method = "none";
+	status = "fail";
+};
