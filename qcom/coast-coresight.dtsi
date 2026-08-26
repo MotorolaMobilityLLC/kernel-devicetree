@@ -2169,6 +2169,7 @@
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
 		qcom,qmi-id = <3>;
+		atid = <44>;
 
 		out-ports {
 			port@0 {
@@ -2930,6 +2931,7 @@
 
 		clocks = <&aoss_qmp>;
 		clock-names = "apb_pclk";
+		atid = <16>;
 
 		out-ports {
 			port {
