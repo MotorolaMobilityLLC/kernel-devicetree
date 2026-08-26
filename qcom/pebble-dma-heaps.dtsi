@@ -29,6 +29,11 @@
 			memory-region = <&non_secure_display_memory>;
 		};
 
+		qcom,sc-tcm-heap {
+			qcom,dma-heap-name = "qcom,sc-tcm";
+			qcom,dma-heap-type = <HEAP_TYPE_SC_TCM_CARVEOUT>;
+		};
+
 		qcom,secure_cdsp {
 			qcom,dma-heap-name = "qcom,cma-secure-cdsp";
 			qcom,dma-heap-type = <HEAP_TYPE_CMA>;
