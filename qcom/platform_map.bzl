@@ -313,11 +313,6 @@ _platform_map = {
     "coast-tuivm": {
         "dtbo_list": [
             # keep sorted
-            {"name": "coast-oemvm-atp-overlay.dtbo"},
-            {"name": "coast-oemvm-cdp-overlay.dtbo"},
-            {"name": "coast-oemvm-mtp-overlay.dtbo"},
-            {"name": "coast-oemvm-qrd-overlay.dtbo"},
-            {"name": "coast-oemvm-rcm-overlay.dtbo"},
             {"name": "coast-vm-atp-overlay.dtbo"},
             {"name": "coast-vm-cdp-overlay.dtbo"},
             {"name": "coast-vm-mtp-overlay.dtbo"},
