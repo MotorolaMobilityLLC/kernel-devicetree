@@ -320,13 +320,11 @@
 
 			therm_cdev1 {
 				trip = <&trip_config1>;
-				cooling-device = <&cpu0_hotplug 1 1
-					&cpu1_hotplug 1 1
-					&cpu2_hotplug 1 1
-					&cpu3_hotplug 1 1
+				cooling-device = <&cpu3_hotplug 1 1
 					&cpu4_hotplug 1 1
 					&cpu5_hotplug 1 1
 					&cpu6_hotplug 1 1
+					&cpu7_hotplug 1 1
 					&modem_lte_dsc 255 255
 					&modem_fr1_scg_dsc 255 255
 					&modem_fr2_scg_dsc 255 255>;
@@ -389,25 +387,6 @@
 				temperature = <125000>;
 				hysteresis = <1000>;
 				type = "passive";
-			};
-
-			trip_hotplug0: trip-hotplug0 {
-				temperature = <80000>;
-				hysteresis = <1000>;
-				type = "passive";
-			};
-		};
-
-		cooling-maps {
-			therm_tskin0 {
-				trip = <&trip_hotplug0>;
-				cooling-device = <&cpu0_hotplug 1 1
-					&cpu1_hotplug 1 1
-					&cpu2_hotplug 1 1
-					&cpu3_hotplug 1 1
-					&cpu4_hotplug 1 1
-					&cpu5_hotplug 1 1
-					&cpu6_hotplug 1 1>;
 			};
 		};
 	};

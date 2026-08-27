@@ -420,18 +420,6 @@
 				type = "hot";
 			};
 		};
-
-		cooling-maps {
-			cpu30_cdev0 {
-				trip = <&cpu30_emerg0>;
-				cooling-device = <&cpu0_pause 0 1>;
-			};
-
-			cpu30_cdev1 {
-				trip = <&cpu30_emerg1>;
-				cooling-device = <&cpu0_hotplug 0 1>;
-			};
-		};
 	};
 
 	cpu-3-1 {
@@ -465,18 +453,6 @@
 				temperature = <125000>;
 				hysteresis = <0>;
 				type = "hot";
-			};
-		};
-
-		cooling-maps {
-			cpu31_cdev0 {
-				trip = <&cpu31_emerg0>;
-				cooling-device = <&cpu0_pause 0 1>;
-			};
-
-			cpu31_cdev1 {
-				trip = <&cpu31_emerg1>;
-				cooling-device = <&cpu0_hotplug 0 1>;
 			};
 		};
 	};
@@ -982,12 +958,14 @@
 		cooling-maps {
 			cpu_cdev0 {
 				trip = <&cpull0_emerg0>;
-				cooling-device = <&cpu6_pause 0 1>;
+				cooling-device = <&cpu6_pause 0 1>,
+						 <&cpu7_pause 0 1>;
 			};
 
 			cpu_cdev1 {
 				trip = <&cpull0_emerg1>;
-				cooling-device = <&cpu6_hotplug 0 1>;
+				cooling-device = <&cpu6_hotplug 0 1>,
+						 <&cpu7_hotplug 0 1>;
 			};
 		};
 	};
@@ -1023,12 +1001,14 @@
 		cooling-maps {
 			cpu_cdev0 {
 				trip = <&cpull1_emerg0>;
-				cooling-device = <&cpu6_pause 0 1>;
+				cooling-device = <&cpu6_pause 0 1>,
+						 <&cpu7_pause 0 1>;
 			};
 
 			cpu_cdev1 {
 				trip = <&cpull1_emerg1>;
-				cooling-device = <&cpu6_hotplug 0 1>;
+				cooling-device = <&cpu6_hotplug 0 1>,
+						 <&cpu7_hotplug 0 1>;
 			};
 		};
 	};
@@ -1296,12 +1276,12 @@
 		cooling-maps {
 			cpu10_cdev0 {
 				trip = <&cpu10_emerg0>;
-				cooling-device = <&cpu6_pause 0 1>;
+				cooling-device = <&cpu7_pause 0 1>;
 			};
 
 			cpu10_cdev1 {
 				trip = <&cpu10_emerg1>;
-				cooling-device = <&cpu6_hotplug 0 1>;
+				cooling-device = <&cpu7_hotplug 0 1>;
 			};
 		};
 	};
@@ -1343,12 +1323,12 @@
 		cooling-maps {
 			cpu11_cdev0 {
 				trip = <&cpu11_emerg0>;
-				cooling-device = <&cpu6_pause 0 1>;
+				cooling-device = <&cpu7_pause 0 1>;
 			};
 
 			cpu01_cdev1 {
 				trip = <&cpu11_emerg1>;
-				cooling-device = <&cpu6_hotplug 0 1>;
+				cooling-device = <&cpu7_hotplug 0 1>;
 			};
 		};
 	};
@@ -1390,12 +1370,12 @@
 		cooling-maps {
 			cpu12_cdev0 {
 				trip = <&cpu12_emerg0>;
-				cooling-device = <&cpu6_pause 0 1>;
+				cooling-device = <&cpu7_pause 0 1>;
 			};
 
 			cpu12_cdev1 {
 				trip = <&cpu12_emerg1>;
-				cooling-device = <&cpu6_hotplug 0 1>;
+				cooling-device = <&cpu7_hotplug 0 1>;
 			};
 		};
 	};
