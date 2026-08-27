@@ -147,6 +147,12 @@
 			1       4
 			2       5
 		>;
+	       phase-cap = <
+               //  phase   cap
+                        0       0
+                        1       0
+                        2       0
+                >;		
 		esd-reinit-on; //comment to disable
 		reg-ver =<1>;
 		semtech,reg-init = <
