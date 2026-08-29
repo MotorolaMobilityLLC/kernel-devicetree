@@ -445,6 +445,14 @@
 		interrupt-controller;
 	};
 
+	sram@c3f0000 {
+		compatible = "qcom,rpmh-stats-v4";
+		reg = <0x0 0x0c3f0000 0x0 0x400>;
+		qcom,qmp = <&aoss_qmp>;
+		ss-name = "modem", "wpss", "adsp", "adsp_island",
+			  "cdsp", "apss";
+	};
+
 	ipcc_mproc: qcom,ipcc@406000 {
 		compatible = "qcom,ipcc";
 		reg = <0x0 0x406000 0x0 0x1000>;
