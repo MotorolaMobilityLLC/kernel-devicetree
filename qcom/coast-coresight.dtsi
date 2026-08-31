@@ -350,8 +350,6 @@
 
 	funnel_lpass_lpi: funnel@10b44000 {
 		compatible = "arm,coresight-static-funnel";
-		reg = <0x0 0x10b44000 0x0 0x1000>;
-		reg-names = "funnel-base";
 
 		device-name = "funnel_lpass_lpi";
 
@@ -399,6 +397,7 @@
 		device-name = "lpass_stm";
 		trace-name = "lpass-stm";
 		atid = <25>;
+		qcom,qmi-id = <5>;
 
 		out-ports {
 			port {
@@ -414,6 +413,7 @@
 		compatible = "arm,coresight-dummy-source";
 		device-name = "tpdm_lpass_lpi";
 		trace-name = "tpda-lpass-lpi";
+		qcom,qmi-id = <5>;
 
 		out-ports {
 			port {
@@ -756,11 +756,11 @@
 				};
 			};
 
-			port@3 {
-				reg = <3>;
-				funnel_turing_3_in_turing_etm0: endpoint {
+			port@6 {
+				reg = <6>;
+				funnel_turing_6_in_funnel_turing_dup3: endpoint {
 					remote-endpoint =
-						<&turing_etm0_out_funnel_turing_3>;
+						<&funnel_turing_dup3_out_funnel_turing_6>;
 				};
 			};
 		};
@@ -2408,9 +2408,114 @@
 
 		out-ports {
 			port {
-				turing_etm0_out_funnel_turing_3: endpoint {
+				turing_etm0_out_funnel_turing_dup1: endpoint {
 					remote-endpoint =
-						<&funnel_turing_3_in_turing_etm0>;
+						<&funnel_turing_dup1_in_turing_etm0>;
+				};
+			};
+		};
+	};
+
+	funnel_turing_dup1: funnel@1098a000 {
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb908>;
+		reg = <0x0 0x1098a000 0x0 0x1000>,
+			<0x0 0x10989000 0x0 0x1000>;
+		reg-names = "funnel-base-dummy", "funnel-base-real";
+
+		device-name = "funnel_turing_dup1";
+
+		qcom,duplicate-funnel;
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		in-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			port@3 {
+				reg = <3>;
+				funnel_turing_dup1_in_turing_etm0: endpoint {
+					remote-endpoint =
+						<&turing_etm0_out_funnel_turing_dup1>;
+				};
+			};
+		};
+
+		out-ports {
+			port {
+				funnel_turing_dup1_out_funnel_turing_dup2: endpoint {
+					remote-endpoint =
+						<&funnel_turing_dup2_in_funnel_turing_dup1>;
+				};
+			};
+		};
+	};
+
+	funnel_turing_dup2: funnel@1098b000 {
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb908>;
+		reg = <0x0 0x1098b000 0x0 0x1000>,
+			<0x0 0x10989000 0x0 0x1000>;
+		reg-names = "funnel-base-dummy", "funnel-base-real";
+
+		device-name = "funnel_turing_dup2";
+
+		qcom,duplicate-funnel;
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		in-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			port@4 {
+				reg = <4>;
+				funnel_turing_dup2_in_funnel_turing_dup1: endpoint {
+					remote-endpoint =
+						<&funnel_turing_dup1_out_funnel_turing_dup2>;
+				};
+			};
+		};
+
+		out-ports {
+			port {
+				funnel_turing_dup2_out_funnel_turing_dup3: endpoint {
+					remote-endpoint =
+						<&funnel_turing_dup3_in_funnel_turing_dup2>;
+				};
+			};
+		};
+	};
+
+	funnel_turing_dup3: funnel@1098c000 {
+		compatible = "arm,primecell";
+		arm,primecell-periphid = <0x000bb908>;
+		reg = <0x0 0x1098c000 0x0 0x1000>,
+			<0x0 0x10989000 0x0 0x1000>;
+		reg-names = "funnel-base-dummy", "funnel-base-real";
+
+		device-name = "funnel_turing_dup3";
+
+		qcom,duplicate-funnel;
+		clocks = <&aoss_qmp>;
+		clock-names = "apb_pclk";
+
+		in-ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			port@5 {
+				reg = <5>;
+				funnel_turing_dup3_in_funnel_turing_dup2: endpoint {
+					remote-endpoint =
+						<&funnel_turing_dup2_out_funnel_turing_dup3>;
+				};
+			};
+		};
+
+		out-ports {
+			port {
+				funnel_turing_dup3_out_funnel_turing_6: endpoint {
+					remote-endpoint =
+						<&funnel_turing_6_in_funnel_turing_dup3>;
 				};
 			};
 		};
