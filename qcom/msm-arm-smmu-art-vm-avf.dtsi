@@ -13,7 +13,7 @@
 				smmu-handle = <0x2e00000>;
 				num-cbs = <0x11>;
 				num-smrs = <0x1E>;
-				patch = "/soc/apps-smmu@2e00000";
+				patch = &apps_smmu;
 			};
 		};
 	};
