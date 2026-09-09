@@ -40,7 +40,6 @@ patternProperties:
           - qcom,msm-imem-mem_dump_table
           - qcom,msm-imem-restart_reason
           - qcom,msm-imem-dload-type
-          - qcom,msm-imem-edl-cookie
           - qcom,msm-imem-download_mode
           - qcom,msm-imem-emergency_download_mode
           - qcom,msm-imem-kaslr_offset
