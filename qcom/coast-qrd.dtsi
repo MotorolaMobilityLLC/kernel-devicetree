@@ -13,12 +13,8 @@
 };
 
 &pmiv010x_amoled_ecm {
-	nvmem-names = "amoled-ecm-sdam0", "amoled-ecm-sdam1",
-		"amoled-ecm-sdam2";
 	nvmem = <&pmk8550_sdam_13>, <&pmk8550_sdam_14>,
-	      <&pmk8550_sdam_41>;
-	interrupt-names = "ecm-sdam0", "ecm-sdam1",
-		"ecm-sdam2";
+		<&pmk8550_sdam_41>;
 	interrupts = <0x7 0x7c 0x1 IRQ_TYPE_EDGE_RISING>,
 		   <0x7 0x7d 0x1 IRQ_TYPE_EDGE_RISING>,
 		   <0x7 0x98 0x1 IRQ_TYPE_EDGE_RISING>;
@@ -1243,6 +1239,14 @@
 	status = "okay";
 };
 
+&wcd_usbss {
+	interrupt-parent = <&spmi0_bus>;
+	interrupts = <0x0 0xb6 0x1 IRQ_TYPE_EDGE_BOTH>;
+	interrupt-names = "usb_wcd";
+	nvmem-cells = <&usb_mode>;
+	nvmem-cell-names = "usb_mode";
+};
+
 &spi7 {
 	#address-cells = <1>;
 	#size-cells = <0>;
@@ -1287,4 +1291,3 @@
 						&tlmm 32 0 &tlmm 42 0 &tlmm 41 0x2008>;
 	};
 };
-

@@ -99,6 +99,14 @@ _platform_map = {
                 "name": "pebblep-v1_1.dtb",
                 "apq": True,
             },
+            {
+                "name": "pebble-cqs-hexacore.dtb",
+                "apq": True,
+            },
+            {
+                "name": "pebble-cqs-quadcore.dtb",
+                "apq": True,
+            },
         ],
         "dtbo_list": [
             # keep sorted
@@ -228,6 +236,16 @@ _platform_map = {
             {"name": "art-vm-rumi-overlay.dtbo", "id": "0x0000002D"},
             {"name": "arth-oemvm-mtp-overlay.dtbo", "id": "0x00000031"},
             {"name": "arth-vm-mtp-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "coast-oemvm-atp-overlay.dtbo", "id": "0x00000031"},
+            {"name": "coast-oemvm-cdp-overlay.dtbo", "id": "0x00000031"},
+            {"name": "coast-oemvm-mtp-overlay.dtbo", "id": "0x00000031"},
+            {"name": "coast-oemvm-qrd-overlay.dtbo", "id": "0x00000031"},
+            {"name": "coast-oemvm-rcm-overlay.dtbo", "id": "0x00000031"},
+            {"name": "coast-vm-atp-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "coast-vm-cdp-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "coast-vm-mtp-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "coast-vm-qrd-overlay.dtbo", "id": "0x0000002D"},
+            {"name": "coast-vm-rcm-overlay.dtbo", "id": "0x0000002D"},
             {"name": "pebble-oemvm-atp-overlay.dtbo", "id": "0x00000031"},
             {"name": "pebble-oemvm-cdp-overlay.dtbo", "id": "0x00000031"},
             {"name": "pebble-oemvm-mtp-overlay.dtbo", "id": "0x00000031"},
@@ -303,11 +321,6 @@ _platform_map = {
     "coast-tuivm": {
         "dtbo_list": [
             # keep sorted
-            {"name": "coast-oemvm-atp-overlay.dtbo"},
-            {"name": "coast-oemvm-cdp-overlay.dtbo"},
-            {"name": "coast-oemvm-mtp-overlay.dtbo"},
-            {"name": "coast-oemvm-qrd-overlay.dtbo"},
-            {"name": "coast-oemvm-rcm-overlay.dtbo"},
             {"name": "coast-vm-atp-overlay.dtbo"},
             {"name": "coast-vm-cdp-overlay.dtbo"},
             {"name": "coast-vm-mtp-overlay.dtbo"},

@@ -1842,7 +1842,7 @@
 	};
 
 	uetm {
-		compatible = "qcom,coresight-uetm";
+		compatible = "qcom,coresight-uetm-qdcp";
 		qcom,qdcp_support;
 
 		out-ports {

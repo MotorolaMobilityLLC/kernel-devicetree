@@ -12,3 +12,28 @@
 	compatible = "qcom,pebblep";
 	qcom,board-id = <0 0>;
 };
+
+/* remove modem reserved memory for IoT (no modem) variant */
+&modem_pas {
+	status = "disabled";
+};
+
+&mpss_crashdump_overlay_mem {
+	status = "disabled";
+};
+
+&dsm_partition_1_mem {
+	status = "disabled";
+};
+
+&dsm_partition_2_mem {
+	status = "disabled";
+};
+
+&mpss_mem {
+	status = "disabled";
+};
+
+&q6_mpss_dtb_mem {
+	status = "disabled";
+};

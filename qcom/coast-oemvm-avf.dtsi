@@ -8,7 +8,7 @@
 / {
 	#address-cells = <0x2>;
 	#size-cells = <0x2>;
-	qcom,msm-id = <761 0x10000>;
+	qcom,msm-id = <761 0x10000>, <797 0x10000>;
 
 	host {
 		#address-cells = <0x2>;

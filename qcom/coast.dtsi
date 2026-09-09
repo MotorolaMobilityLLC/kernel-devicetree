@@ -32,7 +32,7 @@
 	#size-cells = <2>;
 	memory { device_type = "memory"; reg = <0 0 0 0>; };
 
-	aliases {
+	aliases: aliases {
 		ufshc1 = &ufshc_mem; /* Embedded UFS Slot */
 		mmc1 = &sdhc_2; /* SDC2 SD card slot */
 		serial0 = &uart13;
@@ -470,7 +470,6 @@
 		#interconnect-cells = <1>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 	};
 
 	mc_virt: interconnect@1 {
@@ -478,7 +477,6 @@
 		#interconnect-cells = <1>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 	};
 
 	config_noc: interconnect@1600000 {
@@ -487,7 +485,6 @@
 		#interconnect-cells = <1>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 	};
 
 	cnoc_main: interconnect@1500000 {
@@ -496,7 +493,6 @@
 		#interconnect-cells = <1>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 	};
 
 	system_noc: interconnect@1680000 {
@@ -505,7 +501,6 @@
 		#interconnect-cells = <1>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 	};
 
 	pcie_noc: interconnect@16c0000 {
@@ -514,7 +509,8 @@
 		#interconnect-cells = <1>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
+		clocks = <&gcc GCC_AGGRE_NOC_PCIE_AXI_CLK>,
+			 <&gcc GCC_CFG_NOC_PCIE_ANOC_AHB_CLK>;
 	};
 
 	aggre_noc: interconnect@1700000 {
@@ -523,7 +519,10 @@
 		#interconnect-cells = <1>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
+		clocks = <&gcc GCC_AGGRE_USB3_PRIM_AXI_CLK>,
+			 <&gcc GCC_SNOC_CNOC_USB2_CLK>,
+			 <&gcc GCC_AGGRE_UFS_PHY_AXI_CLK>,
+			 <&rpmhcc RPMH_IPA_CLK>;
 	};
 
 	mmss_noc: interconnect@1780000 {
@@ -532,7 +531,6 @@
 		#interconnect-cells = <1>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 	};
 
 	gem_noc: interconnect@24100000 {
@@ -541,7 +539,6 @@
 		#interconnect-cells = <1>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 	};
 
 	nsp_noc: interconnect@320c0000 {
@@ -550,7 +547,6 @@
 		#interconnect-cells = <1>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 	};
 
 	lpass_ag_noc: interconnect@3c40000 {
@@ -559,7 +555,6 @@
 		#interconnect-cells = <1>;
 		qcom,bcm-voter-names = "hlos";
 		qcom,bcm-voters = <&apps_bcm_voter>;
-		qcom,skip-qos;
 	};
 
 	cache-controller@24800000 {
@@ -626,7 +621,8 @@
 			<  695000 >,
 			<  875000 >,
 			<  933000 >,
-			< 1066000 >;
+			< 1066000 >,
+			< 1211200 >;
 	};
 
 	ddrqos_freq_table: ddrqos-freq-table {
@@ -2653,7 +2649,7 @@
 		power-domains = <&gcc GCC_UFS_PHY_GDSC>;
 		lanes-per-direction = <2>;
 
-		qcom,cluster-mask = <0x3f 0xc0>;
+		qcom,cluster-mask = <0x07 0x78 0x80>;
 
 		clock-names =
 			"core_clk",
@@ -2701,6 +2697,23 @@
 		reset-names = "rst";
 
 		status = "disabled";
+
+		qos0 {
+			vote = <44>;
+			cluster-id = <0>;
+		};
+
+		qos1 {
+			vote = <44>;
+			cluster-id = <1>;
+			perf;
+		};
+
+		qos2 {
+			vote = <44>;
+			cluster-id = <2>;
+			perf;
+		};
 	};
 
 	sdhc_2_dma_resv: sdhc_2_dma_resv_region {
@@ -2710,22 +2723,6 @@
 		 */
 		iommu-addresses = <&sdhc_2 0x0 0x0 0x0 0x40000000>,
 				  <&sdhc_2 0x0 0x50000000 0xffffffff 0xb0000000>;
-	};
-
-	sdhc2_opp_table: sdhc2-opp-table {
-		compatible = "operating-points-v2";
-
-		opp-100000000 {
-			opp-hz = /bits/ 64 <100000000>;
-			opp-peak-kBps = <160000 100000>;
-			opp-avg-kBps = <50000 0>;
-		};
-
-		opp-202000000 {
-			opp-hz = /bits/ 64 <202000000>;
-			opp-peak-kBps = <200000 120000>;
-			opp-avg-kBps = <104000 0>;
-		};
 	};
 
 	sdhc_2: sdhci@8804000 {
@@ -2740,10 +2737,9 @@
 		interrupt-names = "hc_irq", "pwr_irq";
 
 		bus-width = <4>;
-		no-sdio;
-		no-mmc;
-		qcom,restore-after-cx-collapse;
-		qcom,uses_level_shifter;
+		max-sd-hs-hz = <37500000>;
+
+		sdhci-caps-mask = <0x3 0>;
 
 		clocks = <&gcc GCC_SDCC2_AHB_CLK>,
 			 <&gcc GCC_SDCC2_APPS_CLK>;
@@ -2769,18 +2765,24 @@
 
 		status = "disabled";
 
-		qos0 {
-			mask = <0xf0>;
-			vote = <44>;
-		};
+		sdhc2_opp_table: opp-table {
+			compatible = "operating-points-v2";
 
-		qos1 {
-			mask = <0x0f>;
-			vote = <44>;
+			opp-100000000 {
+				opp-hz = /bits/ 64 <100000000>;
+				opp-peak-kBps = <160000 100000>;
+				opp-avg-kBps = <50000 0>;
+			};
+
+			opp-202000000 {
+				opp-hz = /bits/ 64 <202000000>;
+				opp-peak-kBps = <200000 120000>;
+				opp-avg-kBps = <104000 0>;
+			};
 		};
 	};
 
-	thermal_zones: thermal_zones {};
+	thermal_zones: thermal-zones {};
 
 	qcom,msm-adsprpc-mem {
 		compatible = "qcom,msm-adsprpc-mem-region";
@@ -4104,6 +4106,25 @@
 	};
 };
 
+&i2c5 {
+	status = "okay";
+	wcd_usbss: wcd939x_i2c@e {
+		compatible = "qcom,wcd939x-i2c";
+		reg = <0xe>;
+		vdd-usb-cp-supply = <&L7B>;
+		wcd-usb-sbu-compliance;
+	};
+};
+
+&wcd_usbss {
+	mode-switch;
+
+	port {
+		wcd_usbss_mux: endpoint {
+		};
+	};
+};
+
 &firmware {
 	qcom_scm: qcom_scm {
 		compatible = "qcom,scm";
@@ -5301,5 +5322,210 @@
 		pins = "gpio56";
 		function = "qup2_se6_l2";
 	};
+
+	i2s0_sck {
+		i2s0_sck_sleep: i2s0_sck_sleep {
+			mux {
+				pins = "gpio122";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio122";
+				drive-strength = <2>;   /* 2 mA */
+				bias-pull-down;         /* PULL DOWN */
+				input-enable;
+			};
+		};
+
+		i2s0_sck_active: i2s0_sck_active {
+			mux {
+				pins = "gpio122";
+				function = "i2s0_sck";
+			};
+
+			config {
+				pins = "gpio122";
+				drive-strength = <8>;   /* 8 mA */
+				bias-disable;           /* NO PULL */
+			};
+		};
+	};
+
+	i2s0_ws {
+		i2s0_ws_sleep: i2s0_ws_sleep {
+			mux {
+				pins = "gpio123";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio123";
+				drive-strength = <2>;   /* 2 mA */
+				bias-pull-down;         /* PULL DOWN */
+				input-enable;
+			};
+		};
+
+		i2s0_ws_active: i2s0_ws_active {
+			mux {
+				pins = "gpio123";
+				function = "i2s0_ws";
+			};
+
+			config {
+				pins = "gpio123";
+				drive-strength = <8>;   /* 8 mA */
+				bias-disable;           /* NO PULL */
+			};
+		};
+	};
+
+	i2s0_sd0 {
+		i2s0_sd0_sleep: i2s0_sd0_sleep {
+			mux {
+				pins = "gpio120";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio120";
+				drive-strength = <2>;   /* 2 mA */
+				bias-pull-down;         /* PULL DOWN */
+				input-enable;
+			};
+		};
+
+		i2s0_sd0_active: i2s0_sd0_active {
+			mux {
+				pins = "gpio120";
+				function = "i2s0_data0";
+			};
+
+			config {
+				pins = "gpio120";
+				drive-strength = <8>;   /* 8 mA */
+				bias-disable;           /* NO PULL */
+			};
+		};
+	};
+
+	i2s0_sd1 {
+		i2s0_sd1_sleep: i2s0_sd1_sleep {
+			mux {
+				pins = "gpio121";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio121";
+				drive-strength = <2>;   /* 2 mA */
+				bias-pull-down;         /* PULL DOWN */
+				input-enable;
+			};
+		};
+
+		i2s0_sd1_active: i2s0_sd1_active {
+			mux {
+				pins = "gpio121";
+				function = "i2s0_data1";
+			};
+
+			config {
+				pins = "gpio121";
+				drive-strength = <8>;   /* 8 mA */
+				bias-disable;           /* NO PULL */
+			};
+		};
+	};
+
+	/* coast has no fm_i2s1 pins routed; empty nodes so the
+	 * fm_i2s1_gpios phandles in lpass-cdc-gpio.dtsi resolve
+	 */
+	i2s1_sck_active: i2s1_sck_active {
+	};
+
+	i2s1_sck_sleep: i2s1_sck_sleep {
+	};
+
+	i2s1_ws_active: i2s1_ws_active {
+	};
+
+	i2s1_ws_sleep: i2s1_ws_sleep {
+	};
+
+	i2s1_sd0_active: i2s1_sd0_active {
+	};
+
+	i2s1_sd0_sleep: i2s1_sd0_sleep {
+	};
+
+	/* WCD reset pin */
+	wcd939x_reset_active: wcd939x_reset_active {
+		mux {
+			pins = "gpio55";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio55";
+			drive-strength = <16>;
+			output-high;
+		};
+	};
+
+	wcd939x_reset_sleep: wcd939x_reset_sleep {
+		mux {
+			pins = "gpio55";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio55";
+			drive-strength = <16>;
+			bias-disable;
+			output-low;
+		};
+	};
+
+	/* Speaker Interrupt pin */
+	spkr_interrupt_active: spkr-interrupt-state {
+		pins = "gpio154";
+		function = "gpio";
+	};
+
+	/* WSA speaker - reset pin */
+	spkr_sd_n {
+		spkr_sd_n_sleep: spkr_sd_n_sleep {
+			mux {
+				pins = "gpio124";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio124";
+				drive-strength = <2>;   /* 2 mA */
+				bias-pull-down;
+				input-enable;
+			};
+		};
+
+		spkr_sd_n_active: spkr_sd_n_active {
+			mux {
+				pins = "gpio124";
+				function = "gpio";
+			};
+
+			config {
+				pins = "gpio124";
+				drive-strength = <16>;   /* 16 mA */
+				bias-disable;
+				output-high;
+			};
+		};
+	};
 };
+
 #include "coast-thermal.dtsi"
+#include "coast-coresight.dtsi"
+#include "coast-debug.dtsi"

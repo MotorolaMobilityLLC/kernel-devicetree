@@ -9,7 +9,7 @@
 
 	dump_mem: dump_mem_region {
 		alloc-ranges = <0x0 0x00000000 0x1 0xffffffff>;
-		size = <0x0 0x4050000>;
+		size = <0x0 0x4300000>;
 	};
 };
 
@@ -140,7 +140,7 @@
 
 			scandump_gpu {
 				scandump_gpu {
-					qcom,dump-size = <0x600000>;
+					qcom,dump-size = <0x900000>;
 					qcom,dump-id = <0x221>;
 				};
 			};

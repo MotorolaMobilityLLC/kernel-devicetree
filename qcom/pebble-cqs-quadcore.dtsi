@@ -1,0 +1,159 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+#include "pebblep.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. PebbleP CQ8928S QuadCore SoC";
+	compatible = "qcom,pebblep";
+	qcom,msm-id = <793 0x10000>, <793 0x10001>;
+
+	cpus {
+		cpu-map {
+			cluster1 {
+				/delete-node/ core1;
+				/delete-node/ core2;
+			};
+
+			/delete-node/ cluster2;
+		};
+	};
+};
+
+&CPU4 {
+	enable-method = "none";
+	status = "fail";
+};
+
+&CPU5 {
+	enable-method = "none";
+	status = "fail";
+};
+
+&CPU6 {
+	enable-method = "none";
+	status = "fail";
+};
+
+&CPU7 {
+	enable-method = "none";
+	status = "fail";
+};
+
+&qcom_memlat {
+	ddr {
+		/delete-node/ prime;
+		/delete-node/ prime-latfloor;
+
+		gold {
+			qcom,cpulist = <&CPU0 &CPU1 &CPU2 &CPU3>;
+		};
+
+		gold-compute {
+			qcom,cpulist = <&CPU0 &CPU1 &CPU2 &CPU3>;
+		};
+	};
+
+	llcc {
+		/delete-node/ prime;
+
+		gold {
+			qcom,cpulist = <&CPU0 &CPU1 &CPU2 &CPU3>;
+		};
+
+		gold-compute {
+			qcom,cpulist = <&CPU0 &CPU1 &CPU2 &CPU3>;
+		};
+	};
+
+	ddrqos {
+		/delete-node/ prime;
+		/delete-node/ prime-latfloor;
+		/delete-node/ prime-compute;
+
+		gold {
+			qcom,cpulist = <&CPU0 &CPU1 &CPU2 &CPU3>;
+		};
+	};
+};
+
+/*
+ * CQ8928S is a quad-core SKU: only CPU0-CPU2 (cluster0) and CPU3
+ * (cluster1/core0) exist. Disable the cooling devices, monitors and CPU
+ * lists that reference CPU4-CPU7 so that drivers do not try to resolve
+ * phandles to cores which are absent on this part.
+ */
+
+/* thermal-pause cooling devices for the absent cores */
+&cpu4_pause {
+	status = "disabled";
+};
+
+&cpu5_pause {
+	status = "disabled";
+};
+
+&cpu6_pause {
+	status = "disabled";
+};
+
+&cpu7_pause {
+	status = "disabled";
+};
+
+/* cpu-hotplug cooling devices for the absent cores */
+&cpu4_hotplug {
+	status = "disabled";
+};
+
+&cpu5_hotplug {
+	status = "disabled";
+};
+
+&cpu6_hotplug {
+	status = "disabled";
+};
+
+&cpu7_hotplug {
+	status = "disabled";
+};
+
+/* cpucp_fast policy targets CPU6, which does not exist here */
+&cpucp_fast {
+	status = "disabled";
+};
+
+/* GIC interrupt routing must only list the cores that are present */
+&soc {
+	gic-interrupt-router {
+		qcom,gic-class1-cpus = <&CPU3>;
+		qcom,gic-cpulist = <&CPU0 &CPU1 &CPU2 &CPU3>;
+	};
+};
+
+/* remove modem reserved memory for IoT (no modem) variant */
+&modem_pas {
+status = "disabled";
+};
+
+&mpss_crashdump_overlay_mem {
+status = "disabled";
+};
+
+&dsm_partition_1_mem {
+status = "disabled";
+};
+
+&dsm_partition_2_mem {
+status = "disabled";
+};
+
+&mpss_mem {
+status = "disabled";
+};
+
+&q6_mpss_dtb_mem {
+status = "disabled";
+};

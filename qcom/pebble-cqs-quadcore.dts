@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+
+#include "pebble-cqs-quadcore.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. PebbleP CQ8928S QuadCore SoC";
+	compatible = "qcom,pebblep";
+	qcom,board-id = <0 0>;
+};

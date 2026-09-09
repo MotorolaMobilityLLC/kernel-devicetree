@@ -418,6 +418,16 @@
 		status = "disabled";
 	};
 
+	/*
+	 * Restrict QUP1 SE DMA IOVA to the 256MB window [0x40000000, 0x4fffffff],
+	 * Without memory-region, missing iommu-addresses defaults to full 4GB and
+	 * fastmap prepopulates ~8MB SecPageTables per QUP.
+	 */
+	qup1_se_iommu_region: qup1_se_iommu_region {
+		iommu-addresses = <&qupv3_id_1 0x0 0x0 0x0 0x40000000>,
+				   <&qupv3_id_1 0x0 0x50000000 0xffffffff 0xb0000000>;
+	};
+
 	qupv3_id_1: geniqup@ac0000 {
 		compatible = "qcom,geni-se-qup";
 		reg = <0x0 0xac0000 0x0 0x2000>;
@@ -429,6 +439,7 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
+		memory-region = <&qup1_se_iommu_region>;
 		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 		dma-coherent;
@@ -501,6 +512,7 @@
 			pinctrl-1 = <&qup_uart0_sleep_cts>, <&qup_uart0_sleep_rts>,
 				    <&qup_uart0_sleep_tx>, <&qup_uart0_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -573,6 +585,7 @@
 			pinctrl-1 = <&qup_uart1_sleep_cts>, <&qup_uart1_sleep_rts>,
 				    <&qup_uart1_sleep_tx>, <&qup_uart1_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -649,6 +662,7 @@
 			pinctrl-1 = <&qup_uart2_sleep_cts>, <&qup_uart2_sleep_rts>,
 				    <&qup_uart2_sleep_tx>, <&qup_uart2_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -722,6 +736,7 @@
 			pinctrl-1 = <&qup_uart3_sleep_cts>, <&qup_uart3_sleep_rts>,
 				    <&qup_uart3_sleep_tx>, <&qup_uart3_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -794,6 +809,7 @@
 			pinctrl-1 = <&qup_uart4_sleep_cts>, <&qup_uart4_sleep_rts>,
 				    <&qup_uart4_sleep_tx>, <&qup_uart4_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -899,6 +915,7 @@
 			pinctrl-1 = <&qup_uart5_sleep_cts>, <&qup_uart5_sleep_rts>,
 				    <&qup_uart5_sleep_tx>, <&qup_uart5_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -969,6 +986,7 @@
 			pinctrl-1 = <&qup_uart6_sleep_cts>, <&qup_uart6_sleep_rts>,
 				    <&qup_uart6_sleep_tx>, <&qup_uart6_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1101,6 +1119,14 @@
 		status = "disabled";
 	};
 
+	/*
+	 * Restrict QUP2 SE DMA IOVA to [0x40000000, 0x4fffffff].
+	 */
+	qup2_se_iommu_region: qup2_se_iommu_region {
+		iommu-addresses = <&qupv3_id_2 0x0 0x0 0x0 0x40000000>,
+				   <&qupv3_id_2 0x0 0x50000000 0xffffffff 0xb0000000>;
+	};
+
 	qupv3_id_2: geniqup@8c0000 {
 		compatible = "qcom,geni-se-qup";
 		reg = <0x0 0x8c0000 0x0 0x2000>;
@@ -1112,6 +1138,7 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
+		memory-region = <&qup2_se_iommu_region>;
 		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 		dma-coherent;
@@ -1186,6 +1213,7 @@
 			pinctrl-1 = <&qup_uart8_sleep_cts>, <&qup_uart8_sleep_rts>,
 				    <&qup_uart8_sleep_tx>, <&qup_uart8_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1322,6 +1350,7 @@
 			pinctrl-1 = <&qup_uart9_sleep_cts>, <&qup_uart9_sleep_rts>,
 				    <&qup_uart9_sleep_tx>, <&qup_uart9_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1394,6 +1423,7 @@
 			pinctrl-1 = <&qup_uart10_sleep_cts>, <&qup_uart10_sleep_rts>,
 				    <&qup_uart10_sleep_tx>, <&qup_uart10_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1466,6 +1496,7 @@
 			pinctrl-1 = <&qup_uart11_sleep_cts>, <&qup_uart11_sleep_rts>,
 				    <&qup_uart11_sleep_tx>, <&qup_uart11_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1535,6 +1566,14 @@
 		status = "disabled";
 	};
 
+	/*
+	 * Restrict QUP3 SE DMA IOVA to [0x40000000, 0x4fffffff].
+	 */
+	qup3_se_iommu_region: qup3_se_iommu_region {
+		iommu-addresses = <&qupv3_id_3 0x0 0x0 0x0 0x40000000>,
+				   <&qupv3_id_3 0x0 0x50000000 0xffffffff 0xb0000000>;
+	};
+
 	qupv3_id_3: geniqup@19c0000 {
 		compatible = "qcom,geni-se-qup";
 		reg = <0x0 0x19c0000 0x0 0x2000>;
@@ -1546,6 +1585,7 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
+		memory-region = <&qup3_se_iommu_region>;
 		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 		dma-coherent;
@@ -1662,6 +1702,7 @@
 			pinctrl-1 = <&qup_uart14_sleep_cts>, <&qup_uart14_sleep_rts>,
 				    <&qup_uart14_sleep_tx>, <&qup_uart14_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1766,6 +1807,7 @@
 			pinctrl-1 = <&qup_uart15_sleep_cts>, <&qup_uart15_sleep_rts>,
 				    <&qup_uart15_sleep_tx>, <&qup_uart15_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1870,6 +1912,7 @@
 			pinctrl-1 = <&qup_uart16_sleep_cts>, <&qup_uart16_sleep_rts>,
 				    <&qup_uart16_sleep_tx>, <&qup_uart16_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -1943,6 +1986,7 @@
 			pinctrl-1 = <&qup_uart17_sleep_cts>, <&qup_uart17_sleep_rts>,
 				    <&qup_uart17_sleep_tx>, <&qup_uart17_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -2017,6 +2061,7 @@
 			pinctrl-1 = <&qup_uart18_sleep_cts>, <&qup_uart18_sleep_rts>,
 				    <&qup_uart18_sleep_tx>, <&qup_uart18_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -2076,6 +2121,14 @@
 		status = "disabled";
 	};
 
+	/*
+	 * Restrict QUP4 SE DMA IOVA to [0x40000000, 0x4fffffff].
+	 */
+	qup4_se_iommu_region: qup4_se_iommu_region {
+		iommu-addresses = <&qupv3_id_4 0x0 0x0 0x0 0x40000000>,
+				   <&qupv3_id_4 0x0 0x50000000 0xffffffff 0xb0000000>;
+	};
+
 	qupv3_id_4: geniqup@1ac0000 {
 		compatible = "qcom,geni-se-qup";
 		reg = <0x0 0x1ac0000 0x0 0x2000>;
@@ -2087,6 +2140,7 @@
 		#address-cells = <2>;
 		#size-cells = <2>;
 		ranges;
+		memory-region = <&qup4_se_iommu_region>;
 		qcom,iommu-geometry = <0x0 0x40000000 0x0 0x10000000>;
 		qcom,iommu-dma = "fastmap";
 		dma-coherent;
@@ -2161,6 +2215,7 @@
 			pinctrl-1 = <&qup_uart19_sleep_cts>, <&qup_uart19_sleep_rts>,
 				    <&qup_uart19_sleep_tx>, <&qup_uart19_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -2265,6 +2320,7 @@
 			pinctrl-1 = <&qup_uart20_sleep_cts>, <&qup_uart20_sleep_rts>,
 				    <&qup_uart20_sleep_tx>, <&qup_uart20_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -2369,6 +2425,7 @@
 			pinctrl-1 = <&qup_uart21_sleep_cts>, <&qup_uart21_sleep_rts>,
 				    <&qup_uart21_sleep_tx>, <&qup_uart21_sleep_rx>;
 			pinctrl-names = "default", "sleep";
+			qcom,oversampling-10x;
 			status = "disabled";
 		};
 
@@ -7105,7 +7162,7 @@
 		qcom,hw-channel;
 		interrupts = <GIC_ESPI 432 IRQ_TYPE_LEVEL_HIGH>,
 			     <GIC_ESPI 433 IRQ_TYPE_LEVEL_HIGH>,
-			     <GIC_ESPI 444 IRQ_TYPE_LEVEL_HIGH>;
+			     <GIC_ESPI 434 IRQ_TYPE_LEVEL_HIGH>;
 
 		cam_rsc_drv0: drv@0 {
 			qcom,drv-id = <0>;
@@ -7517,9 +7574,10 @@
 
 		memory-region = <&soccp_mem &soccp_dtb_mem>;
 
-		interconnects = <&nsp_noc MASTER_CDSP_PROC &mc_virt SLAVE_EBI1>,
-				<&aggre2_noc MASTER_CRYPTO &mc_virt SLAVE_EBI1>;
-		interconnect-names = "rproc_ddr", "crypto_ddr";
+		interconnects = <&aggre1_noc MASTER_SOCCP_PROC &mc_virt SLAVE_EBI1>,
+				<&aggre2_noc MASTER_CRYPTO &mc_virt SLAVE_EBI1>,
+				<&gem_noc MASTER_APPSS_PROC &cnoc_main SLAVE_SOCCP>;
+		interconnect-names = "rproc_ddr", "crypto_ddr", "rproc_cnoc";
 
 		/* Inputs from SOCCP */
 		interrupts-extended = <&intc GIC_ESPI 231 IRQ_TYPE_EDGE_RISING>,
@@ -7913,7 +7971,7 @@
 	cpucp_fast: qcom,cpucp_fast {
 		compatible = "qcom,cpucp_fast";
 		mboxes = <&cpucp 7>;
-		qcom,policy-cpus = < 6 >;
+		qcom,policy-cpus = < 0 >;
 	};
 
 	cpucp_log: qcom,cpucp_log@0x81210000 {

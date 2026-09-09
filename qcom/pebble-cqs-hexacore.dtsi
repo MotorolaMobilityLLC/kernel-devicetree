@@ -1,0 +1,59 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+#include "pebblep.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. PebbleP CQ8950S HexaCore SoC";
+	compatible = "qcom,pebblep";
+	qcom,msm-id = <794 0x10000>, <794 0x10001>;
+
+	cpus {
+		cpu-map {
+			cluster1 {
+				/delete-node/ core2;
+			};
+
+			cluster2 {
+				/delete-node/ core1;
+			};
+		};
+	};
+};
+
+&CPU5 {
+	enable-method = "none";
+	status = "fail";
+};
+
+&CPU7 {
+	enable-method = "none";
+	status = "fail";
+};
+
+/* remove modem reserved memory for IoT (no modem) variant */
+&modem_pas {
+status = "disabled";
+};
+
+&mpss_crashdump_overlay_mem {
+status = "disabled";
+};
+
+&dsm_partition_1_mem {
+status = "disabled";
+};
+
+&dsm_partition_2_mem {
+status = "disabled";
+};
+
+&mpss_mem {
+status = "disabled";
+};
+
+&q6_mpss_dtb_mem {
+status = "disabled";
+};
