@@ -161,3 +161,6 @@
 	/delete-property/ periph-d45-supply;
 	/delete-property/ periph-d46-supply;
 };
+&sdhc_2 {
+        status = "disable";
+};
