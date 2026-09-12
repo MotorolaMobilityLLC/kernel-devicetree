@@ -5515,6 +5515,9 @@
 		qup_uart18_sleep_rts: qup-uart18-sleep-rts-state {
 			pins = "gpio25";
 			function = "gpio";
+			input-disable;
+			output-enable;
+			output-low;
 		};
 
 		qup_uart18_sleep_tx: qup-uart18-sleep-tx-state {

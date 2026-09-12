@@ -1840,7 +1840,7 @@
 };
 
 &qup_uart18_sleep_rts {
-	drive-strength = <2>;
+	drive-strength = <16>;
 	bias-pull-down;
 };
 
