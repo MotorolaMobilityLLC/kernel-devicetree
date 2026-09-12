@@ -481,7 +481,7 @@
 	cpucp_fast: qcom,cpucp_fast {
 		compatible = "qcom,cpucp_fast";
 		mboxes = <&cpucp 7>;
-		qcom,policy-cpus = < 0 >;
+		qcom,policy-cpus = < 6 >;
 	};
 
 	gpi_dma1: dma-controller@a00000 {
