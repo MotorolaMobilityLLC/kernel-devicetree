@@ -97,7 +97,7 @@
 		interrupts = <67 0x02>;
 		interrupt-names = "capsense0_irq";
 		irq-gpio = <&tlmm 67 0x02>;
-		vcc0-supply = <&L1B>;
+		vcc0-supply = <&L15B>;
 		channel_use_flag = <0x07>;
 		monitor_esd_flag = <1>;
 		aw_sar,use_plug_cail;
@@ -114,7 +114,7 @@
 		reg = <0x2c>;
 		semtech,id = <0>;
 		semtech,power-supply-type = <1>;
-		cap_vdd-supply = <&L1B>;
+		cap_vdd-supply = <&L15B>;
 		pinctrl-names = "default","sleep";
 		pinctrl-0 = <&sar_int_default>;
 		pinctrl-1 = <&sar_int_sleep>;
