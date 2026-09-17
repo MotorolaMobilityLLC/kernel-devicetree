@@ -13,3 +13,11 @@
 /dts-v1/;
 
 #include "art-moto-common-base.dtsi"
+
+/delete-node/ &mpss_crashdump_overlay_mem;
+
+&soc {
+	modem_pas: remoteproc-mss@04000000 {
+		memory-region = <&mpss_mem &q6_mpss_dtb_mem &system_cma &dsm_partition_1_mem &dsm_partition_2_mem>;
+	};
+};
