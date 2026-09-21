@@ -17,7 +17,7 @@
 	qcom,lra-period-us = <5714>;
 	moto,lra-period-us-min = <5406>;
 	moto,lra-period-us-max = <6451>;
-	moto,lra-period-cal-count = <580>;
+	moto,lra-period-cal-count = <566>;
 	moto,cal_again;
 	status = "ok";
 
