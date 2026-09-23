@@ -171,3 +171,7 @@
 &sdhc_2 {
         status = "disable";
 };
+
+&ufshc{
+        dev-ref-clk-freq = <2>; /* 19.2 MHz */
+};
