@@ -113,7 +113,7 @@
 		compatible = "semtech,sx9377";
 		reg = <0x2c>;
 		semtech,id = <0>;
-		semtech,power-supply-type = <1>;
+		semtech,power-supply-type = <0>;
 		cap_vdd-supply = <&L15B>;
 		pinctrl-names = "default","sleep";
 		pinctrl-0 = <&sar_int_default>;
