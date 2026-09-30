@@ -97,6 +97,7 @@
 		iovdd-supply = <&L4B>;
 		goodix,avdd-name = "avdd";
 		avdd-supply = <&L14B>;
+		goodix,disable-pm-qos;
 
 		pinctrl-names = "pmx_ts_active", "pmx_ts_suspend", "stylus_clk_active", "stylus_clk_suspend";
 		pinctrl-0 = <&ts0_active>;
