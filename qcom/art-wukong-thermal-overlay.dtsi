@@ -90,6 +90,20 @@
 };
 
 &thermal_zones {
+	socd {
+		cooling-maps {
+			socd_map {
+				trip = <&socd_trip>;
+				/*Perf+Perf+Prime 2.3+2.3+2.1, GPU 759M, CDSP 1.478G */
+				cooling-device = <&CPU0 13 13>,
+						 <&CPU3 15 15>,
+						 <&CPU6 19 19>,
+						 <&cdsp_sw 10 10>,
+						 <&msm_gpu 10 10>;
+			};
+		};
+	};
+
 	sys-therm-2 {
 		status = "disabled";
 	};
