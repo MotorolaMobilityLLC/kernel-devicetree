@@ -13,6 +13,7 @@ _platform_map = {
             {"name": "art-wukong-evb-overlay.dtbo", "product": "wukong"},
             {"name": "art-wukong-evb-na-overlay.dtbo", "product": "wukong"},
             {"name": "art-wukong-dvt2-overlay.dtbo", "product": "wukong"},
+            {"name": "art-wukong-dvt2-jp-overlay.dtbo", "product": "wukong"},
             {"name": "art-wukong-dvt2-na-overlay.dtbo", "product": "wukong"},
         ],
         #"binary_compatible_with": ["pebble", "artl", "arth", "coast"],

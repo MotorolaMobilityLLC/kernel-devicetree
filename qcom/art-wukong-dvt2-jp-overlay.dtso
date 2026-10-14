@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "art-wukong-products-common-overlay.dtsi"
+
+#define WUKONG_RADIO_JP 3
+
+/ {
+	model = "wukong";
+	compatible = "qcom,art-mtp", "qcom,art", "qcom,artp-mtp", "qcom,artp",
+			"qcom,mtp";
+	qcom,msm-id = <707 0x10000>, <707 0x20000>, <708 0x10000>, <708 0x20000>;
+	qcom,board-id = <(WUKONG_RADIO_JP << 8 | 0x41) 0xB200>;
+};
+
+&mmi_charger {
+	charger_device_4 {
+		dev-name = "usb_info";
+		psy-name = "usb_info";
+		dev-type = <6>;
+		dev-role = <0>;
+		cid-cfg = <0x03>; //b[0]: CidSupported, b[1]: CidSwDetUsed, b[2-3]: CidMitigateRole, b[4-7]: reserved
+	};
+};
