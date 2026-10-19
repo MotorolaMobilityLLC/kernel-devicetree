@@ -172,6 +172,3 @@
         status = "disable";
 };
 
-&ufshc_mem {
-     qcom,enable-crash-on-err;
-};
